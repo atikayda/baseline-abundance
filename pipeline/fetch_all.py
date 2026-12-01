@@ -7,7 +7,7 @@ Fetches primary public records from:
   2. OpenAustralia API (current 150 Federal Representatives)
   3. They Vote For You API (verified policy catalog & per-MP policy voting records)
 
-Credentials are read strictly from environment variables (injected via `get_creds`):
+Credentials are read from environment variables:
   - OPENAUST_KEY
   - THEYVOTE_KEY
   - PLANALERT_KEY (used live by server/app.py for on-demand DA inspection)
@@ -430,7 +430,7 @@ def build_dataset(force: bool = False):
     tv_key = os.environ.get("THEYVOTE_KEY")
     if not oa_key or not tv_key:
         print(
-            "ERROR: OPENAUST_KEY and THEYVOTE_KEY must be set in environment (use get_creds).",
+            "ERROR: OPENAUST_KEY and THEYVOTE_KEY must be set in your environment.",
             file=sys.stderr,
         )
         sys.exit(1)

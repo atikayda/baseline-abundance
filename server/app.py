@@ -15,7 +15,7 @@ default + optional OpenStreetMap ODbL tiles — zero proprietary basemaps) and e
   - /api/planning                    (Live PlanningAlerts council DA lookup)
   - /api/health                      (Service & dataset readiness)
 
-API keys are read strictly from environment variables injected via `get_creds`
+API keys are read from environment variables (`OPENAUST_KEY`, `THEYVOTE_KEY`, `PLANALERT_KEY`)
 and are NEVER exposed to the browser.
 """
 
@@ -856,7 +856,7 @@ class BaselineAbundanceHandler(SimpleHTTPRequestHandler):
                 "category_counts": {},
                 "applications": [],
                 "cached": False,
-                "note": "PLANALERT_KEY is not loaded in server environment. Launch with get_creds PLANALERT or inspect the Direct State/Council DA feed above.",
+                "note": "PLANALERT_KEY is not set in the server environment. Set PLANALERT_KEY (from planningalerts.org.au) or inspect the Direct State/Council DA feed above.",
             }, 200)
 
         params = {"key": pa_key, "count": "25"}

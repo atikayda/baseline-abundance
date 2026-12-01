@@ -3728,7 +3728,7 @@ async function boot() {
   if (!dsData || !gjData) {
     document.body.innerHTML = `<div style="padding:40px;font-family:sans-serif;color:#181a1b;background:#faf9f5">
       <h2>Dataset not built yet</h2>
-      <p>Run <code>get_creds OPENAUST THEYVOTE PLANALERT -- python3 pipeline/fetch_all.py</code> first.</p>
+      <p>Run <code>python3 pipeline/fetch_all.py</code> (with <code>OPENAUST_KEY</code> and <code>THEYVOTE_KEY</code> set) first.</p>
     </div>`;
     return;
   }

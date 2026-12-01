@@ -100,7 +100,7 @@ These high-value datasets either require a free API key, XML/SOS/WFS client pars
    - *Endpoint:* `https://www.bom.gov.au/waterdata/services?service=SOS&version=2.0&request=GetCapabilities`
    - *Integration Plan:* Use `GetFeatureOfInterest` to map reservoir/dam stations to `electorates.geojson` polygons, then pull daily storage % and streamflow time series via `GetObservation` to display water-security gauges per division.
 2. **OpenElectricity (formerly OpenNEM) API v4** — `openelectricity_api_v4` (`HTTP 200` on `/v4/openapi.json`; `HTTP 401` without Bearer token)
-   - *Endpoint:* `https://api.openelectricity.org.au/v4/facilities/` (inject free non-commercial token via `get_creds` — never commit keys).
+   - *Endpoint:* `https://api.openelectricity.org.au/v4/facilities/` (supply free non-commercial token via environment variable — never commit keys).
    - *Integration Plan:* Join facility lat/lng to `CED` polygons to show every utility-scale solar farm, wind farm, grid battery, and coal/gas plant inside each electorate alongside real-time renewable share.
 3. **CER Safeguard Mechanism & NGER Corporate Emissions** — `cer_safeguard_nger_emissions` (`HTTP 200`, CC BY 4.0)
    - *Endpoints:* `https://cer.gov.au/markets/reports-and-data/safeguard-data` & `https://cer.gov.au/markets/reports-and-data/nger-reporting-data-and-registers`

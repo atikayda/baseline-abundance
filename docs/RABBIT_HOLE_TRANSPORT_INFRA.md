@@ -3,7 +3,7 @@
 **Last Live-Verified:** 2026-12-02  
 **Machine-Readable Registry:** [`config/sources_wave2_transport.json`](../config/sources_wave2_transport.json) (**40 live-probed sources** across 7 domains: **23 Tier-1 Keyless `HTTP 200`**, **14 Tier-2 Free-Key / Spatial**, **3 Tier-3 Manual / Scrape**)
 
-This engineering report separates what `openabundance.au` can ingest **today with zero API keys** from feeds requiring a **free developer registration key** (`get_creds`) or **manual/scrape extraction**, plus exact live-probe caveats observed on 2026-12-02.
+This engineering report separates what `openabundance.au` can ingest **today with zero API keys** from feeds requiring a **free developer registration key** (via environment variable) or **manual/scrape extraction**, plus exact live-probe caveats observed on 2026-12-02.
 
 ---
 
@@ -56,7 +56,7 @@ This engineering report separates what `openabundance.au` can ingest **today wit
 
 ## 2. Free Registration API Key & Moderate Spatial Effort (Tier 2 — 14 Sources)
 
-### Requires Free Developer API Key (Inject at Runtime via `get_creds`)
+### Requires Free Developer API Key (Supply via Environment Variable)
 
 | Source ID | Provider | Live Gate Status | What Unlocks Once Keyed |
 | :--- | :--- | :---: | :--- |
@@ -99,6 +99,6 @@ This engineering report separates what `openabundance.au` can ingest **today wit
    - **CER 2024–25 NGER Corporate Emissions CSV** (`greenhouse-and-energy-information-registered-corporation-2024-25-0`) → joins directly to ATO Corporate Tax Transparency + AusTender + AEC donors in Tab 4 (*Money & Integrity*)!
    - **AEMO NEMWeb CDEII 2026** (`CO2EII_SUMMARY_RESULTS_2026.CSV`) → adds real-time state/NEM electricity emissions intensity (`t CO2-e/MWh`) to Tab 1 (*Physical Reality*)!
 2. **Multi-Capital Transit Access Layer (100% Keyless `HTTP 200` for QLD, VIC, SA, WA):**
-   - Parse `stops.txt` & `stop_times.txt` from **TransLink SEQ**, **PTV VIC**, **Adelaide Metro**, and **Transperth** GTFS ZIPs (point-in-polygon to `electorates.geojson`) to compute **frequent transit stops per 1,000 dwellings** and **median scheduled headway** across ~95 federal divisions — then add NSW once a free `TFNSW_KEY` is added to `get_creds`!
+   - Parse `stops.txt` & `stop_times.txt` from **TransLink SEQ**, **PTV VIC**, **Adelaide Metro**, and **Transperth** GTFS ZIPs (point-in-polygon to `electorates.geojson`) to compute **frequent transit stops per 1,000 dwellings** and **median scheduled headway** across ~95 federal divisions — then add NSW once a free `TFNSW_KEY` environment variable is configured!
 3. **QLD/VIC/ACT Granular Physical Infra & EV Pilot (100% Keyless `HTTP 200`):**
    - Combine **QLD 1km Road Roughness + QTRIP Capital Works + 2026 EV Registrations + EV Chargers**, **VIC AusRAP + Bike Network GeoJSON + PTV Train/Tram/Bus On-Time % + Traffic Signal Volumes**, and **ACT Daily EV Share**, then expand nationwide via **Geofabrik Australia OSM PBF** + free **OpenChargeMap** key!
