@@ -555,51 +555,139 @@ a:hover {
 }
 
 /* Clocks & Time Horizons (Section 04) */
-.clocks-table {
-  width: 100%;
-  border-collapse: collapse;
-  margin-top: 22px;
-  background: var(--surface);
+/* Unified Time-Horizons Infographic (Section 04) */
+.clocks-chart {
+  margin-top: 16px;
   border: 1px solid var(--border);
   border-radius: 3px;
-  font-size: 0.93rem;
+  background: var(--surface);
+  overflow: hidden;
 }
 
-.clocks-table th {
-  text-align: left;
-  padding: 10px 15px;
+.clocks-chart-head {
+  display: grid;
+  grid-template-columns: 185px 1fr;
+  gap: 18px;
+  padding: 9px 16px;
   background: var(--panel);
   border-bottom: 1px solid var(--border);
-  font-size: 0.75rem;
+  font-size: 0.72rem;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.06em;
   color: var(--muted);
 }
 
-.clocks-table td {
-  padding: 13px 15px;
+.clock-row {
+  display: grid;
+  grid-template-columns: 185px 1fr;
+  gap: 18px;
+  padding: 14px 16px;
   border-bottom: 1px solid var(--border);
-  vertical-align: top;
+  align-items: start;
 }
 
-.clocks-table tr:last-child td {
+.clock-row:last-child {
   border-bottom: none;
 }
 
-.clock-span {
-  white-space: nowrap;
+.clock-row-long {
+  background: var(--accent-tint);
+}
+
+.clock-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.clock-name {
+  font-size: 0.94rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--ink);
+}
+
+.clock-row-long .clock-name {
+  color: var(--accent);
+}
+
+.clock-badge {
+  font-size: 0.82rem;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
   color: var(--ochre);
 }
 
-.clocks-table tr.long-horizon {
-  background: var(--accent-tint);
+.clock-badge-long {
+  color: var(--accent);
 }
 
-.clocks-table tr.long-horizon .clock-span {
-  color: var(--accent);
+.clock-detail {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 0;
+}
+
+.clock-track {
+  width: 100%;
+  height: 14px;
+  border-radius: 2px;
+  background: #f0ede6;
+  overflow: hidden;
+}
+
+.clock-track-long {
+  height: 20px;
+  background: rgba(15, 92, 82, 0.14);
+}
+
+.clock-fill {
+  height: 100%;
+  border-radius: 2px;
+}
+
+.clock-fill-short {
+  background: var(--ochre);
+}
+
+.clock-fill-long {
+  background: var(--accent);
+  display: flex;
+  align-items: center;
+  padding: 0 9px;
+  color: #ffffff;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.clock-reward {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: var(--ink);
+}
+
+@media (max-width: 640px) {
+  .clocks-chart-head {
+    display: none;
+  }
+
+  .clock-row {
+    grid-template-columns: 1fr;
+    gap: 8px;
+    padding: 13px 14px;
+  }
+
+  .clock-meta {
+    flex-direction: row;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
 }
 
 .note-box {

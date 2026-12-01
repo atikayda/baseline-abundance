@@ -321,72 +321,73 @@
             When fast clocks set the agenda, loud horizontal distractions and quick announcements easily crowd out quiet, multi-decade engineering work.
           </p>
 
-          <table class="clocks-table">
-            <thead>
-              <tr>
-                <th scope="col">Clock</th>
-                <th scope="col">Horizon</th>
-                <th scope="col">What it tends to reward</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><strong>News &amp; social feeds</strong></td>
-                <td class="clock-span">Hours to days</td>
-                <td>Outrage, quick takes, and horizontal arguments that grab clicks today and vanish by Friday.</td>
-              </tr>
-              <tr>
-                <td><strong>Quarterly reporting</strong></td>
-                <td class="clock-span">90 days</td>
-                <td>Near-term margin tweaks and immediate numbers over patient factory, grid, or R&amp;D investments.</td>
-              </tr>
-              <tr>
-                <td><strong>Election cycles</strong></td>
-                <td class="clock-span">3 to 4 years</td>
-                <td>Short-term announcements that land before the next ballot, rather than 20-year water, rail, or housing pipelines.</td>
-              </tr>
-              <tr class="long-horizon">
-                <td><strong>Physical &amp; planetary wellbeing</strong></td>
-                <td class="clock-span">20 to 50+ years</td>
-                <td>Well-built suburbs, clean energy and storage, drought-resilient water networks, preventative healthcare, healthy soils, and a stable climate.</td>
-              </tr>
-            </tbody>
-          </table>
-
-          <figure class="figure-box" id="figure-clocks">
+          <figure class="figure-box clocks-infographic" id="figure-clocks">
             <figcaption>
               <p class="figure-title">Figure 2. Attention clocks compared with real-world building horizons</p>
-              <p class="figure-subtitle">Illustrative timescale comparison (not to linear scale below 1 year).</p>
+              <p class="figure-subtitle">Illustrative timescale comparison (not to linear scale below 1 year) showing what each clock tends to reward.</p>
             </figcaption>
-            <svg
-              class="figure-svg"
-              viewBox="0 0 680 170"
-              role="img"
-              aria-label="Horizontal bar chart comparing hours-to-days social feeds, 90-day quarterly results, and 3-to-4-year election cycles against 20-to-50-year investments in housing, clean power, water, healthcare, and planetary wellbeing"
-            >
-              <!-- Row 1 -->
-              <text x="0" y="26" fill="#181a1b" font-size="12" font-weight="600" font-family="-apple-system, Helvetica Neue, Arial, sans-serif">News &amp; social feeds</text>
-              <rect x="168" y="12" width="504" height="20" rx="2" fill="#f2f0ea" />
-              <rect x="168" y="12" width="26" height="20" rx="2" fill="#b45309" />
-              <text x="202" y="26" fill="#555c65" font-size="11.5" font-family="-apple-system, Helvetica Neue, Arial, sans-serif">Hours to days &middot; rewards outrage and distraction</text>
 
-              <!-- Row 2 -->
-              <text x="0" y="66" fill="#181a1b" font-size="12" font-weight="600" font-family="-apple-system, Helvetica Neue, Arial, sans-serif">Quarterly results</text>
-              <rect x="168" y="52" width="504" height="20" rx="2" fill="#f2f0ea" />
-              <rect x="168" y="52" width="62" height="20" rx="2" fill="#b45309" fill-opacity="0.82" />
-              <text x="238" y="66" fill="#555c65" font-size="11.5" font-family="-apple-system, Helvetica Neue, Arial, sans-serif">90 days &middot; rewards short-term wins</text>
+            <div class="clocks-chart" role="list" aria-label="Comparison of short-term attention clocks against 20-to-50-year physical and planetary building horizons">
+              <div class="clocks-chart-head" aria-hidden="true">
+                <span>Clock &amp; horizon</span>
+                <span>Relative timescale &amp; what it tends to reward</span>
+              </div>
 
-              <!-- Row 3 -->
-              <text x="0" y="106" fill="#181a1b" font-size="12" font-weight="600" font-family="-apple-system, Helvetica Neue, Arial, sans-serif">Election cycles</text>
-              <rect x="168" y="92" width="504" height="20" rx="2" fill="#f2f0ea" />
-              <rect x="168" y="92" width="128" height="20" rx="2" fill="#b45309" fill-opacity="0.65" />
-              <text x="304" y="106" fill="#555c65" font-size="11.5" font-family="-apple-system, Helvetica Neue, Arial, sans-serif">3 to 4 years &middot; shorter than most major builds</text>
+              <div class="clock-row" role="listitem">
+                <div class="clock-meta">
+                  <strong class="clock-name">News &amp; social feeds</strong>
+                  <span class="clock-badge">Hours to days</span>
+                </div>
+                <div class="clock-detail">
+                  <div class="clock-track" aria-hidden="true">
+                    <div class="clock-fill clock-fill-short" style="width: 5%"></div>
+                  </div>
+                  <p class="clock-reward">Outrage, quick takes, and horizontal arguments that grab clicks today and vanish by Friday.</p>
+                </div>
+              </div>
 
-              <!-- Row 4 -->
-              <text x="0" y="148" fill="#0f5c52" font-size="12" font-weight="700" font-family="-apple-system, Helvetica Neue, Arial, sans-serif">Physical &amp; planetary</text>
-              <rect x="168" y="134" width="504" height="22" rx="2" fill="#0f5c52" />
-              <text x="178" y="149" fill="#ffffff" font-size="11.5" font-weight="600" font-family="-apple-system, Helvetica Neue, Arial, sans-serif">20 to 50+ years &middot; Housing, clean power, water, healthcare &amp; stable ecosystems</text>
-            </svg>
+              <div class="clock-row" role="listitem">
+                <div class="clock-meta">
+                  <strong class="clock-name">Quarterly reporting</strong>
+                  <span class="clock-badge">90 days</span>
+                </div>
+                <div class="clock-detail">
+                  <div class="clock-track" aria-hidden="true">
+                    <div class="clock-fill clock-fill-short" style="width: 13%; opacity: 0.85"></div>
+                  </div>
+                  <p class="clock-reward">Near-term margin tweaks and immediate numbers over patient factory, grid, or R&amp;D investments.</p>
+                </div>
+              </div>
+
+              <div class="clock-row" role="listitem">
+                <div class="clock-meta">
+                  <strong class="clock-name">Election cycles</strong>
+                  <span class="clock-badge">3 to 4 years</span>
+                </div>
+                <div class="clock-detail">
+                  <div class="clock-track" aria-hidden="true">
+                    <div class="clock-fill clock-fill-short" style="width: 26%; opacity: 0.7"></div>
+                  </div>
+                  <p class="clock-reward">Short-term announcements that land before the next ballot, rather than 20-year water, rail, or housing pipelines.</p>
+                </div>
+              </div>
+
+              <div class="clock-row clock-row-long" role="listitem">
+                <div class="clock-meta">
+                  <strong class="clock-name">Physical &amp; planetary wellbeing</strong>
+                  <span class="clock-badge clock-badge-long">20 to 50+ years</span>
+                </div>
+                <div class="clock-detail">
+                  <div class="clock-track clock-track-long" aria-hidden="true">
+                    <div class="clock-fill clock-fill-long" style="width: 100%">
+                      <span>Multi-decade building horizon</span>
+                    </div>
+                  </div>
+                  <p class="clock-reward">Well-built suburbs, clean energy and storage, drought-resilient water networks, preventative healthcare, healthy soils, and a stable climate.</p>
+                </div>
+              </div>
+            </div>
+
             <p class="figure-note">
               Keeping an open, continuous record of approvals, votes, and infrastructure spending gives communities a shared scoreboard that outlasts any single news cycle.
             </p>
