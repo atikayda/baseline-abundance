@@ -39,13 +39,11 @@ docker compose up --build
 
 ### Optional Environment Variables
 
-Everything works out of the box using the prebuilt datasets. If you also want live upstream API fallbacks, set any of these optional environment variables (or place them in a local `.env` file, which is git-ignored):
+The web server and all 14 direct ingestion scripts run completely keyless. Only one optional environment variable is used at runtime (and `THEYVOTE_KEY` is only needed if re-running the legacy `pipeline/fetch_all.py` sync):
 
 | Variable | Purpose |
 | --- | --- |
-| `OPENAUST_KEY` | Optional live OpenAustralia API fallback for Hansard search (`server/app.py`) and representative sync (`pipeline/fetch_all.py`) |
-| `THEYVOTE_KEY` | Optional They Vote For You bill/division drill-down (`server/app.py`, `pipeline/fetch_all.py`) |
-| `PLANALERT_KEY` | Optional live PlanningAlerts council DA lookup by postcode (`server/app.py`) |
+| `OPENAUST_KEY` | Optional live OpenAustralia API fallback for the secondary Hansard search button (`server/app.py`; primary search uses local SQLite FTS5 with zero API key) |
 
 ---
 
@@ -117,5 +115,5 @@ Third-party public datasets remain governed by their respective upstream licence
 | **ATO & OAIC** | Corporate Tax Transparency reports & federal FOI statistics | CC BY 3.0 AU |
 | **Parliament of Australia (APH)** | Parliamentary Handbook profiles, portfolios, and Register of Interests links | Commonwealth of Australia / CC BY 4.0 |
 | **OpenAustralia / ParlParse XML** | Verbatim House Hansard speeches & 2026 floor divisions | CC BY-NC-ND 3.0 AU / CC BY-SA 2.5 AU |
-| **State & Council DA Portals + PlanningAlerts** | NSW OnlineDA, Brisbane, Moreton Bay, ACT, WA, SA planning applications & approval wait times | CC BY 4.0 / CC BY 3.0 AU |
+| **Direct State & Council DA Portals** | NSW OnlineDA (128 councils), VIC SPEAR (82 councils) & City of Melbourne, QLD Brisbane / Moreton Bay / Logan / Sunshine Coast / Townsville, SA PlanSA, WA DPLH SLIP, ACT ACTmapi, NT NTLIS, TAS Launceston & Clarence — queried directly (zero PlanningAlerts API calls). Scrapers for VIC SPEAR, Logan, Sunshine Coast, NT NTLIS, Launceston & Clarence are ported from OpenAustralia Foundation's open-source [`planningalerts-scrapers`](https://github.com/planningalerts-scrapers). | CC BY 4.0 / Direct Public Registers |
 | **OpenStreetMap & Leaflet** | Optional street-context map tiles & vector rendering library | ODbL / BSD-2-Clause |

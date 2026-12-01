@@ -1,17 +1,24 @@
 #!/usr/bin/env python3
 """Ingest direct government Development Applications (DAs) nationwide across Australia.
 
-Combines live, keyless, official state and major metropolitan planning/DA APIs:
+Combines live, keyless, official state and council planning/DA endpoints directly
+without hitting the PlanningAlerts API. Several council/state scraper integrations
+(VIC SPEAR, QLD Logan, QLD Sunshine Coast, NT NTLIS, TAS Clarence, TAS Launceston)
+are ported from the open-source `planningalerts-scrapers` repositories maintained by
+the OpenAustralia Foundation (https://github.com/planningalerts-scrapers):
   - NSW: NSW Planning Portal OnlineDA API (all 128 councils, CC BY 4.0)
-  - QLD: Brisbane City Council Development.i GeoJSON API + Moreton Bay City
-         Council DA Tracker API + Townsville City Council Open Data CSVs (CC BY 4.0)
-  - ACT: ACTmapi Active Development Applications ArcGIS FeatureServer (CC BY 4.0)
+  - VIC: SPEAR Statewide Planning Portal (82 Victorian councils, ported from
+         planningalerts-scrapers/spear) + City of Melbourne Open Data (CC BY 4.0)
+  - QLD: Brisbane Development.i + Moreton Bay DA API + Townsville Open Data +
+         Logan PD Hub (ported from planningalerts-scrapers/logan) +
+         Sunshine Coast Development.i (ported from planningalerts-scrapers/sunshine_coast)
   - SA:  PlanSA Public Notifications Summary API (statewide SA public register)
-  - VIC: City of Melbourne Open Data — Building Permits & Development Activity
-         Monitor (Opendatasoft v2.1, CC BY 4.0)
   - WA:  WA DPLH SLIP — Region Scheme Applications (DPLH-021, ArcGIS MapServer)
-  - TAS & NT (+ regional councils): Transparently documented in state_feeds_status
-    with PlanningAlerts bridging regional local governments nationwide.
+  - ACT: ACTmapi Active Development Applications ArcGIS FeatureServer (CC BY 4.0)
+  - TAS: Clarence City Council (ported from planningalerts-scrapers/clarence) +
+         City of Launceston (ported from planningalerts-scrapers/launceston)
+  - NT:  NT Planning Notices Online JSON (statewide, ported from
+         planningalerts-scrapers/northern_territory)
 
 Maps every DA onto Australia's 150 Commonwealth Electoral Divisions (ASGS 2025)
 using exact point-in-polygon against `data/processed/electorates.geojson` with
@@ -26,9 +33,11 @@ from __future__ import annotations
 
 import argparse
 import csv
+import html
 import io
 import json
 import re
+import ssl
 import sys
 import time
 import urllib.parse
@@ -1230,23 +1239,681 @@ def ingest_wa_slip_region_apps(force: bool = False) -> Tuple[List[Dict[str, Any]
 
 
 # ---------------------------------------------------------------------------
+# Feed 9: Victoria Statewide — SPEAR Public Search (82 Victorian Councils)
+# Origin: ported from https://github.com/planningalerts-scrapers/spear
+# ---------------------------------------------------------------------------
+
+SPEAR_BASIC_AUTH = "Y2xpZW50YXBwOg=="
+
+
+def ingest_vic_spear(force: bool = False) -> Tuple[List[Dict[str, Any]], Dict[str, Any]]:
+    """Fetch recent Victorian planning & subdivision applications via SPEAR public API.
+
+    Ported from OpenAustralia Foundation's planningalerts-scrapers/spear.
+    Queries one page of latest applications per Victorian Responsible Authority
+    (82 councils) without making extra per-application detail requests.
+    """
+    today_s = date.today().isoformat()
+    cache_file = NATIONAL_CACHE_DIR / f"vic_spear_{today_s}.json"
+    token_url = "https://www.spear.land.vic.gov.au/spear/api/v1/oauth/token"
+    sites_url = "https://www.spear.land.vic.gov.au/spear/api/v1/site/search"
+    search_url = "https://www.spear.land.vic.gov.au/spear/api/v1/applicationlist/publicSearch"
+
+    if not force and is_cache_fresh(cache_file, max_age_seconds=86400):
+        raw_rows = json.loads(cache_file.read_text(encoding="utf-8"))
+    else:
+        tok_req = urllib.request.Request(
+            token_url,
+            data=b"username=public&password=&grant_type=password&client_id=clientapp&scope=spear_rest_api",
+            headers={
+                "User-Agent": USER_AGENT,
+                "Authorization": f"Basic {SPEAR_BASIC_AUTH}",
+                "Content-Type": "application/x-www-form-urlencoded",
+            },
+        )
+        with urllib.request.urlopen(tok_req, timeout=20) as resp:
+            token = json.loads(resp.read().decode("utf-8", errors="replace")).get("access_token")
+        if not token:
+            raise RuntimeError("SPEAR public OAuth token unavailable")
+
+        auth_headers = {
+            "User-Agent": USER_AGENT,
+            "Authorization": f"Bearer {token}",
+            "Content-Type": "application/json",
+        }
+        sites_req = urllib.request.Request(
+            sites_url,
+            data=b'{"data":{"searchType":"publicsearch","searchTypeFilter":"all","searchText":null,"showInactiveSites":false}}',
+            headers=auth_headers,
+        )
+        with urllib.request.urlopen(sites_req, timeout=20) as resp:
+            sites = json.loads(resp.read().decode("utf-8", errors="replace")).get("data") or []
+
+        raw_rows = []
+        cutoff = date.today() - timedelta(days=90)
+        for site in sites:
+            site_id = site.get("id")
+            if site_id is None:
+                continue
+            payload = {
+                "data": {
+                    "applicationListSearchRequest": {
+                        "searchFilters": [{"id": "completed", "selected": ["ALL"]}],
+                        "searchText": None,
+                        "myApplications": False,
+                        "watchedApplications": False,
+                        "searchInitiatedByUserClickEvent": False,
+                        "sortField": "SUBMITTED_DATE",
+                        "sortDirection": "desc",
+                        "startRow": 0,
+                    },
+                    "tab": "ALL",
+                    "filterString": "",
+                    "completedFilterString": "ALL",
+                    "responsibleAuthoritySiteId": site_id,
+                }
+            }
+            try:
+                req = urllib.request.Request(search_url, data=json.dumps(payload).encode("utf-8"), headers=auth_headers)
+                with urllib.request.urlopen(req, timeout=15) as resp:
+                    rows = (json.loads(resp.read().decode("utf-8", errors="replace")).get("data") or {}).get("resultRows") or []
+            except Exception:
+                continue
+            for r in rows[:25]:
+                sub_raw = _clean(r.get("submittedDate"))
+                try:
+                    dt = datetime.strptime(sub_raw, "%d/%m/%Y").date()
+                except Exception:
+                    dt = None
+                if dt and dt < cutoff:
+                    continue
+                raw_rows.append(
+                    {
+                        "spearReference": _clean(r.get("spearReference")),
+                        "responsibleAuthorityRef": _clean(r.get("responsibleAuthorityRef")),
+                        "responsibleAuthority": _clean(r.get("responsibleAuthority")) or _clean(site.get("name")),
+                        "property": _clean(r.get("property")),
+                        "applicationTypeDisplay": _clean(r.get("applicationTypeDisplay")),
+                        "applicationState": _clean(r.get("applicationState")),
+                        "submittedDate": dt.isoformat() if dt else "",
+                        "numberOfLots": _safe_int(r.get("numberOfLots")),
+                    }
+                )
+            time.sleep(0.05)
+
+        atomic_write_json(cache_file, raw_rows)
+
+    records: List[Dict[str, Any]] = []
+    seen = set()
+    for r in raw_rows:
+        ref = r.get("spearReference")
+        if not ref or ref in seen:
+            continue
+        seen.add(ref)
+        addr = r.get("property") or ""
+        pc = _extract_postcode(addr)
+        app_type = r.get("applicationTypeDisplay") or "Planning / Subdivision Application"
+        lots = r.get("numberOfLots")
+        desc = f"{app_type} ({lots} lots)" if (lots and lots > 0) else app_type
+        records.append(
+            {
+                "council_reference": r.get("responsibleAuthorityRef") or ref,
+                "feed_id": "vic_spear",
+                "feed_name": "VIC SPEAR Statewide Planning Portal",
+                "state_name": "Victoria",
+                "council": r.get("responsibleAuthority") or "Victorian Council",
+                "address": addr,
+                "suburb": "",
+                "postcode": pc,
+                "lng": None,
+                "lat": None,
+                "description": desc,
+                "lodged_date": r.get("submittedDate") or "",
+                "status": r.get("applicationState") or "Lodged",
+                "cost_aud": None,
+                "new_dwellings": None,
+                "category": classify_national_da(desc),
+                "info_url": "https://www.spear.land.vic.gov.au/spear/app/public/applications",
+            }
+        )
+
+    meta = {
+        "feed_id": "vic_spear",
+        "name": "VIC SPEAR Statewide Planning Portal (82 councils)",
+        "state": "VIC",
+        "window_note": f"Recent 90-day applications across Victorian Responsible Authorities ({len(records)} records)",
+        "license": "Public Statutory Register (State of Victoria — SPEAR; scraper ported from planningalerts-scrapers/spear)",
+        "source_url": "https://www.spear.land.vic.gov.au/spear/app/public/applications",
+        "api_url": search_url,
+        "scraper_origin": "https://github.com/planningalerts-scrapers/spear",
+    }
+    return records, meta
+
+
+# ---------------------------------------------------------------------------
+# Feed 10: Logan City Council PD Hub API (QLD)
+# Origin: ported from https://github.com/planningalerts-scrapers/logan
+# ---------------------------------------------------------------------------
+
+
+def ingest_qld_logan(days: int = 30, force: bool = False) -> Tuple[List[Dict[str, Any]], Dict[str, Any]]:
+    """Fetch geocoded Logan City Council DAs directly from Logan PD Hub API.
+
+    Ported from OpenAustralia Foundation's planningalerts-scrapers/logan.
+    """
+    end_d = date.today()
+    start_d = end_d - timedelta(days=days)
+    start_s, end_s = start_d.isoformat(), end_d.isoformat()
+    cache_file = NATIONAL_CACHE_DIR / f"qld_logan_{start_s}_{end_s}.json"
+    api_url = "https://council-api-proxy.lcc.wspdigital.com/pdonline/applications"
+
+    if not force and is_cache_fresh(cache_file, max_age_seconds=86400):
+        raw_items = json.loads(cache_file.read_text(encoding="utf-8"))
+    else:
+        raw_items = []
+        for page_offset in range(1, 5):
+            qs = urllib.parse.urlencode(
+                {
+                    "lodgeDateFrom": start_s,
+                    "lodgeDateTo": end_s,
+                    "pageOffset": page_offset,
+                    "pageLimit": 100,
+                    "sortColumn": "appNo",
+                    "sortDesc": 0,
+                }
+            )
+            req = urllib.request.Request(
+                f"{api_url}?{qs}",
+                headers={"User-Agent": USER_AGENT, "Referer": "https://devet.loganhub.com.au/"},
+            )
+            with urllib.request.urlopen(req, timeout=20) as resp:
+                chunk = json.loads(resp.read().decode("utf-8", errors="replace")).get("data") or []
+            raw_items.extend(chunk)
+            if len(chunk) < 100:
+                break
+            time.sleep(0.15)
+        atomic_write_json(cache_file, raw_items)
+
+    records: List[Dict[str, Any]] = []
+    seen = set()
+    for a in raw_items:
+        app_no = _clean(a.get("appNo"))
+        if not app_no or app_no in seen:
+            continue
+        seen.add(app_no)
+        addr = _clean(a.get("propertyFmtAddress"))
+        desc = _clean(a.get("description")) or "Development Application"
+        records.append(
+            {
+                "council_reference": app_no.replace("-", "/"),
+                "feed_id": "qld_logan_pdhub",
+                "feed_name": "Logan City Council (PD Hub)",
+                "state_name": "Queensland",
+                "council": "Logan City Council",
+                "address": f"{addr}, QLD" if addr and "QLD" not in addr.upper() else addr,
+                "suburb": "",
+                "postcode": _extract_postcode(addr),
+                "lng": _safe_float(a.get("lon")),
+                "lat": _safe_float(a.get("lat")),
+                "description": desc,
+                "lodged_date": _clean(a.get("lodgementDate"))[:10],
+                "status": _clean(a.get("status") or a.get("decisionType")) or "Lodged",
+                "cost_aud": None,
+                "new_dwellings": None,
+                "category": classify_national_da(desc),
+                "info_url": f"https://devet.loganhub.com.au/#/applications/{urllib.parse.quote(app_no)}",
+            }
+        )
+
+    meta = {
+        "feed_id": "qld_logan_pdhub",
+        "name": "Logan City Council (PD Hub API)",
+        "state": "QLD",
+        "window_note": f"{start_s} to {end_s} ({days}d lodgements, {len(records)} geocoded applications)",
+        "license": "Public Council Register (Logan City Council; scraper ported from planningalerts-scrapers/logan)",
+        "source_url": "https://devet.loganhub.com.au/",
+        "api_url": api_url,
+        "scraper_origin": "https://github.com/planningalerts-scrapers/logan",
+    }
+    return records, meta
+
+
+# ---------------------------------------------------------------------------
+# Feed 11: Sunshine Coast Council Development.i (QLD)
+# Origin: ported from https://github.com/planningalerts-scrapers/sunshine_coast
+# ---------------------------------------------------------------------------
+
+SUNSHINE_COAST_SUBURB_POSTCODES = {
+    "MAROOCHYDORE": "4558", "MOOLOOLABA": "4557", "CALOUNDRA": "4551", "BUDERIM": "4556",
+    "NAMBOUR": "4560", "BEERWAH": "4519", "MALENY": "4552", "COOLUM BEACH": "4573",
+    "PEREGIAN SPRINGS": "4573", "SIPPY DOWNS": "4556", "BIRTINYA": "4575", "BOKARINA": "4575",
+    "KAWANA": "4575", "MOUNTAIN CREEK": "4557", "PALMVIEW": "4553", "PALMWOODS": "4555",
+    "WOOMBYE": "4559", "YANDINA": "4561", "EUMUNDI": "4562", "LANDSBOROUGH": "4550",
+    "GLASS HOUSE MOUNTAINS": "4518", "BLI BLI": "4560", "MUDJIMBA": "4564", "MARCOOLA": "4564",
+    "PACIFIC PARADISE": "4564", "TWIN WATERS": "4564", "PELICAN WATERS": "4551",
+    "GOLDEN BEACH": "4551", "LITTLE MOUNTAIN": "4551", "MERIDAN PLAINS": "4551",
+    "CURRMUNDI": "4551", "CURRIMUNDI": "4551", "AROONA": "4551", "MOFFAT BEACH": "4551",
+    "DICKY BEACH": "4551", "BATTERY HILL": "4551", "WURTULLA": "4575", "WARANA": "4575",
+    "BUDDINA": "4575", "MINYAMA": "4575", "PARREARRA": "4575", "ALEXANDRA HEADLAND": "4572",
+    "KULUIN": "4558", "FOREST GLEN": "4556", "MONS": "4556", "TANAWHA": "4556",
+    "CHEVALLUM": "4555", "EUDLO": "4554", "MOOLOOLAH VALLEY": "4553", "GLENVIEW": "4553",
+    "AURA": "4551", "BARINGA": "4551", "NIRIMBA": "4551", "BANYA": "4551",
+    "KENILWORTH": "4574", "MAPLETON": "4560", "MONTVILLE": "4560", "FLAXTON": "4560",
+    "YAROOMBA": "4573", "MOUNT COOLUM": "4573", "MARCUS BEACH": "4573",
+}
+
+
+def ingest_qld_sunshine_coast(days: int = 28, force: bool = False) -> Tuple[List[Dict[str, Any]], Dict[str, Any]]:
+    """Fetch recent Sunshine Coast Council DAs via Development.i ApplicationTileSearch.
+
+    Ported from OpenAustralia Foundation's planningalerts-scrapers/sunshine_coast.
+    """
+    end_d = date.today()
+    start_d = end_d - timedelta(days=days)
+    start_s, end_s = start_d.isoformat(), end_d.isoformat()
+    cache_file = NATIONAL_CACHE_DIR / f"qld_sunshine_coast_{start_s}_{end_s}.html"
+    url = "https://developmenti.sunshinecoast.qld.gov.au/Home/ApplicationTileSearch"
+
+    if not force and is_cache_fresh(cache_file, max_age_seconds=86400):
+        body = cache_file.read_text(encoding="utf-8", errors="replace")
+    else:
+        end_ms = int(datetime(end_d.year, end_d.month, end_d.day, 23, 59, 59, tzinfo=timezone.utc).timestamp() * 1000)
+        start_ms = int(datetime(start_d.year, start_d.month, start_d.day, 0, 0, 0, tzinfo=timezone.utc).timestamp() * 1000)
+        payload = {
+            "Progress": "all",
+            "StartDateUnixEpochNumber": start_ms,
+            "EndDateUnixEpochNumber": end_ms,
+            "DateRangeField": "submitted",
+            "DateRangeDescriptor": "Last 30 Days",
+            "IncludeDA": True,
+            "IncludeBA": False,
+            "IncludePlumb": False,
+            "ShowCode": True,
+            "ShowImpact": True,
+            "ShowOther": True,
+            "PagingStartIndex": 0,
+            "MaxRecords": 200,
+            "ViewPort": {
+                "BoundaryType": "POLYGON",
+                "GeometryPropertyName": "geom_point",
+                "Boundary": [[
+                    {"Lat": -27.07, "Lng": 151.12},
+                    {"Lat": -27.07, "Lng": 154.78},
+                    {"Lat": -26.24, "Lng": 154.78},
+                    {"Lat": -26.24, "Lng": 151.12},
+                    {"Lat": -27.07, "Lng": 151.12},
+                ]],
+            },
+            "IncludeAroundMe": False,
+            "SortField": "submitted",
+            "SortAscending": False,
+            "PixelWidth": 800,
+            "PixelHeight": 800,
+        }
+        req = urllib.request.Request(
+            url,
+            data=json.dumps(payload).encode("utf-8"),
+            headers={"User-Agent": USER_AGENT, "Content-Type": "application/json"},
+        )
+        with urllib.request.urlopen(req, timeout=25) as resp:
+            body = resp.read().decode("utf-8", errors="replace")
+        cache_file.parent.mkdir(parents=True, exist_ok=True)
+        cache_file.write_text(body, encoding="utf-8")
+
+    records: List[Dict[str, Any]] = []
+    seen = set()
+    tiles = re.split(r'<div class="application-tile\b', body)[1:]
+    for tile in tiles:
+        m_ref = re.search(r"Application Number:\s*([^<\r\n]+)", tile)
+        if not m_ref:
+            continue
+        ref = _clean(html.unescape(m_ref.group(1)))
+        if not ref or ref in seen:
+            continue
+        seen.add(ref)
+
+        m_dt = re.search(r'data-date-number="(\d+)"', tile)
+        lodged = ""
+        if m_dt:
+            try:
+                lodged = datetime.fromtimestamp(int(m_dt.group(1)) / 1000, tz=timezone.utc).date().isoformat()
+            except Exception:
+                lodged = ""
+
+        m_desc = re.search(r"<span>Description:</span>\s*([^<]+)</p>", tile)
+        raw_desc = _clean(html.unescape(m_desc.group(1))) if m_desc else ""
+        parts = [p.strip() for p in raw_desc.split(" - ") if p.strip()]
+        addr = parts[0] if parts else ""
+        desc = parts[1] if len(parts) > 1 else (raw_desc or "Development Application")
+
+        pc = _extract_postcode(addr)
+        if not pc:
+            up_addr = addr.upper()
+            for sub, code in SUNSHINE_COAST_SUBURB_POSTCODES.items():
+                if sub in up_addr:
+                    pc = code
+                    break
+        if not pc:
+            pc = "4558"  # Sunshine Coast regional fallback (Fairfax/Fisher)
+
+        records.append(
+            {
+                "council_reference": ref,
+                "feed_id": "qld_sunshine_coast",
+                "feed_name": "Sunshine Coast Council (Development.i)",
+                "state_name": "Queensland",
+                "council": "Sunshine Coast Council",
+                "address": f"{addr}, QLD" if addr and "QLD" not in addr.upper() else addr,
+                "suburb": "",
+                "postcode": pc,
+                "lng": None,
+                "lat": None,
+                "description": desc,
+                "lodged_date": lodged,
+                "status": "Submitted",
+                "cost_aud": None,
+                "new_dwellings": None,
+                "category": classify_national_da(desc),
+                "info_url": f"https://developmenti.sunshinecoast.qld.gov.au/Home/ApplicationDetailsView?type=plan_scc_development_apps_unique&id={urllib.parse.quote(ref)}",
+            }
+        )
+
+    meta = {
+        "feed_id": "qld_sunshine_coast",
+        "name": "Sunshine Coast Council (Development.i)",
+        "state": "QLD",
+        "window_note": f"{start_s} to {end_s} ({len(records)} applications)",
+        "license": "Public Council Register (Sunshine Coast Council; scraper ported from planningalerts-scrapers/sunshine_coast)",
+        "source_url": "https://developmenti.sunshinecoast.qld.gov.au/",
+        "api_url": url,
+        "scraper_origin": "https://github.com/planningalerts-scrapers/sunshine_coast",
+    }
+    return records, meta
+
+
+# ---------------------------------------------------------------------------
+# Feed 12: Northern Territory Statewide — NTLIS Planning Notices Online
+# Origin: ported from https://github.com/planningalerts-scrapers/northern_territory
+# ---------------------------------------------------------------------------
+
+NT_SOLOMON_SUBURBS = {
+    "DARWIN", "DARWIN CITY", "LARRAKEYAH", "STUART PARK", "PARAP", "FANNIE BAY",
+    "NIGHTCLIFF", "RAPID CREEK", "COCONUT GROVE", "JINGILI", "MOIL", "ALAWA",
+    "NAKARA", "BRINKIN", "TIWI", "WANGURI", "LEANYER", "WULAGI", "ANULA",
+    "KARAMA", "MALAK", "SANDERSON", "MARRARA", "BERRIMAH", "WINNELLIE",
+    "EAST ARM", "THE NARROWS", "LUDMILLA", "MILLNER", "WOOLNER", "BAYVIEW",
+    "CULLEN BAY", "CASUARINA", "LYONS", "MUIRHEAD", "LEE POINT",
+    "PALMERSTON", "PALMERSTON CITY", "BAKEWELL", "BELLAMACK", "DRIVER", "DURACK",
+    "FARRAR", "GRAY", "GUNN", "JOHNSTON", "MARLOW LAGOON", "MOULDEN", "ROSEBERY",
+    "WOODROFFE", "YARRAWONGA", "ZUCCOLI", "PINELANDS", "TIVENDALE",
+}
+
+
+def ingest_nt_ntlis(force: bool = False) -> Tuple[List[Dict[str, Any]], Dict[str, Any]]:
+    """Fetch statewide Northern Territory development notices from NTLIS JSON API.
+
+    Ported from OpenAustralia Foundation's planningalerts-scrapers/northern_territory.
+    """
+    today_s = date.today().isoformat()
+    cache_file = NATIONAL_CACHE_DIR / f"nt_ntlis_{today_s}.json"
+    url = "https://www.ntlis.nt.gov.au/planning-notices-online/notices/json"
+
+    if not force and is_cache_fresh(cache_file, max_age_seconds=86400):
+        data = json.loads(cache_file.read_text(encoding="utf-8"))
+    else:
+        ctx_nv = ssl._create_unverified_context()
+        req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
+        with urllib.request.urlopen(req, timeout=20, context=ctx_nv) as resp:
+            data = json.loads(resp.read().decode("utf-8", errors="replace"))
+        atomic_write_json(cache_file, data)
+
+    records: List[Dict[str, Any]] = []
+    seen = set()
+    for row in data.get("currentNotices") or []:
+        ref = _clean(row.get("applicationNumber"))
+        if not ref or ref in seen:
+            continue
+        seen.add(ref)
+
+        parcels = row.get("parcelDetails") or []
+        p0 = parcels[0] if parcels and isinstance(parcels[0], dict) else {}
+        st_num = _clean(p0.get("streetNumber"))
+        st_name = _clean(p0.get("streetName"))
+        st_type = _clean(p0.get("streetType"))
+        suburb = _clean(p0.get("suburb"))
+        land_desc = _clean(p0.get("landDescription"))
+        street = " ".join(x for x in (st_num, st_name, st_type) if x).title()
+        sub_title = suburb.title() if suburb else ""
+        addr = ", ".join(x for x in (street or land_desc, sub_title, "NT") if x)
+
+        sub_up = suburb.upper()
+        pc = "0810" if sub_up in NT_SOLOMON_SUBURBS else ("0870" if "ALICE" in sub_up or "ALICE" in land_desc.upper() else "0822")
+
+        purpose = _clean(row.get("purpose")) or _clean(row.get("applicationType")) or "Development Application"
+        ex = row.get("exhibition") or {}
+        start_dt = _clean(ex.get("startDate") or ex.get("formattedStartDate"))[:10]
+        finish_dt = _clean(ex.get("formattedFinishDate"))
+
+        records.append(
+            {
+                "council_reference": ref,
+                "feed_id": "nt_ntlis",
+                "feed_name": "NT Planning Notices Online (NTLIS)",
+                "state_name": "Northern Territory",
+                "council": _clean(row.get("consentAuthority")) or "NT Development Consent Authority",
+                "address": addr,
+                "suburb": sub_title,
+                "postcode": pc,
+                "lng": None,
+                "lat": None,
+                "description": purpose,
+                "lodged_date": start_dt or today_s,
+                "status": f"On Exhibition (closes {finish_dt})" if finish_dt else "On Exhibition",
+                "cost_aud": None,
+                "new_dwellings": None,
+                "category": classify_national_da(purpose),
+                "info_url": "https://www.ntlis.nt.gov.au/planning-notices-online/notices#/index",
+            }
+        )
+
+    meta = {
+        "feed_id": "nt_ntlis",
+        "name": "NT Planning Notices Online (NTLIS — Territory-wide)",
+        "state": "NT",
+        "window_note": f"{len(records)} active publicly exhibited NT development notices",
+        "license": "Public Statutory Register (Northern Territory Government — NTLIS; scraper ported from planningalerts-scrapers/northern_territory)",
+        "source_url": "https://www.ntlis.nt.gov.au/planning-notices-online/notices#/index",
+        "api_url": url,
+        "scraper_origin": "https://github.com/planningalerts-scrapers/northern_territory",
+    }
+    return records, meta
+
+
+# ---------------------------------------------------------------------------
+# Feed 13: Tasmania — City of Launceston (Bass) & Clarence City Council (Franklin)
+# Origin: ported from planningalerts-scrapers/launceston & planningalerts-scrapers/clarence
+# ---------------------------------------------------------------------------
+
+
+def ingest_tas_launceston(force: bool = False) -> Tuple[List[Dict[str, Any]], Dict[str, Any]]:
+    """Fetch advertised City of Launceston planning notices (Bass, TAS).
+
+    Ported from OpenAustralia Foundation's planningalerts-scrapers/launceston.
+    """
+    today_s = date.today().isoformat()
+    cache_file = NATIONAL_CACHE_DIR / f"tas_launceston_{today_s}.html"
+    base_url = "https://onlineservice.launceston.tas.gov.au/eProperty/P1/PublicNotices/PublicNoticeDetails.aspx"
+    list_url = f"{base_url}?r=P1.LCC.WEBGUEST&f=%24P1.ESB.PUBNOTAL.ENQ"
+    detail_prefix = f"{base_url}?r=P1.LCC.WEBGUEST&f=%24P1.ESB.PUBNOT.VIW&rf=%24P1.ESB.PUBNOTAL.ENQ&ApplicationId="
+
+    if not force and is_cache_fresh(cache_file, max_age_seconds=86400):
+        body = cache_file.read_text(encoding="utf-8", errors="replace")
+    else:
+        ctx_nv = ssl._create_unverified_context()
+        req = urllib.request.Request(list_url, headers={"User-Agent": USER_AGENT})
+        with urllib.request.urlopen(req, timeout=20, context=ctx_nv) as resp:
+            body = resp.read().decode("utf-8", errors="replace")
+        cache_file.parent.mkdir(parents=True, exist_ok=True)
+        cache_file.write_text(body, encoding="utf-8")
+
+    records: List[Dict[str, Any]] = []
+    seen = set()
+    for tbl in re.findall(r'<table[^>]*class="grid"[^>]*>([\s\S]*?)</table>', body, re.I):
+        fields: Dict[str, str] = {}
+        for m in re.finditer(r'<td[^>]*class="headerColumn"[^>]*>(.*?)</td>\s*<td[^>]*>(.*?)</td>', tbl, re.I | re.S):
+            k = _clean(html.unescape(re.sub(r"<[^>]+>", " ", m.group(1))))
+            v = _clean(html.unescape(re.sub(r"<[^>]+>", " ", m.group(2))))
+            fields[k] = v
+        ref = fields.get("Application ID") or ""
+        if not ref or ref in seen:
+            continue
+        seen.add(ref)
+        addr = fields.get("Property Address") or ""
+        desc = fields.get("Application Description") or "Planning Permit Application"
+        closing = fields.get("Closing Date") or ""
+        records.append(
+            {
+                "council_reference": ref,
+                "feed_id": "tas_launceston",
+                "feed_name": "City of Launceston (Public Notices)",
+                "state_name": "Tasmania",
+                "council": "City of Launceston",
+                "address": addr,
+                "suburb": "",
+                "postcode": _extract_postcode(addr) or "7250",
+                "lng": None,
+                "lat": None,
+                "description": desc,
+                "lodged_date": today_s,
+                "status": f"Advertised (closes {closing})" if closing else "Advertised",
+                "cost_aud": None,
+                "new_dwellings": None,
+                "category": classify_national_da(desc),
+                "info_url": detail_prefix + urllib.parse.quote(ref, safe=""),
+            }
+        )
+
+    meta = {
+        "feed_id": "tas_launceston",
+        "name": "City of Launceston (eProperty Public Notices)",
+        "state": "TAS",
+        "window_note": f"{len(records)} active advertised planning notices",
+        "license": "Public Council Register (City of Launceston; scraper ported from planningalerts-scrapers/launceston)",
+        "source_url": list_url,
+        "api_url": list_url,
+        "scraper_origin": "https://github.com/planningalerts-scrapers/launceston",
+    }
+    return records, meta
+
+
+def ingest_tas_clarence(force: bool = False) -> Tuple[List[Dict[str, Any]], Dict[str, Any]]:
+    """Fetch advertised Clarence City Council planning applications (Franklin, TAS).
+
+    Ported from OpenAustralia Foundation's planningalerts-scrapers/clarence.
+    """
+    today_s = date.today().isoformat()
+    cache_file = NATIONAL_CACHE_DIR / f"tas_clarence_{today_s}.html"
+    url = "https://www.ccc.tas.gov.au/development/advertised-plans/"
+
+    if not force and is_cache_fresh(cache_file, max_age_seconds=86400):
+        body = cache_file.read_text(encoding="utf-8", errors="replace")
+    else:
+        req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
+        with urllib.request.urlopen(req, timeout=20) as resp:
+            body = resp.read().decode("utf-8", errors="replace")
+        cache_file.parent.mkdir(parents=True, exist_ok=True)
+        cache_file.write_text(body, encoding="utf-8")
+
+    records: List[Dict[str, Any]] = []
+    seen = set()
+    for card in re.split(r'<div class="content-card__inner">', body)[1:]:
+        m_title = re.search(r'<h3 class="content-card__title">([\s\S]*?)</h3>', card)
+        if not m_title:
+            continue
+        title = _clean(html.unescape(re.sub(r"<[^>]+>", " ", m_title.group(1))))
+        parts = [p.strip() for p in re.split(r"\s*[–-]\s*", title) if p.strip()]
+        if len(parts) < 2:
+            continue
+        m_ref = re.search(r"Application Number:</strong>\s*([^<\r\n]+)", card)
+        ref = _clean(html.unescape(m_ref.group(1))) if m_ref else parts[0]
+        if not ref or ref in seen:
+            continue
+        seen.add(ref)
+
+        # Typical shape: "<REF> – <DESCRIPTION> – <ADDRESS>" (or address second)
+        rest = parts[1:] if parts[0].startswith(ref[:8]) else parts
+        addr = ""
+        desc_parts = []
+        for p in rest:
+            if not addr and re.search(r"\d+[A-Za-z]?\s+.+,\s*[A-Za-z]", p):
+                addr = p
+            else:
+                desc_parts.append(p)
+        desc = " — ".join(desc_parts) if desc_parts else "Planning Application"
+        m_close = re.search(r"Closes:</strong>\s*([^<\r\n]+)", card)
+        closing = _clean(html.unescape(m_close.group(1))) if m_close else ""
+        m_link = re.search(r'class="content-card__buttons"[\s\S]*?href="([^"]+)"', card)
+        info_url = html.unescape(m_link.group(1)) if m_link else url
+
+        records.append(
+            {
+                "council_reference": ref,
+                "feed_id": "tas_clarence",
+                "feed_name": "Clarence City Council (Advertised Plans)",
+                "state_name": "Tasmania",
+                "council": "Clarence City Council",
+                "address": f"{addr}, TAS" if addr and "TAS" not in addr.upper() else (addr or "Clarence, TAS"),
+                "suburb": "",
+                "postcode": _extract_postcode(addr) or "7018",
+                "lng": None,
+                "lat": None,
+                "description": desc,
+                "lodged_date": today_s,
+                "status": f"Advertised (closes {closing})" if closing else "Advertised",
+                "cost_aud": None,
+                "new_dwellings": None,
+                "category": classify_national_da(desc),
+                "info_url": info_url,
+            }
+        )
+
+    meta = {
+        "feed_id": "tas_clarence",
+        "name": "Clarence City Council (Advertised Planning Permits)",
+        "state": "TAS",
+        "window_note": f"{len(records)} active advertised planning applications",
+        "license": "Public Council Register (Clarence City Council; scraper ported from planningalerts-scrapers/clarence)",
+        "source_url": url,
+        "api_url": url,
+        "scraper_origin": "https://github.com/planningalerts-scrapers/clarence",
+    }
+    return records, meta
+
+
+# ---------------------------------------------------------------------------
 # Main orchestrator
 # ---------------------------------------------------------------------------
 
 
 def build_national_dataset(force: bool = False) -> Dict[str, Any]:
-    """Run all live direct state/metro DA feeds and map them onto all 150 divisions."""
+    """Run all live direct state/council DA feeds and map them onto all 150 divisions."""
     spatial = DivisionSpatialIndex(ELECTORATES_GEOJSON, POA_WEIGHTS_PATH)
 
     feed_runners = [
         ("NSW OnlineDA", lambda: ingest_nsw_onlineda(days=14, max_pages=12, force=force)),
+        ("VIC SPEAR Statewide", lambda: ingest_vic_spear(force=force)),
+        ("City of Melbourne Open Data", lambda: ingest_melbourne_open_data(force=force)),
         ("Brisbane Development.i", lambda: ingest_brisbane_developmenti(days=28, force=force)),
         ("Moreton Bay DA API", lambda: ingest_moreton_bay(days=28, force=force)),
+        ("Logan PD Hub API", lambda: ingest_qld_logan(days=30, force=force)),
+        ("Sunshine Coast Development.i", lambda: ingest_qld_sunshine_coast(days=28, force=force)),
         ("Townsville Open Data", lambda: ingest_townsville_csvs(force=force)),
         ("ACTmapi Active DAs", lambda: ingest_act_active_das(limit=400, force=force)),
         ("PlanSA Public Register", lambda: ingest_plansa(force=force)),
-        ("City of Melbourne Open Data", lambda: ingest_melbourne_open_data(force=force)),
         ("WA DPLH SLIP", lambda: ingest_wa_slip_region_apps(force=force)),
+        ("NT NTLIS Statewide", lambda: ingest_nt_ntlis(force=force)),
+        ("TAS Launceston Public Notices", lambda: ingest_tas_launceston(force=force)),
+        ("TAS Clarence Advertised Plans", lambda: ingest_tas_clarence(force=force)),
     ]
 
     all_records: List[Dict[str, Any]] = []
@@ -1343,14 +2010,14 @@ def build_national_dataset(force: bool = False) -> Dict[str, Any]:
     state_feeds_status: List[Dict[str, Any]] = []
 
     bridge_notes = {
-        "NSW": "Statewide direct coverage across all 128 NSW councils via NSW Planning Portal OnlineDA; PlanningAlerts provides additional historical search.",
-        "QLD": "Direct live feeds for Brisbane, Moreton Bay, and Townsville; regional Queensland councils (Gold Coast, Sunshine Coast, Logan, Ipswich, Cairns, etc.) bridged via cached PlanningAlerts.",
-        "VIC": "Direct live feed for City of Melbourne (Development Activity Monitor & Building Permits); other Victorian councils bridged via cached PlanningAlerts.",
-        "SA": "Statewide direct coverage of publicly notified developments via PlanSA Public Register; non-notified council DAs bridged via cached PlanningAlerts.",
-        "WA": "Direct WA DPLH SLIP Region Scheme Applications & Planning Control Areas across metro Perth/Peel; individual local council DAs bridged via cached PlanningAlerts.",
+        "NSW": "Statewide direct coverage across all 128 NSW councils via NSW Planning Portal OnlineDA.",
+        "QLD": "Direct live feeds for Brisbane, Moreton Bay, Logan, Sunshine Coast, and Townsville (Logan & Sunshine Coast scrapers ported from planningalerts-scrapers).",
+        "VIC": "Statewide direct coverage across Victorian Responsible Authorities via SPEAR (ported from planningalerts-scrapers/spear) plus City of Melbourne Open Data.",
+        "SA": "Statewide direct coverage of publicly notified developments via PlanSA Public Register.",
+        "WA": "Direct WA DPLH SLIP Region Scheme Applications & Planning Control Areas across Perth/Peel/WA.",
         "ACT": "Territory-wide direct coverage across all 3 ACT divisions (Canberra, Bean, Fenner) via ACTmapi Active Development Applications.",
-        "TAS": "Tasmania publishes planning zones via LISTdata ArcGIS (no unified keyless statewide DA register API); live Tasmanian council DAs bridged via cached PlanningAlerts.",
-        "NT": "Northern Territory publishes water/planning datasets via data.nt.gov.au (no unified keyless territory-wide DA API); live NT council DAs bridged via cached PlanningAlerts.",
+        "TAS": "Direct council feeds for City of Launceston and Clarence City Council (ported from planningalerts-scrapers); additional Tasmanian council scrapers welcome on GitHub.",
+        "NT": "Territory-wide direct coverage of publicly exhibited NT development notices via NTLIS (ported from planningalerts-scrapers/northern_territory).",
     }
 
     for st_code, st_name in STATE_META:
@@ -1418,17 +2085,18 @@ def build_national_dataset(force: bool = False) -> Dict[str, Any]:
             "url": m["source_url"],
             "api_url": m["api_url"],
             "license": m["license"],
+            **({"scraper_origin": m["scraper_origin"]} if m.get("scraper_origin") else {}),
         }
         for m in feed_metas
     ]
     sources.append(
         {
-            "id": "planningalerts_bridge",
-            "name": "PlanningAlerts (OpenAustralia Foundation — regional council bridge)",
+            "id": "planningalerts_scrapers_origin",
+            "name": "PlanningAlerts Scrapers (OpenAustralia Foundation — open-source scraper origins)",
             "state": "ALL",
-            "url": "https://www.planningalerts.org.au/",
-            "api_url": "https://api.planningalerts.org.au/applications.json",
-            "license": "CC BY 3.0 AU (OpenAustralia Foundation)",
+            "url": "https://github.com/planningalerts-scrapers",
+            "api_url": "",
+            "license": "Open-source scrapers (OpenAustralia Foundation / contributors); endpoints queried directly at upstream councils/states",
         }
     )
 

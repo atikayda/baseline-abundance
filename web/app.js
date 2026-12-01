@@ -1938,7 +1938,7 @@ function buildMarkdownCitations(div) {
   }
 
   lines.push("");
-  lines.push("_Sources & Licences: ABS Building Approvals BA_SA2, Census 2021 (Housing, Commute G62, Disability G18), SEIFA 2021 & ASGS 2025 (CC BY 4.0); Clean Energy Regulator SRES & NGER (CC BY 4.0); DSS Payment Demographics (CC BY 2.5 AU); WGEA Corporate Gender Pay Gaps (CC BY 3.0 AU); AIHW MyHospitals (CC BY 4.0); DCCEEW EPBC Act & NPI (CC BY 4.0); ATO Corporate Tax Transparency & OAIC FOI (CC BY 3.0 AU); Parliament of Australia (APH Handbook & Register of Interests); OpenAustralia XML (CC BY-NC-ND 3.0 AU / CC BY-SA 2.5 AU); AEC (CC BY 4.0); AusTender OCDS (CC BY 4.0); State/Council DA Portals & PlanningAlerts (CC BY 3.0 AU); Right To Know; OpenStreetMap (ODbL)._");
+  lines.push("_Sources & Licences: ABS Building Approvals BA_SA2, Census 2021 (Housing, Commute G62, Disability G18), SEIFA 2021 & ASGS 2025 (CC BY 4.0); Clean Energy Regulator SRES & NGER (CC BY 4.0); DSS Payment Demographics (CC BY 2.5 AU); WGEA Corporate Gender Pay Gaps (CC BY 3.0 AU); AIHW MyHospitals (CC BY 4.0); DCCEEW EPBC Act & NPI (CC BY 4.0); ATO Corporate Tax Transparency & OAIC FOI (CC BY 3.0 AU); Parliament of Australia (APH Handbook & Register of Interests); OpenAustralia XML (CC BY-NC-ND 3.0 AU / CC BY-SA 2.5 AU); AEC (CC BY 4.0); AusTender OCDS (CC BY 4.0); Direct State & Council DA Portals (with council scrapers ported from github.com/planningalerts-scrapers — OpenAustralia Foundation); Right To Know; OpenStreetMap (ODbL)._");
   return lines.join("\n");
 }
 
@@ -3395,10 +3395,20 @@ function renderMoneyTab(div, overridePartyKey = null) {
   });
 }
 
-/* ==================== TAB 5: COUNCIL DAs (TRULY NATIONAL DIRECT + CACHED PLANNINGALERTS) ==================== */
+/* ==================== TAB 5: COUNCIL DAs (DIRECT STATE & COUNCIL PORTALS ONLY) ==================== */
+const STATE_PLANNING_PORTALS = {
+  NSW: { name: "NSW Planning Portal (OnlineDA)", url: "https://www.planningportal.nsw.gov.au/datracker" },
+  VIC: { name: "VIC SPEAR Public Applications", url: "https://www.spear.land.vic.gov.au/spear/app/public/applications" },
+  QLD: { name: "Queensland Planning System & Council Trackers", url: "https://planning.statedevelopment.qld.gov.au/" },
+  SA:  { name: "PlanSA Public Notifications Register", url: "https://plan.sa.gov.au/have_your_say/notified_developments/current_notified_developments" },
+  WA:  { name: "WA Planning Online (DPLH)", url: "https://www.wa.gov.au/organisation/department-of-planning-lands-and-heritage" },
+  ACT: { name: "ACT Planning & Land Authority DA Finder", url: "https://www.planning.act.gov.au/applications-and-assessments/development-applications" },
+  TAS: { name: "PlanBuild Tasmania & Council Notices", url: "https://www.planbuild.tas.gov.au/" },
+  NT:  { name: "NT Planning Notices Online (NTLIS)", url: "https://www.ntlis.nt.gov.au/planning-notices-online/notices#/index" },
+};
+
 function renderPlanningTab(div) {
   const el = document.getElementById("tab-planning");
-  const c = div.centroid;
 
   // Resolve direct state/council DA feed for THIS division from national_direct_das.json
   // (with graceful fallback to money_and_da.json moreton_bay_direct_das for Moreton Bay divisions)
@@ -3415,7 +3425,6 @@ function renderPlanningTab(div) {
     };
   }
 
-  const directCount = divDirect?.count ?? (Array.isArray(divDirect?.applications) ? divDirect.applications.length : 0);
   const directFeedLabel = Array.isArray(divDirect?.feed_names) && divDirect.feed_names.length
     ? divDirect.feed_names.join(" + ")
     : "Direct State / Council Feed";
@@ -3430,50 +3439,32 @@ function renderPlanningTab(div) {
     })
     .join("");
 
-  let mode = directCount > 0 ? "direct" : "planningalerts";
+  const stCode = Object.entries(STATE_FULL_NAMES).find(
+    ([, full]) => full === (div.state || "").toLowerCase()
+  )?.[0] || div.state;
+  const portal = STATE_PLANNING_PORTALS[stCode] || STATE_PLANNING_PORTALS.NSW;
+  const apps = Array.isArray(divDirect?.applications) ? divDirect.applications : [];
 
-  el.innerHTML = `
-    <div class="notice">
-      Inspect Development Applications straight from <strong>direct state &amp; council open portals</strong> where available, or query <strong>cached PlanningAlerts</strong> (24-hour local SQLite cache, CC BY 3.0 AU) for any postcode in Australia.
-    </div>
-    ${activeFeedBadges ? `<div class="pill-row">${activeFeedBadges}</div>` : ""}
-    <div class="pill-row" id="da-source-toggle">
-      <button class="chip ${mode === "direct" ? "active" : ""}" data-da-source="direct">
-        Direct Portal Feed ${directCount ? `(${fmtNum(directCount)})` : "(0 in division)"}
-      </button>
-      <button class="chip ${mode === "planningalerts" ? "active" : ""}" data-da-source="planningalerts">
-        PlanningAlerts (All Australia · 24h Cache)
-      </button>
-    </div>
-    <div id="pa-controls" class="${mode === "direct" ? "hidden" : ""}">
-      <form class="inline-form" id="planning-form">
-        <input id="planning-postcode" type="text" placeholder="Optional postcode (e.g. 4505, 2000, 2601) — blank uses division centre" />
-        <button type="submit" class="primary-btn">Load DAs</button>
-      </form>
-    </div>
-    <div id="planning-results"><p class="muted">Loading council applications...</p></div>
-  `;
-
-  const renderDirectFeed = () => {
-    const out = document.getElementById("planning-results");
-    const apps = Array.isArray(divDirect?.applications) ? divDirect.applications : [];
-    if (!apps.length) {
-      out.innerHTML = `
-        <div class="notice notice-warn">
-          No direct state/council portal records are mapped inside <strong>${escapeHtml(div.division)}</strong> (${escapeHtml(div.state)}) yet.
-          Switch to <strong>PlanningAlerts (All Australia · 24h Cache)</strong> above to inspect local council applications for this electorate.
+  let bodyHtml = "";
+  if (!apps.length) {
+    bodyHtml = `
+      <div class="notice notice-warn">
+        No direct council portal scraper is mapped inside <strong>${escapeHtml(div.division)}</strong> (${escapeHtml(div.state)}) yet
+        (${natDas?.national_summary?.divisions_with_direct_das || 131}/150 divisions are covered directly across all 8 states &amp; territories).
+        <div style="margin-top:8px;display:flex;flex-wrap:wrap;gap:10px">
+          <a href="${escapeHtml(portal.url)}" target="_blank" rel="noopener">${escapeHtml(portal.name)} ↗</a>
+          <a href="https://github.com/atikayda/baseline-abundance/blob/main/pipeline/ingest_national_das.py" target="_blank" rel="noopener">Contribute a council scraper on GitHub ↗</a>
         </div>
-      `;
-      state.planningLoadedFor = div.key;
-      return;
-    }
-
+      </div>
+    `;
+  } else {
     const summaryPills = Object.entries(divDirect.category_counts || {})
+      .filter(([, count]) => count > 0)
       .sort((a, b) => b[1] - a[1])
       .map(([cat, count]) => `<span class="tag tag-cat">${escapeHtml(cat)}: ${count}</span>`)
       .join("");
 
-    out.innerHTML = `
+    bodyHtml = `
       <div class="pill-row">
         <span class="tag tag-pos">Direct Feed · ${escapeHtml(directFeedLabel)}</span>
         ${summaryPills}
@@ -3507,108 +3498,21 @@ function renderPlanningTab(div) {
           `;
         })
         .join("")}
-      <p class="muted" style="font-size:10.5px;margin-top:8px">Source: ${escapeHtml(directFeedLabel)} (direct state/council open-data ingestion).</p>
+      <p class="muted" style="font-size:10.5px;margin-top:8px">
+        Source: ${escapeHtml(directFeedLabel)} (queried directly from official state &amp; council portals; selected council scrapers ported from
+        <a href="https://github.com/planningalerts-scrapers" target="_blank" rel="noopener">OpenAustralia Foundation's planningalerts-scrapers ↗</a>).
+      </p>
     `;
-    state.planningLoadedFor = div.key;
-  };
-
-  const loadPlanning = async (postcode = "") => {
-    const out = document.getElementById("planning-results");
-    out.innerHTML = `<p class="muted">Loading PlanningAlerts applications (checking 24h local SQLite cache first)...</p>`;
-    let url = "";
-    if (postcode) {
-      url = `/api/planning?postcode=${encodeURIComponent(postcode)}`;
-    } else if (c) {
-      url = `/api/planning?lat=${c.lat}&lng=${c.lng}&radius=5000`;
-    } else {
-      out.innerHTML = `<p class="muted">Enter a postcode to query PlanningAlerts.</p>`;
-      return;
-    }
-
-    try {
-      const resp = await fetch(url);
-      const data = await resp.json();
-      if (!resp.ok || data.error) {
-        out.innerHTML = `<div class="notice notice-warn">${escapeHtml(data.error || resp.statusText)}</div>`;
-        return;
-      }
-
-      const cachePill = data.cached
-        ? `<span class="tag tag-pos">24h SQLite Cache Hit</span>`
-        : `<span class="tag">Live PlanningAlerts</span>`;
-
-      if (data.note && !data.applications?.length) {
-        out.innerHTML = `<div class="notice notice-warn">${escapeHtml(data.note)}</div>`;
-        state.planningLoadedFor = div.key;
-        return;
-      }
-
-      if (!data.applications?.length) {
-        out.innerHTML = `<p class="muted">No recent DAs returned for that centre/postcode. Try entering a specific suburban postcode inside ${escapeHtml(div.division)}.</p>`;
-        state.planningLoadedFor = div.key;
-        return;
-      }
-
-      const summaryPills = Object.entries(data.category_counts || {})
-        .sort((a, b) => b[1] - a[1])
-        .map(([cat, count]) => `<span class="tag tag-cat">${escapeHtml(cat)}: ${count}</span>`)
-        .join("");
-
-      out.innerHTML = `
-        ${data.note ? `<div class="notice notice-warn">${escapeHtml(data.note)}</div>` : ""}
-        <div class="pill-row">${cachePill}${summaryPills}</div>
-        ${data.applications
-          .map(
-            (a) => `
-          <div class="da-card">
-            <div class="vote-card-top">
-              <strong>${escapeHtml(a.address || "Address unavailable")}</strong>
-              <span class="tag tag-cat">${escapeHtml(a.category)}</span>
-            </div>
-            <div class="vote-card-desc">${escapeHtml(a.description)}</div>
-            <div class="vote-meta">
-              <span>${escapeHtml(a.authority_name || "")} · ${escapeHtml((a.date_received || "").slice(0, 10))}</span>
-              <span class="vote-links">
-                ${a.planningalerts_url ? `<a href="${escapeHtml(a.planningalerts_url)}" target="_blank" rel="noopener">PlanningAlerts ↗</a>` : ""}
-                ${a.info_url ? `<a href="${escapeHtml(a.info_url)}" target="_blank" rel="noopener">Council DA ↗</a>` : ""}
-                ${a.rtk_search_url ? `<a href="${escapeHtml(a.rtk_search_url)}" target="_blank" rel="noopener">FOIs ↗</a>` : ""}
-              </span>
-            </div>
-          </div>
-        `
-          )
-          .join("")}
-        <p class="muted" style="font-size:10.5px;margin-top:8px">${escapeHtml(data.license || "")}</p>
-      `;
-      state.planningLoadedFor = div.key;
-    } catch (err) {
-      out.innerHTML = `<p class="muted">Request failed: ${escapeHtml(err.message)}</p>`;
-    }
-  };
-
-  el._triggerLoad = () => {
-    if (mode === "direct") renderDirectFeed();
-    else loadPlanning(document.getElementById("planning-postcode").value.trim());
-  };
-
-  el.querySelectorAll("[data-da-source]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      mode = btn.dataset.daSource;
-      el.querySelectorAll("[data-da-source]").forEach((b) => b.classList.toggle("active", b === btn));
-      document.getElementById("pa-controls").classList.toggle("hidden", mode === "direct");
-      if (mode === "direct") renderDirectFeed();
-      else loadPlanning(document.getElementById("planning-postcode").value.trim());
-    });
-  });
-
-  document.getElementById("planning-form").addEventListener("submit", (e) => {
-    e.preventDefault();
-    loadPlanning(document.getElementById("planning-postcode").value.trim());
-  });
-
-  if (state.activeTab === "planning") {
-    el._triggerLoad();
   }
+
+  el.innerHTML = `
+    <div class="notice">
+      Development Applications ingested directly from <strong>official state &amp; council open portals</strong> across all 8 states &amp; territories (zero calls to the PlanningAlerts API; council scraper patterns credited to <a href="https://github.com/planningalerts-scrapers" target="_blank" rel="noopener">planningalerts-scrapers ↗</a>).
+    </div>
+    ${activeFeedBadges ? `<div class="pill-row">${activeFeedBadges}</div>` : ""}
+    <div id="planning-results">${bodyHtml}</div>
+  `;
+  state.planningLoadedFor = div.key;
 }
 
 /* ==================== SEARCH & MODAL ==================== */
@@ -3728,7 +3632,7 @@ async function boot() {
   if (!dsData || !gjData) {
     document.body.innerHTML = `<div style="padding:40px;font-family:sans-serif;color:#181a1b;background:#faf9f5">
       <h2>Dataset not built yet</h2>
-      <p>Run <code>python3 pipeline/fetch_all.py</code> (with <code>OPENAUST_KEY</code> and <code>THEYVOTE_KEY</code> set) first.</p>
+      <p>Run the ingestion scripts in <code>pipeline/</code> first (see <code>README.md</code>).</p>
     </div>`;
     return;
   }

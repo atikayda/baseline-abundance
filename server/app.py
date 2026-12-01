@@ -1,22 +1,17 @@
 #!/usr/bin/env python3
 """
-Baseline Abundance — Local Civic Web Server & API Proxy
+openabundance.au — Local Civic Web Server & SQLite FTS5 Search
 
-Serves the open-source interactive Australian federal electorate map (Pure Vector SVG
-default + optional OpenStreetMap ODbL tiles — zero proprietary basemaps) and exposes:
-  - /data/divisions_dataset.json     (150 divisions + They Vote For You policy votes)
-  - /data/electorates.geojson        (ABS ASGS 2025 CED vector polygons)
-  - /data/compass_presets.json       (Evidence-cited Survival & Abundance compass presets)
-  - /data/parliament_direct.json     (APH Parliamentary Handbook + Register of Interests)
-  - /data/money_and_da.json          (AEC disclosures + AusTender OCDS + Moreton Bay DAs)
-  - /api/hansard_fts                 (Local SQLite FTS5 Hansard search — instant, zero 500s)
-  - /api/hansard                     (Live OpenAustralia Hansard + TVFY fallback)
-  - /api/policy_divisions            (They Vote For You bill/division drill-down)
-  - /api/planning                    (Live PlanningAlerts council DA lookup)
+Serves the open-source explainer homepage (/), interactive 15-layer Australian
+federal electorate map (/map — Pure Vector SVG default + optional OpenStreetMap
+ODbL tiles), prebuilt official public datasets (/data/*.json), and:
+  - /api/hansard_fts                 (Local SQLite FTS5 Hansard search — instant, keyless)
+  - /api/hansard                     (Optional live OpenAustralia Hansard fallback if OPENAUST_KEY is set)
   - /api/health                      (Service & dataset readiness)
 
-API keys are read from environment variables (`OPENAUST_KEY`, `THEYVOTE_KEY`, `PLANALERT_KEY`)
-and are NEVER exposed to the browser.
+The server runs completely keyless using prebuilt datasets + local SQLite FTS5.
+An optional OPENAUST_KEY environment variable enables the secondary live Hansard fallback
+and is NEVER exposed to the browser.
 """
 
 import html
@@ -312,18 +307,12 @@ class BaselineAbundanceHandler(SimpleHTTPRequestHandler):
             return self._handle_hansard_fts(qs)
         if path == "/api/hansard":
             return self._handle_hansard(qs)
-        if path == "/api/planning":
-            return self._handle_planning(qs)
-        if path == "/api/policy_divisions":
-            return self._handle_policy_divisions(qs)
         if path == "/api/health":
             db_path = DATA_DIR / "hansard_fts.sqlite"
             return self.send_json({
                 "ok": True,
                 "port": int(os.environ.get("PORT", "8770")),
                 "has_openaust_key": bool(os.environ.get("OPENAUST_KEY")),
-                "has_planalert_key": bool(os.environ.get("PLANALERT_KEY")),
-                "has_theyvote_key": bool(os.environ.get("THEYVOTE_KEY")),
                 "files": {
                     "divisions_dataset": (DATA_DIR / "divisions_dataset.json").exists(),
                     "electorates_geojson": (DATA_DIR / "electorates.geojson").exists(),
@@ -659,7 +648,6 @@ class BaselineAbundanceHandler(SimpleHTTPRequestHandler):
 
     def _handle_hansard(self, qs: dict):
         oa_key = os.environ.get("OPENAUST_KEY")
-        tv_key = os.environ.get("THEYVOTE_KEY")
 
         person_id = (qs.get("person_id") or [""])[0].strip()
         query = (qs.get("query") or qs.get("q") or ["housing"])[0].strip()
@@ -730,51 +718,12 @@ class BaselineAbundanceHandler(SimpleHTTPRequestHandler):
         except Exception as exc:
             upstream_note = (
                 f"OpenAustralia's live full-text API returned an upstream error ({exc}). "
-                "Showing recent House of Representatives divisions via They Vote For You & OpenAustralia getDebates(date)."
+                "Use the local SQLite FTS5 Hansard search or open OpenAustralia links directly."
             )
 
-        related_divisions = []
-        if upstream_note and tv_key:
-            try:
-                div_cache = CACHE_DIR / "tvfy_recent_reps_divisions.json"
-                CACHE_DIR.mkdir(parents=True, exist_ok=True)
-                if div_cache.exists():
-                    all_divs = json.loads(div_cache.read_text(encoding="utf-8"))
-                else:
-                    div_url = (
-                        "https://theyvoteforyou.org.au/api/v1/divisions.json?"
-                        + urllib.parse.urlencode({
-                            "key": tv_key,
-                            "house": "representatives",
-                            "start_date": "2025-01-01",
-                        })
-                    )
-                    all_divs = fetch_json(div_url, timeout=25)
-                    div_cache.write_text(json.dumps(all_divs), encoding="utf-8")
-
-                q_terms = [w for w in re.split(r"\s+", query.lower()) if len(w) >= 3]
-                matched_divs = [
-                    d for d in (all_divs or [])
-                    if not q_terms or any(t in (d.get("name") or "").lower() for t in q_terms)
-                ]
-                for d in matched_divs[:12]:
-                    h = d.get("house", "representatives")
-                    dt = d.get("date", "")
-                    nm = d.get("number")
-                    related_divisions.append({
-                        "date": dt,
-                        "name": d.get("name"),
-                        "aye_votes": d.get("aye_votes"),
-                        "no_votes": d.get("no_votes"),
-                        "url": f"https://theyvoteforyou.org.au/divisions/{h}/{dt}/{nm}",
-                        "oa_date_url": f"https://www.openaustralia.org.au/debates/?d={dt}",
-                    })
-            except Exception as fb_exc:
-                upstream_note += f" (Fallback note: {fb_exc})"
-
         return self.send_json({
-            "source": "OpenAustralia Hansard (openaustralia.org.au) & They Vote For You (theyvoteforyou.org.au)",
-            "license": "Hansard: © Commonwealth of Australia (CC BY-NC-ND 3.0 AU); Platform metadata: CC BY-SA 2.5 AU / 4.0",
+            "source": "OpenAustralia Hansard (openaustralia.org.au)",
+            "license": "Hansard: © Commonwealth of Australia (CC BY-NC-ND 3.0 AU)",
             "query": query,
             "person_id": person_id,
             "oa_search_url": oa_search_url,
@@ -782,238 +731,7 @@ class BaselineAbundanceHandler(SimpleHTTPRequestHandler):
             "upstream_note": upstream_note,
             "total_results": total if total is not None else len(speeches),
             "speeches": speeches,
-            "related_divisions": related_divisions,
-        })
-
-    def _open_planning_cache(self):
-        CACHE_DIR.mkdir(parents=True, exist_ok=True)
-        cache_db = CACHE_DIR / "planning_cache.sqlite"
-        conn = sqlite3.connect(str(cache_db), timeout=10)
-        conn.execute(
-            """
-            CREATE TABLE IF NOT EXISTS planning_cache (
-                cache_key TEXT PRIMARY KEY,
-                fetched_at REAL NOT NULL,
-                payload_json TEXT NOT NULL
-            )
-            """
-        )
-        return conn
-
-    def _handle_planning(self, qs: dict):
-        postcode = (qs.get("postcode") or [""])[0].strip()
-        lat = (qs.get("lat") or [""])[0].strip()
-        lng = (qs.get("lng") or [""])[0].strip()
-        radius = (qs.get("radius") or ["5000"])[0].strip()
-
-        if postcode:
-            cache_key = f"pc:{postcode}"
-        elif lat and lng:
-            try:
-                rlat = f"{float(lat):.3f}"
-                rlng = f"{float(lng):.3f}"
-            except ValueError:
-                rlat, rlng = lat, lng
-            cache_key = f"geo:{rlat},{rlng},{radius}"
-        else:
-            return self.send_json({"error": "Provide postcode or lat/lng."}, 400)
-
-        ttl_seconds = 86400  # 24-hour local SQLite cache
-        now = time.time()
-        stale_payload = None
-
-        try:
-            conn = self._open_planning_cache()
-            row = conn.execute(
-                "SELECT fetched_at, payload_json FROM planning_cache WHERE cache_key = ?",
-                (cache_key,),
-            ).fetchone()
-            conn.close()
-            if row:
-                fetched_at, payload_json = row
-                cached_obj = json.loads(payload_json)
-                age_sec = max(0, int(now - fetched_at))
-                if age_sec < ttl_seconds:
-                    cached_obj["cached"] = True
-                    cached_obj["cache_age_seconds"] = age_sec
-                    return self.send_json(cached_obj, 200)
-                stale_payload = cached_obj
-                stale_payload["cache_age_seconds"] = age_sec
-        except Exception:
-            stale_payload = None
-
-        pa_key = os.environ.get("PLANALERT_KEY")
-        if not pa_key:
-            if stale_payload is not None:
-                stale_payload["cached"] = True
-                stale_payload["stale_fallback"] = True
-                return self.send_json(stale_payload, 200)
-            return self.send_json({
-                "source": "PlanningAlerts (planningalerts.org.au)",
-                "license": "CC BY 3.0 AU — OpenAustralia Foundation",
-                "query": {"postcode": postcode or None, "lat": lat or None, "lng": lng or None, "radius": radius},
-                "count": 0,
-                "category_counts": {},
-                "applications": [],
-                "cached": False,
-                "note": "PLANALERT_KEY is not set in the server environment. Set PLANALERT_KEY (from planningalerts.org.au) or inspect the Direct State/Council DA feed above.",
-            }, 200)
-
-        params = {"key": pa_key, "count": "25"}
-        if postcode:
-            params["postcode"] = postcode
-        else:
-            params["lat"] = lat
-            params["lng"] = lng
-            params["radius"] = radius
-
-        url = "https://api.planningalerts.org.au/applications.json?" + urllib.parse.urlencode(params)
-        try:
-            raw = fetch_json(url, timeout=20)
-        except Exception as exc:
-            if stale_payload is not None:
-                stale_payload["cached"] = True
-                stale_payload["stale_fallback"] = True
-                stale_payload["note"] = f"Upstream PlanningAlerts temporarily unavailable ({exc}); serving cached results."
-                return self.send_json(stale_payload, 200)
-            is_429 = "429" in str(exc)
-            return self.send_json({
-                "source": "PlanningAlerts (planningalerts.org.au)",
-                "license": "CC BY 3.0 AU — OpenAustralia Foundation",
-                "query": {"postcode": postcode or None, "lat": lat or None, "lng": lng or None, "radius": radius},
-                "count": 0,
-                "category_counts": {},
-                "applications": [],
-                "cached": False,
-                "rate_limited": is_429,
-                "note": (
-                    "PlanningAlerts API is temporarily rate-limiting requests (HTTP 429). Use the Direct State/Council DA feed above or retry shortly."
-                    if is_429
-                    else f"PlanningAlerts API temporarily unavailable ({exc}). Use the Direct State/Council DA feed above."
-                ),
-            }, 200)
-
-        apps = []
-        counts = {}
-        if isinstance(raw, list):
-            for item in raw:
-                app = item.get("application", item) if isinstance(item, dict) else {}
-                desc = (app.get("description") or "").strip()
-                cat = classify_da(desc)
-                counts[cat] = counts.get(cat, 0) + 1
-                authority = app.get("authority") or {}
-                auth_name = authority.get("full_name") if isinstance(authority, dict) else None
-                app_id = app.get("id")
-                apps.append({
-                    "id": app_id,
-                    "council_reference": app.get("council_reference"),
-                    "address": app.get("address"),
-                    "description": desc[:320] + ("..." if len(desc) > 320 else ""),
-                    "category": cat,
-                    "date_received": app.get("date_received") or app.get("date_scraped"),
-                    "authority_name": auth_name,
-                    "info_url": app.get("info_url"),
-                    "planningalerts_url": f"https://www.planningalerts.org.au/applications/{app_id}" if app_id else None,
-                    "rtk_search_url": (
-                        "https://www.righttoknow.org.au/list/all?query=" + urllib.parse.quote(auth_name)
-                        if auth_name
-                        else None
-                    ),
-                    "lat": app.get("lat"),
-                    "lng": app.get("lng"),
-                })
-
-        payload = {
-            "source": "PlanningAlerts (planningalerts.org.au)",
-            "license": "CC BY 3.0 AU — OpenAustralia Foundation",
-            "query": {"postcode": postcode or None, "lat": lat or None, "lng": lng or None, "radius": radius},
-            "count": len(apps),
-            "category_counts": counts,
-            "applications": apps,
-            "cached": False,
-            "cache_age_seconds": 0,
-        }
-
-        try:
-            conn = self._open_planning_cache()
-            conn.execute(
-                "INSERT OR REPLACE INTO planning_cache (cache_key, fetched_at, payload_json) VALUES (?, ?, ?)",
-                (cache_key, now, json.dumps(payload)),
-            )
-            conn.commit()
-            conn.close()
-        except Exception:
-            pass
-
-        return self.send_json(payload, 200)
-
-    def _handle_policy_divisions(self, qs: dict):
-        tv_key = os.environ.get("THEYVOTE_KEY")
-        if not tv_key:
-            return self.send_json({"error": "THEYVOTE_KEY not loaded in server environment."}, 500)
-
-        policy_id = (qs.get("policy_id") or [""])[0].strip()
-        if not policy_id.isdigit():
-            return self.send_json({"error": "Valid numeric policy_id required."}, 400)
-
-        pol_cache_dir = CACHE_DIR / "tvfy_policy_details"
-        pol_cache_dir.mkdir(parents=True, exist_ok=True)
-        cache_file = pol_cache_dir / f"{policy_id}.json"
-
-        try:
-            if cache_file.exists():
-                raw = json.loads(cache_file.read_text(encoding="utf-8"))
-            else:
-                url = (
-                    f"https://theyvoteforyou.org.au/api/v1/policies/{policy_id}.json"
-                    f"?key={urllib.parse.quote(tv_key)}"
-                )
-                raw = fetch_json(url, timeout=25)
-                cache_file.write_text(json.dumps(raw), encoding="utf-8")
-        except Exception as exc:
-            return self.send_json({"error": f"They Vote For You API error: {exc}"}, 502)
-
-        divisions = []
-        for pd in raw.get("policy_divisions") or []:
-            div = pd.get("division") or {}
-            house = div.get("house") or ""
-            date = div.get("date") or ""
-            number = div.get("number")
-            div_url = (
-                f"https://theyvoteforyou.org.au/divisions/{house}/{date}/{number}"
-                if house and date and number is not None
-                else f"https://theyvoteforyou.org.au/policies/{policy_id}"
-            )
-            divisions.append({
-                "id": div.get("id"),
-                "house": house,
-                "date": date,
-                "number": number,
-                "name": div.get("name"),
-                "aye_votes": div.get("aye_votes"),
-                "no_votes": div.get("no_votes"),
-                "policy_vote": pd.get("vote"),
-                "strong": bool(pd.get("strong")),
-                "url": div_url,
-            })
-
-        divisions.sort(key=lambda d: d.get("date") or "", reverse=True)
-        reps_divs = [d for d in divisions if d["house"] == "representatives"]
-        senate_count = len(divisions) - len(reps_divs)
-
-        return self.send_json({
-            "source": "They Vote For You (theyvoteforyou.org.au)",
-            "license": "CC BY-SA 4.0 — OpenAustralia Foundation",
-            "policy": {
-                "id": raw.get("id"),
-                "name": raw.get("name"),
-                "description": raw.get("description"),
-                "last_edited_at": raw.get("last_edited_at"),
-                "url": f"https://theyvoteforyou.org.au/policies/{policy_id}",
-            },
-            "representatives_divisions": reps_divs[:25],
-            "total_representatives_divisions": len(reps_divs),
-            "total_senate_divisions": senate_count,
+            "related_divisions": [],
         })
 
     def log_message(self, fmt, *args):
