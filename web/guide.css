@@ -555,6 +555,109 @@ a:hover {
 }
 
 /* Clocks & Time Horizons (Section 04) */
+/* Expanded Figure 1: Four-Step Supply & Affordability Infographic (Section 01) */
+.steps-flow {
+  list-style: none;
+  margin: 16px 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.flow-card {
+  background: var(--paper);
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--border-strong);
+  border-radius: 3px;
+  padding: 16px 18px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.flow-card-result {
+  background: var(--accent-tint);
+  border-color: rgba(15, 92, 82, 0.35);
+  border-top: 3px solid var(--accent);
+}
+
+.flow-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.flow-step {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+}
+
+.flow-step-result {
+  display: inline-block;
+  padding: 2px 7px;
+  border-radius: 2px;
+  background: var(--accent);
+  color: #ffffff;
+}
+
+.flow-arrow {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--accent);
+  opacity: 0.7;
+}
+
+.flow-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 1.08rem;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--ink);
+}
+
+.flow-lead {
+  margin: 0;
+  font-size: 0.89rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.flow-card-result .flow-lead {
+  color: var(--ink);
+}
+
+.flow-list {
+  margin: 2px 0 0;
+  padding-left: 17px;
+  font-size: 0.87rem;
+  line-height: 1.52;
+  color: var(--ink);
+}
+
+.flow-list li {
+  margin-bottom: 6px;
+}
+
+.flow-list li:last-child {
+  margin-bottom: 0;
+}
+
+@media (max-width: 720px) {
+  .steps-flow {
+    grid-template-columns: 1fr;
+  }
+
+  .flow-arrow {
+    transform: rotate(90deg);
+  }
+}
+
 /* Unified Time-Horizons Infographic (Section 04) */
 .clocks-chart {
   margin-top: 16px;
