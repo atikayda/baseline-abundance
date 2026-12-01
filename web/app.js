@@ -1324,7 +1324,6 @@ function initVectorOverlays() {
   });
 
   state.map.on("zoomend", updateVectorOverlaysVisibility);
-  state.map.on("moveend", () => syncUrlState(window.location.hash));
   updateVectorOverlaysVisibility();
 }
 
@@ -1396,8 +1395,7 @@ function buildShareUrl(opts = {}) {
     if (tab === "hansard" && state.hansardQuery && state.hansardQuery !== "housing") {
       params.set("q", state.hansardQuery);
     }
-  }
-  if (opts.includeView !== false && state.map) {
+  } else if (opts.includeView && state.map) {
     const c = state.map.getCenter();
     const z = state.map.getZoom();
     if (
@@ -1422,7 +1420,7 @@ function buildShareUrl(opts = {}) {
 function syncUrlState(hashOverride = null) {
   if (state.suppressUrlSync) return;
   const url = buildShareUrl({
-    includeView: true,
+    includeView: false,
     hash: hashOverride !== null ? hashOverride : "",
   });
   const rel = url.slice(window.location.origin.length);
@@ -1602,11 +1600,11 @@ function applyUrlState() {
       state.hansardQuery = qParam;
     }
 
-    // 6. Selected electorate + tab
+    // 6. Selected electorate + tab: always center dead-on the division at an appropriate zoom level on load/reload
     const divParam = params.get("division");
     const tabParam = params.get("tab") || "physical";
     if (divParam && state.dataset?.divisions?.[divParam]) {
-      selectDivision(divParam, !params.has("lat"));
+      selectDivision(divParam, true, { animate: false });
       switchDrawerTab(tabParam, { silent: true });
       if (hash) scrollToAnchorTarget(hash);
     }
@@ -1765,7 +1763,33 @@ function showHoverCard(div) {
   card.classList.remove("hidden");
 }
 
-function selectDivision(key, zoomTo = false) {
+function getPrimaryDivisionBounds(layer) {
+  const geom = layer?.feature?.geometry;
+  if (!geom || geom.type !== "MultiPolygon" || !Array.isArray(geom.coordinates) || geom.coordinates.length <= 1) {
+    return layer.getBounds();
+  }
+  // Pick the largest sub-polygon by shoelace area so distant islands (e.g. Lord Howe in Sydney,
+  // Norfolk in Bean, Christmas Island in Lingiari) do not pull the camera out to the middle of the ocean.
+  let bestPoly = geom.coordinates[0];
+  let bestArea = -1;
+  for (const poly of geom.coordinates) {
+    const ring = poly[0];
+    if (!Array.isArray(ring) || ring.length < 3) continue;
+    let area = 0;
+    for (let i = 0; i < ring.length - 1; i++) {
+      area += ring[i][0] * ring[i + 1][1] - ring[i + 1][0] * ring[i][1];
+    }
+    area = Math.abs(area) * 0.5;
+    if (area > bestArea) {
+      bestArea = area;
+      bestPoly = poly;
+    }
+  }
+  const latLngs = bestPoly[0].map(([lng, lat]) => [lat, lng]);
+  return L.latLngBounds(latLngs);
+}
+
+function selectDivision(key, zoomTo = false, fitOpts = {}) {
   state.selectedKey = key;
   state.hansardLoadedFor = null;
   state.planningLoadedFor = null;
@@ -1774,12 +1798,19 @@ function selectDivision(key, zoomTo = false) {
   const div = state.dataset.divisions[key];
   if (!div) return;
 
+  // Open drawer FIRST and invalidate map size so centering accounts for the drawer width
+  openDrawer(div);
+  state.map?.invalidateSize(false);
+
   if (zoomTo && state.layerByKey[key]) {
-    const bounds = state.layerByKey[key].getBounds();
-    state.map.fitBounds(bounds, { maxZoom: 11, padding: [40, 40] });
+    const bounds = getPrimaryDivisionBounds(state.layerByKey[key]);
+    state.map.fitBounds(bounds, {
+      maxZoom: 11,
+      padding: [56, 56],
+      animate: fitOpts.animate !== false,
+    });
   }
 
-  openDrawer(div);
   syncUrlState();
 }
 
@@ -3804,6 +3835,7 @@ async function boot() {
   document.getElementById("drawer-close").addEventListener("click", () => {
     document.getElementById("drawer").classList.add("hidden");
     state.selectedKey = null;
+    state.map?.invalidateSize(false);
     updateMapStyles();
     syncUrlState();
   });
