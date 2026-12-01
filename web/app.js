@@ -135,6 +135,7 @@ const state = {
   geoLayer: null,
   stateBorderCasingLayer: null,
   stateBorderLineLayer: null,
+  selectedOverlayLayer: null,
   hoverOverlayLayer: null,
   cityMarkerItems: [],
   stateWatermarkItems: [],
@@ -1323,6 +1324,7 @@ function initVectorOverlays() {
   });
 
   state.map.on("zoomend", updateVectorOverlaysVisibility);
+  state.map.on("moveend", () => syncUrlState(window.location.hash));
   updateVectorOverlaysVisibility();
 }
 
@@ -1394,7 +1396,8 @@ function buildShareUrl(opts = {}) {
     if (tab === "hansard" && state.hansardQuery && state.hansardQuery !== "housing") {
       params.set("q", state.hansardQuery);
     }
-  } else if (opts.includeView && state.map) {
+  }
+  if (opts.includeView !== false && state.map) {
     const c = state.map.getCenter();
     const z = state.map.getZoom();
     if (
@@ -1419,6 +1422,7 @@ function buildShareUrl(opts = {}) {
 function syncUrlState(hashOverride = null) {
   if (state.suppressUrlSync) return;
   const url = buildShareUrl({
+    includeView: true,
     hash: hashOverride !== null ? hashOverride : "",
   });
   const rel = url.slice(window.location.origin.length);
@@ -1637,6 +1641,32 @@ function styleFeature(feature) {
   };
 }
 
+function setSelectedDivisionOverlay(key) {
+  if (state.selectedOverlayLayer && state.map?.hasLayer(state.selectedOverlayLayer)) {
+    state.map.removeLayer(state.selectedOverlayLayer);
+  }
+  state.selectedOverlayLayer = null;
+  if (!key || !state.map || !state.layerByKey[key]?.feature) return;
+
+  const feature = state.layerByKey[key].feature;
+  const baseStyle = styleFeature(feature);
+  state.selectedOverlayLayer = L.geoJSON(feature, {
+    pane: "activeDivision",
+    interactive: false,
+    style: () => ({
+      fillColor: baseStyle.fillColor,
+      fillOpacity: state.basemap === "svg" ? 0.92 : 0.68,
+      color: "#181a1b",
+      weight: 2.5,
+    }),
+  }).addTo(state.map);
+
+  // Keep active hover overlay above selected overlay when hovering a different division
+  if (state.hoverOverlayLayer) {
+    state.hoverOverlayLayer.bringToFront();
+  }
+}
+
 function setHoveredDivisionOverlay(feature) {
   if (state.hoverOverlayLayer && state.map?.hasLayer(state.hoverOverlayLayer)) {
     state.map.removeLayer(state.hoverOverlayLayer);
@@ -1663,6 +1693,7 @@ function updateMapStyles() {
   if (state.selectedKey && state.layerByKey[state.selectedKey]) {
     state.layerByKey[state.selectedKey].bringToFront();
   }
+  setSelectedDivisionOverlay(state.selectedKey);
 }
 
 function setBasemap(mode) {
