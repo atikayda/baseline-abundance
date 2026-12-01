@@ -148,8 +148,12 @@
 
   // Plural aliases map back to their canonical glossary key.
   const ALIASES = {
+    ABNs: "ABN",
+    CEDs: "CED",
     DAs: "DA",
+    FOIs: "FOI",
     KPIs: "KPI",
+    SA2s: "SA2",
   };
 
   const TOKENS = [...Object.keys(GLOSSARY), ...Object.keys(ALIASES)].sort(

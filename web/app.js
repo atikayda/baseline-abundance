@@ -135,6 +135,7 @@ const state = {
   geoLayer: null,
   stateBorderCasingLayer: null,
   stateBorderLineLayer: null,
+  hoverOverlayLayer: null,
   cityMarkerItems: [],
   stateWatermarkItems: [],
   layerByKey: {},
@@ -1247,10 +1248,23 @@ function extractStateBordersGeoJson(geojson) {
 function initVectorOverlays() {
   if (!state.map || !state.geojson) return;
 
-  // Dedicated non-interactive panes above electorates (400) and below top controls (460)
+  // Pane z-index stack (all non-interactive above overlayPane 400):
+  // 400: overlayPane (all 150 divisions)
+  // 405: stateWatermarks (WA/NT/QLD/SA/NSW/VIC/TAS state markers)
+  // 410: stateBorders (inter-state boundary lines)
+  // 420: activeDivision (hovered division floats above other divisions & state markers)
+  // 430: cityLabels (capital & major city dots/labels stay above hovered division)
+  const watermarkPane = state.map.createPane("stateWatermarks");
+  watermarkPane.style.zIndex = "405";
+  watermarkPane.style.pointerEvents = "none";
+
   const borderPane = state.map.createPane("stateBorders");
-  borderPane.style.zIndex = "420";
+  borderPane.style.zIndex = "410";
   borderPane.style.pointerEvents = "none";
+
+  const activeDivPane = state.map.createPane("activeDivision");
+  activeDivPane.style.zIndex = "420";
+  activeDivPane.style.pointerEvents = "none";
 
   const cityPane = state.map.createPane("cityLabels");
   cityPane.style.zIndex = "430";
@@ -1282,10 +1296,10 @@ function initVectorOverlays() {
     }),
   }).addTo(state.map);
 
-  // Subtle state abbreviation watermarks
+  // Subtle state abbreviation watermarks (below hovered division, above base divisions)
   state.stateWatermarkItems = STATE_WATERMARKS.map((st) => {
     const marker = L.marker([st.lat, st.lng], {
-      pane: "cityLabels",
+      pane: "stateWatermarks",
       interactive: false,
       keyboard: false,
       icon: L.divIcon({
@@ -1635,6 +1649,26 @@ function styleFeature(feature) {
     color: isSelected ? "#181a1b" : (state.basemap === "svg" ? "#ffffff" : "#475569"),
     weight: isSelected ? 2.4 : (state.basemap === "svg" ? 1.0 : 0.9),
   };
+}
+
+function setHoveredDivisionOverlay(feature) {
+  if (state.hoverOverlayLayer && state.map?.hasLayer(state.hoverOverlayLayer)) {
+    state.map.removeLayer(state.hoverOverlayLayer);
+  }
+  state.hoverOverlayLayer = null;
+  if (!feature || !state.map) return;
+
+  const baseStyle = styleFeature(feature);
+  state.hoverOverlayLayer = L.geoJSON(feature, {
+    pane: "activeDivision",
+    interactive: false,
+    style: () => ({
+      fillColor: baseStyle.fillColor,
+      fillOpacity: state.basemap === "svg" ? 0.95 : 0.72,
+      color: "#181a1b",
+      weight: 2.2,
+    }),
+  }).addTo(state.map);
 }
 
 function updateMapStyles() {
@@ -3708,10 +3742,12 @@ async function boot() {
       const key = feature.properties.key;
       state.layerByKey[key] = layer;
       layer.on("mouseover", () => {
-        layer.setStyle({ weight: 2.0, color: "#181a1b" });
+        layer.bringToFront();
+        setHoveredDivisionOverlay(feature);
         showHoverCard(state.dataset.divisions[key]);
       });
       layer.on("mouseout", () => {
+        setHoveredDivisionOverlay(null);
         state.geoLayer.resetStyle(layer);
         if (key === state.selectedKey) {
           layer.setStyle({ weight: 2.4, color: "#181a1b" });
