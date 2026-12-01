@@ -1270,27 +1270,15 @@ function initVectorOverlays() {
   cityPane.style.zIndex = "430";
   cityPane.style.pointerEvents = "none";
 
-  // Inter-state borders (casing + crisp charcoal line)
+  // Inter-state borders: crisp thicker white lines (contrasting cleanly against thin electorate lines)
   const bordersGeo = extractStateBordersGeoJson(state.geojson);
-  state.stateBorderCasingLayer = L.geoJSON(bordersGeo, {
-    pane: "stateBorders",
-    interactive: false,
-    style: () => ({
-      color: "#ffffff",
-      weight: 3.4,
-      opacity: 0.78,
-      lineCap: "round",
-      lineJoin: "round",
-    }),
-  }).addTo(state.map);
-
   state.stateBorderLineLayer = L.geoJSON(bordersGeo, {
     pane: "stateBorders",
     interactive: false,
     style: () => ({
-      color: "#1e293b",
-      weight: 1.7,
-      opacity: 0.92,
+      color: "#ffffff",
+      weight: 3.2,
+      opacity: 0.98,
       lineCap: "round",
       lineJoin: "round",
     }),
@@ -1343,14 +1331,12 @@ function updateVectorOverlaysVisibility() {
   const zoom = state.map.getZoom();
   const isSvg = state.basemap === "svg";
 
-  // Keep state borders visible in both modes (slightly softer casing on OSM)
-  if (state.stateBorderCasingLayer) {
-    state.stateBorderCasingLayer.setStyle({ opacity: isSvg ? 0.78 : 0.45 });
-  }
+  // Thicker white state border lines in both modes
   if (state.stateBorderLineLayer) {
     state.stateBorderLineLayer.setStyle({
-      weight: isSvg ? 1.7 : 1.5,
-      opacity: isSvg ? 0.92 : 0.72,
+      color: "#ffffff",
+      weight: isSvg ? 3.2 : 2.6,
+      opacity: isSvg ? 0.98 : 0.85,
     });
   }
 
