@@ -40,6 +40,22 @@ const TOPIC_LABELS = {
   other: "Other",
 };
 
+const DEFAULT_INDEX_WEIGHTS = {
+  housing: 25,
+  energy: 20,
+  health: 20,
+  floor: 20,
+  mobility: 15,
+};
+
+const INDEX_PILLARS = [
+  { id: "housing", label: "Housing Supply & Affordability", short: "Housing", sources: "ABS Census + BA_SA2" },
+  { id: "energy", label: "Clean Energy & Storage", short: "Energy", sources: "CER + ABS" },
+  { id: "health", label: "Health & Hospital Access", short: "Health", sources: "AIHW MyHospitals" },
+  { id: "floor", label: "Economic & Social Floor", short: "Floor", sources: "ABS SEIFA + DSS" },
+  { id: "mobility", label: "Mobility & Environment", short: "Mobility", sources: "ABS G62 + NPI" },
+];
+
 const state = {
   dataset: null,
   geojson: null,
@@ -54,7 +70,10 @@ const state = {
   equitySurvival: null,
   mobilityWaits: null,
   parliamentAttention: null,
-  activeLayerId: "solar_per_dwelling",
+  indexWeights: { ...DEFAULT_INDEX_WEIGHTS },
+  indexPillarsByKey: {},
+  weightsExpanded: false,
+  activeLayerId: "overall_index",
   activeDomain: { min: 0, mid: 50, max: 100 },
   basemap: "svg",            // "svg" (Pure Vector SVG) | "osm" (OpenStreetMap ODbL)
   selectedKey: null,
@@ -135,8 +154,247 @@ function getNpiCount(divRec) {
   return 0;
 }
 
-/* ==================== 10 DIRECT-FROM-SOURCE NATIONAL MAP LAYERS ==================== */
+/* ==================== OVERALL "HOW ARE WE DOING?" INDEX ENGINE (0–100) ==================== */
+function normalizeMetricMap(rawByKey, invert = false) {
+  const vals = Object.values(rawByKey)
+    .filter((v) => v !== null && v !== undefined && Number.isFinite(Number(v)))
+    .map(Number)
+    .sort((a, b) => a - b);
+  if (!vals.length) return {};
+
+  const p05 = vals[Math.floor((vals.length - 1) * 0.05)];
+  const p95 = vals[Math.floor((vals.length - 1) * 0.95)];
+  const lo = p95 > p05 ? p05 : vals[0];
+  const hi = p95 > p05 ? p95 : (vals[vals.length - 1] > lo ? vals[vals.length - 1] : lo + 1);
+  const span = hi - lo || 1;
+
+  const out = {};
+  for (const [k, v] of Object.entries(rawByKey)) {
+    if (v === null || v === undefined || !Number.isFinite(Number(v))) continue;
+    const t = Math.max(0, Math.min(1, (Number(v) - lo) / span));
+    out[k] = (invert ? 1 - t : t) * 100;
+  }
+  return out;
+}
+
+function buildIndexPillars() {
+  const keys = Object.keys(state.dataset?.divisions || {});
+  if (!keys.length) return;
+
+  const raw = {
+    highRent: {},
+    highMortgage: {},
+    approvalsPer1k: {},
+    approvalsRaw: {},
+    socialHousing: {},
+    solarPerDw: {},
+    solarMw: {},
+    battPerDw: {},
+    battMwh: {},
+    ed4hr: {},
+    electiveWait: {},
+    hospPresence: {},
+    seifaIrsad: {},
+    dssPerDw: {},
+    dssRaw: {},
+    commutePct: {},
+    npiLog: {},
+  };
+
+  for (const k of keys) {
+    const h = state.physicalHousing?.by_division_key?.[k];
+    const ba = state.buildingApprovals?.by_division_key?.[k];
+    const e = state.physicalEnergy?.by_division_key?.[k];
+    const hei = state.healthEnvIntegrity?.by_division_key?.[k];
+    const dss = state.equitySurvival?.dss_by_division?.by_division_key?.[k];
+    const mob = state.mobilityWaits?.by_division_key?.[k];
+
+    const hasDw = h && h.census_2021_available !== false && Number(h.total_dwellings) > 0;
+    const dw = hasDw ? Number(h.total_dwellings) : null;
+
+    if (hasDw) {
+      if (h.high_rent_pct != null) raw.highRent[k] = Number(h.high_rent_pct);
+      if (h.high_mortgage_pct != null) raw.highMortgage[k] = Number(h.high_mortgage_pct);
+      if (h.social_housing_pct != null) raw.socialHousing[k] = Number(h.social_housing_pct);
+    }
+    if (ba?.approvals_per_1000_dwellings != null) raw.approvalsPer1k[k] = Number(ba.approvals_per_1000_dwellings);
+    if (ba?.dwellings_approved_12m != null) raw.approvalsRaw[k] = Number(ba.dwellings_approved_12m);
+
+    if (e?.solar_kw_total != null) {
+      raw.solarMw[k] = Number(e.solar_kw_total) / 1000;
+      if (dw) raw.solarPerDw[k] = Number(e.solar_kw_total) / dw;
+    }
+    if (e?.battery_kwh_total != null) {
+      raw.battMwh[k] = Number(e.battery_kwh_total) / 1000;
+      if (dw) raw.battPerDw[k] = (Number(e.battery_kwh_total) * 1000) / dw;
+    }
+
+    const hosp = hei?.hospitals;
+    if (hosp && Number(hosp.count) > 0) {
+      if (hosp.ed_4hr_pct_avg != null) raw.ed4hr[k] = Number(hosp.ed_4hr_pct_avg);
+      if (hosp.elective_median_wait_days_avg != null) raw.electiveWait[k] = Number(hosp.elective_median_wait_days_avg);
+      raw.hospPresence[k] = Math.log1p(Number(hosp.count));
+    }
+
+    const irsad = mob?.seifa?.irsad_score ?? mob?.seifa?.irsad ?? mob?.seifa?.irsad_mean;
+    if (irsad != null) raw.seifaIrsad[k] = Number(irsad);
+
+    if (dss && (dss.jobseeker != null || dss.rent_assistance != null)) {
+      const stressCount = Number(dss.jobseeker || 0) + Number(dss.rent_assistance || 0);
+      raw.dssRaw[k] = stressCount;
+      if (dw) raw.dssPerDw[k] = stressCount / dw;
+    }
+
+    if (mob?.commute?.transit_and_active_pct != null) {
+      raw.commutePct[k] = Number(mob.commute.transit_and_active_pct);
+    }
+    const npiCnt = getNpiCount(hei);
+    if (npiCnt !== null) {
+      raw.npiLog[k] = Math.log1p(Number(npiCnt));
+    }
+  }
+
+  const n = {
+    highRent: normalizeMetricMap(raw.highRent, true),
+    highMortgage: normalizeMetricMap(raw.highMortgage, true),
+    approvalsPer1k: normalizeMetricMap(raw.approvalsPer1k, false),
+    approvalsRaw: normalizeMetricMap(raw.approvalsRaw, false),
+    socialHousing: normalizeMetricMap(raw.socialHousing, false),
+    solarPerDw: normalizeMetricMap(raw.solarPerDw, false),
+    solarMw: normalizeMetricMap(raw.solarMw, false),
+    battPerDw: normalizeMetricMap(raw.battPerDw, false),
+    battMwh: normalizeMetricMap(raw.battMwh, false),
+    ed4hr: normalizeMetricMap(raw.ed4hr, false),
+    electiveWait: normalizeMetricMap(raw.electiveWait, true),
+    hospPresence: normalizeMetricMap(raw.hospPresence, false),
+    seifaIrsad: normalizeMetricMap(raw.seifaIrsad, false),
+    dssPerDw: normalizeMetricMap(raw.dssPerDw, true),
+    dssRaw: normalizeMetricMap(raw.dssRaw, true),
+    commutePct: normalizeMetricMap(raw.commutePct, false),
+    npiLog: normalizeMetricMap(raw.npiLog, true),
+  };
+
+  const avg = (arr) => {
+    const valid = arr.filter((x) => x !== undefined && x !== null && Number.isFinite(x));
+    return valid.length ? valid.reduce((a, b) => a + b, 0) / valid.length : null;
+  };
+
+  const byKey = {};
+  for (const k of keys) {
+    const housingScore = avg([
+      n.highRent[k],
+      n.highMortgage[k],
+      n.approvalsPer1k[k] !== undefined ? n.approvalsPer1k[k] : n.approvalsRaw[k],
+      n.socialHousing[k],
+    ]);
+    const energyScore = avg([
+      n.solarPerDw[k] !== undefined ? n.solarPerDw[k] : n.solarMw[k],
+      n.battPerDw[k] !== undefined ? n.battPerDw[k] : n.battMwh[k],
+    ]);
+    const healthScore = avg([
+      n.ed4hr[k],
+      n.electiveWait[k],
+      n.hospPresence[k],
+    ]);
+    const floorScore = avg([
+      n.seifaIrsad[k],
+      n.dssPerDw[k] !== undefined ? n.dssPerDw[k] : n.dssRaw[k],
+    ]);
+    const mobilityScore = avg([
+      n.commutePct[k],
+      n.npiLog[k],
+    ]);
+
+    byKey[k] = {
+      housing: housingScore !== null ? Math.round(housingScore * 10) / 10 : null,
+      energy: energyScore !== null ? Math.round(energyScore * 10) / 10 : null,
+      health: healthScore !== null ? Math.round(healthScore * 10) / 10 : null,
+      floor: floorScore !== null ? Math.round(floorScore * 10) / 10 : null,
+      mobility: mobilityScore !== null ? Math.round(mobilityScore * 10) / 10 : null,
+    };
+  }
+  state.indexPillarsByKey = byKey;
+}
+
+function computeOverallIndex(key) {
+  const p = state.indexPillarsByKey?.[key];
+  if (!p) return { score: null, availablePillars: 0, pillars: {} };
+
+  let wSum = 0;
+  let totalW = 0;
+  let avail = 0;
+  const anyWeightPos = INDEX_PILLARS.some((pl) => Number(state.indexWeights[pl.id] || 0) > 0);
+
+  for (const pl of INDEX_PILLARS) {
+    const val = p[pl.id];
+    if (val === null || val === undefined || !Number.isFinite(val)) continue;
+    avail += 1;
+    const w = anyWeightPos ? Number(state.indexWeights[pl.id] || 0) : 1;
+    if (w > 0) {
+      wSum += val * w;
+      totalW += w;
+    }
+  }
+
+  // If user zeroed out all available pillars for this division, average available pillars equally
+  if (totalW === 0 && avail > 0) {
+    for (const pl of INDEX_PILLARS) {
+      const val = p[pl.id];
+      if (val !== null && val !== undefined && Number.isFinite(val)) {
+        wSum += val;
+        totalW += 1;
+      }
+    }
+  }
+
+  return {
+    score: totalW > 0 ? Math.round((wSum / totalW) * 10) / 10 : null,
+    availablePillars: avail,
+    pillars: p,
+  };
+}
+
+function quadColorForScore(val) {
+  if (val === null || val === undefined || !Number.isFinite(Number(val))) return "#cbd5e1";
+  const s = Math.max(0, Math.min(100, Number(val)));
+  // 4-stop quad scale: 0 = Red (#b91c1c), 33 = Orange (#d97706), 67 = Blue (#0284c7), 100 = Green (#15803d)
+  if (s <= 33) {
+    return lerpRgb([185, 28, 28], [217, 119, 6], s / 33);
+  }
+  if (s <= 67) {
+    return lerpRgb([217, 119, 6], [2, 132, 199], (s - 33) / 34);
+  }
+  return lerpRgb([2, 132, 199], [21, 128, 61], (s - 67) / 33);
+}
+
+function pillarScoreColor(val) {
+  return quadColorForScore(val);
+}
+
+/* ==================== 15 DIRECT-FROM-SOURCE NATIONAL MAP LAYERS ==================== */
 const MAP_LAYERS = [
+  {
+    id: "overall_index",
+    name: "\"How Are We Doing?\" — Physical Baseline Index (0–100)",
+    shortName: "How Are We Doing?",
+    scale: "index",
+    fixedDomain: { min: 0, mid: 50, max: 100 },
+    swatch: "#0f5c52",
+    sourceLabel: "ABS, CER, AIHW, DSS & NPI (CC BY 4.0 / 2.5 AU)",
+    sourceUrl: "https://data.api.abs.gov.au/",
+    description:
+      "Composite of objective physical and socioeconomic indicators per electorate (ABS, CER, AIHW, DSS, NPI) — not a rating of individual MPs or parties. Clipped p5–p95 normalization across 5 transparent, user-adjustable pillars.",
+    getUnit: () => "score 0–100",
+    getValue(key) {
+      return computeOverallIndex(key).score;
+    },
+    formatValue(val) {
+      return val === null || val === undefined ? "—" : `${fmtNum(val, 1)} / 100`;
+    },
+    formatTick(val) {
+      return `${fmtNum(val, 0)}`;
+    },
+  },
   {
     id: "housing_approvals_rate",
     name: "New Housing Approvals (12m / 1k dwellings)",
@@ -462,6 +720,7 @@ const MAP_LAYERS = [
     name: "2026 House Roll-Call Participation (%)",
     shortName: "2026 Roll-Call Votes",
     scale: "abundance",
+    fixedDomain: { min: 0, mid: 50, max: 100 },
     swatch: "#6d28d9",
     sourceLabel: "Raw APH / OpenAustralia ParlParse XML (CC BY-NC-ND 3.0 AU)",
     sourceUrl: "https://data.openaustralia.org/scrapedxml/representatives_debates/",
@@ -495,10 +754,17 @@ function computeLayerDomain(layer) {
     }
   }
   vals.sort((a, b) => a - b);
-  if (!vals.length) return { min: 0, mid: 50, max: 100, median: null, count: 0 };
+  if (!vals.length) {
+    const fd = layer.fixedDomain || { min: 0, mid: 50, max: 100 };
+    return { ...fd, median: null, count: 0 };
+  }
+
+  const p50 = vals[Math.floor((vals.length - 1) * 0.5)];
+  if (layer.fixedDomain) {
+    return { ...layer.fixedDomain, median: p50, count: vals.length };
+  }
 
   const p05 = vals[Math.floor((vals.length - 1) * 0.05)];
-  const p50 = vals[Math.floor((vals.length - 1) * 0.5)];
   const p95 = vals[Math.floor((vals.length - 1) * 0.95)];
   const min = p95 > p05 ? p05 : vals[0];
   const max = p95 > p05 ? p95 : (vals[vals.length - 1] > min ? vals[vals.length - 1] : min + 1);
@@ -510,6 +776,9 @@ function colorForLayerValue(val, layer = getActiveLayer(), domain = state.active
   const span = domain.max - domain.min || 1;
   const t = Math.max(0, Math.min(1, (val - domain.min) / span));
 
+  if (layer.scale === "index") {
+    return quadColorForScore(t * 100);
+  }
   if (layer.scale === "pressure") {
     if (t < 0.55) {
       return lerpRgb([230, 242, 240], [217, 119, 6], t / 0.55);
@@ -618,6 +887,33 @@ function renderLayerInfoCard() {
     }
   }
 
+  let weightsHtml = "";
+  if (layer.id === "overall_index") {
+    const wSum = INDEX_PILLARS.reduce((acc, pl) => acc + Number(state.indexWeights[pl.id] || 0), 0);
+    weightsHtml = `
+      <details class="weights-box" id="index-weights-details" ${state.weightsExpanded ? "open" : ""}>
+        <summary>Adjust Index Weights (transparent formula)</summary>
+        <div class="weights-sliders">
+          ${INDEX_PILLARS.map((pl) => {
+            const w = Number(state.indexWeights[pl.id] ?? 0);
+            const pct = wSum > 0 ? Math.round((w / wSum) * 100) : 20;
+            return `
+              <div class="weight-row">
+                <label for="w-slider-${pl.id}" title="${escapeHtml(pl.sources)}">${escapeHtml(pl.short)}</label>
+                <input id="w-slider-${pl.id}" type="range" min="0" max="50" step="1" value="${w}" data-weight-pillar="${pl.id}" />
+                <span class="weight-val" id="w-val-${pl.id}">${pct}%</span>
+              </div>
+            `;
+          }).join("")}
+        </div>
+        <div class="weights-footer">
+          <span class="muted">Clipped p5–p95 min-max (0–100)</span>
+          <button type="button" class="link-btn" id="reset-weights-btn">Reset defaults</button>
+        </div>
+      </details>
+    `;
+  }
+
   card.innerHTML = `
     <div class="evidence-head">
       <span class="evidence-kicker">Active Map Layer · ${escapeHtml(layer.getUnit())}</span>
@@ -625,10 +921,50 @@ function renderLayerInfoCard() {
     <div class="evidence-tagline">${escapeHtml(layer.name)}</div>
     <p class="evidence-summary">${escapeHtml(layer.description)}</p>
     ${extraNote ? `<div class="evidence-debate"><strong>Data note:</strong> ${escapeHtml(extraNote)}</div>` : ""}
-    <div class="evidence-citations">
+    ${weightsHtml}
+    <div class="evidence-citations" style="margin-top:6px">
       <a href="${escapeHtml(layer.sourceUrl)}" target="_blank" rel="noopener">${escapeHtml(layer.sourceLabel)} ↗</a>
     </div>
   `;
+
+  if (layer.id === "overall_index") {
+    const det = document.getElementById("index-weights-details");
+    det?.addEventListener("toggle", () => {
+      state.weightsExpanded = det.open;
+    });
+    card.querySelectorAll("[data-weight-pillar]").forEach((slider) => {
+      slider.addEventListener("input", (e) => {
+        const pid = e.target.dataset.weightPillar;
+        state.indexWeights[pid] = Number(e.target.value);
+        // Update live weight share labels without rebuilding the DOM (preserves slider focus/drag)
+        const tot = INDEX_PILLARS.reduce((acc, pl) => acc + Number(state.indexWeights[pl.id] || 0), 0);
+        INDEX_PILLARS.forEach((pl) => {
+          const vEl = document.getElementById(`w-val-${pl.id}`);
+          if (vEl) {
+            const p = tot > 0 ? Math.round((Number(state.indexWeights[pl.id] || 0) / tot) * 100) : 20;
+            vEl.textContent = `${p}%`;
+          }
+        });
+        updateLegendAndStats();
+        updateMapStyles();
+        // Update active layer badge count in layer list
+        const ovBadge = document.querySelector('[data-layer="overall_index"] .pillar-count');
+        if (ovBadge && state.activeDomain.median !== null) {
+          ovBadge.textContent = layer.formatTick(state.activeDomain.median);
+        }
+        if (state.selectedKey && state.dataset.divisions[state.selectedKey]) {
+          renderPhysicalTab(state.dataset.divisions[state.selectedKey]);
+        }
+      });
+    });
+    document.getElementById("reset-weights-btn")?.addEventListener("click", () => {
+      state.indexWeights = { ...DEFAULT_INDEX_WEIGHTS };
+      refreshAll();
+      if (state.selectedKey && state.dataset.divisions[state.selectedKey]) {
+        renderPhysicalTab(state.dataset.divisions[state.selectedKey]);
+      }
+    });
+  }
 }
 
 function renderNationalPhysicalSummary() {
@@ -692,7 +1028,8 @@ function updateLegendAndStats() {
 
   document.getElementById("legend-title").textContent = `${layer.shortName} (${layer.getUnit()})`;
   const barEl = document.getElementById("legend-bar");
-  barEl.classList.toggle("legend-abundance", layer.scale !== "pressure");
+  barEl.classList.toggle("legend-index", layer.scale === "index");
+  barEl.classList.toggle("legend-abundance", layer.scale === "abundance");
   barEl.classList.toggle("legend-pressure", layer.scale === "pressure");
 
   document.getElementById("legend-low").textContent = domain.count ? layer.formatTick(domain.min) : "—";
@@ -777,7 +1114,20 @@ function showHoverCard(div) {
   const ba = state.buildingApprovals?.by_division_key?.[div.key];
 
   let metricText = "";
-  if (val !== null && val !== undefined) {
+  let extraHoverHtml = "";
+  if (layer.id === "overall_index") {
+    const idx = computeOverallIndex(div.key);
+    if (idx.score !== null) {
+      metricText = `<span style="color:${pillarScoreColor(idx.score)}">How Are We Doing? ${fmtNum(idx.score, 1)} / 100</span> <span class="muted" style="font-weight:400;font-size:11px">(${idx.availablePillars}/5 pillars)</span>`;
+      const parts = INDEX_PILLARS.map((pl) => {
+        const pv = idx.pillars[pl.id];
+        return `${pl.short} ${pv !== null && pv !== undefined ? Math.round(pv) : "—"}`;
+      });
+      extraHoverHtml = `<div class="hover-pillars">${escapeHtml(parts.join(" · "))}</div>`;
+    } else {
+      metricText = `<span class="muted">Insufficient physical metrics</span>`;
+    }
+  } else if (val !== null && val !== undefined) {
     metricText = `<span style="color:var(--accent)">${escapeHtml(layer.formatValue(val))}</span> · ${escapeHtml(layer.shortName)}`;
   } else if (layer.id === "housing_approvals_rate" && ba?.dwellings_approved_12m != null) {
     metricText = `<span class="muted">${fmtNum(ba.dwellings_approved_12m, 0)} dwellings approved (12m, no 2021 Census denominator)</span>`;
@@ -794,6 +1144,7 @@ function showHoverCard(div) {
     <div class="hover-title">${escapeHtml(div.division)} <span class="muted">(${escapeHtml(div.state)})</span></div>
     <div class="hover-sub">${rep ? `${escapeHtml(rep.name)} · ${escapeHtml(rep.party)}` : "No matched MP"}</div>
     <div class="hover-metric">${metricText}</div>
+    ${extraHoverHtml}
   `;
   card.classList.remove("hidden");
 }
@@ -838,6 +1189,18 @@ function buildMarkdownCitations(div) {
       `[Right To Know FOIs](https://www.righttoknow.org.au/list/all?query=${encodeURIComponent(div.division)})`,
     ].filter(Boolean);
     lines.push(`- **Public Records:** ${profileLinks.join(" | ")}`);
+  }
+
+  const idx = computeOverallIndex(div.key);
+  if (idx.score !== null) {
+    const pSummary = INDEX_PILLARS.map((pl) => {
+      const pv = idx.pillars[pl.id];
+      return `${pl.short}: ${pv !== null && pv !== undefined ? `${fmtNum(pv, 1)}/100` : "N/A"}`;
+    }).join(" | ");
+    lines.push("");
+    lines.push("### \"How Are We Doing?\" Physical Baseline Index (0–100)");
+    lines.push(`- **Overall Index:** ${fmtNum(idx.score, 1)} / 100 (${idx.availablePillars}/5 pillars, clipped p5–p95 min-max across ABS, CER, AIHW, DSS & NPI — measures physical living conditions, not MP/party ratings)`);
+    lines.push(`- **Pillar Breakdown:** ${pSummary}`);
   }
 
   if (ba) {
@@ -1011,6 +1374,43 @@ function renderPhysicalTab(div) {
   const e = state.physicalEnergy?.by_division_key?.[div.key];
   const h = state.physicalHousing?.by_division_key?.[div.key];
   const hei = state.healthEnvIntegrity?.by_division_key?.[div.key];
+
+  // 0) Overall "How Are We Doing?" 5-Pillar Physical Baseline Scorecard
+  const idx = computeOverallIndex(div.key);
+  let scorecardHtml = "";
+  if (idx.score !== null) {
+    const barsHtml = INDEX_PILLARS.map((pl) => {
+      const pv = idx.pillars[pl.id];
+      const hasVal = pv !== null && pv !== undefined;
+      const col = pillarScoreColor(pv);
+      return `
+        <div class="scorecard-row" title="${escapeHtml(pl.label)} (${escapeHtml(pl.sources)})">
+          <span class="scorecard-lbl">${escapeHtml(pl.short)} <span class="muted" style="font-weight:400">(${escapeHtml(pl.sources)})</span></span>
+          <div class="scorecard-track">
+            <div class="scorecard-fill" style="width:${hasVal ? Math.max(2, pv) : 0}%;background:${col}"></div>
+          </div>
+          <span class="scorecard-num" style="color:${hasVal ? col : "var(--muted)"}">${hasVal ? Math.round(pv) : "—"}</span>
+        </div>
+      `;
+    }).join("");
+
+    scorecardHtml = `
+      <div class="physical-section-card" id="physical-scorecard" style="border-left:3px solid ${pillarScoreColor(idx.score)}">
+        <div class="physical-section-head">
+          <span class="physical-section-title">"How Are We Doing?" Scorecard</span>
+          <span class="tag tag-cat">${idx.availablePillars}/5 pillars</span>
+        </div>
+        <div class="scorecard-hero">
+          <div>
+            <span class="scorecard-score" style="color:${pillarScoreColor(idx.score)}">${fmtNum(idx.score, 1)}</span>
+            <span class="muted" style="font-size:12px"> / 100</span>
+          </div>
+          <span class="muted" style="font-size:10.5px;text-align:right">Composite of objective physical indicators<br/>(not a rating of individual MPs or parties)</span>
+        </div>
+        <div class="scorecard-bars">${barsHtml}</div>
+      </div>
+    `;
+  }
 
   // 1) New Housing Supply (ABS Building Approvals BA_SA2)
   let baHtml = "";
@@ -1459,7 +1859,7 @@ function renderPhysicalTab(div) {
     </div>
   `;
 
-  el.innerHTML = baHtml + energyHtml + housingHtml + dssHtml + mobHtml + hospitalsHtml + envHtml + repHtml;
+  el.innerHTML = scorecardHtml + baHtml + energyHtml + housingHtml + dssHtml + mobHtml + hospitalsHtml + envHtml + repHtml;
 }
 
 /* ==================== TAB 2: DIRECT 2026 HOUSE VOTES (RAW PARLPARSE XML) ==================== */
@@ -2681,6 +3081,8 @@ async function boot() {
   state.equitySurvival = eqData;
   state.mobilityWaits = mobData;
   state.parliamentAttention = attnData;
+
+  buildIndexPillars();
 
   const genDate = new Date(state.buildingApprovals?.generated_at || state.physicalEnergy?.generated_at || state.dataset.generated_at);
   document.getElementById("generated-at").textContent =

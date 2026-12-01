@@ -181,6 +181,19 @@ class BaselineAbundanceHandler(SimpleHTTPRequestHandler):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, directory=str(WEB_DIR), **kwargs)
 
+    def send_header(self, keyword, value):
+        if keyword.lower() == "cache-control":
+            self._has_cache_control = True
+        super().send_header(keyword, value)
+
+    def end_headers(self):
+        if not getattr(self, "_has_cache_control", False):
+            req_path = urllib.parse.urlparse(getattr(self, "path", "") or "").path.lower()
+            if req_path.endswith((".html", ".js", ".css")):
+                super().send_header("Cache-Control", "no-cache")
+        self._has_cache_control = False
+        super().end_headers()
+
     def send_json(self, payload: dict, status: int = 200):
         body = json.dumps(payload).encode("utf-8")
         self.send_response(status)
@@ -340,7 +353,7 @@ class BaselineAbundanceHandler(SimpleHTTPRequestHandler):
         self.send_response(200)
         self.send_header("Content-Type", "text/html; charset=utf-8")
         self.send_header("Content-Length", str(len(data)))
-        self.send_header("Cache-Control", "no-store")
+        self.send_header("Cache-Control", "no-cache")
         self.end_headers()
         self.wfile.write(data)
 
