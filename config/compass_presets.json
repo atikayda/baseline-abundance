@@ -1,0 +1,174 @@
+{
+  "metadata": {
+    "version": "1.0.0",
+    "default_preset_id": "all_abundance",
+    "policy_lenses_path": "config/policy_lenses.json",
+    "description": "Transparent, user-editable compass presets grouping verified non-provisional They Vote For You policy IDs from config/policy_lenses.json. Presets are analytical lenses — not endorsements or definitive scores — and every included policy can be toggled, inverted, or inspected down to individual parliamentary divisions."
+  },
+  "presets": [
+    {
+      "id": "all_abundance",
+      "name": "Physical Abundance & Resilience — All Pillars",
+      "tagline": "Combined lens across housing supply, clean energy transition, public health/science floor, physical infrastructure, and anti-capture transparency.",
+      "evidence_summary": "Broad-based economic resilience depends on the interaction of physical supply (abundant clean energy, housing, and public infrastructure), human capital (accessible healthcare, education, and research capacity), and institutional integrity (open procurement, FOI access, and transparent political finance). Across OECD and Australian reviews, bottlenecks in any single pillar—such as grid transmission delays, housing undersupply, or opaque public spending—compound costs across the others.",
+      "counterarguments_note": "Combining five policy domains into a single composite percentage can obscure genuine trade-offs, such as fiscal prioritisation, federal vs. state jurisdictional responsibility, or differing views on market-led versus publicly funded delivery. Use the individual presets below or toggle individual policies to isolate specific areas.",
+      "citations": [
+        {
+          "label": "Productivity Commission — 5-Year Productivity Inquiry: Advancing Prosperity (2023)",
+          "url": "https://www.pc.gov.au/inquiries/completed/productivity/report"
+        },
+        {
+          "label": "Australian Treasury — Intergenerational Report 2023",
+          "url": "https://treasury.gov.au/publication/2023-intergenerational-report"
+        },
+        {
+          "label": "CSIRO — GenCost Annual Electricity Generation Cost Report",
+          "url": "https://www.csiro.au/en/research/technology-space/energy/Energy-data-catalogue/GenCost"
+        },
+        {
+          "label": "They Vote For You — Public Parliamentary Policy Catalog",
+          "url": "https://theyvoteforyou.org.au/policies"
+        }
+      ],
+      "pillar_ids": [
+        "housing",
+        "energy",
+        "social_floor",
+        "infrastructure",
+        "transparency"
+      ],
+      "policy_ids": [
+        116, 117, 326, 338,
+        20, 127, 227, 228, 250, 260, 268, 285, 329, 141,
+        25, 27, 28, 34, 171, 178, 179, 241, 310, 339, 343,
+        47, 104, 115, 123,
+        46, 81, 85, 86, 90, 92, 128, 199
+      ],
+      "default_hansard_query": "housing energy"
+    },
+    {
+      "id": "climate_energy",
+      "name": "Climate & Clean Energy Transition",
+      "tagline": "Recorded votes on renewable energy investment, ARENA, vehicle efficiency, climate resilience, and fossil fuel subsidies.",
+      "evidence_summary": "The IPCC Sixth Assessment Report finds that rapid, deep reductions in greenhouse gas emissions this decade are required to limit escalating physical climate risks including heatwaves, bushfires, and flood extremes in Australia. Both the IEA and CSIRO's GenCost reports consistently find firmed solar PV and onshore wind to be the lowest-cost new-build electricity generation technologies in Australia, while vehicle efficiency standards lower household fuel expenditure and transport emissions.",
+      "counterarguments_note": "Active policy debate centres on transition pathways, pacing, and system reliability: critics of rapid phase-outs raise concerns about transmission buildout costs, regional coal-community employment, gas firming during renewable lulls, nuclear generation options, and whether domestic supply restrictions affect global emissions or export revenue.",
+      "citations": [
+        {
+          "label": "IPCC — Sixth Assessment Report (AR6) Synthesis Report (2023)",
+          "url": "https://www.ipcc.ch/report/ar6/syr/"
+        },
+        {
+          "label": "IEA — World Energy Outlook",
+          "url": "https://www.iea.org/topics/world-energy-outlook"
+        },
+        {
+          "label": "CSIRO — GenCost: Annual Cost of Electricity Generation in Australia",
+          "url": "https://www.csiro.au/en/research/technology-space/energy/Energy-data-catalogue/GenCost"
+        },
+        {
+          "label": "AEMO — Integrated System Plan (ISP)",
+          "url": "https://aemo.com.au/energy-systems/major-publications/integrated-system-plan-isp"
+        }
+      ],
+      "pillar_ids": [
+        "energy"
+      ],
+      "policy_ids": [
+        20, 127, 227, 228, 250, 260, 268, 285, 329, 141
+      ],
+      "default_hansard_query": "renewable energy"
+    },
+    {
+      "id": "housing_supply",
+      "name": "Housing & Physical Infrastructure",
+      "tagline": "Recorded votes on public housing, affordability, build-to-rent supply, homelessness, fibre broadband, and public transport.",
+      "evidence_summary": "The National Housing Supply and Affordability Council (NHSC) and Productivity Commission document persistent shortfalls between new dwelling completions and household formation, alongside declining rental vacancy rates and rising housing stress for lower-income households. Reliable physical infrastructure—including public transit corridors, fibre connectivity, and well-located housing supply—directly affects commute times, labour mobility, and regional productivity.",
+      "counterarguments_note": "Economists and lawmakers debate the balance between direct public housing investment, tax and subsidy settings (such as negative gearing, capital gains concessions, and Build-to-Rent incentives), migration settings, and state/local planning and zoning reforms. Some MPs vote against specific federal housing bills while arguing for either larger public builds or greater private-sector deregulation.",
+      "citations": [
+        {
+          "label": "National Housing Supply and Affordability Council — State of the Housing System",
+          "url": "https://nhsac.gov.au/reports-and-submissions/state-housing-system"
+        },
+        {
+          "label": "Productivity Commission — In Need of Repair: National Housing and Homelessness Agreement Review (2022)",
+          "url": "https://www.pc.gov.au/inquiries/completed/housing-homelessness/report"
+        },
+        {
+          "label": "Infrastructure Australia — Infrastructure Market Capacity & Priority List",
+          "url": "https://www.infrastructureaustralia.gov.au/"
+        }
+      ],
+      "pillar_ids": [
+        "housing",
+        "infrastructure"
+      ],
+      "policy_ids": [
+        116, 117, 326, 338,
+        47, 104, 115, 123
+      ],
+      "default_hansard_query": "housing affordability"
+    },
+    {
+      "id": "human_floor",
+      "name": "Health, Science & Basic Floor",
+      "tagline": "Recorded votes on Medicare/medicines, dental care, public schools, TAFE/university access, childcare, social security, wage protections, and CSIRO science.",
+      "evidence_summary": "Australian Institute of Health and Welfare (AIHW) reporting links delayed medical and dental care due to cost with preventable hospitalisations and widening health gaps across geographic regions. Productivity Commission reviews highlight high workforce-participation returns from accessible early childhood education and skills training (TAFE/higher education), while CSIRO analyses underscore public R&D as a foundational input to long-run agricultural, medical, and industrial resilience.",
+      "counterarguments_note": "Debates in this domain often revolve around fiscal sustainability, targeting versus universal entitlement, and Commonwealth–State funding splits. Representatives may oppose specific spending bills due to budget deficit concerns, preference for means-tested support over fee-free universality, or disagreement with particular legislative mechanisms.",
+      "citations": [
+        {
+          "label": "AIHW — Australia's Health Biennial Report",
+          "url": "https://www.aihw.gov.au/reports-data/australias-health"
+        },
+        {
+          "label": "Productivity Commission — A Path to Universal Early Childhood Education and Care (2024)",
+          "url": "https://www.pc.gov.au/inquiries/completed/childhood/report"
+        },
+        {
+          "label": "CSIRO — Public Research Impact & Annual Reports",
+          "url": "https://www.csiro.au/en/about/corporate-governance/annual-reports"
+        }
+      ],
+      "pillar_ids": [
+        "social_floor",
+        "infrastructure"
+      ],
+      "policy_ids": [
+        25, 27, 28, 34, 171, 178, 179, 241, 310, 339, 343,
+        47, 104, 115, 123
+      ],
+      "default_hansard_query": "medicare"
+    },
+    {
+      "id": "anti_capture",
+      "name": "Transparency & Anti-Capture",
+      "tagline": "Recorded votes on FOI access, federal anti-corruption oversight, whistleblower protections, political donations, privacy, and corporate/tax transparency.",
+      "evidence_summary": "Integrity reviews by the Australian National Audit Office (ANAO), the Office of the Australian Information Commissioner (OAIC), and Transparency International identify timely Freedom of Information access, transparent political finance disclosure, enforceable anti-corruption powers, and whistleblower safeguards as key institutional checks against undue influence and poor value-for-money in public procurement and grants.",
+      "counterarguments_note": "Parliamentary disagreements on integrity legislation frequently centre on procedural fairness, threshold definitions for public hearings, constitutional protections for political communication, compliance costs for small organisations, and balancing transparency with national security or commercial confidentiality.",
+      "citations": [
+        {
+          "label": "Australian National Audit Office (ANAO) — Audit Reports & Procurement Insights",
+          "url": "https://www.anao.gov.au/work-program"
+        },
+        {
+          "label": "Office of the Australian Information Commissioner (OAIC) — FOI Statistics & Annual Reports",
+          "url": "https://www.oaic.gov.au/about-the-oaic/our-corporate-information/annual-reports"
+        },
+        {
+          "label": "Transparency International Australia — Corruption Perceptions & Integrity Research",
+          "url": "https://transparency.org.au/"
+        },
+        {
+          "label": "AEC Transparency Register — Political Finance Disclosures",
+          "url": "https://transparency.aec.gov.au/"
+        }
+      ],
+      "pillar_ids": [
+        "transparency"
+      ],
+      "policy_ids": [
+        46, 81, 85, 86, 90, 92, 128, 199
+      ],
+      "default_hansard_query": "transparency"
+    }
+  ]
+}

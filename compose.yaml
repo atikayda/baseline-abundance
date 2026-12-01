@@ -1,0 +1,20 @@
+# Published on localhost only; bhzone's Caddy reverse proxy fronts it behind the edge network.
+services:
+  web:
+    build: .
+    container_name: openabundance-web
+    restart: unless-stopped
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      HOST: "0.0.0.0"
+      PORT: "8770"
+    ports:
+      - "127.0.0.1:${HOST_PORT:-8475}:8770"
+    volumes:
+      - ./data/processed/hansard_fts.sqlite:/app/data/processed/hansard_fts.sqlite:ro
+      - openabundance_cache:/app/data/cache
+
+volumes:
+  openabundance_cache:

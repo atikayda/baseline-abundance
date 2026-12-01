@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>openabundance.au — Universal Baseline Abundance &amp; Australian Public Records</title>
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%23faf9f5' stroke='%230f5c52' stroke-width='2.5'/%3E%3Ccircle cx='16' cy='16' r='7' fill='none' stroke='%230f5c52' stroke-width='3'/%3E%3Ccircle cx='16' cy='16' r='2.5' fill='%23b45309'/%3E%3C/svg%3E"
+  />
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+    crossorigin=""
+  />
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- Left Sidebar -->
+    <aside id="sidebar">
+      <header class="brand">
+        <div class="brand-row">
+          <h1>openabundance.au</h1>
+          <button id="open-licenses-btn" class="badge-btn" title="View citations, licences, and methodology">
+            Sources &amp; Licences
+          </button>
+        </div>
+        <p class="brand-sub">
+          Long-term public KPIs for universal baseline abundance: tracking homes built, clean energy, hospitals, and public spending across all 150 divisions.
+        </p>
+        <nav class="site-nav" aria-label="Site sections">
+          <a class="site-nav-link" href="/">What Is Abundance?</a>
+          <a class="site-nav-link active" href="/map" aria-current="page">Live Map</a>
+        </nav>
+      </header>
+
+      <div class="sidebar-scroll">
+        <!-- Search -->
+        <section class="panel">
+          <label class="section-label" for="search-input">Find Division or Representative</label>
+          <div class="search-wrap">
+            <input id="search-input" type="text" placeholder="e.g. Longman, Brisbane, Grayndler, Albanese..." autocomplete="off" />
+            <div id="search-results" class="search-results hidden"></div>
+          </div>
+          <div class="city-jumps">
+            <button class="chip" data-view="au">Australia</button>
+            <button class="chip" data-view="bne">Brisbane / SEQ</button>
+            <button class="chip" data-view="syd">Sydney</button>
+            <button class="chip" data-view="mel">Melbourne</button>
+            <button class="chip" data-view="per">Perth</button>
+            <button class="chip" data-view="adl">Adelaide</button>
+            <button class="chip" data-view="cbr">Canberra</button>
+            <button class="chip" data-view="hba">Hobart</button>
+            <button class="chip" data-view="drw">Darwin</button>
+          </div>
+        </section>
+
+        <!-- Direct-from-Source Map Layers -->
+        <section class="panel">
+          <div class="section-header">
+            <span class="section-label">Physical &amp; Parliamentary Layers</span>
+          </div>
+          <div id="layer-list" class="pillar-list"></div>
+
+          <!-- Active Layer Context & Citation Card -->
+          <div id="layer-info-card" class="evidence-card"></div>
+        </section>
+
+        <!-- National Physical Totals Strip -->
+        <section class="panel" style="border-bottom:none">
+          <div class="section-label">National Baseline Snapshot</div>
+          <div id="national-physical-summary" class="physical-mini-list"></div>
+        </section>
+      </div>
+
+      <!-- National Summary & Sources -->
+      <footer class="sidebar-footer">
+        <div id="national-stats" class="stats-grid"></div>
+        <div class="attribution">
+          <strong>Primary Sources:</strong>
+          <a href="https://cer.gov.au/" target="_blank" rel="noopener">CER (CC BY 4.0)</a> ·
+          <a href="https://www.abs.gov.au/" target="_blank" rel="noopener">ABS Census &amp; ASGS 2025</a> ·
+          <a href="https://www.openaustralia.org.au/" target="_blank" rel="noopener">OpenAustralia XML</a> ·
+          <a href="https://handbookapi.aph.gov.au/" target="_blank" rel="noopener">APH</a> ·
+          <a href="https://transparency.aec.gov.au/" target="_blank" rel="noopener">AEC</a> ·
+          <a href="https://www.tenders.gov.au/" target="_blank" rel="noopener">AusTender</a> ·
+          <a href="https://www.planningalerts.org.au/" target="_blank" rel="noopener">PlanningAlerts</a> ·
+          <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OSM (ODbL)</a>
+          <div class="footer-links-row">
+            <span id="generated-at" class="timestamp"></span>
+            <button id="footer-licenses-btn" class="link-btn">Full Citations &amp; Licences</button>
+          </div>
+        </div>
+      </footer>
+    </aside>
+
+    <!-- Map Canvas -->
+    <main id="map-wrap">
+      <div id="map"></div>
+
+      <!-- Basemap Switcher (Open Sources Only: Pure Vector SVG default vs OpenStreetMap ODbL) -->
+      <div class="basemap-switcher" id="basemap-switcher" title="Switch between Pure Vector SVG and OpenStreetMap (ODbL)">
+        <button data-basemap="svg" class="active">Pure Vector SVG</button>
+        <button data-basemap="osm">OpenStreetMap (ODbL)</button>
+      </div>
+
+      <!-- Floating Legend -->
+      <div id="legend" class="legend">
+        <div id="legend-title" class="legend-title">Distributed Solar (kW per dwelling)</div>
+        <div id="legend-bar" class="legend-bar legend-abundance"></div>
+        <div class="legend-ticks">
+          <span id="legend-low">—</span>
+          <span id="legend-mid">—</span>
+          <span id="legend-high">—</span>
+        </div>
+        <div class="legend-nodata">
+          <span class="swatch-nodata"></span>
+          <span id="legend-nodata-text">No data / new 2025 division</span>
+        </div>
+      </div>
+
+      <!-- Hover Tooltip -->
+      <div id="hover-card" class="hover-card hidden"></div>
+    </main>
+
+    <!-- Right 5-Tab Division Spotlight Drawer -->
+    <aside id="drawer" class="drawer hidden">
+      <div class="drawer-header">
+        <div>
+          <div class="drawer-eyebrow" id="drawer-state"></div>
+          <h2 id="drawer-division">Select a Division</h2>
+          <div id="drawer-rep-line" class="drawer-rep-line"></div>
+        </div>
+        <div class="drawer-header-actions">
+          <button id="copy-citations-btn" class="chip" title="Copy source-attributed Markdown citations for this division">Copy Citations (MD)</button>
+          <button id="drawer-close" class="icon-btn" title="Close">✕</button>
+        </div>
+      </div>
+
+      <div id="drawer-meta" class="drawer-meta"></div>
+
+      <nav class="drawer-tabs" id="drawer-tabs">
+        <button data-tab="physical" class="active">Physical Reality</button>
+        <button data-tab="votes">2026 Votes</button>
+        <button data-tab="hansard">Hansard</button>
+        <button data-tab="money">Money &amp; Integrity</button>
+        <button data-tab="planning">Council DAs</button>
+      </nav>
+
+      <div class="drawer-body">
+        <div id="tab-physical" class="tab-pane active"></div>
+        <div id="tab-votes" class="tab-pane"></div>
+        <div id="tab-hansard" class="tab-pane"></div>
+        <div id="tab-money" class="tab-pane"></div>
+        <div id="tab-planning" class="tab-pane"></div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Sources, Licences & Methodology Modal -->
+  <div id="licenses-modal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2>Sources, Licences &amp; Methodology</h2>
+        <button id="close-licenses-btn" class="icon-btn" title="Close">✕</button>
+      </div>
+      <div class="modal-body">
+        <p class="modal-intro">
+          openabundance.au is an open-source Universal baseline abundance data viewer. It does not publish proprietary ratings or editorial policy scores. Every physical metric, parliamentary roll-call vote, Hansard excerpt, financial return, contract notice, and development application comes straight from the primary public records below.
+        </p>
+
+        <div class="license-item">
+          <div class="license-top">
+            <strong>Clean Energy Regulator (CER) — Rooftop Solar, Home Batteries &amp; NGER Corporate Emissions</strong>
+            <span class="tag tag-cat">CC BY 4.0</span>
+          </div>
+          <p>
+            Monthly small-scale rooftop solar PV and home battery storage postcode data under the SRES mapped across all 150 divisions, plus National Greenhouse and Energy Reporting (NGER) 2024–25 corporate Scope 1 &amp; Scope 2 emissions disclosures. © Commonwealth of Australia (CER).
+          </p>
+          <div class="license-links">
+            <a href="https://cer.gov.au/markets/reports-and-data/small-scale-installation-postcode-data" target="_blank" rel="noopener">CER Postcode Data ↗</a>
+            <a href="https://cer.gov.au/markets/reports-and-data/nger-reporting-data" target="_blank" rel="noopener">CER NGER Emissions ↗</a>
+          </div>
+        </div>
+
+        <div class="license-item">
+          <div class="license-top">
+            <strong>Australian Bureau of Statistics (ABS) — Building Approvals, Census 2021 (Housing, Commute, Disability), SEIFA &amp; ASGS 2025</strong>
+            <span class="tag tag-cat">CC BY 4.0</span>
+          </div>
+          <p>
+            Rolling 12-month dwelling approvals (<code>BA_SA2</code>), Census 2021 CED housing tables (<code>C21_G40_CED</code>, <code>C21_G38_CED</code>, <code>C21_G37_CED</code>), active/public commute shares (<code>C21_G62_CED</code>), core activity need for assistance (<code>C21_G18_CED</code>), SEIFA 2021 socio-economic indices (<code>ABS_SEIFA2021_SA2</code>), and ASGS 2025 CED vector boundaries. © Commonwealth of Australia (ABS).
+          </p>
+          <div class="license-links">
+            <a href="https://data.api.abs.gov.au/" target="_blank" rel="noopener">ABS Data API ↗</a>
+            <a href="https://geo.abs.gov.au/arcgis/rest/services/ASGS2025/CED/MapServer" target="_blank" rel="noopener">ABS ASGS 2025 CED Service ↗</a>
+          </div>
+        </div>
+
+        <div class="license-item">
+          <div class="license-top">
+            <strong>Department of Social Services (DSS) — Payment Demographics by Electorate (Sept 2026)</strong>
+            <span class="tag tag-cat">CC BY 2.5 AU</span>
+          </div>
+          <p>
+            Quarterly income support and Commonwealth Rent Assistance recipient counts published natively by Commonwealth Electoral Division (JobSeeker, Rent Assistance, Disability Support Pension, Age Pension, Parenting &amp; Carer payments). © Commonwealth of Australia (DSS).
+          </p>
+          <div class="license-links">
+            <a href="https://data.gov.au/dataset/ds-dga-cff2ae8a-55e4-47db-a66d-e177fe0ac6a0" target="_blank" rel="noopener">DSS Payment Demographics (data.gov.au) ↗</a>
+          </div>
+        </div>
+
+        <div class="license-item">
+          <div class="license-top">
+            <strong>Workplace Gender Equality Agency (WGEA) — 2025 Corporate Gender Pay Gap Data</strong>
+            <span class="tag tag-cat">CC BY 3.0 AU</span>
+          </div>
+          <p>
+            Published employer median and average total remuneration gender pay gaps across large Australian employers, cross-referenced strictly on verified ABN with recent AusTender federal contractors.
+          </p>
+          <div class="license-links">
+            <a href="https://www.wgea.gov.au/data-statistics/data-explorer" target="_blank" rel="noopener">WGEA Data Explorer ↗</a>
+            <a href="https://data.gov.au/" target="_blank" rel="noopener">data.gov.au ↗</a>
+          </div>
+        </div>
+
+        <div class="license-item">
+          <div class="license-top">
+            <strong>AIHW MyHospitals API — Public Hospital Performance &amp; Locations</strong>
+            <span class="tag tag-cat">CC BY 4.0</span>
+          </div>
+          <p>
+            Public hospital locations, emergency department waiting time performance, and elective surgery metrics published via the Australian Institute of Health and Welfare MyHospitals REST API.
+          </p>
+          <div class="license-links">
+            <a href="https://www.aihw.gov.au/reports-data/myhospitals" target="_blank" rel="noopener">AIHW MyHospitals ↗</a>
+          </div>
+        </div>
+
+        <div class="license-item">
+          <div class="license-top">
+            <strong>DCCEEW — EPBC Act Environmental Referrals &amp; National Pollutant Inventory (NPI)</strong>
+            <span class="tag tag-cat">CC BY 4.0</span>
+          </div>
+          <p>
+            Federal Environment Protection and Biodiversity Conservation Act spatial referral polygons and National Pollutant Inventory industrial facility records (with ABN and ANZSIC industry classification), spatially intersected with all 150 federal divisions.
+          </p>
+          <div class="license-links">
+            <a href="https://epbcpublicportal.environment.gov.au/" target="_blank" rel="noopener">EPBC Public Portal ↗</a>
+            <a href="https://www.dcceew.gov.au/environment/protection/npi" target="_blank" rel="noopener">National Pollutant Inventory ↗</a>
+          </div>
+        </div>
+
+        <div class="license-item">
+          <div class="license-top">
+            <strong>ATO Corporate Tax Transparency &amp; OAIC FOI Statistics</strong>
+            <span class="tag tag-cat">CC BY 3.0 AU</span>
+          </div>
+          <p>
+            Australian Taxation Office large-entity corporate tax transparency disclosures (total income, taxable income, and tax payable by ABN, cross-referenced factually on ABN with AusTender suppliers) and Office of the Australian Information Commissioner agency FOI grant/refusal statistics.
+          </p>
+          <div class="license-links">
+            <a href="https://data.gov.au/" target="_blank" rel="noopener">data.gov.au (ATO &amp; OAIC) ↗</a>
+            <a href="https://www.oaic.gov.au/freedom-of-information/freedom-of-information-guidance-for-government-agencies/foi-statistics" target="_blank" rel="noopener">OAIC FOI Statistics ↗</a>
+          </div>
+        </div>
+
+        <div class="license-item">
+          <div class="license-top">
+            <strong>Parliament of Australia — Parliamentary Handbook API &amp; Register of Members' Interests</strong>
+            <span class="tag tag-cat">Commonwealth Public Record</span>
+          </div>
+          <p>
+            Official current House of Representatives profiles, parliamentary ministries, shadow portfolios, parliamentary positions, committee memberships, and links to the Register of Members' Interests.
+          </p>
+          <div class="license-links">
+            <a href="https://handbookapi.aph.gov.au/api/individuals" target="_blank" rel="noopener">APH Handbook OData API ↗</a>
+            <a href="https://www.aph.gov.au/Senators_and_Members/Members/Register" target="_blank" rel="noopener">Register of Members' Interests ↗</a>
+          </div>
+        </div>
+
+        <div class="license-item">
+          <div class="license-top">
+            <strong>OpenAustralia.org.au — Raw ParlParse Hansard XML &amp; 2026 Roll-Call Divisions</strong>
+            <span class="tag tag-pos">CC BY-NC-ND 3.0 AU (Hansard) / CC BY-SA 2.5 AU (Metadata)</span>
+          </div>
+          <p>
+            Verbatim Parliamentary Hansard debate XML transcripts and raw House of Representatives division roll-call votes indexed locally in SQLite FTS5 (© Commonwealth of Australia, CC BY-NC-ND 3.0 AU; OpenAustralia XML metadata CC BY-SA 2.5 AU).
+          </p>
+          <div class="license-links">
+            <a href="https://www.openaustralia.org.au/" target="_blank" rel="noopener">openaustralia.org.au ↗</a>
+            <a href="https://data.openaustralia.org/" target="_blank" rel="noopener">OpenAustralia Bulk XML ↗</a>
+          </div>
+        </div>
+
+        <div class="license-item">
+          <div class="license-top">
+            <strong>Australian Electoral Commission (AEC) — Transparency Register</strong>
+            <span class="tag tag-cat">CC BY 4.0</span>
+          </div>
+          <p>
+            Official annual political party returns, disclosed receipts, and donor returns published under the Commonwealth Electoral Act 1918. © Commonwealth of Australia (AEC).
+          </p>
+          <div class="license-links">
+            <a href="https://transparency.aec.gov.au/" target="_blank" rel="noopener">transparency.aec.gov.au ↗</a>
+            <a href="https://transparency.aec.gov.au/Download/AllAnnualData" target="_blank" rel="noopener">Annual Data Download ↗</a>
+          </div>
+        </div>
+
+        <div class="license-item">
+          <div class="license-top">
+            <strong>Department of Finance — AusTender OCDS API</strong>
+            <span class="tag tag-cat">CC BY 4.0</span>
+          </div>
+          <p>
+            Federal government contract notices in Open Contracting Data Standard (OCDS) format, including procurement method (open vs. limited/sole-source), contracting agency, supplier, and AUD contract value. © Commonwealth of Australia.
+          </p>
+          <div class="license-links">
+            <a href="https://www.tenders.gov.au/" target="_blank" rel="noopener">tenders.gov.au ↗</a>
+            <a href="https://github.com/austender/austender-ocds-api" target="_blank" rel="noopener">AusTender OCDS Docs ↗</a>
+          </div>
+        </div>
+
+        <div class="license-item">
+          <div class="license-top">
+            <strong>Direct State &amp; Council DA Feeds (NSW, QLD, ACT, VIC, SA, WA, TAS, NT) + PlanningAlerts</strong>
+            <span class="tag tag-cat">CC BY 4.0 / CC BY 3.0 AU / Direct Open Portals</span>
+          </div>
+          <p>
+            Direct multi-state Development Application feeds (including NSW Planning Portal, Brisbane City Council, City of Moreton Bay, ACT Planning, and state open-data portals) paired with cached national PlanningAlerts lookups (CC BY 3.0 AU — OpenAustralia Foundation).
+          </p>
+          <div class="license-links">
+            <a href="https://www.planningportal.nsw.gov.au/" target="_blank" rel="noopener">NSW Planning Portal ↗</a>
+            <a href="https://data.brisbane.qld.gov.au/" target="_blank" rel="noopener">Brisbane Open Data ↗</a>
+            <a href="https://www.moretonbay.qld.gov.au/Services/Building-Development/DA-Tracker" target="_blank" rel="noopener">Moreton Bay DA Tracker ↗</a>
+            <a href="https://www.planningalerts.org.au/" target="_blank" rel="noopener">PlanningAlerts ↗</a>
+          </div>
+        </div>
+
+        <div class="license-item">
+          <div class="license-top">
+            <strong>Right To Know (OpenAustralia Foundation / Alaveteli)</strong>
+            <span class="tag tag-cat">Open Public FOI Archive</span>
+          </div>
+          <p>
+            Public Australian Freedom of Information (FOI) requests and authority directory, linked from every electorate and local council authority for citizen inspection and filing.
+          </p>
+          <div class="license-links">
+            <a href="https://www.righttoknow.org.au/" target="_blank" rel="noopener">righttoknow.org.au ↗</a>
+          </div>
+        </div>
+
+        <div class="license-item">
+          <div class="license-top">
+            <strong>OpenStreetMap (Optional Context Layer) &amp; Leaflet</strong>
+            <span class="tag tag-cat">ODbL / BSD-2-Clause</span>
+          </div>
+          <p>
+            Zero proprietary map vendors. Default view renders pure vector SVG polygons from ABS GeoJSON; optional street context tiles are served directly by OpenStreetMap (© OpenStreetMap contributors, Open Database License).
+          </p>
+          <div class="license-links">
+            <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap Copyright &amp; ODbL ↗</a>
+            <a href="https://leafletjs.com/" target="_blank" rel="noopener">Leaflet (BSD-2-Clause) ↗</a>
+          </div>
+        </div>
+
+        <div class="notice" style="margin-top:12px">
+          <strong>Methodology Note:</strong> Map choropleths display raw physical measurements (kW solar per dwelling, Wh home battery per dwelling, Census housing percentages) and direct 2026 House roll-call participation straight from government and parliamentary datasets. Divisions without matching 2021 Census history (such as newly created 2025 divisions) are shown in cool stone grey rather than estimated. AEC political disclosures and AusTender contract notices are presented strictly as official public records with direct primary citations and imply no wrongdoing.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script
+    src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+    integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+    crossorigin=""
+  ></script>
+  <script src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,758 @@
+{
+  "metadata": {
+    "schema_version": "1.0.0",
+    "generated_at": "2026-12-02T04:38:00+10:00",
+    "project": "openabundance.au (Baseline Abundance)",
+    "purpose": "Machine-readable livability benchmarks, 5-tier physical abundance scale, global case studies, Australian vital-sign open datasets, and objective parliamentary speech bandwidth metrics.",
+    "editorial_standard": "Strictly source-attributed, non-partisan, physical-outcome oriented. All thresholds reference peer-reviewed research or official international/Australian statistical bodies. Trade-offs and stated rationales are documented alongside empirical outcomes."
+  },
+  "international_frameworks": [
+    {
+      "id": "eiu_liveability",
+      "name": "Economist Intelligence Unit (EIU) Global Liveability Index",
+      "scope": "173 cities worldwide scored 0-100 across 30+ qualitative and quantitative indicators.",
+      "category_weights": {
+        "stability": 0.25,
+        "culture_and_environment": 0.25,
+        "healthcare": 0.20,
+        "infrastructure": 0.20,
+        "education": 0.10
+      },
+      "recent_leaders_2025": [
+        {"city": "Copenhagen", "country": "Denmark", "score": 98.0, "stability": 100.0, "healthcare": 95.8, "culture_environment": 95.4, "education": 100.0, "infrastructure": 100.0},
+        {"city": "Vienna", "country": "Austria", "score": 97.1, "stability": 95.0, "healthcare": 100.0, "culture_environment": 93.5, "education": 100.0, "infrastructure": 100.0},
+        {"city": "Zurich", "country": "Switzerland", "score": 97.1, "stability": 95.0, "healthcare": 100.0, "culture_environment": 96.3, "education": 100.0, "infrastructure": 96.4}
+      ],
+      "strengths": "High-frequency urban comparison emphasizing physical infrastructure, healthcare availability, and civic stability.",
+      "limitations": "Designed originally for expatriate relocation allowances; underweights local housing affordability for median-wage residents, carbon footprint, and distributional inequality.",
+      "url": "https://www.eiu.com/n/campaigns/global-liveability-index-2025/"
+    },
+    {
+      "id": "oecd_better_life",
+      "name": "OECD Better Life Index",
+      "scope": "38 OECD member nations plus partner economies across 11 material and quality-of-life dimensions with user-adjustable weights.",
+      "dimensions": [
+        "Housing",
+        "Income & Wealth",
+        "Jobs & Earnings",
+        "Community",
+        "Education & Skills",
+        "Environment",
+        "Civic Engagement & Governance",
+        "Health",
+        "Life Satisfaction",
+        "Safety",
+        "Work-Life Balance"
+      ],
+      "strengths": "Separates material living conditions from broader quality of life; lets citizens weight priorities transparently rather than imposing a single hidden formula.",
+      "limitations": "National aggregates can mask wide sub-national and electorate-level disparities.",
+      "url": "https://www.oecdbetterlifeindex.org/"
+    },
+    {
+      "id": "un_hdi_sdgs",
+      "name": "UN Human Development Index (HDI) & Sustainable Development Goals (SDGs)",
+      "scope": "Global baseline covering 190+ nations via HDI (longevity, education, GNI per capita) and 17 SDGs / 169 targets.",
+      "dimensions": [
+        "Long and healthy life (life expectancy at birth)",
+        "Knowledge (expected and mean years of schooling)",
+        "Decent standard of living (GNI per capita PPP)",
+        "17 SDGs spanning poverty, hunger, health, water, clean energy, cities, climate, and institutions"
+      ],
+      "strengths": "Universal international comparability and explicit planetary/social targets; Planetary Pressures-Adjusted HDI (PHDI) accounts for emissions and material footprint.",
+      "limitations": "HDI tops out among wealthy democracies, providing limited granularity for distinguishing policy failures inside high-income countries.",
+      "url": "https://hdr.undp.org/data-center/human-development-index"
+    },
+    {
+      "id": "social_progress_index",
+      "name": "Social Progress Index (SPI)",
+      "scope": "Measures social and environmental outcomes independently of GDP across 3 dimensions and 12 components.",
+      "dimensions": [
+        "Basic Human Needs (nutrition & medical care, water & sanitation, shelter, personal safety)",
+        "Foundations of Wellbeing (access to basic knowledge, information & comms, health & wellness, environmental quality)",
+        "Opportunity (personal rights, freedom & choice, inclusiveness, advanced education)"
+      ],
+      "strengths": "Strictly outcome-based and GDP-independent; directly exposes cases where high GDP per capita fails to translate into shelter, health, or inclusion.",
+      "limitations": "Composite weighting choices still require inspection of underlying physical components.",
+      "url": "https://www.socialprogress.org/"
+    },
+    {
+      "id": "doughnut_economics",
+      "name": "Doughnut Economics (Kate Raworth)",
+      "scope": "Dual-boundary framework pairing a 12-dimension Social Foundation (inner ring) with 9 Planetary Boundaries (outer ecological ceiling).",
+      "social_foundation_dimensions": [
+        "Water", "Food", "Health", "Education", "Income & Work", "Peace & Justice",
+        "Political Voice", "Social Equity", "Gender Equality", "Housing", "Networks", "Energy"
+      ],
+      "ecological_ceiling_boundaries": [
+        "Climate change", "Ocean acidification", "Chemical pollution", "Nitrogen & phosphorus loading",
+        "Freshwater withdrawals", "Land conversion", "Biodiversity loss", "Air pollution", "Ozone layer depletion"
+      ],
+      "strengths": "Explicitly links human baseline sufficiency with biosphere stability—preventing 'livability' bought by externalizing ecological collapse.",
+      "limitations": "Downscaling global planetary boundaries to local councils or electorates requires transparent allocation rules.",
+      "url": "https://doughnuteconomics.org/"
+    },
+    {
+      "id": "wales_future_generations",
+      "name": "Well-being of Future Generations (Wales) Act 2015",
+      "scope": "Legally binding Welsh statute requiring public bodies to align decisions with 7 long-term Well-being Goals and 5 Ways of Working, overseen by an independent Future Generations Commissioner.",
+      "wellbeing_goals": [
+        "A prosperous Wales",
+        "A resilient Wales",
+        "A healthier Wales",
+        "A more equal Wales",
+        "A Wales of cohesive communities",
+        "A Wales of vibrant culture and thriving Welsh language",
+        "A globally responsible Wales"
+      ],
+      "ways_of_working": ["Long-term", "Prevention", "Integration", "Collaboration", "Involvement"],
+      "strengths": "Institutionalizes intergenerational KPIs in hard law rather than non-binding election slogans; empowers statutory audits of infrastructure and budgeting.",
+      "limitations": "Commissioner holds advisory/review powers rather than veto power over legislation; impact depends on sustained departmental resourcing.",
+      "url": "https://www.futuregenerations.wales/about-us/future-generations-act/"
+    },
+    {
+      "id": "nz_living_standards",
+      "name": "New Zealand Treasury Living Standards Framework (LSF)",
+      "scope": "Treasury analytical framework and public Wellbeing Dashboard connecting current wellbeing domains, institutions/governance, and Four Capitals of intergenerational wealth.",
+      "four_capitals": [
+        "Human Capital",
+        "Social Capital",
+        "Natural Capital",
+        "Financial and Physical Capital"
+      ],
+      "strengths": "Embeds multi-capital accounting directly inside central budget advice and fiscal trade-off analysis.",
+      "limitations": "Policy-advisory rather than statutory; durability depends on continuity across governments and budget cycles.",
+      "url": "https://www.treasury.govt.nz/information-and-services/nz-economy/higher-living-standards/our-living-standards-framework"
+    }
+  ],
+  "five_tier_scale": [
+    {
+      "tier": 1,
+      "id": "survival_failure",
+      "label": "Survival Failure",
+      "score_range": [0, 24],
+      "summary": "Acute breakdown in physical survival systems: unreliable safe water/sanitation/power, widespread tenure insecurity or mass displacement, hazardous heat/cold or air pollution exposure, minimal preventative healthcare, severe food insecurity, and pervasive state capture or violent instability.",
+      "typical_global_patterns": "Bottom-decile EIU/SPI jurisdictions affected by prolonged conflict, institutional collapse, or severe infrastructure failure (e.g., Damascus, Tripoli, Port-au-Prince in recent EIU/UNDP assessments).",
+      "key_diagnostic_signals": [
+        "Frequent grid/water outages or unsafe drinking water",
+        "Preventable mortality and severe acute food insecurity widespread",
+        "Arbitrary governance, collapsed courts, or chronic civil violence"
+      ]
+    },
+    {
+      "tier": 2,
+      "id": "precarious",
+      "label": "Precarious",
+      "score_range": [25, 49],
+      "summary": "Core utilities exist for much of the population, but baseline security is fragile: housing costs or thermal inadequacy push large cohorts into hardship, preventable illness and food stress remain elevated, public transit is sparse, and institutional oversight is weak or uneven.",
+      "typical_global_patterns": "Rapidly urbanizing middle-income metros with severe informal housing/air pollution, or pockets of severe deprivation and service gaps within wealthier nations (including remote or severely under-serviced regions).",
+      "key_diagnostic_signals": [
+        "Over 40% of lower-income renters in housing stress; chronic rough sleeping rising",
+        "Sub-18C winter indoor temperatures or extreme heat exposure in uninsulated stock",
+        "High labour underutilisation (>15%) and rising food-relief demand"
+      ]
+    },
+    {
+      "tier": 3,
+      "id": "basic_stability",
+      "label": "Basic Stability",
+      "score_range": [50, 69],
+      "summary": "Clean water, reliable electricity, rule of law, and universal emergency care operate reliably, yet structural bottlenecks erode living standards for younger, renting, disabled, or regional cohorts—especially housing supply deficits, leaky thermal stock, car dependence, high out-of-pocket medical gaps, and carbon-intensive systems.",
+      "typical_global_patterns": "Many high-GDP anglophone cities and suburban belts—including large parts of contemporary Australia—that score well on macro wealth and safety while slipping on housing affordability, indoor thermal health, fertility affordability pressures, and transit coverage.",
+      "key_diagnostic_signals": [
+        "Safe utilities and low violent crime, but social housing <5% and high rent/mortgage stress",
+        "Under-75 potentially avoidable deaths ~45-50% of premature mortality; wide regional/Indigenous gaps",
+        "Clean energy accelerating, but firming/transit/building efficiency lag"
+      ]
+    },
+    {
+      "tier": 4,
+      "id": "universal_baseline_abundance",
+      "label": "Universal Baseline Abundance",
+      "score_range": [70, 84],
+      "summary": "Every resident—regardless of postcode, age, or disability—has secure, thermally safe, affordable housing; timely preventative and bulk-billed/zero-gap primary care; reliable low-carbon power; frequent public/active transit; safe water and clean air; and transparent, competitive public institutions.",
+      "typical_global_patterns": "Targeted benchmark achieved across multiple physical sectors by leaders such as Vienna (housing/transit), Finland (Housing First/education), South Australia & Denmark (renewable integration), and Tokyo (abundant by-right housing supply).",
+      "key_diagnostic_signals": [
+        "Housing stress <15% of renting households; social/non-market housing >=15% or responsive supply keeping median rent <25% of income",
+        "Homes thermally safe (>=18C winter, passive/efficient summer cooling); WHO PM2.5 compliance",
+        "High open-tender procurement (>65%), strong FOI compliance, low preventable mortality"
+      ]
+    },
+    {
+      "tier": 5,
+      "id": "high_trust_thriving",
+      "label": "High-Trust Thriving",
+      "score_range": [85, 100],
+      "summary": "Universal physical abundance sustained within planetary boundaries, reinforced by high civic trust, statutory long-term stewardship of natural and sovereign wealth, near-zero chronic homelessness, thriving biodiversity, and participatory democratic institutions that resolve trade-offs constructively.",
+      "typical_global_patterns": "Composite frontier exemplified by top-tier outcomes across Copenhagen, Zurich, Vienna, Helsinki, and Norway (noting that even Tier 5 leaders still face ecological-footprint and cost pressures and must continually defend standards).",
+      "key_diagnostic_signals": [
+        "Functional zero chronic homelessness; housing costs structurally decoupled from speculation",
+        "Net-zero or near-zero-carbon energy and transport with high active/public mode share",
+        "Intergenerational wealth/resource funds, statutory wellbeing accountability, CPI >=80"
+      ]
+    }
+  ],
+  "kpi_thresholds": [
+    {
+      "id": "homelessness_rate",
+      "pillar": "shelter_thermal_safety",
+      "name": "Homelessness Rate",
+      "unit": "persons per 10,000 population",
+      "direction": "lower_is_better",
+      "tier_bands": {
+        "survival_failure": "> 150",
+        "precarious": "60 to 150",
+        "basic_stability": "30 to 59",
+        "universal_baseline_abundance": "10 to 29",
+        "high_trust_thriving": "< 10 (functional zero chronic rough sleeping)"
+      },
+      "australia_current_baseline": "48.0 per 10,000 (122,494 people at 2021 ABS Census; specialist homelessness services demand rising since 2021)",
+      "australia_source": "ABS Estimating Homelessness (Census 2021) & AIHW Specialist Homelessness Services",
+      "moving_right_signal": "Sustained multi-year decline in rough sleeping and chronic homelessness paired with rapid Housing First placements.",
+      "moving_backwards_signal": "Rising specialist homelessness turnaways, family/working-renter presentations, and longer emergency shelter stays."
+    },
+    {
+      "id": "housing_rent_stress",
+      "pillar": "shelter_thermal_safety",
+      "name": "Rental Housing Stress (30/40 Rule or High-Rent Share)",
+      "unit": "% of lower-income renting households paying >30% of income on rent",
+      "direction": "lower_is_better",
+      "tier_bands": {
+        "survival_failure": "> 65%",
+        "precarious": "45% to 65%",
+        "basic_stability": "25% to 44%",
+        "universal_baseline_abundance": "10% to 24%",
+        "high_trust_thriving": "< 10%"
+      },
+      "australia_current_baseline": "42%+ of low-income private renting households nationally (Productivity Commission RoGS / ABS Census CED rent brackets)",
+      "australia_source": "ABS Census C21_G40_CED; Productivity Commission Report on Government Services",
+      "moving_right_signal": "Declining rent-to-income ratios across bottom two quintiles and rising rental vacancy rates above 2.5-3.0%.",
+      "moving_backwards_signal": "Sub-1.5% rental vacancy rates, rent growth outpacing wage growth, and rising share of renters above 30% income."
+    },
+    {
+      "id": "social_housing_share",
+      "pillar": "shelter_thermal_safety",
+      "name": "Social, Public & Limited-Profit Housing Share",
+      "unit": "% of total occupied dwellings",
+      "direction": "higher_is_better",
+      "tier_bands": {
+        "survival_failure": "< 1% (with severe informal tenure)",
+        "precarious": "1% to 3.9%",
+        "basic_stability": "4% to 9.9%",
+        "universal_baseline_abundance": "10% to 24.9%",
+        "high_trust_thriving": ">= 25% (or broad-eligibility limited-profit sector such as Vienna ~60% / Singapore HDB ~80%)"
+      },
+      "australia_current_baseline": "~3.8% to 4.1% of total dwellings (down from ~6% in the 1990s; OECD average ~7%)",
+      "australia_source": "ABS Census C21_G40_CED; AIHW Housing Assistance in Australia; OECD Affordable Housing Database",
+      "moving_right_signal": "Net additions of social and limited-profit dwellings outpacing population growth each year.",
+      "moving_backwards_signal": "Social housing share shrinking as a percentage of total stock while public waitlists lengthen."
+    },
+    {
+      "id": "indoor_thermal_safety",
+      "pillar": "shelter_thermal_safety",
+      "name": "Indoor Thermal Safety & Cold/Heat Mortality Protection",
+      "unit": "Winter indoor minimum vs WHO 18C guideline; NatHERS star rating; cold/heat attributable mortality %",
+      "direction": "higher_is_better",
+      "tier_bands": {
+        "survival_failure": "Widespread hazardous indoor cold (<12C) or lethal unmitigated heat (>35C); high weather mortality",
+        "precarious": "Majority of rentals below WHO 18C winter minimum; <3-star legacy stock; cold mortality >6% of deaths",
+        "basic_stability": "New builds >=7-star NatHERS, but unretrofitted legacy/rental stock routinely drops below 18C",
+        "universal_baseline_abundance": "Mandatory minimum thermal standards for all rentals & social stock; homes stay 18-26C efficiently",
+        "high_trust_thriving": "Near-universal airtight, insulated, heat-pump-equipped stock (Nordic/Alpine standard); minimal thermal mortality"
+      },
+      "australia_current_baseline": "Gasparrini et al. (The Lancet 2015) found ~6.5% of Australian deaths attributable to cold vs ~0.45% to heat—a higher cold-attributable share than Sweden despite milder winters—driven by leaky legacy housing; NCC 2022 raised new builds to 7 stars, but millions of existing rentals lack mandatory minimum insulation/heating standards.",
+      "australia_source": "Gasparrini et al. (The Lancet, 2015); WHO Housing and Health Guidelines (2018); NatHERS / CSIRO Australian Housing Data Portal",
+      "moving_right_signal": "Enforced minimum rental thermal standards, rapid insulation/heat-pump retrofits, and falling winter cardiovascular/respiratory admissions.",
+      "moving_backwards_signal": "Rising energy-bill rationing ('heat or eat') and widening seasonal winter/heatwave excess mortality."
+    },
+    {
+      "id": "potentially_avoidable_mortality",
+      "pillar": "biological_demographic_vitals",
+      "name": "Potentially Avoidable Mortality (Under Age 75)",
+      "unit": "age-standardised deaths per 100,000 population (and % of all <75 deaths)",
+      "direction": "lower_is_better",
+      "tier_bands": {
+        "survival_failure": "> 300 per 100,000",
+        "precarious": "180 to 300 per 100,000",
+        "basic_stability": "110 to 179 per 100,000",
+        "universal_baseline_abundance": "75 to 109 per 100,000 (narrowing regional & Indigenous gaps)",
+        "high_trust_thriving": "< 75 per 100,000 with minimal socioeconomic gradient"
+      },
+      "australia_current_baseline": "Nearly half (~49%) of all Australian deaths under age 75 are classified as potentially avoidable; rates are roughly 2.5x higher in very remote areas and over 3x higher among First Nations peoples.",
+      "australia_source": "AIHW National Mortality Database (Potentially Avoidable Deaths); ABS Causes of Death",
+      "moving_right_signal": "Falling avoidable mortality across all socioeconomic quintiles and closing Indigenous/remote gaps.",
+      "moving_backwards_signal": "Rising delayed-care presentations, falling GP bulk-billing rates, or widening regional life-expectancy gaps."
+    },
+    {
+      "id": "fertility_affordability_vital",
+      "pillar": "biological_demographic_vitals",
+      "name": "Total Fertility Rate & Family-Formation Affordability",
+      "unit": "births per woman (interpreted alongside desired vs achieved family size surveys)",
+      "direction": "band",
+      "tier_bands": {
+        "survival_failure": "High involuntary child/maternal mortality or acute demographic collapse (<1.0)",
+        "precarious": "< 1.35 driven by acute housing/childcare/income insecurity",
+        "basic_stability": "1.35 to 1.65 with documented gap between desired and achieved children due to housing/childcare costs",
+        "universal_baseline_abundance": "1.65 to 2.1 with affordable family housing, accessible childcare, and genuine reproductive autonomy",
+        "high_trust_thriving": "Demographically resilient (~1.7 to 2.1) where economic barriers no longer block voluntary family formation"
+      },
+      "australia_current_baseline": "1.48 births per woman in 2024 (292,318 births; down from 1.50 in 2023—lowest on ABS record, well below ~2.1 replacement; median maternal age 32.1).",
+      "australia_source": "ABS Births, Australia (2023 & 2024 releases); AIFS Family Trends",
+      "moving_right_signal": "Narrowing gap between desired and actual family size as housing stability, childcare access, and secure work improve.",
+      "moving_backwards_signal": "Further TFR decline linked explicitly in longitudinal surveys (HILDA) to housing insecurity and childcare costs."
+    },
+    {
+      "id": "food_insecurity",
+      "pillar": "biological_demographic_vitals",
+      "name": "Household Food Insecurity",
+      "unit": "% of households experiencing moderate or severe food insecurity in past 12 months",
+      "direction": "lower_is_better",
+      "tier_bands": {
+        "survival_failure": "> 35%",
+        "precarious": "18% to 35%",
+        "basic_stability": "8% to 17.9%",
+        "universal_baseline_abundance": "2% to 7.9%",
+        "high_trust_thriving": "< 2%"
+      },
+      "australia_current_baseline": "ABS 2023 National Nutrition/Food Security metrics show ~13% of households experienced food insecurity in the prior 12 months (Foodbank Hunger Report 2024 estimates ~32% experiencing some degree of food insecurity, with severely elevated rates among single parents, renters, and households with disability).",
+      "australia_source": "ABS Household Food Security; Foodbank Hunger Report (annual)",
+      "moving_right_signal": "Falling share of working and social-security households skipping meals or relying on charity food relief.",
+      "moving_backwards_signal": "Rising food-charity demand among employed and mortgaged/renting families."
+    },
+    {
+      "id": "labour_underutilisation",
+      "pillar": "biological_demographic_vitals",
+      "name": "Labour Underutilisation Rate (Unemployment + Underemployment)",
+      "unit": "% of labour force",
+      "direction": "lower_is_better",
+      "tier_bands": {
+        "survival_failure": "> 25%",
+        "precarious": "15% to 25%",
+        "basic_stability": "9.5% to 14.9%",
+        "universal_baseline_abundance": "6% to 9.4%",
+        "high_trust_thriving": "< 6% with strong real wage growth and low involuntary casualisation"
+      },
+      "australia_current_baseline": "~10.0% to 10.6% nationally in 2024-2026 (~4.0-4.3% unemployment + ~6.0-6.5% underemployment; youth underutilisation roughly double).",
+      "australia_source": "ABS Labour Force, Australia (monthly, data.api.abs.gov.au LF)",
+      "moving_right_signal": "Falling underemployment alongside real wage growth and higher labour-force participation by people with disability.",
+      "moving_backwards_signal": "Rising involuntary part-time work, gig precarity, or regional youth underutilisation above 20%."
+    },
+    {
+      "id": "disability_support_equity",
+      "pillar": "biological_demographic_vitals",
+      "name": "Disability Inclusion & Support Access",
+      "unit": "% of people with disability with unmet need for assistance / thin-market NDIS gaps",
+      "direction": "lower_is_better",
+      "tier_bands": {
+        "survival_failure": "> 60% unmet need; absent social safety net",
+        "precarious": "35% to 60% unmet need; widespread regional service deserts",
+        "basic_stability": "15% to 34% unmet need; NDIS exists but regional thin markets & non-NDIS foundational supports lag",
+        "universal_baseline_abundance": "5% to 14% unmet need; universal foundational supports + accessible housing/transit",
+        "high_trust_thriving": "< 5% unmet need; full barrier-free civic, employment, and housing participation"
+      },
+      "australia_current_baseline": "ABS SDAC 2022 recorded 5.5 million Australians (21.4%) with disability; ~680,000+ NDIS participants with documented thin-market utilisation gaps in regional/remote LGAs and non-NDIS foundational support gaps.",
+      "australia_source": "ABS Survey of Disability, Ageing and Carers (SDAC); NDIS Quarterly Data (dataresearch.ndis.gov.au)",
+      "moving_right_signal": "Higher NDIS plan utilisation in regional/remote areas, universal accessible-housing standards (Livable Housing Silver+), and rising disability employment.",
+      "moving_backwards_signal": "Widening regional provider deserts, unaddressed foundational support gaps, or rising poverty rates among DSP recipients."
+    },
+    {
+      "id": "clean_electricity_and_storage",
+      "pillar": "energy_water_mobility_biosphere",
+      "name": "Clean Electricity Share & Distributed Storage",
+      "unit": "% renewable electricity generation; rooftop solar kW/dwelling & home battery Wh/dwelling",
+      "direction": "higher_is_better",
+      "tier_bands": {
+        "survival_failure": "Chronic grid blackouts; heavy diesel/kerosene reliance",
+        "precarious": "< 25% renewables; high fossil price volatility and weak grid reliability",
+        "basic_stability": "25% to 54% renewables; rapid solar uptake but transmission & storage bottlenecks",
+        "universal_baseline_abundance": "55% to 84% renewables with grid-scale + household storage firming and falling real bills",
+        "high_trust_thriving": ">= 85% clean electricity with firming storage, renter solar access, and near-zero grid emissions"
+      },
+      "australia_current_baseline": "NEM ~40-46% renewables nationally (South Australia 70-90%+ monthly wind/solar); world-leading rooftop solar (>4M installations) though battery storage and renter/apartment access still early-stage.",
+      "australia_source": "Clean Energy Regulator (CER) Postcode Data; AEMO / OpenElectricity",
+      "moving_right_signal": "Rising battery kWh per dwelling, apartment/rental solar schemes, new transmission links, and declining wholesale volatility.",
+      "moving_backwards_signal": "Rising curtailment without storage, coal-plant exit delays without firming, or renters locked out of electrification savings."
+    },
+    {
+      "id": "transit_and_active_mobility",
+      "pillar": "energy_water_mobility_biosphere",
+      "name": "Frequent Public Transport & Protected Active Mobility",
+      "unit": "% of urban residents within 800m of <=15-min all-day transit; active/public commute mode share %",
+      "direction": "higher_is_better",
+      "tier_bands": {
+        "survival_failure": "Unregulated/unsafe informal transport only; high road fatality rate",
+        "precarious": "< 25% frequent-transit coverage; car-dependent sprawl with high transport poverty",
+        "basic_stability": "25% to 49% urban frequent-transit coverage; public/active commute share 15-29%",
+        "universal_baseline_abundance": "50% to 74% frequent-transit coverage; public/active share 30-49%; flat/affordable fares",
+        "high_trust_thriving": ">= 75% frequent-transit coverage; >= 50% public/active mode share (Vienna/Copenhagen/Tokyo tier)"
+      },
+      "australia_current_baseline": "Strong inner-city rail cores but low outer-suburban frequency (many outer suburbs lack <=15-min all-day bus/rail); Queensland's permanent 50c flat fare boosted patronage significantly from Aug 2024.",
+      "australia_source": "ABS Census Journey to Work; GTFS State Feeds (Translink, TfNSW, PTV); BITRE",
+      "moving_right_signal": "Expanding all-day 10-15 minute headways into outer suburbs, protected bike networks, and falling household transport cost burden.",
+      "moving_backwards_signal": "Outer-suburban estates built without frequent transit, rising car-dependency debt, or declining pedestrian/cyclist safety."
+    },
+    {
+      "id": "air_water_biosphere",
+      "pillar": "energy_water_mobility_biosphere",
+      "name": "Safe Water, Clean Air (PM2.5) & Ecological Integrity",
+      "unit": "Annual mean PM2.5 ug/m3 (WHO guideline <=5 ug/m3); safe drinking water %; native habitat trend",
+      "direction": "higher_is_better",
+      "tier_bands": {
+        "survival_failure": "Unsafe municipal water; PM2.5 > 35 ug/m3; acute ecological collapse",
+        "precarious": "Intermittent water quality alerts; PM2.5 15-35 ug/m3; rapid land/river degradation",
+        "basic_stability": "High urban water safety but remote boil-water gaps; PM2.5 6-14 ug/m3; continuing biodiversity decline",
+        "universal_baseline_abundance": "100% safe drinking water including remote communities; PM2.5 <= 5 ug/m3; stabilised catchment/habitat health",
+        "high_trust_thriving": "Regenerative river/biodiversity recovery, WHO air compliance even during dry years, circular waste systems"
+      },
+      "australia_current_baseline": "Generally strong urban air/water quality (PM2.5 ~5-8 ug/m3 outside bushfire smoke events), but documented drinking-water quality gaps in some remote Indigenous communities and declining biodiversity indicators in the State of the Environment Report.",
+      "australia_source": "BOM Water Data Online; State EPA Air Feeds; Australia State of the Environment Report (DCCEEW)",
+      "moving_right_signal": "Zero remote communities on boil-water notices, restored environmental flows, and halted net native-habitat loss.",
+      "moving_backwards_signal": "Rising toxic algal blooms, bushfire smoke mortality spikes, or accelerating threatened-species listings."
+    },
+    {
+      "id": "institutional_integrity_procurement",
+      "pillar": "institutional_trust_accountability",
+      "name": "Open Procurement, FOI Responsiveness & Anti-Corruption",
+      "unit": "Open tender % (AusTender); Transparency International CPI (0-100); OAIC FOI grant rate %",
+      "direction": "higher_is_better",
+      "tier_bands": {
+        "survival_failure": "CPI < 30; widespread patronage, closed contracting, absent FOI",
+        "precarious": "CPI 30-49; majority closed/limited tenders; chronic FOI stonewalling",
+        "basic_stability": "CPI 50-74; open procurement 35-59%; disclosure lags (e.g. annual-only political donation reporting)",
+        "universal_baseline_abundance": "CPI 75-82; open procurement >= 65%; real-time political donation/lobbyist disclosure & timely FOI",
+        "high_trust_thriving": "CPI >= 83; open procurement >= 75%; proactive open-by-default data & statutory intergenerational oversight"
+      },
+      "australia_current_baseline": "TI CPI 77 (2024, recovering from 73 in 2021); however AusTender OCDS recent 21-day sample shows 37.6% open vs 62.3% limited-tender contracts by count, and federal AEC donations remain annual-lagged rather than real-time (unlike QLD/VIC/NSW state disclosures).",
+      "australia_source": "AusTender OCDS API; OAIC FOI Statistics; Transparency International CPI; AEC Transparency Register",
+      "moving_right_signal": "Higher open-tender share, real-time low-threshold donation disclosure, published ministerial diaries, and falling FOI refusal/delay rates.",
+      "moving_backwards_signal": "Growing share of sole-source contracts, rising FOI exemptions/delays, or weakening of independent integrity bodies."
+    }
+  ],
+  "global_reference_places": {
+    "top_performers": [
+      {
+        "place": "Vienna, Austria",
+        "what_they_get_right": "Over 60% of residents live in municipal (Gemeindebauten, ~220,000 units) or limited-profit housing association (~200,000 units) dwellings with broad eligibility (~80% qualify), anchoring market-wide rents; paired with a EUR 365/year transit pass and high-frequency U-Bahn/tram network.",
+        "eiu_2025_score": 97.1,
+        "trade_offs": "Requires multi-decade municipal land banking, sustained housing tax funding (~1% payroll contribution), and long residency waiting criteria for municipal flats."
+      },
+      {
+        "place": "Copenhagen, Denmark",
+        "what_they_get_right": "2025 #1 EIU Global Liveability city (98.0; 100 in Stability, Education, Infrastructure). Protected city-wide bicycle infrastructure, integrated metro/S-train transit, district heating decarbonisation, and high social trust.",
+        "eiu_2025_score": 98.0,
+        "trade_offs": "High tax burden and rising inner-city private housing costs where non-profit almenboliger supply has not kept pace with metro demand."
+      },
+      {
+        "place": "Zurich, Switzerland",
+        "what_they_get_right": "Tied #2 EIU 2025 (97.1; 100 in Healthcare and Education). Punctual clock-face S-Bahn rail linking towns and cities, cooperative non-profit housing (~25% of Zurich rental stock), strict environmental quality, and direct citizen referenda.",
+        "eiu_2025_score": 97.1,
+        "trade_offs": "Very high nominal cost of living and strict immigration/citizenship rules; requires high local wages to sustain affordability."
+      },
+      {
+        "place": "Helsinki / Finland",
+        "what_they_get_right": "National Housing First policy (supported by ARA/Y-Foundation) cut long-term/chronic homelessness by ~68% from 2008 onward by replacing temporary shelters with permanent supported apartments; strong public education and Nordic thermal building codes.",
+        "trade_offs": "Recent 2023-2025 inflation, housing-benefit cuts, and rent rises caused a modest uptick in homelessness, proving Housing First requires continuous funding."
+      },
+      {
+        "place": "Tokyo, Japan",
+        "what_they_get_right": "National 12-zone by-right planning code prevents hyper-local vetoes of medium/high-density housing around frequent private and public rail corridors, sustaining massive annual housing starts and remarkably flat real rents compared with peer megacities.",
+        "trade_offs": "Smaller average floor area per dwelling, shorter building depreciation lifecycles, and intense urban density with less private yard space."
+      },
+      {
+        "place": "Singapore",
+        "what_they_get_right": "Housing & Development Board (HDB) houses ~80% of the resident population via public land assembly (Land Acquisition Act), 99-year leases, ethnic integration quotas, and transit-integrated new towns.",
+        "trade_offs": "Heavy state control over land and political pluralism; migrant workers largely excluded from HDB homeownership; 99-year lease decay creates long-term equity policy challenges."
+      },
+      {
+        "place": "Norway",
+        "what_they_get_right": "78% marginal petroleum rent tax channelled into the Government Pension Fund Global (NBIM, world's largest sovereign wealth fund) with a ~3% expected real return fiscal rule; near-100% renewable hydro electricity and world-leading EV adoption.",
+        "trade_offs": "Depends on exporting fossil fuels externally while decarbonising domestically; fiscal rule requires strong cross-party discipline to resist pro-cyclical spending."
+      },
+      {
+        "place": "Uruguay",
+        "what_they_get_right": "Cross-party 2008 energy pact lifted renewable electricity (wind, hydro, biomass, solar) to ~98%, turning an oil-importing grid into a net clean-power exporter; SNIS (2007) universal integrated healthcare; Plan Ceibal universal public digital education; Latin America's strongest democratic accountability and lowest corruption (Transparency International CPI on par with Western Europe); and broad human-rights protections including Law 19,684 (2018 Comprehensive Law for Trans Persons).",
+        "trade_offs": "High consumer cost of living relative to regional wages, persistent upper-secondary school completion gaps, rising organised-crime/security pressures in urban corridors, and ongoing implementation hurdles for employment equity under Law 19,684."
+      }
+    ],
+    "systemic_failure_modes": [
+      {
+        "failure_mode": "State Capture & Kleptocratic Extraction",
+        "physical_manifestation": "Public budgets, resource rents, and procurement contracts diverted to patronage networks instead of water, grid, clinics, and schools."
+      },
+      {
+        "failure_mode": "Collapsed Basic Utilities (Water, Sanitation, Power)",
+        "physical_manifestation": "Chronic blackouts, unsafe drinking water, and uncollected waste driving infectious disease and preventing small-business or educational productivity."
+      },
+      {
+        "failure_mode": "Tenure Insecurity & Speculative Exclusion",
+        "physical_manifestation": "Informal settlements vulnerable to eviction—or, in wealthy nations, extreme rent/price-to-income ratios pushing essential workers and families into chronic precarity."
+      },
+      {
+        "failure_mode": "Unmitigated Thermal & Environmental Exposure",
+        "physical_manifestation": "Extreme heat islands, hazardous PM2.5 air pollution, or leaky uninsulated homes causing preventable cardiovascular and respiratory mortality."
+      },
+      {
+        "failure_mode": "Absent Preventative Healthcare & Civic Instability",
+        "physical_manifestation": "High premature mortality from treatable conditions, collapsed emergency response, violent crime, or political suppression eroding social trust."
+      }
+    ]
+  },
+  "proven_solutions": [
+    {
+      "id": "vienna_limited_profit_housing",
+      "domain": "Housing Supply & Affordability",
+      "jurisdiction": "Vienna, Austria",
+      "mechanism": "Municipal land banking + ~220,000 city-owned flats + ~200,000 limited-profit housing association (GBV) dwellings governed by cost-capped rents and broad income eligibility (~80% of residents).",
+      "verified_outcome": ">60% of residents live in regulated affordable housing; exerts market-wide downward pressure on private rents and prevents poverty concentration.",
+      "trade_offs": "Multi-decade capital build-up; funded partly via dedicated national housing contributions; residency rules favour longer-term residents over newcomers.",
+      "australian_applicability": "High—compatible with scaling Housing Australia Future Fund (HAFF), state land commissions, and permanent cost-rent community housing providers.",
+      "source_url": "https://socialhousing.wien/"
+    },
+    {
+      "id": "tokyo_national_zoning",
+      "domain": "Housing Supply & Affordability",
+      "jurisdiction": "Tokyo, Japan",
+      "mechanism": "National uniform 12-zone cumulative planning code permitting apartments and mixed uses by-right near rail stations, removing discretionary council-level blocking of compliant projects.",
+      "verified_outcome": "Sustains high annual housing completions (regularly exceeding 130,000+ starts/year in Greater Tokyo), keeping real rents largely flat over two decades despite steady population inflows.",
+      "trade_offs": "Smaller dwelling sizes, less heritage preservation in outer residential streets, and limited local veto over neighbouring height increases.",
+      "australian_applicability": "High—directly informs state-led Transit-Oriented Development (TOD) by-right upzoning in NSW, VIC, and SEQ.",
+      "source_url": "https://www.mlit.go.jp/en/toshi/city_plan/index.html"
+    },
+    {
+      "id": "finland_housing_first",
+      "domain": "Housing Supply & Affordability",
+      "jurisdiction": "Finland (ARA / Y-Foundation)",
+      "mechanism": "Unconditional permanent tenancy with wrap-around mental health/addiction support (no sobriety precondition), converting congregate emergency shelters into self-contained flats.",
+      "verified_outcome": "Long-term/chronic homelessness fell by ~68% from 2008 onward (tracked annually by ARA); generates downstream savings in emergency health, policing, and justice costs.",
+      "trade_offs": "Requires continuous capital supply of small affordable units and protected social-welfare floors; post-2023 benefit cuts and inflation showed gains can partially reverse if funding slips.",
+      "australian_applicability": "High—piloted successfully in Brisbane Common Ground and Adelaide/Melbourne Street to Home, but not yet scaled nationally.",
+      "source_url": "https://ysaatio.fi/en/housing-first-finland"
+    },
+    {
+      "id": "singapore_hdb_land_capture",
+      "domain": "Housing Supply & Affordability",
+      "jurisdiction": "Singapore (HDB)",
+      "mechanism": "Public land assembly via the Land Acquisition Act, direct public master-planning of transit-served high-rise towns, 99-year leases, and CPF savings integration.",
+      "verified_outcome": "~80% of resident population lives in HDB flats with near-90% resident homeownership and integrated community amenities.",
+      "trade_offs": "Relies on unitary city-state governance and compulsory land acquisition powers that carry democratic/compensation constraints in federations; 99-year lease depreciation requires active management.",
+      "australian_applicability": "Partial—land-value capture around new rail corridors (e.g., Melbourne Suburban Rail Loop / Sydney Metro) and public developers are directly adaptable without adopting unitary land confiscation.",
+      "source_url": "https://www.hdb.gov.sg/"
+    },
+    {
+      "id": "norway_sovereign_wealth_fund",
+      "domain": "Energy & Resource Wealth",
+      "jurisdiction": "Norway",
+      "mechanism": "78% marginal petroleum profit tax (22% corporate + 56% special resource rent tax) invested offshore in the Government Pension Fund Global (NBIM), with annual budget drawdowns capped around the 3% expected real return.",
+      "verified_outcome": "Accumulated >USD 1.7 trillion (over USD 300,000 per citizen), insulating Norway from commodity boom-bust cycles and funding long-term public services.",
+      "trade_offs": "Requires early resource-rent capture before fields mature and strict cross-party adherence to fiscal drawdown limits.",
+      "australian_applicability": "High—frequently cited by Australian economists (e.g., Treasury/Henry Tax Review) in debates over PRRT reform, LNG royalties, and sovereign wealth compounding.",
+      "source_url": "https://www.nbim.no/en/"
+    },
+    {
+      "id": "sa_denmark_renewable_grid",
+      "domain": "Energy & Resource Wealth",
+      "jurisdiction": "South Australia & Denmark",
+      "mechanism": "High wind and rooftop/utility solar penetration stabilized through grid-scale batteries (Hornsdale/Torrens Island), synchronous condensers, smart inverter standards, and strong interstate/international interconnectors.",
+      "verified_outcome": "South Australia routinely achieves 70-90%+ monthly wind and solar generation share (and 100%+ operational demand intervals) with zero coal generation since 2016; Denmark exceeds 60-80% wind/solar electricity.",
+      "trade_offs": "Requires upfront investment in transmission, synchronous inertia/grid-forming inverters, and flexible firming during multi-day low-wind/low-sun periods ('dunkelflaute').",
+      "australian_applicability": "Already proven domestically in South Australia; scaling nationwide across the NEM via AEMO Integrated System Plan (ISP).",
+      "source_url": "https://aemo.com.au/energy-systems/major-publications/integrated-system-plan-isp"
+    },
+    {
+      "id": "uruguay_clean_grid_universal_floor",
+      "domain": "Energy, Universal Services & Democratic Inclusion",
+      "jurisdiction": "Uruguay",
+      "mechanism": "2008 cross-party national energy pact combining public-utility (UTE) auctions with private wind/solar/biomass build-out (~98% renewable electricity); SNIS universal healthcare (FONASA integrating public ASSE and non-profit mutualistas); Plan Ceibal universal public school laptops and digital curriculum; and statutory anti-corruption, democratic oversight, and rights legislation (including 2018 Law 19,684 Comprehensive Law for Trans Persons).",
+      "verified_outcome": "Decarbonised ~98% of electricity within a decade while becoming a net clean-power exporter; achieved near-universal healthcare financial protection, early universal student digital access, and Latin America's highest Transparency International CPI and full-democracy ratings.",
+      "trade_offs": "Faces elevated retail cost of living relative to local incomes, lower upper-secondary school completion rates than OECD peers, rising drug-transit and homicide security challenges, and ongoing gaps in enforcing trans employment/healthcare protections in practice.",
+      "australian_applicability": "High—demonstrates that durable cross-party energy pacts (comparable to NEM transition certainty), universal integrated health financing, and broad human-rights protections can be delivered even in a mid-sized economy without sovereign oil wealth.",
+      "source_url": "https://www.gub.uy/ministerio-industria-energia-mineria/"
+    },
+    {
+      "id": "copenhagen_netherlands_active_transit",
+      "domain": "Transport & Cities",
+      "jurisdiction": "Copenhagen (Denmark) & Netherlands",
+      "mechanism": "Continuous curb-separated bicycle networks, intersection daylighting/signal priority, and seamless bike-rail integration.",
+      "verified_outcome": "Over 40-50% of inner-Copenhagen commuter trips by bicycle; low traffic fatality rates per km cycled and substantial cardiovascular health dividends.",
+      "trade_offs": "Requires reallocating kerbside parking and road lane space from private cars, which often faces short-term local political pushback.",
+      "australian_applicability": "High in inner/middle urban rings and regional town centres—especially paired with e-bikes that overcome hills and Australian summer heat.",
+      "source_url": "https://cyclingsolutions.info/"
+    },
+    {
+      "id": "flat_affordable_transit_fares",
+      "domain": "Transport & Cities",
+      "jurisdiction": "Queensland (50c fares), Vienna (EUR 365/yr), Luxembourg (free transit)",
+      "mechanism": "Radical fare simplification—Queensland permanent $0.50 flat fare (from Aug 2024), Vienna EUR 1/day annual pass, Luxembourg fare-free national transit (2020).",
+      "verified_outcome": "Queensland recorded double-digit patronage jumps well above pre-pandemic baselines and direct household cost-of-living relief; Vienna annual pass holders exceed registered private cars in the city.",
+      "trade_offs": "Lowers farebox cost recovery, requiring general revenue funding; transport economists emphasize fare cuts work best when paired with service frequency upgrades rather than replacing capital investment.",
+      "australian_applicability": "Already proven in Queensland; directly evaluable across NSW, VIC, WA, and SA.",
+      "source_url": "https://translink.com.au/tickets-and-fares/50-cent-fares"
+    },
+    {
+      "id": "wales_future_generations_commissioner",
+      "domain": "Long-Term Governance & Anti-Distraction",
+      "jurisdiction": "Wales, United Kingdom",
+      "mechanism": "Statutory Future Generations Commissioner and legally binding requirement for public bodies to publish wellbeing objectives aligned to 7 intergenerational goals.",
+      "verified_outcome": "Shifted Welsh transport investment away from major new motorway expansion (e.g., M4 relief road decision) toward public transit and preventive health/climate planning.",
+      "trade_offs": "Advisory rather than binding veto; risks becoming procedural compliance paperwork without strong ministerial and Treasury backing.",
+      "australian_applicability": "High—complements Australian Treasury's 'Measuring What Matters' framework by adding independent statutory parliamentary oversight.",
+      "source_url": "https://www.futuregenerations.wales/"
+    },
+    {
+      "id": "taiwan_vtaiwan_polis",
+      "domain": "Long-Term Governance & Anti-Distraction",
+      "jurisdiction": "Taiwan (vTaiwan / g0v)",
+      "mechanism": "Open-source Pol.is deliberation maps participant opinions in clusters and surfaces statements achieving cross-group bridging consensus rather than amplifying polarizing outrage.",
+      "verified_outcome": "Resolved contentious regulatory deadlocks (including ridesharing/Uber rules and digital economy laws) with high cross-stakeholder legitimacy.",
+      "trade_offs": "Best suited to specific, well-scoped policy problems; requires proactive outreach so participation is not skewed toward younger, tech-literate citizens.",
+      "australian_applicability": "High—directly deployable for council planning codes, energy-transition benefit sharing, and state/federal parliamentary inquiries.",
+      "source_url": "https://info.vtaiwan.tw/"
+    }
+  ],
+  "australian_vital_signs_datasets": [
+    {
+      "id": "abs_deaths_causes",
+      "name": "ABS Deaths & Causes of Death (including Provisional Mortality / Excess Deaths)",
+      "provider": "Australian Bureau of Statistics",
+      "url": "https://www.abs.gov.au/statistics/people/population/deaths-australia",
+      "api_or_download": "https://data.api.abs.gov.au/rest/data/ABS,DEATHS_SUMMARY",
+      "license": "CC BY 4.0",
+      "auth": "none",
+      "join_keys": ["State", "SA4", "SA3", "LGA"],
+      "vital_sign": "All-cause mortality, life expectancy, provisional excess mortality, and leading causes of death."
+    },
+    {
+      "id": "aihw_avoidable_deaths",
+      "name": "AIHW Potentially Avoidable Deaths & Australian Burden of Disease",
+      "provider": "Australian Institute of Health and Welfare",
+      "url": "https://www.aihw.gov.au/reports-data/health-conditions-disability-deaths/life-expectancy-deaths/overview",
+      "api_or_download": "https://www.aihw.gov.au/reports/life-expectancy-death/deaths-in-australia/data",
+      "license": "CC BY 4.0",
+      "auth": "none",
+      "join_keys": ["PHN", "SA3", "Remoteness", "SEIFA"],
+      "vital_sign": "Preventable and treatable deaths under age 75 (~49% of under-75 mortality) disaggregated by remoteness and socioeconomic quintile."
+    },
+    {
+      "id": "abs_births_fertility",
+      "name": "ABS Births, Australia (Total Fertility Rate)",
+      "provider": "Australian Bureau of Statistics",
+      "url": "https://www.abs.gov.au/statistics/people/population/births-australia",
+      "api_or_download": "https://data.api.abs.gov.au/rest/data/ABS,BIRTHS_SUMMARY",
+      "license": "CC BY 4.0",
+      "auth": "none",
+      "join_keys": ["State", "SA4", "SA2", "LGA"],
+      "vital_sign": "Total fertility rate (1.48 in 2024, record low), median maternal/paternal age, and regional demographic vitality."
+    },
+    {
+      "id": "abs_labour_force",
+      "name": "ABS Labour Force (Unemployment, Underemployment & Underutilisation)",
+      "provider": "Australian Bureau of Statistics",
+      "url": "https://www.abs.gov.au/statistics/labour/employment-and-unemployment/labour-force-australia",
+      "api_or_download": "https://data.api.abs.gov.au/rest/data/ABS,LF",
+      "license": "CC BY 4.0",
+      "auth": "none",
+      "join_keys": ["State", "SA4"],
+      "vital_sign": "Monthly unemployment, underemployment, total labour underutilisation, and youth joblessness."
+    },
+    {
+      "id": "abs_sdac_and_ndis",
+      "name": "ABS Survey of Disability, Ageing and Carers (SDAC) & NDIS Quarterly Data",
+      "provider": "ABS & National Disability Insurance Agency",
+      "url": "https://dataresearch.ndis.gov.au/data-downloads",
+      "api_or_download": "https://www.abs.gov.au/statistics/health/disability/disability-ageing-and-carers-australia-summary-findings",
+      "license": "CC BY 4.0",
+      "auth": "none",
+      "join_keys": ["State", "LGA", "SA4", "ServiceDistrict"],
+      "vital_sign": "Disability prevalence (21.4% of Australians), unmet need for assistance, and NDIS participant/provider thin-market utilisation."
+    },
+    {
+      "id": "food_insecurity_abs_foodbank",
+      "name": "ABS Household Food Security & Foodbank Hunger Report",
+      "provider": "ABS / Foodbank Australia",
+      "url": "https://www.abs.gov.au/statistics/health/health-conditions-and-risks/food-security",
+      "api_or_download": "https://reports.foodbank.org.au/",
+      "license": "CC BY 4.0 (ABS) / Public Report (Foodbank)",
+      "auth": "none",
+      "join_keys": ["State", "Remoteness", "HouseholdType"],
+      "vital_sign": "Share of households running out of food or skipping meals due to cost pressures."
+    },
+    {
+      "id": "nathers_thermal_health",
+      "name": "CSIRO Australian Housing Data Portal (NatHERS) & Thermal Mortality Evidence",
+      "provider": "CSIRO / DCCEEW / Peer-Reviewed Public Health (Lancet / AIHW)",
+      "url": "https://ahd.csiro.au/",
+      "api_or_download": "https://ahd.csiro.au/dashboards/energy-rating/",
+      "license": "CC BY 4.0 (CSIRO AHD)",
+      "auth": "none",
+      "join_keys": ["Postcode", "ClimateZone", "State"],
+      "vital_sign": "Dwelling thermal efficiency star ratings by postcode/climate zone paired with cold- and heat-attributable mortality research."
+    }
+  ],
+  "parliamentary_attention_audit": {
+    "metric_name": "Parliamentary Speech Bandwidth Share & Speech-to-Legislation Gap",
+    "data_source": "data/processed/hansard_fts.sqlite & data/processed/direct_votes.json (OpenAustralia raw ParlParse XML, CC BY-NC-ND 3.0 AU)",
+    "window": {
+      "earliest_date": "2026-05-27",
+      "latest_date": "2026-11-26",
+      "sitting_days_indexed": 40,
+      "total_speeches": 10965,
+      "named_mp_speeches": 10650,
+      "total_words": 4432182,
+      "total_floor_divisions": 199
+    },
+    "methodology_note": "Evaluates exact case-insensitive word-boundary regexes across speech headings and bodies. Critically avoids SQLite FTS5 Porter-stemmer collisions—specifically 'House' (House of Representatives) stemming to 'hous' and falsely matching 'housing' (which inflates naive FTS5 'housing' counts from 14.50% to 35.01%). Categories are non-exclusive because one speech may discuss both housing and cost of living.",
+    "empirical_results_2026_window": {
+      "health_medicare_care": {"speeches": 1816, "pct_speeches": 16.56, "pct_words": 33.78, "floor_divisions_in_topic": 48},
+      "cost_of_living_wages": {"speeches": 1686, "pct_speeches": 15.38, "pct_words": 32.75, "floor_divisions_in_topic": 63},
+      "housing_shelter": {"speeches": 1590, "pct_speeches": 14.50, "pct_words": 24.27, "floor_divisions_in_topic": 0},
+      "water_climate_biosphere": {"speeches": 643, "pct_speeches": 5.86, "pct_words": 11.13, "floor_divisions_in_topic": 6},
+      "online_social_media_symbolic": {"speeches": 621, "pct_speeches": 5.66, "pct_words": 12.02, "floor_divisions_in_topic": null},
+      "clean_energy_grid": {"speeches": 616, "pct_speeches": 5.62, "pct_words": 11.69, "floor_divisions_in_topic": 6},
+      "procedural_and_censure": {"speeches": 584, "pct_speeches": 5.33, "pct_words": 2.83, "floor_divisions_in_topic": null},
+      "integrity_accountability": {"speeches": 498, "pct_speeches": 4.54, "pct_words": 13.02, "floor_divisions_in_topic": 18},
+      "infrastructure_transport": {"speeches": 357, "pct_speeches": 3.26, "pct_words": 7.45, "floor_divisions_in_topic": null},
+      "any_structural_physical_kpi_union": {"speeches": 4535, "pct_speeches": 41.36, "pct_words": 68.40},
+      "procedural_only_no_physical_kpi": {"speeches": 462, "pct_speeches": 4.21}
+    },
+    "auditable_regex_rules": {
+      "housing_shelter": "\\b(housing|renters?|rental|mortgages?|homelessness|homeless|public housing|social housing|affordable housing|build[- ]to[- ]rent|tenancy|tenants?)\\b",
+      "clean_energy_grid": "\\b(renewables?|solar|batter(?:y|ies)|electricity grid|clean energy|decarbonis\\w+|net zero|emissions?|wind farms?|hydroelectricity|pumped hydro)\\b",
+      "health_medicare_care": "\\b(medicare|hospitals?|bulk[- ]billing|aged care|ndis|disabilit(?:y|ies)|mental health|ambulances?|general practitioners?|pharmaceutical benefits)\\b",
+      "cost_of_living_wages": "\\b(cost of living|grocer(?:y|ies)|supermarkets?|inflation|wages?|childcare|energy bills?|power bills?|underemployment)\\b",
+      "water_climate_biosphere": "\\b(droughts?|floods?|murray[- ]darling|bushfires?|biodiversity|water security|climate change|great barrier reef|native forests?)\\b",
+      "infrastructure_transport": "\\b(public transport|railways?|high[- ]speed rail|commuter rail|highways?|broadband|nbn|regional infrastructure|ports?|cycling|bike lanes?)\\b",
+      "integrity_accountability": "\\b(anti[- ]corruption|nacc|whistleblowers?|freedom of information|lobbyists?|political donations?|electoral reform|transparency)\\b",
+      "procedural_and_censure": "\\b(standing orders|suspension of standing|censure|point of order|be no longer heard|quorum|motion of dissent)\\b",
+      "online_social_media_symbolic": "\\b(social media|minimum age|online safety|digital duty of care|antisemitism|culture war|flag)\\b"
+    }
+  },
+  "citations": [
+    {"label": "Economist Intelligence Unit — Global Liveability Index 2025", "url": "https://www.eiu.com/n/campaigns/global-liveability-index-2025/"},
+    {"label": "OECD — Better Life Index", "url": "https://www.oecdbetterlifeindex.org/"},
+    {"label": "UNDP — Human Development Index (HDI)", "url": "https://hdr.undp.org/data-center/human-development-index"},
+    {"label": "Social Progress Imperative — Social Progress Index", "url": "https://www.socialprogress.org/"},
+    {"label": "Doughnut Economics Action Lab (Kate Raworth)", "url": "https://doughnuteconomics.org/"},
+    {"label": "Future Generations Commissioner for Wales — Well-being of Future Generations Act 2015", "url": "https://www.futuregenerations.wales/about-us/future-generations-act/"},
+    {"label": "New Zealand Treasury — Living Standards Framework (LSF)", "url": "https://www.treasury.govt.nz/information-and-services/nz-economy/higher-living-standards/our-living-standards-framework"},
+    {"label": "City of Vienna — Social Housing in Vienna", "url": "https://socialhousing.wien/"},
+    {"label": "Y-Foundation — Housing First in Finland (ARA Statistics)", "url": "https://ysaatio.fi/en/housing-first-finland"},
+    {"label": "Norges Bank Investment Management (NBIM) — Government Pension Fund Global", "url": "https://www.nbim.no/en/"},
+    {"label": "Singapore Housing & Development Board (HDB)", "url": "https://www.hdb.gov.sg/"},
+    {"label": "Gasparrini et al. (2015) — Mortality risk attributable to high and low ambient temperature (The Lancet)", "url": "https://www.thelancet.com/journals/lancet/article/PIIS0140-6736(14)62114-0/fulltext"},
+    {"label": "World Health Organization — WHO Housing and Health Guidelines (2018)", "url": "https://www.who.int/publications/i/item/9789241550376"},
+    {"label": "ABS — Births, Australia (2024)", "url": "https://www.abs.gov.au/statistics/people/population/births-australia"},
+    {"label": "ABS — Deaths, Australia & Labour Force", "url": "https://www.abs.gov.au/statistics/people/population/deaths-australia"},
+    {"label": "AIHW — Potentially Avoidable Deaths (National Mortality Database)", "url": "https://www.aihw.gov.au/reports/life-expectancy-death/deaths-in-australia/contents/summary"},
+    {"label": "NDIS Data & Insights (Quarterly Data Downloads)", "url": "https://dataresearch.ndis.gov.au/data-downloads"},
+    {"label": "CSIRO Australian Housing Data Portal (NatHERS)", "url": "https://ahd.csiro.au/"},
+    {"label": "AEMO — Integrated System Plan (ISP)", "url": "https://aemo.com.au/energy-systems/major-publications/integrated-system-plan-isp"},
+    {"label": "Queensland Translink — 50 Cent Fares", "url": "https://translink.com.au/tickets-and-fares/50-cent-fares"},
+    {"label": "vTaiwan & Pol.is Open Deliberation", "url": "https://info.vtaiwan.tw/"},
+    {"label": "Uruguay Ministry of Industry, Energy and Mining (MIEM) — Renewable Energy Transition", "url": "https://www.gub.uy/ministerio-industria-energia-mineria/"},
+    {"label": "Plan Ceibal — Universal Public Digital Education (Uruguay)", "url": "https://ceibal.edu.uy/"},
+    {"label": "Uruguay IMPO — Law 19,684 (Comprehensive Law for Trans Persons, 2018)", "url": "https://www.impo.com.uy/bases/leyes/19684-2018"},
+    {"label": "Transparency International — Corruption Perceptions Index (CPI)", "url": "https://www.transparency.org/en/cpi"},
+    {"label": "McCombs & Shaw (1972) — The Agenda-Setting Function of Mass Media (Public Opinion Quarterly)", "url": "https://doi.org/10.1086/267990"},
+    {"label": "Baumgartner & Jones (1993) — Agendas and Instability in American Politics (University of Chicago Press)", "url": "https://press.uchicago.edu/ucp/books/book/chicago/A/bo3629880.html"},
+    {"label": "Iyengar (1991) — Is Anyone Responsible? How Television Frames Political Issues (University of Chicago Press)", "url": "https://press.uchicago.edu/ucp/books/book/chicago/I/bo3684476.html"}
+  ]
+}

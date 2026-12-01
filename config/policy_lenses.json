@@ -1,0 +1,96 @@
+{
+  "metadata": {
+    "version": "1.0.0",
+    "description": "Transparent, user-editable policy lens catalog mapping verified non-provisional They Vote For You parliamentary policies into inspectable pillars. Direction (+1 or -1) indicates how a user-selected lens treats agreement with each policy statement; users can toggle or invert any policy live in the UI.",
+    "sources": {
+      "voting_records": "https://theyvoteforyou.org.au/",
+      "parliamentary_members_and_hansard": "https://www.openaustralia.org.au/",
+      "development_applications": "https://www.planningalerts.org.au/",
+      "electoral_boundaries": "https://geo.abs.gov.au/arcgis/rest/services/ASGS2025/CED/MapServer"
+    }
+  },
+  "pillars": [
+    {
+      "id": "housing",
+      "name": "Housing & Shelter",
+      "color": "#38bdf8",
+      "description": "Federal public housing, affordability measures, build-to-rent supply, and homelessness responses.",
+      "hansard_query": "housing affordability",
+      "policies": [
+        { "id": 116, "direction": 1, "weight": 1.0 },
+        { "id": 117, "direction": 1, "weight": 1.0 },
+        { "id": 326, "direction": 1, "weight": 1.0 },
+        { "id": 338, "direction": 1, "weight": 1.0 }
+      ]
+    },
+    {
+      "id": "energy",
+      "name": "Clean Energy & Climate",
+      "color": "#34d399",
+      "description": "Renewable investment, ARENA, clean transport, climate science/resilience, and fossil fuel subsidies.",
+      "hansard_query": "renewable energy",
+      "policies": [
+        { "id": 20, "direction": 1, "weight": 1.0 },
+        { "id": 127, "direction": 1, "weight": 1.0 },
+        { "id": 227, "direction": 1, "weight": 1.0 },
+        { "id": 228, "direction": 1, "weight": 1.0 },
+        { "id": 250, "direction": 1, "weight": 1.0 },
+        { "id": 260, "direction": 1, "weight": 1.0 },
+        { "id": 268, "direction": 1, "weight": 1.0 },
+        { "id": 285, "direction": 1, "weight": 1.0 },
+        { "id": 329, "direction": 1, "weight": 1.0 },
+        { "id": 141, "direction": -1, "weight": 1.0 }
+      ]
+    },
+    {
+      "id": "social_floor",
+      "name": "Health, Education & Basic Floor",
+      "color": "#a78bfa",
+      "description": "Subsidised medicine, dental care, public schools, TAFE/university access, childcare, social security, and wage protections.",
+      "hansard_query": "medicare",
+      "policies": [
+        { "id": 25, "direction": 1, "weight": 1.0 },
+        { "id": 27, "direction": -1, "weight": 1.0 },
+        { "id": 28, "direction": 1, "weight": 1.0 },
+        { "id": 34, "direction": -1, "weight": 1.0 },
+        { "id": 171, "direction": 1, "weight": 1.0 },
+        { "id": 178, "direction": 1, "weight": 1.0 },
+        { "id": 179, "direction": 1, "weight": 1.0 },
+        { "id": 241, "direction": 1, "weight": 1.0 },
+        { "id": 310, "direction": 1, "weight": 1.0 },
+        { "id": 339, "direction": 1, "weight": 1.0 },
+        { "id": 343, "direction": 1, "weight": 1.0 }
+      ]
+    },
+    {
+      "id": "infrastructure",
+      "name": "Science & Public Infrastructure",
+      "color": "#fbbf24",
+      "description": "CSIRO research funding, fibre NBN connectivity, public transport, and high-speed rail.",
+      "hansard_query": "infrastructure",
+      "policies": [
+        { "id": 47, "direction": 1, "weight": 1.0 },
+        { "id": 104, "direction": 1, "weight": 1.0 },
+        { "id": 115, "direction": 1, "weight": 1.0 },
+        { "id": 123, "direction": 1, "weight": 1.0 }
+      ]
+    },
+    {
+      "id": "transparency",
+      "name": "Transparency & Accountability",
+      "color": "#f472b6",
+      "description": "FOI access, federal anti-corruption commission, whistleblower protection, political donations, privacy, and corporate/tax transparency.",
+      "hansard_query": "transparency",
+      "policies": [
+        { "id": 46, "direction": 1, "weight": 1.0 },
+        { "id": 81, "direction": 1, "weight": 1.0 },
+        { "id": 85, "direction": 1, "weight": 1.0 },
+        { "id": 86, "direction": 1, "weight": 1.0 },
+        { "id": 90, "direction": 1, "weight": 1.0 },
+        { "id": 92, "direction": 1, "weight": 1.0 },
+        { "id": 128, "direction": 1, "weight": 1.0 },
+        { "id": 199, "direction": 1, "weight": 1.0 }
+      ]
+    }
+  ]
+}
