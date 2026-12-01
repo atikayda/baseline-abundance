@@ -112,6 +112,10 @@
       full: "Open Database License",
       desc: "Open data licence used by OpenStreetMap requiring attribution and open sharing of adapted map databases.",
     },
+    OECD: {
+      full: "Organisation for Economic Co-operation and Development",
+      desc: "International economic body of 38 member countries (including Australia) that publishes the Better Life Index and comparative public-policy benchmarks.",
+    },
     OSM: {
       full: "OpenStreetMap",
       desc: "Community-built, open-source map of the world used as an optional street context basemap here.",
