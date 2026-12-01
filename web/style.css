@@ -474,11 +474,16 @@ html, body {
   opacity: 0.72;
 }
 
-.basemap-switcher {
+.map-top-controls {
   position: absolute;
   top: 14px;
   right: 14px;
   z-index: 460;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.basemap-switcher {
   display: flex;
   background: var(--surface);
   border: 1px solid var(--border);
@@ -501,6 +506,24 @@ html, body {
 .basemap-switcher button.active {
   background: var(--accent);
   color: #ffffff;
+}
+.map-share-btn {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 11px;
+  font-weight: 600;
+  padding: 8px 11px;
+  border-radius: 4px;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(24, 26, 27, 0.08);
+  white-space: nowrap;
+  transition: border-color 0.12s, color 0.12s, background 0.12s;
+}
+.map-share-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--accent-soft);
 }
 
 .legend {
@@ -1398,4 +1421,147 @@ html, body {
 }
 .leaflet-bar a:hover {
   background: var(--panel-2) !important;
+}
+
+/* Pure Vector SVG Map: State Watermarks + Capital & Major City Dots/Labels */
+.state-watermark-icon,
+.city-marker-icon {
+  background: transparent !important;
+  border: none !important;
+  pointer-events: none !important;
+}
+.state-watermark-label {
+  display: inline-block;
+  transform: translate(-50%, -50%);
+  font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: rgba(24, 26, 27, 0.42);
+  text-shadow:
+    0 0 4px rgba(250, 249, 245, 0.92),
+    0 0 8px rgba(250, 249, 245, 0.85);
+  white-space: nowrap;
+  user-select: none;
+  pointer-events: none;
+}
+
+.city-marker-wrap {
+  position: relative;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+  user-select: none;
+}
+.city-dot {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 6px;
+  height: 6px;
+  transform: translate(-50%, -50%);
+  border-radius: 999px;
+  background: #1e293b;
+  border: 1.5px solid #ffffff;
+  box-shadow: 0 1px 2px rgba(24, 26, 27, 0.35);
+}
+.city-dot-capital {
+  width: 8px;
+  height: 8px;
+  background: #181a1b;
+  border: 2px solid #ffffff;
+  box-shadow: 0 0 0 1px rgba(24, 26, 27, 0.45), 0 1px 3px rgba(24, 26, 27, 0.4);
+}
+.city-dot-national {
+  width: 9px;
+  height: 9px;
+  background: #0f5c52;
+  border: 2px solid #ffffff;
+  box-shadow: 0 0 0 1.5px #0f5c52, 0 1px 3px rgba(24, 26, 27, 0.45);
+}
+.city-label {
+  position: absolute;
+  font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  font-size: 10.5px;
+  font-weight: 600;
+  line-height: 1.1;
+  color: #181a1b;
+  white-space: nowrap;
+  text-shadow:
+    -1px -1px 0 rgba(255, 255, 255, 0.95),
+     1px -1px 0 rgba(255, 255, 255, 0.95),
+    -1px  1px 0 rgba(255, 255, 255, 0.95),
+     1px  1px 0 rgba(255, 255, 255, 0.95),
+     0    0   4px rgba(255, 255, 255, 0.95);
+}
+.city-label-capital {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #111315;
+}
+.city-label-right {
+  left: 7px;
+  top: 0;
+  transform: translateY(-50%);
+}
+.city-label-left {
+  right: 7px;
+  top: 0;
+  transform: translateY(-50%);
+}
+.city-label-top {
+  left: 0;
+  bottom: 7px;
+  transform: translateX(-50%);
+}
+.city-label-bottom {
+  left: 0;
+  top: 7px;
+  transform: translateX(-50%);
+}
+
+/* Individual section/card deep-link buttons on /map */
+.share-anchor-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  margin-left: auto;
+  padding: 2px 6px;
+  border-radius: 3px;
+  border: 1px solid var(--border-light);
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 1.2;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: border-color 0.12s, color 0.12s, background 0.12s;
+}
+.share-anchor-btn:hover,
+.share-anchor-btn:focus-visible {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--accent-soft);
+  outline: none;
+}
+.share-anchor-btn.copied {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: #ffffff;
+}
+.section-label-linkable {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+@keyframes deepLinkPulse {
+  0% { box-shadow: 0 0 0 3px rgba(15, 92, 82, 0.45); background-color: #eef5f3; }
+  100% { box-shadow: 0 0 0 0 rgba(15, 92, 82, 0); }
+}
+.deep-link-flash {
+  animation: deepLinkPulse 1.8s ease-out;
 }

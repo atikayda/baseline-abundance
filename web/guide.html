@@ -16,6 +16,7 @@
   <link rel="stylesheet" href="/guide.css" />
   <link rel="stylesheet" href="/glossary.css" />
   <script src="/glossary.js" defer></script>
+  <script src="/guide-links.js" defer></script>
 </head>
 <body id="top">
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -45,7 +46,7 @@
           <a class="text-action" href="#faq">Common questions</a>
         </div>
 
-        <aside class="kpi-callout" aria-label="Long-term public KPIs">
+        <aside class="kpi-callout" id="public-kpis" aria-label="Long-term public KPIs">
           <p class="kpi-callout-label">The plain idea: real KPIs for running the country</p>
           <blockquote>
             At work, your boss sets clear KPIs and sits down with you at review time to ask what you actually delivered. We trust elected leaders with something far bigger: running the country. These are the long-term KPIs they should answer for at every review.
@@ -88,19 +89,19 @@
           </p>
 
           <div class="ruled-list">
-            <div class="ruled-row">
+            <div class="ruled-row" id="example-water">
               <h3>Clean tap water</h3>
               <p>
                 Turn on a kitchen tap anywhere in an Australian town or city and safe drinking water flows straight out for fractions of a cent a litre. Dams, pipes, filtration plants, and regular maintenance solved clean water so thoroughly that most households barely think about it.
               </p>
             </div>
-            <div class="ruled-row">
+            <div class="ruled-row" id="example-roads">
               <h3>Public roads and libraries</h3>
               <p>
                 Walk into a council library and you can borrow books, use a quiet desk, print a form, or get online for free. Drive or ride down a sealed street and you do not negotiate a toll at every corner. Shared physical assets cut costs for the whole neighbourhood at once.
               </p>
             </div>
-            <div class="ruled-row">
+            <div class="ruled-row" id="example-opensource">
               <h3>Open-source software</h3>
               <p>
                 The web servers, weather models, and map libraries behind modern life run largely on shared code. Once someone solves a technical problem cleanly and publishes the work, everyone else can copy, check, and improve it at almost zero extra cost.
@@ -108,7 +109,7 @@
             </div>
           </div>
 
-          <figure class="figure-box">
+          <figure class="figure-box" id="figure-steps">
             <figcaption>
               <p class="figure-title">Figure 1. How a basic essential becomes reliable and affordable</p>
               <p class="figure-subtitle">Lowering the real cost of housing, energy, food, or care follows the same four physical steps.</p>
@@ -181,7 +182,7 @@
               </tr>
             </thead>
             <tbody>
-              <tr>
+              <tr id="essential-housing">
                 <td class="essential-name">
                   Somewhere to live
                   <span class="essential-sub">Building enough well-located homes so rent and mortgages stop climbing faster than wages.</span>
@@ -195,7 +196,7 @@
                   </ul>
                 </td>
               </tr>
-              <tr>
+              <tr id="essential-food">
                 <td class="essential-name">
                   Enough healthy food
                   <span class="essential-sub">Keeping fresh staples steady and affordable through droughts, floods, and long freight runs.</span>
@@ -209,7 +210,7 @@
                   </ul>
                 </td>
               </tr>
-              <tr>
+              <tr id="essential-power">
                 <td class="essential-name">
                   Affordable clean power &amp; water
                   <span class="essential-sub">Cheap electricity reduces the real cost of cooling, heating, water treatment, and local manufacturing.</span>
@@ -223,7 +224,7 @@
                   </ul>
                 </td>
               </tr>
-              <tr>
+              <tr id="essential-health">
                 <td class="essential-name">
                   Healthcare without worry
                   <span class="essential-sub">Catching health issues early at a local GP or clinic instead of waiting until they reach an emergency ward.</span>
@@ -237,7 +238,7 @@
                   </ul>
                 </td>
               </tr>
-              <tr>
+              <tr id="essential-tools">
                 <td class="essential-name">
                   Open tools &amp; shared knowledge
                   <span class="essential-sub">Letting every council, workshop, and community start from working blueprints instead of starting over.</span>
@@ -271,28 +272,28 @@
           </p>
 
           <div class="bottleneck-grid">
-            <div class="bottleneck-cell">
+            <div class="bottleneck-cell" id="bottleneck-rules">
               <div class="bottleneck-label">01 &middot; Outdated rules</div>
               <h3>Standards written for another era</h3>
               <p>
                 Many zoning maps, building codes, and grid-connection rules were drafted decades before modern modular housing, quiet heat pumps, rooftop solar, or home batteries existed. Safe projects wait because the paperwork still assumes older technology.
               </p>
             </div>
-            <div class="bottleneck-cell">
+            <div class="bottleneck-cell" id="bottleneck-approvals">
               <div class="bottleneck-label">02 &middot; Approval drag</div>
               <h3>Slow, uncertain sign-offs</h3>
               <p>
                 Across <span class="num">124</span> NSW councils tracked on the Live Map, development applications take a median of <span class="num">42</span> days to decide (<span class="num">136</span> days at the <span class="num">90</span>th percentile), compared with a <span class="num">17.5</span>-day median in Brisbane. Long waits pile up holding costs and push smaller local builders out; clear, upfront rules let compliant builds start promptly.
               </p>
             </div>
-            <div class="bottleneck-cell">
+            <div class="bottleneck-cell" id="bottleneck-data">
               <div class="bottleneck-label">03 &middot; Scattered data</div>
               <h3>Public records locked in silos</h3>
               <p>
                 Council development applications, parliamentary votes, infrastructure tenders, and local waitlists sit across hundreds of separate websites and PDFs. When residents and planners cannot see the full picture together, bottlenecks stay invisible.
               </p>
             </div>
-            <div class="bottleneck-cell">
+            <div class="bottleneck-cell" id="bottleneck-pipelines">
               <div class="bottleneck-label">04 &middot; Stop-start pipelines</div>
               <h3>Inconsistent build schedules</h3>
               <p>
@@ -352,7 +353,7 @@
             </tbody>
           </table>
 
-          <figure class="figure-box">
+          <figure class="figure-box" id="figure-clocks">
             <figcaption>
               <p class="figure-title">Figure 2. Attention clocks compared with real-world building horizons</p>
               <p class="figure-subtitle">Illustrative timescale comparison (not to linear scale below 1 year).</p>
@@ -391,7 +392,7 @@
             </p>
           </figure>
 
-          <div class="note-box">
+          <div class="note-box" id="parliament-record-2026">
             <strong>What the 2026 parliamentary record actually shows:</strong> Across <span class="num">40</span> House sitting days indexed on the Live Map (<span class="num">10,965</span> floor speeches and <span class="num">199</span> formal divisions), housing appeared in <span class="num">14.5%</span> of floor speeches (<span class="num">1,590</span> speeches) yet accounted for <span class="num">0</span> of <span class="num">199</span> recorded floor divisions on housing-titled bills. Infrastructure took <span class="num">3.26%</span> of floor speeches (<span class="num">0</span> divisions). Tracking speeches beside actual legislation makes that gap plain to see.
           </div>
         </div>
@@ -420,7 +421,7 @@
               </tr>
             </thead>
             <tbody>
-              <tr>
+              <tr id="benchmark-vienna">
                 <td class="bench-place">
                   Vienna, Austria
                   <span class="bench-focus">Housing &amp; transit</span>
@@ -432,7 +433,7 @@
                   Built through decades of steady public land banking and dedicated housing funding; municipal flats carry residency waiting rules for newcomers.
                 </td>
               </tr>
-              <tr>
+              <tr id="benchmark-tokyo">
                 <td class="bench-place">
                   Tokyo, Japan
                   <span class="bench-focus">Housing supply</span>
@@ -444,7 +445,7 @@
                   Average dwellings are smaller than Australian houses, with denser streetscapes and less local veto over neighbouring building height.
                 </td>
               </tr>
-              <tr>
+              <tr id="benchmark-finland">
                 <td class="bench-place">
                   Finland
                   <span class="bench-focus">Homelessness &amp; warmth</span>
@@ -456,7 +457,7 @@
                   Requires steady supply of small affordable units; inflation and benefit tightening after <span class="num">2023</span> caused a modest uptick, showing funding continuity matters.
                 </td>
               </tr>
-              <tr>
+              <tr id="benchmark-norway">
                 <td class="bench-place">
                   Norway
                   <span class="bench-focus">Resource wealth &amp; grid</span>
@@ -468,7 +469,7 @@
                   Still exports fossil fuels abroad while running cleanly at home; keeping the drawdown limit intact takes sustained cross-party discipline.
                 </td>
               </tr>
-              <tr>
+              <tr id="benchmark-uruguay">
                 <td class="bench-place">
                   Uruguay
                   <span class="bench-focus">Clean power &amp; public floor</span>
@@ -480,7 +481,7 @@
                   Still works through real everyday challenges, including high retail living costs relative to local wages, upper-secondary school completion gaps, and urban security pressures.
                 </td>
               </tr>
-              <tr>
+              <tr id="benchmark-wales-taiwan">
                 <td class="bench-place">
                   Wales &amp; Taiwan
                   <span class="bench-focus">Long-term governance</span>
@@ -495,7 +496,7 @@
             </tbody>
           </table>
 
-          <div class="vitals-panel">
+          <div class="vitals-panel" id="vital-signs">
             <h3>Measuring whether Australia is moving forward or backwards</h3>
             <p>
               To keep long-term KPIs honest, we track concrete human vital signs alongside infrastructure counts, checking whether daily life is actually getting safer and more affordable:
@@ -575,7 +576,7 @@
           </p>
 
           <ol class="steps-list">
-            <li>
+            <li id="help-open-tools">
               <span class="step-num">1.</span>
               <div class="step-body">
                 <h3>Contribute to open software, scrapers, and hardware</h3>
@@ -584,7 +585,7 @@
                 </p>
               </div>
             </li>
-            <li>
+            <li id="help-home-energy">
               <span class="step-num">2.</span>
               <div class="step-body">
                 <h3>Upgrade home energy and water gear, and share the numbers</h3>
@@ -593,7 +594,7 @@
                 </p>
               </div>
             </li>
-            <li>
+            <li id="help-local-planning">
               <span class="step-num">3.</span>
               <div class="step-body">
                 <h3>Put in a brief supporting note on local planning</h3>
@@ -602,7 +603,7 @@
                 </p>
               </div>
             </li>
-            <li>
+            <li id="help-public-records">
               <span class="step-num">4.</span>
               <div class="step-body">
                 <h3>Check primary records in your own electorate</h3>
@@ -630,7 +631,7 @@
           </p>
 
           <div class="faq-list">
-            <details class="faq-item" open>
+            <details class="faq-item" id="faq-ideology" open>
               <summary>Is this tied to a political party or economic ideology?</summary>
               <div class="faq-answer">
                 <p>
@@ -642,7 +643,7 @@
               </div>
             </details>
 
-            <details class="faq-item">
+            <details class="faq-item" id="faq-methods">
               <summary>Does this prescribe one method for building or funding essentials?</summary>
               <div class="faq-answer">
                 <p>
@@ -654,7 +655,7 @@
               </div>
             </details>
 
-            <details class="faq-item">
+            <details class="faq-item" id="faq-live-map">
               <summary>Why track public records on the Live Map?</summary>
               <div class="faq-answer">
                 <p>
@@ -663,7 +664,7 @@
               </div>
             </details>
 
-            <details class="faq-item">
+            <details class="faq-item" id="faq-sources">
               <summary>Where do the numbers come from, and can I check them myself?</summary>
               <div class="faq-answer">
                 <p>

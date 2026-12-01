@@ -102,10 +102,15 @@
     <main id="map-wrap">
       <div id="map"></div>
 
-      <!-- Basemap Switcher (Open Sources Only: Pure Vector SVG default vs OpenStreetMap ODbL) -->
-      <div class="basemap-switcher" id="basemap-switcher" title="Switch between Pure Vector SVG and OpenStreetMap (ODbL)">
-        <button data-basemap="svg" class="active">Pure Vector SVG</button>
-        <button data-basemap="osm">OpenStreetMap (ODbL)</button>
+      <!-- Top-Right Map Controls: Basemap Switcher + Copy Shareable Map Link -->
+      <div class="map-top-controls">
+        <div class="basemap-switcher" id="basemap-switcher" title="Switch between Pure Vector SVG and OpenStreetMap (ODbL)">
+          <button data-basemap="svg" class="active">Pure Vector SVG</button>
+          <button data-basemap="osm">OpenStreetMap (ODbL)</button>
+        </div>
+        <button id="copy-map-link-btn" class="map-share-btn" type="button" title="Copy direct link to this exact map layer, weights, and view">
+          Copy Map Link
+        </button>
       </div>
 
       <!-- Floating Legend -->
@@ -136,8 +141,9 @@
           <div id="drawer-rep-line" class="drawer-rep-line"></div>
         </div>
         <div class="drawer-header-actions">
-          <button id="copy-citations-btn" class="chip" title="Copy source-attributed Markdown citations for this division">Copy Citations (MD)</button>
-          <button id="drawer-close" class="icon-btn" title="Close">✕</button>
+          <button id="copy-division-link-btn" class="chip" type="button" title="Copy direct link to this electorate and tab">Copy Link</button>
+          <button id="copy-citations-btn" class="chip" type="button" title="Copy source-attributed Markdown citations for this division">Copy Citations (MD)</button>
+          <button id="drawer-close" class="icon-btn" type="button" title="Close">✕</button>
         </div>
       </div>
 
@@ -166,7 +172,10 @@
     <div class="modal-card">
       <div class="modal-header">
         <h2>Sources, Licences &amp; Methodology</h2>
-        <button id="close-licenses-btn" class="icon-btn" title="Close">✕</button>
+        <div class="drawer-header-actions">
+          <button id="copy-licenses-link-btn" class="chip" type="button" title="Copy direct link to Sources &amp; Licences">Copy Link</button>
+          <button id="close-licenses-btn" class="icon-btn" type="button" title="Close">✕</button>
+        </div>
       </div>
       <div class="modal-body">
         <p class="modal-intro">

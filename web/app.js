@@ -17,6 +17,56 @@ const CITY_VIEWS = {
   drw: { center: [-12.46, 130.84], zoom: 10 },
 };
 
+// Capital and major regional cities rendered on the Pure Vector SVG map
+const AUSTRALIAN_CITIES = [
+  // National & State/Territory Capitals (always visible on Pure Vector SVG)
+  { name: "Canberra", lat: -35.2809, lng: 149.1300, capital: true, national: true, minZoom: 0, pos: "left" },
+  { name: "Sydney", lat: -33.8688, lng: 151.2093, capital: true, minZoom: 0, pos: "right" },
+  { name: "Melbourne", lat: -37.8136, lng: 144.9631, capital: true, minZoom: 0, pos: "bottom" },
+  { name: "Brisbane", lat: -27.4698, lng: 153.0251, capital: true, minZoom: 0, pos: "right" },
+  { name: "Perth", lat: -31.9505, lng: 115.8605, capital: true, minZoom: 0, pos: "left" },
+  { name: "Adelaide", lat: -34.9285, lng: 138.6007, capital: true, minZoom: 0, pos: "left" },
+  { name: "Hobart", lat: -42.8821, lng: 147.3272, capital: true, minZoom: 0, pos: "right" },
+  { name: "Darwin", lat: -12.4634, lng: 130.8456, capital: true, minZoom: 0, pos: "top" },
+
+  // Spacious regional anchors visible at national zoom (4+)
+  { name: "Cairns", lat: -16.9186, lng: 145.7781, minZoom: 4, pos: "right" },
+  { name: "Townsville", lat: -19.2590, lng: 146.8169, minZoom: 4, pos: "right" },
+  { name: "Rockhampton", lat: -23.3791, lng: 150.5100, minZoom: 4, pos: "right" },
+  { name: "Alice Springs", lat: -23.6980, lng: 133.8807, minZoom: 4, pos: "right" },
+  { name: "Broome", lat: -17.9614, lng: 122.2359, minZoom: 4, pos: "left" },
+  { name: "Kalgoorlie", lat: -30.7490, lng: 121.4660, minZoom: 4, pos: "right" },
+  { name: "Geraldton", lat: -28.7774, lng: 114.6150, minZoom: 4, pos: "left" },
+  { name: "Launceston", lat: -41.4332, lng: 147.1441, minZoom: 4, pos: "right" },
+
+  // Additional major regional hubs visible when zooming in (5+)
+  { name: "Gold Coast", lat: -28.0167, lng: 153.4000, minZoom: 5, pos: "right" },
+  { name: "Sunshine Coast", lat: -26.6500, lng: 153.0667, minZoom: 5, pos: "right" },
+  { name: "Toowoomba", lat: -27.5598, lng: 151.9507, minZoom: 5, pos: "left" },
+  { name: "Mackay", lat: -21.1411, lng: 149.1860, minZoom: 5, pos: "right" },
+  { name: "Mount Isa", lat: -20.7256, lng: 139.4927, minZoom: 5, pos: "right" },
+  { name: "Newcastle", lat: -32.9283, lng: 151.7817, minZoom: 5, pos: "right" },
+  { name: "Wollongong", lat: -34.4278, lng: 150.8931, minZoom: 5, pos: "right" },
+  { name: "Wagga Wagga", lat: -35.1082, lng: 147.3598, minZoom: 5, pos: "left" },
+  { name: "Albury-Wodonga", lat: -36.0737, lng: 146.9135, minZoom: 5, pos: "top" },
+  { name: "Geelong", lat: -38.1499, lng: 144.3617, minZoom: 5, pos: "left" },
+  { name: "Ballarat", lat: -37.5622, lng: 143.8503, minZoom: 5, pos: "left" },
+  { name: "Bendigo", lat: -36.7570, lng: 144.2794, minZoom: 5, pos: "top" },
+  { name: "Mildura", lat: -34.1889, lng: 142.1583, minZoom: 5, pos: "left" },
+  { name: "Port Augusta", lat: -32.4936, lng: 137.7743, minZoom: 5, pos: "left" },
+  { name: "Bunbury", lat: -33.3271, lng: 115.6414, minZoom: 5, pos: "left" },
+];
+
+const STATE_WATERMARKS = [
+  { code: "WA", lat: -25.2, lng: 122.2 },
+  { code: "NT", lat: -19.4, lng: 133.4 },
+  { code: "QLD", lat: -22.2, lng: 144.3 },
+  { code: "SA", lat: -29.8, lng: 135.2 },
+  { code: "NSW", lat: -32.2, lng: 146.4 },
+  { code: "VIC", lat: -36.9, lng: 144.0 },
+  { code: "TAS", lat: -42.1, lng: 146.6 },
+];
+
 const MORETON_BAY_DIVISIONS = new Set(["longman", "dickson", "petrie", "lilley", "fisher", "ryan"]);
 
 const STATE_FULL_NAMES = {
@@ -83,7 +133,14 @@ const state = {
   map: null,
   osmLayer: null,
   geoLayer: null,
+  stateBorderCasingLayer: null,
+  stateBorderLineLayer: null,
+  cityMarkerItems: [],
+  stateWatermarkItems: [],
   layerByKey: {},
+  suppressUrlSync: false,
+  hansardQuery: null,
+  licensesOpen: false,
 };
 
 function escapeHtml(str) {
@@ -854,6 +911,7 @@ function renderLayerSelector() {
     btn.addEventListener("click", () => {
       state.activeLayerId = btn.dataset.layer;
       refreshAll();
+      syncUrlState();
     });
   });
 
@@ -917,6 +975,7 @@ function renderLayerInfoCard() {
   card.innerHTML = `
     <div class="evidence-head">
       <span class="evidence-kicker">Active Map Layer · ${escapeHtml(layer.getUnit())}</span>
+      <button type="button" class="share-anchor-btn" id="copy-layer-link-btn" title="Copy direct link to this map layer"># Copy link</button>
     </div>
     <div class="evidence-tagline">${escapeHtml(layer.name)}</div>
     <p class="evidence-summary">${escapeHtml(layer.description)}</p>
@@ -926,6 +985,14 @@ function renderLayerInfoCard() {
       <a href="${escapeHtml(layer.sourceUrl)}" target="_blank" rel="noopener">${escapeHtml(layer.sourceLabel)} ↗</a>
     </div>
   `;
+
+  const layerLinkBtn = document.getElementById("copy-layer-link-btn");
+  if (layerLinkBtn) {
+    layerLinkBtn.addEventListener("click", () => {
+      const url = buildShareUrl({ layer: layer.id, includeView: true });
+      copyTextWithFeedback(layerLinkBtn, url, "# Copy link");
+    });
+  }
 
   if (layer.id === "overall_index") {
     const det = document.getElementById("index-weights-details");
@@ -954,7 +1021,9 @@ function renderLayerInfoCard() {
         }
         if (state.selectedKey && state.dataset.divisions[state.selectedKey]) {
           renderPhysicalTab(state.dataset.divisions[state.selectedKey]);
+          decorateDrawerShareLinks();
         }
+        syncUrlState();
       });
     });
     document.getElementById("reset-weights-btn")?.addEventListener("click", () => {
@@ -962,7 +1031,9 @@ function renderLayerInfoCard() {
       refreshAll();
       if (state.selectedKey && state.dataset.divisions[state.selectedKey]) {
         renderPhysicalTab(state.dataset.divisions[state.selectedKey]);
+        decorateDrawerShareLinks();
       }
+      syncUrlState();
     });
   }
 }
@@ -1055,6 +1126,498 @@ function updateLegendAndStats() {
   `;
 }
 
+/* ==================== PURE VECTOR STATE BORDERS & CITY LABELS ==================== */
+function extractStateBordersGeoJson(geojson) {
+  const edgeStates = new Map();
+  const edgeCoords = new Map();
+
+  const visitRings = (geom, cb) => {
+    if (!geom) return;
+    if (geom.type === "Polygon") {
+      for (const ring of geom.coordinates) cb(ring);
+    } else if (geom.type === "MultiPolygon") {
+      for (const poly of geom.coordinates) {
+        for (const ring of poly) cb(ring);
+      }
+    }
+  };
+
+  for (const feature of geojson?.features || []) {
+    const st = feature.properties?.state || "";
+    if (!st) continue;
+    visitRings(feature.geometry, (ring) => {
+      for (let i = 0; i < ring.length - 1; i++) {
+        const ax = Math.round(ring[i][0] * 10000);
+        const ay = Math.round(ring[i][1] * 10000);
+        const bx = Math.round(ring[i + 1][0] * 10000);
+        const by = Math.round(ring[i + 1][1] * 10000);
+        if (ax === bx && ay === by) continue;
+        const aKey = `${ax},${ay}`;
+        const bKey = `${bx},${by}`;
+        const key = aKey < bKey ? `${aKey}|${bKey}` : `${bKey}|${aKey}`;
+        let set = edgeStates.get(key);
+        if (!set) {
+          set = new Set();
+          edgeStates.set(key, set);
+          edgeCoords.set(key, aKey < bKey ? [ring[i], ring[i + 1]] : [ring[i + 1], ring[i]]);
+        }
+        set.add(st);
+      }
+    });
+  }
+
+  // Build adjacency map for inter-state segments so we chain them into clean LineStrings
+  const adj = new Map();
+  const segs = [];
+  for (const [key, set] of edgeStates.entries()) {
+    if (set.size < 2) continue;
+    const [pA, pB] = edgeCoords.get(key);
+    const [kA, kB] = key.split("|");
+    const idx = segs.length;
+    segs.push({ kA, kB, pA, pB, used: false });
+    if (!adj.has(kA)) adj.set(kA, []);
+    if (!adj.has(kB)) adj.set(kB, []);
+    adj.get(kA).push(idx);
+    adj.get(kB).push(idx);
+  }
+
+  const lines = [];
+  for (let i = 0; i < segs.length; i++) {
+    if (segs[i].used) continue;
+    segs[i].used = true;
+    const chain = [segs[i].pA, segs[i].pB];
+    let headKey = segs[i].kA;
+    let tailKey = segs[i].kB;
+
+    // Extend tail
+    while (true) {
+      const nextList = adj.get(tailKey) || [];
+      let found = -1;
+      for (const ni of nextList) {
+        if (!segs[ni].used) {
+          found = ni;
+          break;
+        }
+      }
+      if (found === -1) break;
+      segs[found].used = true;
+      if (segs[found].kA === tailKey) {
+        chain.push(segs[found].pB);
+        tailKey = segs[found].kB;
+      } else {
+        chain.push(segs[found].pA);
+        tailKey = segs[found].kA;
+      }
+    }
+
+    // Extend head
+    while (true) {
+      const prevList = adj.get(headKey) || [];
+      let found = -1;
+      for (const pi of prevList) {
+        if (!segs[pi].used) {
+          found = pi;
+          break;
+        }
+      }
+      if (found === -1) break;
+      segs[found].used = true;
+      if (segs[found].kB === headKey) {
+        chain.unshift(segs[found].pA);
+        headKey = segs[found].kA;
+      } else {
+        chain.unshift(segs[found].pB);
+        headKey = segs[found].kB;
+      }
+    }
+
+    lines.push(chain);
+  }
+
+  return {
+    type: "Feature",
+    properties: { name: "Australian State and Territory Borders" },
+    geometry: {
+      type: "MultiLineString",
+      coordinates: lines,
+    },
+  };
+}
+
+function initVectorOverlays() {
+  if (!state.map || !state.geojson) return;
+
+  // Dedicated non-interactive panes above electorates (400) and below top controls (460)
+  const borderPane = state.map.createPane("stateBorders");
+  borderPane.style.zIndex = "420";
+  borderPane.style.pointerEvents = "none";
+
+  const cityPane = state.map.createPane("cityLabels");
+  cityPane.style.zIndex = "430";
+  cityPane.style.pointerEvents = "none";
+
+  // Inter-state borders (casing + crisp charcoal line)
+  const bordersGeo = extractStateBordersGeoJson(state.geojson);
+  state.stateBorderCasingLayer = L.geoJSON(bordersGeo, {
+    pane: "stateBorders",
+    interactive: false,
+    style: () => ({
+      color: "#ffffff",
+      weight: 3.4,
+      opacity: 0.78,
+      lineCap: "round",
+      lineJoin: "round",
+    }),
+  }).addTo(state.map);
+
+  state.stateBorderLineLayer = L.geoJSON(bordersGeo, {
+    pane: "stateBorders",
+    interactive: false,
+    style: () => ({
+      color: "#1e293b",
+      weight: 1.7,
+      opacity: 0.92,
+      lineCap: "round",
+      lineJoin: "round",
+    }),
+  }).addTo(state.map);
+
+  // Subtle state abbreviation watermarks
+  state.stateWatermarkItems = STATE_WATERMARKS.map((st) => {
+    const marker = L.marker([st.lat, st.lng], {
+      pane: "cityLabels",
+      interactive: false,
+      keyboard: false,
+      icon: L.divIcon({
+        className: "state-watermark-icon",
+        html: `<span class="state-watermark-label">${escapeHtml(st.code)}</span>`,
+        iconSize: [0, 0],
+        iconAnchor: [0, 0],
+      }),
+    });
+    return { meta: st, marker };
+  });
+
+  // Capital & major regional city dots + labels
+  state.cityMarkerItems = AUSTRALIAN_CITIES.map((city) => {
+    const dotCls = city.national
+      ? "city-dot city-dot-national"
+      : (city.capital ? "city-dot city-dot-capital" : "city-dot");
+    const lblCls = city.capital
+      ? `city-label city-label-capital city-label-${city.pos || "right"}`
+      : `city-label city-label-${city.pos || "right"}`;
+    const marker = L.marker([city.lat, city.lng], {
+      pane: "cityLabels",
+      interactive: false,
+      keyboard: false,
+      icon: L.divIcon({
+        className: "city-marker-icon",
+        html: `<div class="city-marker-wrap"><span class="${dotCls}"></span><span class="${lblCls}">${escapeHtml(city.name)}</span></div>`,
+        iconSize: [0, 0],
+        iconAnchor: [0, 0],
+      }),
+    });
+    return { meta: city, marker };
+  });
+
+  state.map.on("zoomend", updateVectorOverlaysVisibility);
+  updateVectorOverlaysVisibility();
+}
+
+function updateVectorOverlaysVisibility() {
+  if (!state.map) return;
+  const zoom = state.map.getZoom();
+  const isSvg = state.basemap === "svg";
+
+  // Keep state borders visible in both modes (slightly softer casing on OSM)
+  if (state.stateBorderCasingLayer) {
+    state.stateBorderCasingLayer.setStyle({ opacity: isSvg ? 0.78 : 0.45 });
+  }
+  if (state.stateBorderLineLayer) {
+    state.stateBorderLineLayer.setStyle({
+      weight: isSvg ? 1.7 : 1.5,
+      opacity: isSvg ? 0.92 : 0.72,
+    });
+  }
+
+  for (const item of state.stateWatermarkItems) {
+    const show = isSvg && zoom <= 6;
+    const onMap = state.map.hasLayer(item.marker);
+    if (show && !onMap) item.marker.addTo(state.map);
+    else if (!show && onMap) state.map.removeLayer(item.marker);
+  }
+
+  for (const item of state.cityMarkerItems) {
+    const show = isSvg && zoom >= item.meta.minZoom;
+    const onMap = state.map.hasLayer(item.marker);
+    if (show && !onMap) item.marker.addTo(state.map);
+    else if (!show && onMap) state.map.removeLayer(item.marker);
+  }
+}
+
+/* ==================== DEEP-LINKING & SHAREABLE URLS ==================== */
+function slugifyAnchor(str) {
+  return String(str || "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "")
+    .slice(0, 56);
+}
+
+function isCustomWeights() {
+  return INDEX_PILLARS.some(
+    (pl) => Number(state.indexWeights[pl.id]) !== Number(DEFAULT_INDEX_WEIGHTS[pl.id])
+  );
+}
+
+function buildShareUrl(opts = {}) {
+  const params = new URLSearchParams();
+  const layerId = opts.layer !== undefined ? opts.layer : state.activeLayerId;
+  const divKey = opts.division !== undefined ? opts.division : state.selectedKey;
+  const tab = opts.tab !== undefined ? opts.tab : state.activeTab;
+  const modal = opts.modal !== undefined ? opts.modal : (state.licensesOpen ? "licenses" : null);
+
+  if (layerId && layerId !== "overall_index") {
+    params.set("layer", layerId);
+  }
+  if (isCustomWeights()) {
+    params.set("w", INDEX_PILLARS.map((pl) => Number(state.indexWeights[pl.id] ?? 0)).join(","));
+  }
+  if (state.basemap && state.basemap !== "svg") {
+    params.set("basemap", state.basemap);
+  }
+  if (divKey) {
+    params.set("division", divKey);
+    if (tab && tab !== "physical") {
+      params.set("tab", tab);
+    }
+    if (tab === "hansard" && state.hansardQuery && state.hansardQuery !== "housing") {
+      params.set("q", state.hansardQuery);
+    }
+  } else if (opts.includeView && state.map) {
+    const c = state.map.getCenter();
+    const z = state.map.getZoom();
+    if (
+      Math.abs(c.lat - CITY_VIEWS.au.center[0]) > 0.3 ||
+      Math.abs(c.lng - CITY_VIEWS.au.center[1]) > 0.3 ||
+      z !== CITY_VIEWS.au.zoom
+    ) {
+      params.set("lat", c.lat.toFixed(3));
+      params.set("lng", c.lng.toFixed(3));
+      params.set("z", String(z));
+    }
+  }
+  if (modal) {
+    params.set("modal", modal);
+  }
+
+  const qs = params.toString();
+  const hash = opts.hash ? `#${opts.hash.replace(/^#/, "")}` : "";
+  return `${window.location.origin}/map${qs ? `?${qs}` : ""}${hash}`;
+}
+
+function syncUrlState(hashOverride = null) {
+  if (state.suppressUrlSync) return;
+  const url = buildShareUrl({
+    hash: hashOverride !== null ? hashOverride : "",
+  });
+  const rel = url.slice(window.location.origin.length);
+  if (rel !== `${window.location.pathname}${window.location.search}${window.location.hash}`) {
+    history.replaceState(null, "", rel);
+  }
+}
+
+function switchDrawerTab(tab, opts = {}) {
+  const validTabs = ["physical", "votes", "hansard", "money", "planning"];
+  const nextTab = validTabs.includes(tab) ? tab : "physical";
+  state.activeTab = nextTab;
+  document.querySelectorAll("#drawer-tabs button").forEach((b) => {
+    b.classList.toggle("active", b.dataset.tab === nextTab);
+  });
+  document.querySelectorAll(".tab-pane").forEach((p) => {
+    p.classList.toggle("active", p.id === `tab-${nextTab}`);
+  });
+
+  const pane = document.getElementById(`tab-${nextTab}`);
+  if (nextTab === "hansard" && state.selectedKey && state.hansardLoadedFor !== state.selectedKey) {
+    pane._triggerLoad?.();
+  }
+  if (nextTab === "planning" && state.selectedKey && state.planningLoadedFor !== state.selectedKey) {
+    pane._triggerLoad?.();
+  }
+  if (!opts.silent) {
+    syncUrlState();
+  }
+}
+
+function attachShareButton(container, anchorId, opts = {}) {
+  if (!container || container.querySelector(".share-anchor-btn")) return;
+  const btn = document.createElement("button");
+  btn.type = "button";
+  btn.className = "share-anchor-btn";
+  btn.textContent = "# Link";
+  btn.title = "Copy direct link to this section";
+  btn.addEventListener("click", (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    const url = buildShareUrl({
+      tab: opts.tab ?? state.activeTab,
+      modal: opts.modal ?? null,
+      hash: anchorId,
+    });
+    history.replaceState(null, "", url.slice(window.location.origin.length));
+    navigator.clipboard
+      .writeText(url)
+      .then(() => {
+        btn.textContent = "Copied";
+        btn.classList.add("copied");
+        setTimeout(() => {
+          btn.textContent = "# Link";
+          btn.classList.remove("copied");
+        }, 1600);
+      })
+      .catch(() => {
+        btn.textContent = "Copy failed";
+        setTimeout(() => (btn.textContent = "# Link"), 1600);
+      });
+  });
+  container.appendChild(btn);
+}
+
+function decorateDrawerShareLinks() {
+  const usedIds = new Set();
+  const makeId = (prefix, label) => {
+    const base = `${prefix}-${slugifyAnchor(label) || "section"}`;
+    let id = base;
+    let n = 2;
+    while (usedIds.has(id)) {
+      id = `${base}-${n++}`;
+    }
+    usedIds.add(id);
+    return id;
+  };
+
+  // Every .physical-section-card across all drawer tabs
+  document.querySelectorAll(".tab-pane").forEach((pane) => {
+    const tab = pane.id.replace(/^tab-/, "");
+    pane.querySelectorAll(".physical-section-card").forEach((card) => {
+      const head = card.querySelector(".physical-section-head");
+      const titleEl = card.querySelector(".physical-section-title");
+      if (!head || !titleEl) return;
+      const anchorId = card.id && card.id !== "physical-scorecard"
+        ? card.id
+        : (card.id === "physical-scorecard" ? "sec-scorecard" : makeId("sec", titleEl.textContent));
+      card.id = anchorId;
+      attachShareButton(head, anchorId, { tab });
+    });
+
+    // Major top-level .section-label blocks in Money, Votes, Hansard, Planning tabs
+    pane.querySelectorAll(":scope > .section-label").forEach((lbl) => {
+      const txt = lbl.textContent.trim();
+      if (!txt) return;
+      const anchorId = lbl.id || makeId("sec", txt);
+      lbl.id = anchorId;
+      lbl.classList.add("section-label-linkable");
+      attachShareButton(lbl, anchorId, { tab });
+    });
+  });
+}
+
+function decorateLicensesShareLinks() {
+  const modal = document.getElementById("licenses-modal");
+  if (!modal) return;
+  modal.querySelectorAll(".license-item").forEach((item, idx) => {
+    const top = item.querySelector(".license-top");
+    const strong = top?.querySelector("strong");
+    if (!top || !strong) return;
+    const anchorId = item.id || `source-${slugifyAnchor(strong.textContent.split("—")[0]) || idx + 1}`;
+    item.id = anchorId;
+    attachShareButton(top, anchorId, { modal: "licenses" });
+  });
+}
+
+function scrollToAnchorTarget(rawHash) {
+  const hashId = String(rawHash || "").replace(/^#/, "").trim();
+  if (!hashId) return;
+  const target = document.getElementById(hashId);
+  if (!target) return;
+  setTimeout(() => {
+    target.scrollIntoView({ behavior: "smooth", block: "start" });
+    target.classList.remove("deep-link-flash");
+    void target.offsetWidth;
+    target.classList.add("deep-link-flash");
+  }, 60);
+}
+
+function applyUrlState() {
+  const params = new URLSearchParams(window.location.search);
+  const hash = window.location.hash.replace(/^#/, "");
+
+  state.suppressUrlSync = true;
+  try {
+    // 1. Custom index weights (e.g. ?w=40,20,15,15,10)
+    const wParam = params.get("w");
+    if (wParam) {
+      const parts = wParam.split(",").map((x) => Number(x));
+      if (parts.length === INDEX_PILLARS.length && parts.every((n) => Number.isFinite(n) && n >= 0 && n <= 50)) {
+        INDEX_PILLARS.forEach((pl, i) => {
+          state.indexWeights[pl.id] = parts[i];
+        });
+        state.weightsExpanded = true;
+      }
+    }
+
+    // 2. Active map layer
+    const layerParam = params.get("layer");
+    if (layerParam && MAP_LAYERS.some((l) => l.id === layerParam)) {
+      state.activeLayerId = layerParam;
+    }
+
+    // 3. Basemap mode
+    const basemapParam = params.get("basemap");
+    if (basemapParam === "osm" || basemapParam === "svg") {
+      setBasemap(basemapParam);
+    }
+
+    refreshAll();
+
+    // 4. Optional map camera view (?view=syd or ?lat=...&lng=...&z=...)
+    const viewParam = params.get("view");
+    const lat = Number(params.get("lat"));
+    const lng = Number(params.get("lng"));
+    const z = Number(params.get("z"));
+    if (viewParam && CITY_VIEWS[viewParam]) {
+      state.map.setView(CITY_VIEWS[viewParam].center, CITY_VIEWS[viewParam].zoom);
+    } else if (Number.isFinite(lat) && Number.isFinite(lng) && Number.isFinite(z) && params.has("lat")) {
+      state.map.setView([lat, lng], Math.max(3, Math.min(16, z)));
+    }
+
+    // 5. Optional Hansard query
+    const qParam = params.get("q");
+    if (qParam) {
+      state.hansardQuery = qParam;
+    }
+
+    // 6. Selected electorate + tab
+    const divParam = params.get("division");
+    const tabParam = params.get("tab") || "physical";
+    if (divParam && state.dataset?.divisions?.[divParam]) {
+      selectDivision(divParam, !params.has("lat"));
+      switchDrawerTab(tabParam, { silent: true });
+      if (hash) scrollToAnchorTarget(hash);
+    }
+
+    // 7. Sources & Licences modal
+    if (params.get("modal") === "licenses") {
+      state.licensesOpen = true;
+      document.getElementById("licenses-modal")?.classList.remove("hidden");
+      if (hash) scrollToAnchorTarget(hash);
+    }
+  } finally {
+    state.suppressUrlSync = false;
+  }
+}
+
 /* ==================== MAP RENDERING ==================== */
 function styleFeature(feature) {
   const key = feature.properties.key;
@@ -1099,6 +1662,8 @@ function setBasemap(mode) {
     );
   }
   updateMapStyles();
+  updateVectorOverlaysVisibility();
+  syncUrlState();
 }
 
 function showHoverCard(div) {
@@ -1164,6 +1729,7 @@ function selectDivision(key, zoomTo = false) {
   }
 
   openDrawer(div);
+  syncUrlState();
 }
 
 /* ==================== MARKDOWN CITATIONS BUILDER ==================== */
@@ -1321,6 +1887,16 @@ function openDrawer(div) {
     ? `${rep.name} — ${rep.party}`
     : "Representative data unavailable";
 
+  const copyDivLinkBtn = document.getElementById("copy-division-link-btn");
+  if (copyDivLinkBtn) {
+    copyDivLinkBtn.onclick = () =>
+      copyTextWithFeedback(
+        copyDivLinkBtn,
+        buildShareUrl({ division: div.key, tab: state.activeTab }),
+        "Copy Link"
+      );
+  }
+
   const copyBtn = document.getElementById("copy-citations-btn");
   copyBtn.onclick = () => copyTextWithFeedback(copyBtn, buildMarkdownCitations(div), "Copy Citations (MD)");
 
@@ -1363,6 +1939,7 @@ function openDrawer(div) {
   renderHansardTab(div);
   renderMoneyTab(div);
   renderPlanningTab(div);
+  decorateDrawerShareLinks();
 }
 
 /* ==================== TAB 1: PHYSICAL REALITY (DEFAULT) ==================== */
@@ -2087,7 +2664,7 @@ function renderHansardTab(div) {
     return;
   }
 
-  const defaultQuery = "housing";
+  const defaultQuery = state.hansardQuery || "housing";
   let currentScope = "auto";
 
   el.innerHTML = `
@@ -2118,6 +2695,8 @@ function renderHansardTab(div) {
   `;
 
   const loadLocalFts = async (q, scope = currentScope) => {
+    state.hansardQuery = q;
+    if (state.activeTab === "hansard") syncUrlState();
     const out = document.getElementById("hansard-results");
     out.innerHTML = `<p class="muted">Searching local SQLite FTS5 index for "${escapeHtml(q)}"...</p>`;
     try {
@@ -2999,12 +3578,28 @@ function setupSearch() {
 
 function setupLicensesModal() {
   const modal = document.getElementById("licenses-modal");
-  const open = () => modal.classList.remove("hidden");
-  const close = () => modal.classList.add("hidden");
+  decorateLicensesShareLinks();
+
+  const open = () => {
+    state.licensesOpen = true;
+    modal.classList.remove("hidden");
+    syncUrlState();
+  };
+  const close = () => {
+    state.licensesOpen = false;
+    modal.classList.add("hidden");
+    syncUrlState();
+  };
 
   document.getElementById("open-licenses-btn").addEventListener("click", open);
   document.getElementById("footer-licenses-btn").addEventListener("click", open);
   document.getElementById("close-licenses-btn").addEventListener("click", close);
+  const copyLicBtn = document.getElementById("copy-licenses-link-btn");
+  if (copyLicBtn) {
+    copyLicBtn.addEventListener("click", () =>
+      copyTextWithFeedback(copyLicBtn, buildShareUrl({ modal: "licenses" }), "Copy Link")
+    );
+  }
   modal.addEventListener("click", (e) => {
     if (e.target === modal) close();
   });
@@ -3127,10 +3722,22 @@ async function boot() {
     },
   }).addTo(state.map);
 
+  // Add Pure Vector SVG state borders, state watermarks, and capital/major city dots & labels
+  initVectorOverlays();
+
   // Basemap switcher (Pure Vector SVG default vs OpenStreetMap ODbL)
   document.querySelectorAll("#basemap-switcher button").forEach((btn) => {
     btn.addEventListener("click", () => setBasemap(btn.dataset.basemap));
   });
+
+  // Top-right Copy Map Link button
+  const copyMapLinkBtn = document.getElementById("copy-map-link-btn");
+  if (copyMapLinkBtn) {
+    copyMapLinkBtn.addEventListener("click", () => {
+      const url = buildShareUrl({ includeView: true, hash: window.location.hash });
+      copyTextWithFeedback(copyMapLinkBtn, url, "Copy Map Link");
+    });
+  }
 
   // City quick-jump buttons
   document.querySelectorAll("[data-view]").forEach((btn) => {
@@ -3145,30 +3752,21 @@ async function boot() {
     document.getElementById("drawer").classList.add("hidden");
     state.selectedKey = null;
     updateMapStyles();
+    syncUrlState();
   });
 
   document.querySelectorAll("#drawer-tabs button").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const tab = btn.dataset.tab;
-      state.activeTab = tab;
-      document.querySelectorAll("#drawer-tabs button").forEach((b) => b.classList.remove("active"));
-      document.querySelectorAll(".tab-pane").forEach((p) => p.classList.remove("active"));
-      btn.classList.add("active");
-      const pane = document.getElementById(`tab-${tab}`);
-      pane.classList.add("active");
-
-      if (tab === "hansard" && state.selectedKey && state.hansardLoadedFor !== state.selectedKey) {
-        pane._triggerLoad?.();
-      }
-      if (tab === "planning" && state.selectedKey && state.planningLoadedFor !== state.selectedKey) {
-        pane._triggerLoad?.();
-      }
-    });
+    btn.addEventListener("click", () => switchDrawerTab(btn.dataset.tab));
   });
 
   setupSearch();
   setupLicensesModal();
   refreshAll();
+  applyUrlState();
+
+  window.addEventListener("hashchange", () => {
+    if (window.location.hash) scrollToAnchorTarget(window.location.hash);
+  });
 }
 
 boot();
