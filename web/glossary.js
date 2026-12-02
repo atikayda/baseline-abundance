@@ -34,7 +34,15 @@
     },
     ATO: {
       full: "Australian Taxation Office",
-      desc: "Australia's federal revenue agency; publishes annual Corporate Tax Transparency reports for large entities.",
+      desc: "Australia's federal revenue agency; publishes annual Corporate Tax Transparency and postcode individual income/rental taxation statistics.",
+    },
+    AWE: {
+      full: "Average Weekly Earnings",
+      desc: "ABS survey measuring average gross weekly earnings for full-time and all Australian employees.",
+    },
+    CBS: {
+      full: "Consumer and Business Services (SA)",
+      desc: "South Australian government agency publishing official private residential rental bond statistics.",
     },
     CED: {
       full: "Commonwealth Electoral Division",
@@ -44,9 +52,17 @@
       full: "Clean Energy Regulator",
       desc: "Federal agency managing rooftop solar and battery registers (SRES) alongside corporate emissions reporting (NGER).",
     },
+    CPI: {
+      full: "Consumer Price Index",
+      desc: "ABS quarterly measure of consumer price inflation across Australian capital cities, including actual rents paid by tenants.",
+    },
     CRA: {
       full: "Commonwealth Rent Assistance",
       desc: "Federal income-support payment helping eligible households with private rental housing costs.",
+    },
+    CSHC: {
+      full: "Commonwealth Seniors Health Card",
+      desc: "Federal concession card helping eligible retirees with cheaper medicines and healthcare.",
     },
     DA: {
       full: "Development Application",
@@ -55,6 +71,18 @@
     DCCEEW: {
       full: "Department of Climate Change, Energy, the Environment and Water",
       desc: "Federal department administering national environmental referrals (EPBC) and the National Pollutant Inventory (NPI).",
+    },
+    DEWR: {
+      full: "Department of Employment and Workplace Relations",
+      desc: "Federal department overseeing employment services, skills, and workplace relations (parent portfolio of Jobs and Skills Australia).",
+    },
+    DFFH: {
+      full: "Department of Families, Fairness and Housing (VIC)",
+      desc: "Victorian government department publishing the quarterly Victorian Rental Report from residential bond lodgements.",
+    },
+    DPLH: {
+      full: "Department of Planning, Lands and Heritage (WA)",
+      desc: "Western Australian state planning department publishing Region Scheme applications and planning areas via SLIP.",
     },
     DSP: {
       full: "Disability Support Pension",
@@ -72,6 +100,10 @@
       full: "Environment Protection and Biodiversity Conservation Act",
       desc: "Australia's national environmental law governing referrals and approvals for projects affecting protected habitats or species.",
     },
+    ERP: {
+      full: "Estimated Resident Population",
+      desc: "Official ABS annual population count for each Australian area, used to compare population growth against new housing approvals.",
+    },
     FOI: {
       full: "Freedom of Information",
       desc: "Legal right to request official documents held by Australian government agencies.",
@@ -79,6 +111,22 @@
     FTS5: {
       full: "Full-Text Search (SQLite FTS5)",
       desc: "Local full-text search index used on this site to search 2026 Hansard transcripts instantly.",
+    },
+    HCC: {
+      full: "Health Care Card",
+      desc: "Centrelink concession card providing cheaper medicines and healthcare concessions for eligible low-income households.",
+    },
+    HECS: {
+      full: "Higher Education Contribution Scheme",
+      desc: "Australian government student loan scheme for university tuition fees, repaid through the tax system above the income threshold.",
+    },
+    IEO: {
+      full: "Index of Education and Occupation",
+      desc: "An ABS SEIFA index summarising local educational qualifications and occupational skill levels.",
+    },
+    IER: {
+      full: "Index of Economic Resources",
+      desc: "An ABS SEIFA index summarising household income, housing wealth, and financial resources in an area.",
     },
     IRSAD: {
       full: "Index of Relative Socio-economic Advantage and Disadvantage",
@@ -88,9 +136,25 @@
       full: "Index of Relative Socio-economic Disadvantage",
       desc: "An ABS SEIFA score measuring relative socio-economic disadvantage across areas; lower scores indicate greater disadvantage.",
     },
+    JSA: {
+      full: "Jobs and Skills Australia",
+      desc: "Independent federal agency providing workforce analysis and quarterly Small Area Labour Markets (SALM) unemployment estimates.",
+    },
     KPI: {
       full: "Key Performance Indicator",
       desc: "A concrete, measurable benchmark used to check whether real-world delivery is improving or falling behind.",
+    },
+    LCI: {
+      full: "Living Cost Indexes",
+      desc: "ABS quarterly index tracking changes in out-of-pocket living costs (including mortgage interest charges) by household type.",
+    },
+    LGA: {
+      full: "Local Government Area",
+      desc: "Official geographic boundary of a local city, town, or regional council.",
+    },
+    LVR: {
+      full: "Loan-to-Value Ratio",
+      desc: "Percentage of a property's purchase price borrowed as a mortgage (for example, 80% LVR means a 20% deposit).",
     },
     NGER: {
       full: "National Greenhouse and Energy Reporting scheme",
@@ -99,6 +163,10 @@
     NPI: {
       full: "National Pollutant Inventory",
       desc: "Public federal register tracking industrial facilities that emit or transfer listed air, water, or land pollutants.",
+    },
+    NTLIS: {
+      full: "Northern Territory Land Information System",
+      desc: "Northern Territory Government portal publishing territory-wide development and planning exhibition notices.",
     },
     OAIC: {
       full: "Office of the Australian Information Commissioner",
@@ -120,13 +188,25 @@
       full: "OpenStreetMap",
       desc: "Community-built, open-source map of the world used as an optional street context basemap here.",
     },
+    PCC: {
+      full: "Pensioner Concession Card",
+      desc: "Centrelink concession card providing eligible pensioners discounts on medicines, healthcare, and household bills.",
+    },
     PV: {
       full: "Photovoltaic",
       desc: "Solar panels that convert sunlight directly into electricity.",
     },
+    RBA: {
+      full: "Reserve Bank of Australia",
+      desc: "Australia's central bank; sets the official cash rate and publishes actual average owner-occupier and investor housing mortgage rates.",
+    },
     SA2: {
       full: "Statistical Area Level 2",
-      desc: "Medium-sized ABS neighbourhood unit (typically 3,000 to 25,000 residents) used for building approvals and Census stats.",
+      desc: "Medium-sized ABS neighbourhood unit (typically 3,000 to 25,000 residents) used for building approvals, SALM unemployment, and Census stats.",
+    },
+    SALM: {
+      full: "Small Area Labour Markets",
+      desc: "Quarterly Jobs and Skills Australia dataset estimating local unemployment rates and labour force counts across Australian SA2s and LGAs.",
     },
     SEIFA: {
       full: "Socio-Economic Indexes for Areas",
@@ -136,17 +216,33 @@
       full: "South East Queensland",
       desc: "Region covering Greater Brisbane, Moreton Bay, Gold Coast, Sunshine Coast, Ipswich, and surrounding councils.",
     },
+    SLIP: {
+      full: "Shared Location Information Platform (WA)",
+      desc: "Western Australian Government open spatial data platform hosting official planning and land datasets.",
+    },
     SNIS: {
       full: "Sistema Nacional Integrado de Salud",
       desc: "Uruguay's National Integrated Health System, providing universal healthcare coverage.",
+    },
+    SPEAR: {
+      full: "Streamlined Planning through Electronic Applications and Referrals",
+      desc: "Victorian Government statewide electronic planning portal covering 82 Victorian councils.",
     },
     SRES: {
       full: "Small-scale Renewable Energy Scheme",
       desc: "Federal scheme that records rooftop solar and home battery installations by postcode.",
     },
+    WFH: {
+      full: "Work From Home",
+      desc: "Share of employed residents who worked from home on Census day.",
+    },
     WGEA: {
       full: "Workplace Gender Equality Agency",
       desc: "Federal agency publishing annual employer gender pay gap figures for Australian organisations with 100 or more staff.",
+    },
+    WPI: {
+      full: "Wage Price Index",
+      desc: "ABS quarterly index measuring changes in hourly wage rates across Australia, used to compare pay growth against housing costs.",
     },
   };
 
@@ -157,6 +253,7 @@
     DAs: "DA",
     FOIs: "FOI",
     KPIs: "KPI",
+    LGAs: "LGA",
     SA2s: "SA2",
   };
 
