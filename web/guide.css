@@ -1693,6 +1693,193 @@ a:hover {
 }
 
 /* ==========================================================================
+   Figure 5: Primary-Care & Avoidable-Mortality Gradient (Section 05 / Vitals)
+   ========================================================================== */
+.health-grad-figure {
+  margin-top: 26px;
+}
+
+.hg-panels {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 16px;
+}
+
+.hg-panel {
+  display: flex;
+  flex-direction: column;
+  padding: 14px 15px 12px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 3px;
+}
+
+.hg-panel-head {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 6px;
+}
+
+.hg-panel-title {
+  margin: 0;
+  font-size: 0.92rem;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--ink);
+}
+
+.hg-badge {
+  align-self: flex-start;
+  display: inline-block;
+  padding: 2px 7px;
+  border-radius: 2px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.35;
+}
+
+.hg-badge-warn {
+  background: rgba(153, 27, 27, 0.1);
+  color: #991b1b;
+}
+
+.hg-badge-accent {
+  background: var(--accent-tint);
+  color: var(--accent);
+}
+
+.hg-badge-ochre {
+  background: rgba(161, 98, 7, 0.11);
+  color: #92400e;
+}
+
+.hg-panel-unit {
+  margin: 0 0 10px;
+  font-size: 0.74rem;
+  line-height: 1.35;
+  color: var(--muted);
+}
+
+.hg-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  flex: 1;
+}
+
+.hg-row {
+  display: grid;
+  grid-template-columns: 82px minmax(0, 1fr) 44px;
+  align-items: center;
+  gap: 8px;
+}
+
+.hg-tier {
+  font-size: 0.74rem;
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.hg-tier strong {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.hg-load {
+  color: var(--muted);
+  font-size: 0.71rem;
+}
+
+.hg-track {
+  width: 100%;
+  height: 12px;
+  border-radius: 2px;
+  background: #f0ede6;
+  overflow: hidden;
+}
+
+.hg-fill {
+  height: 100%;
+  border-radius: 2px;
+}
+
+.hg-fill-warn {
+  background: #991b1b;
+}
+
+.hg-fill-accent {
+  background: var(--accent);
+}
+
+.hg-fill-ochre {
+  background: var(--ochre);
+}
+
+.hg-val {
+  text-align: right;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.hg-panel-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  margin-top: 11px;
+  padding-top: 8px;
+  border-top: 1px solid var(--panel);
+  font-size: 0.73rem;
+  color: var(--muted);
+}
+
+.hg-panel-foot a {
+  color: var(--accent);
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.hg-panel-foot a:hover {
+  text-decoration: underline;
+}
+
+.hg-callouts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+  padding: 12px 14px;
+  background: var(--panel);
+  border-left: 3px solid var(--accent);
+  border-radius: 0 3px 3px 0;
+}
+
+.hg-callout {
+  font-size: 0.8rem;
+  line-height: 1.48;
+  color: var(--ink);
+}
+
+.hg-callout strong {
+  color: var(--ink);
+}
+
+@media (max-width: 900px) {
+  .hg-panels,
+  .hg-callouts {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ==========================================================================
    Individual Section / Row / FAQ Shareable Link Buttons & Target Flash
    ========================================================================== */
 [id] {

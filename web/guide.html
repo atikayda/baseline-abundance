@@ -790,6 +790,151 @@
               <span><strong>(3) Emissions land-use accounting:</strong> Headline Paris reporting includes modelled land-use carbon sinks (LULUCF); independent checks pair net totals against gross industrial emissions (such as CER NGER&rsquo;s <span class="num">363.5</span> Mt CO<sub>2</sub>-e across <span class="num">398</span> major emitters).</span>
             </div>
           </figure>
+
+          <figure class="figure-box health-grad-figure" id="figure-health-gradient">
+            <figcaption>
+              <p class="figure-title">Figure 5. GP supply, out-of-pocket gaps, and avoidable deaths across all 150 electorates</p>
+              <p class="figure-subtitle">All <span class="num">150</span> federal divisions grouped into five equal <span class="num">30</span>-seat tiers by ABS SEIFA socio-economic score (Q1 most disadvantaged to Q5 most advantaged). Higher-income areas have both denser GP supply and higher patient gap fees, while disadvantaged areas face nearly double the age-adjusted rate of avoidable deaths.</p>
+            </figcaption>
+
+            <div class="hg-panels" role="list" aria-label="Three-panel comparison of avoidable mortality, Clinical GP supply, and GP gap fees across five socio-economic tiers of Australian electorates">
+              <!-- Panel 1: Avoidable Deaths -->
+              <article class="hg-panel" role="listitem">
+                <div class="hg-panel-head">
+                  <h3 class="hg-panel-title">Avoidable deaths (&lt;75, age-adj.)</h3>
+                  <span class="hg-badge hg-badge-warn">1.79&times; higher in Q1 &middot; r = &minus;0.74</span>
+                </div>
+                <p class="hg-panel-unit">Potentially avoidable deaths / 100k (AIHW MORT 2020&ndash;24)</p>
+                <div class="hg-bars">
+                  <div class="hg-row">
+                    <span class="hg-tier"><strong>Q1</strong> Low SEIFA</span>
+                    <div class="hg-track"><div class="hg-fill hg-fill-warn" style="width: 100%"></div></div>
+                    <span class="hg-val num">130.0</span>
+                  </div>
+                  <div class="hg-row">
+                    <span class="hg-tier"><strong>Q2</strong> Lower-mid</span>
+                    <div class="hg-track"><div class="hg-fill hg-fill-warn" style="width: 86%; opacity: 0.88"></div></div>
+                    <span class="hg-val num">111.8</span>
+                  </div>
+                  <div class="hg-row">
+                    <span class="hg-tier"><strong>Q3</strong> Middle</span>
+                    <div class="hg-track"><div class="hg-fill hg-fill-warn" style="width: 74.8%; opacity: 0.76"></div></div>
+                    <span class="hg-val num">97.3</span>
+                  </div>
+                  <div class="hg-row">
+                    <span class="hg-tier"><strong>Q4</strong> Upper-mid</span>
+                    <div class="hg-track"><div class="hg-fill hg-fill-warn" style="width: 67.1%; opacity: 0.64"></div></div>
+                    <span class="hg-val num">87.2</span>
+                  </div>
+                  <div class="hg-row">
+                    <span class="hg-tier"><strong>Q5</strong> High SEIFA</span>
+                    <div class="hg-track"><div class="hg-fill hg-fill-warn" style="width: 55.9%; opacity: 0.52"></div></div>
+                    <span class="hg-val num">72.7</span>
+                  </div>
+                </div>
+                <div class="hg-panel-foot">
+                  <span>Extremes: Lingiari <span class="num">247.8</span> vs. Bradfield <span class="num">45.7</span></span>
+                  <a href="/map?layer=pad_asr_per_100k">Map &rarr;</a>
+                </div>
+              </article>
+
+              <!-- Panel 2: Clinical GP FTE per 100k -->
+              <article class="hg-panel" role="listitem">
+                <div class="hg-panel-head">
+                  <h3 class="hg-panel-title">Clinical GPs per 100k residents</h3>
+                  <span class="hg-badge hg-badge-accent">+25% in Q5 &middot; r = +0.40</span>
+                </div>
+                <p class="hg-panel-unit">Employed specialist GP Clinical FTE / 100k (NHWDS 2025)</p>
+                <div class="hg-bars">
+                  <div class="hg-row">
+                    <span class="hg-tier"><strong>Q1</strong> Low SEIFA</span>
+                    <div class="hg-track"><div class="hg-fill hg-fill-accent" style="width: 79.8%; opacity: 0.58"></div></div>
+                    <span class="hg-val num">94.7</span>
+                  </div>
+                  <div class="hg-row">
+                    <span class="hg-tier"><strong>Q2</strong> Lower-mid</span>
+                    <div class="hg-track"><div class="hg-fill hg-fill-accent" style="width: 80.7%; opacity: 0.68"></div></div>
+                    <span class="hg-val num">95.7</span>
+                  </div>
+                  <div class="hg-row">
+                    <span class="hg-tier"><strong>Q3</strong> Middle</span>
+                    <div class="hg-track"><div class="hg-fill hg-fill-accent" style="width: 83.7%; opacity: 0.78"></div></div>
+                    <span class="hg-val num">99.3</span>
+                  </div>
+                  <div class="hg-row">
+                    <span class="hg-tier"><strong>Q4</strong> Upper-mid</span>
+                    <div class="hg-track"><div class="hg-fill hg-fill-accent" style="width: 88.2%; opacity: 0.89"></div></div>
+                    <span class="hg-val num">104.6</span>
+                  </div>
+                  <div class="hg-row">
+                    <span class="hg-tier"><strong>Q5</strong> High SEIFA</span>
+                    <div class="hg-track"><div class="hg-fill hg-fill-accent" style="width: 100%"></div></div>
+                    <span class="hg-val num">118.6</span>
+                  </div>
+                </div>
+                <div class="hg-panel-foot">
+                  <span>Extremes: Lyons <span class="num">64.1</span> vs. Clark <span class="num">184.4</span></span>
+                  <a href="/map?layer=gp_fte_per_100k">Map &rarr;</a>
+                </div>
+              </article>
+
+              <!-- Panel 3: Avg GP Gap Fee & Workload -->
+              <article class="hg-panel" role="listitem">
+                <div class="hg-panel-head">
+                  <h3 class="hg-panel-title">Avg GP gap fee (&amp; weekly load)</h3>
+                  <span class="hg-badge hg-badge-ochre">1.95&times; in Q5 &middot; r = &minus;0.69 vs load</span>
+                </div>
+                <p class="hg-panel-unit">Patient gap $/visit (AIHW 2024&ndash;25) &middot; visits/GP FTE/wk</p>
+                <div class="hg-bars">
+                  <div class="hg-row">
+                    <span class="hg-tier"><strong>Q1</strong> <span class="hg-load num">131/wk</span></span>
+                    <div class="hg-track"><div class="hg-fill hg-fill-ochre" style="width: 51.4%; opacity: 0.58"></div></div>
+                    <span class="hg-val num">$8.63</span>
+                  </div>
+                  <div class="hg-row">
+                    <span class="hg-tier"><strong>Q2</strong> <span class="hg-load num">131/wk</span></span>
+                    <div class="hg-track"><div class="hg-fill hg-fill-ochre" style="width: 53.7%; opacity: 0.68"></div></div>
+                    <span class="hg-val num">$9.01</span>
+                  </div>
+                  <div class="hg-row">
+                    <span class="hg-tier"><strong>Q3</strong> <span class="hg-load num">129/wk</span></span>
+                    <div class="hg-track"><div class="hg-fill hg-fill-ochre" style="width: 67.7%; opacity: 0.78"></div></div>
+                    <span class="hg-val num">$11.36</span>
+                  </div>
+                  <div class="hg-row">
+                    <span class="hg-tier"><strong>Q4</strong> <span class="hg-load num">117/wk</span></span>
+                    <div class="hg-track"><div class="hg-fill hg-fill-ochre" style="width: 71%; opacity: 0.89"></div></div>
+                    <span class="hg-val num">$11.92</span>
+                  </div>
+                  <div class="hg-row">
+                    <span class="hg-tier"><strong>Q5</strong> <span class="hg-load num">93/wk</span></span>
+                    <div class="hg-track"><div class="hg-fill hg-fill-ochre" style="width: 100%"></div></div>
+                    <span class="hg-val num">$16.79</span>
+                  </div>
+                </div>
+                <div class="hg-panel-foot">
+                  <span>Extremes: McMahon <span class="num">$1.14</span> vs. Canberra <span class="num">$29.85</span></span>
+                  <a href="/map?layer=gp_visits_per_gp_fte_per_week">Workload &rarr;</a>
+                </div>
+              </article>
+            </div>
+
+            <div class="hg-callouts">
+              <div class="hg-callout">
+                <strong>Age check (<span class="num">150</span> divisions):</strong> Average age predicts crude deaths (<span class="num">r = +0.85</span>), yet vanishes once age-standardised (<span class="num">r = +0.10</span> for avoidable deaths). Mean age barely moves between Q1 (<span class="num">40.3</span> yrs) and Q5 (<span class="num">38.5</span> yrs).
+              </div>
+              <div class="hg-callout">
+                <strong>Specialist gaps hit harder:</strong> Nationally Medicare covers <span class="num">84.3%</span> of GP fees (<span class="num">$10.83</span>/visit avg gap), but only <span class="num">55.9%</span> of specialist fees (<span class="num">$80.29</span>/visit avg gap; <span class="num">$70.76</span> in Q1 to <span class="num">$94.24</span> in Q5).
+              </div>
+              <div class="hg-callout">
+                <strong>Important data caveat:</strong> NHWDS counts <span class="num">34,185</span> employed specialist GPs (<span class="num">27,927</span> Clinical FTE) by primary practice SA3 (excluding registrars in training), while AIHW Medicare visits count by patient residence SA3. Commuting into inner-city and regional hubs lifts CBD GP density and outer-suburban workload (up to <span class="num">204.4</span> resident visits/GP FTE/wk in Holt).
+              </div>
+            </div>
+
+            <p class="figure-note">
+              Sources: DoHDA National Health Workforce Dataset (NHWDS <span class="num">2025</span>, <span class="num">335</span> SA3s), AIHW Medicare Across Local Areas (PHC <span class="num">19</span>, FY <span class="num">2024</span>&ndash;<span class="num">25</span>), AIHW MORT SA3 Books (<span class="num">2020</span>&ndash;<span class="num">2024</span>), and ABS SEIFA <span class="num">2021</span> / Census G01&ndash;G02, mapped to all <span class="num">150</span> divisions via <span class="num">2025</span> SA2 population weights (CC BY 4.0). <a href="/map?layer=gp_fte_per_100k">Explore GP density, workload, gap fees, and avoidable deaths on the Live Map &rarr;</a>
+            </p>
+          </figure>
         </div>
       </div>
     </section>
