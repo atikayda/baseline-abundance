@@ -115,6 +115,7 @@ const RENT_SOURCE_LABELS = {
 
 const LAYER_GROUPS = [
   "Overall Index",
+  "Headline vs. Reality",
   "Housing Affordability & Living Floor",
   "Housing Supply, Population & Crowding",
   "Income, Tax & Labour",
@@ -147,6 +148,7 @@ const state = {
   parliamentAttention: null,
   housingLivingFloor: null,
   incomeLabour: null,
+  headlineVsReality: null,
   indexWeights: { ...DEFAULT_INDEX_WEIGHTS },
   indexPillarsByKey: {},
   weightsExpanded: false,
@@ -588,6 +590,123 @@ const MAP_LAYERS = [
     },
     formatTick(val) {
       return `${fmtNum(val, 0)}`;
+    },
+  },
+
+  // ---- Group 1B: Headline vs. Reality ----
+  {
+    id: "unemployment_payment_rate_pct",
+    group: "Headline vs. Reality",
+    name: "Unemployment-Payment Rate (JobSeeker + YA-Other % of LF)",
+    shortName: "Unemp. Payments %",
+    scale: "pressure",
+    swatch: "#be123c",
+    sourceLabel: "DSS Sep 2026 ÷ JSA SALM Labour Force (CC BY 2.5 AU / 4.0)",
+    sourceUrl: "https://data.gov.au/dataset/ds-dga-cff2ae8a-55e4-47db-a66d-e177fe0ac6a0",
+    description:
+      "Total DSS JobSeeker + Youth Allowance (Other) recipients divided by local SALM labour force. Captures part-time/1-hour casual earners and partial-capacity exemptions omitted from narrow ILO headline unemployment.",
+    getUnit: () => "% of labour force",
+    getValue(key) {
+      const d = state.headlineVsReality?.by_division_key?.[key];
+      return d && d.unemployment_payment_rate_pct != null ? Number(d.unemployment_payment_rate_pct) : null;
+    },
+    formatValue(val) {
+      return val === null || val === undefined ? "—" : `${fmtNum(val, 2)}%`;
+    },
+    formatTick(val) {
+      return `${fmtNum(val, 1)}%`;
+    },
+  },
+  {
+    id: "working_age_support_pct_residents",
+    group: "Headline vs. Reality",
+    name: "Broad Working-Age Income Support (% of Residents)",
+    shortName: "Working-Age Support",
+    scale: "pressure",
+    swatch: "#9f1239",
+    sourceLabel: "DSS Sep 2026 (JS + YA-Other + DSP + PPS + Carer) ÷ ABS ERP",
+    sourceUrl: "https://data.gov.au/dataset/ds-dga-cff2ae8a-55e4-47db-a66d-e177fe0ac6a0",
+    description:
+      "Combined JobSeeker, Youth Allowance (Other), Disability Support Pension, Parenting Payment Single, and Carer Payment recipients per 100 residents (excluding Age Pension & Students). Includes recipients working part-time.",
+    getUnit: () => "% of resident population",
+    getValue(key) {
+      const d = state.headlineVsReality?.by_division_key?.[key];
+      return d && d.working_age_support_pct_residents != null ? Number(d.working_age_support_pct_residents) : null;
+    },
+    formatValue(val) {
+      return val === null || val === undefined ? "—" : `${fmtNum(val, 1)}%`;
+    },
+    formatTick(val) {
+      return `${fmtNum(val, 0)}%`;
+    },
+  },
+  {
+    id: "bond_vs_cpi_rent_gap_pp",
+    group: "Headline vs. Reality",
+    name: "New-Lease Rent Surge vs. Official CPI Rent (+pp Gap)",
+    shortName: "Bond vs. CPI Rent Gap",
+    scale: "pressure",
+    swatch: "#b45309",
+    sourceLabel: "2026 State Rental Bonds (NSW/VIC/SA) vs. ABS 5-Yr CPI Rent",
+    sourceUrl: "https://www.fairtrading.nsw.gov.au/about-fair-trading/data-and-statistics/rental-bond-data",
+    description:
+      "Percentage-point gap between observed 2021 → 2026 new-lease bond rent growth and 5-year ABS CPI Rent across the 94 NSW, VIC & SA divisions with open bond registers (other states marked unavailable rather than estimated).",
+    getUnit: () => "pp above 5-yr CPI rent",
+    getValue(key) {
+      const d = state.headlineVsReality?.by_division_key?.[key];
+      return d && d.bond_vs_cpi_rent_gap_pp != null ? Number(d.bond_vs_cpi_rent_gap_pp) : null;
+    },
+    formatValue(val) {
+      return val === null || val === undefined ? "No bond register" : `${val >= 0 ? "+" : ""}${fmtNum(val, 1)} pp`;
+    },
+    formatTick(val) {
+      return `${val >= 0 ? "+" : ""}${fmtNum(val, 0)}pp`;
+    },
+  },
+  {
+    id: "local_rent_to_local_wage_pct",
+    group: "Headline vs. Reality",
+    name: "Local 2026 Rent vs. Local Median Wage (%)",
+    shortName: "Rent / Local Wage",
+    scale: "pressure",
+    swatch: "#b91c1c",
+    sourceLabel: "2026 Local Median Rent ÷ ATO FY 2023–24 Median Weekly Wage",
+    sourceUrl: "https://data.gov.au/",
+    description:
+      "Local 2026 weekly median rent divided by the local electorate's ATO median weekly salary/wage — showing actual local rental squeeze against typical local pay rather than national average earnings.",
+    getUnit: () => "% of local median wage",
+    getValue(key) {
+      const d = state.headlineVsReality?.by_division_key?.[key];
+      return d && d.local_rent_to_local_wage_pct != null ? Number(d.local_rent_to_local_wage_pct) : null;
+    },
+    formatValue(val) {
+      return val === null || val === undefined ? "—" : `${fmtNum(val, 1)}%`;
+    },
+    formatTick(val) {
+      return `${fmtNum(val, 0)}%`;
+    },
+  },
+  {
+    id: "mean_to_median_income_ratio",
+    group: "Headline vs. Reality",
+    name: "\"Average\" vs. Median Income Skew (Mean ÷ Median ×)",
+    shortName: "Mean / Median Income",
+    scale: "pressure",
+    swatch: "#7c3aed",
+    sourceLabel: "ATO Taxation Statistics FY 2023–24 (CC BY 4.0)",
+    sourceUrl: "https://data.gov.au/",
+    description:
+      "Ratio of local mean (average) taxable income to median taxable income. Higher ratios show how top earners pull quoted 'average' incomes far above what a typical local taxpayer actually earns.",
+    getUnit: () => "× median income",
+    getValue(key) {
+      const d = state.headlineVsReality?.by_division_key?.[key];
+      return d && d.mean_to_median_income_ratio != null ? Number(d.mean_to_median_income_ratio) : null;
+    },
+    formatValue(val) {
+      return val === null || val === undefined ? "—" : `${fmtNum(val, 2)}×`;
+    },
+    formatTick(val) {
+      return `${fmtNum(val, 1)}×`;
     },
   },
 
@@ -1509,6 +1628,27 @@ function renderLayerInfoCard() {
     const ins = state.incomeLabour?.national_summary || {};
     extraNote = `ATO FY ${ins.ato_income_year || "2023–24"} (${fmtNum(ins.taxpayers_total)} taxpayers) & JSA SALM ${ins.salm_quarter || "Jun-26"} (**${fmtNum(ins.unemployment_rate_pct, 2)}%** headline vs. **${fmtNum(ins.jobseeker_to_unemployed_ratio, 2)}×** JobSeeker ratio).`;
     methodNote = state.incomeLabour?.methodology_note || "";
+  } else if (
+    layer.id === "unemployment_payment_rate_pct" ||
+    layer.id === "working_age_support_pct_residents" ||
+    layer.id === "bond_vs_cpi_rent_gap_pp" ||
+    layer.id === "local_rent_to_local_wage_pct" ||
+    layer.id === "mean_to_median_income_ratio"
+  ) {
+    const hns = state.headlineVsReality?.national_summary || {};
+    const lu = state.headlineVsReality?.national_macro?.labour_underutilisation || {};
+    if (layer.id === "unemployment_payment_rate_pct") {
+      extraNote = `Nationally **${fmtNum(hns.unemployment_payment_total)}** people receive JobSeeker + Youth Allowance (Other) (**${fmtNum(hns.unemployment_payment_rate_pct, 2)}%** of SALM labour force, **${fmtNum(hns.unemployment_payment_to_headline_ratio, 2)}×** SALM headline **${fmtNum(hns.headline_unemployment_salm_pct, 2)}%**). Broad ABS underutilisation (${lu.period || "2026-10"}): **${fmtNum(lu.underutilisation_rate_pct, 2)}%** (**${fmtNum(lu.underutilised_persons)}** people).`;
+    } else if (layer.id === "working_age_support_pct_residents") {
+      extraNote = `**${fmtNum(hns.working_age_support_total)}** Australians (**${fmtNum(hns.working_age_support_pct_residents, 2)}%** of total residents) receive working-age non-student income support (JobSeeker, YA-Other, DSP, Parenting Single, Carer). *Note: a modest share also work part-time hours.*`;
+    } else if (layer.id === "bond_vs_cpi_rent_gap_pp") {
+      extraNote = `Across all **${hns.direct_bond_divisions_count || 94}** open-bond divisions (NSW, VIC, SA), observed 2021 → 2026 new-lease bond rent growth sits a median **+${fmtNum(hns.median_bond_vs_cpi_rent_gap_pp, 1)} pp** above 5-year ABS CPI Rent. Non-bond states are marked unavailable rather than estimated.`;
+    } else if (layer.id === "local_rent_to_local_wage_pct") {
+      extraNote = `National median **${fmtNum(hns.median_local_rent_to_local_wage_pct, 1)}%** of local ATO median weekly wage absorbed by local 2026 median rent; meanwhile 5-year ABS Employee LCI (**+${fmtNum(hns.employee_lci_5y_pct, 1)}%**) outpaced WPI (**+${fmtNum(hns.wpi_5y_pct, 1)}%**) by **+${fmtNum(hns.lci_minus_wpi_pp, 1)} pp**.`;
+    } else {
+      extraNote = `Across 150 divisions, mean taxable income sits a median **${fmtNum(hns.median_mean_to_median_income_ratio, 2)}×** above median taxable income — showing why quoted "average" pay overstates typical local earnings.`;
+    }
+    methodNote = state.headlineVsReality?.methodology_note || "";
   } else if (layer.id === "dss_rent_assistance") {
     extraNote = `Native quarterly DSS payment counts keyed directly by ABS 2024/2025 Commonwealth Electoral Division (no spatial interpolation).`;
     methodNote = state.equitySurvival?.dss_by_division?.methodology_note || "";
@@ -3376,10 +3516,77 @@ function renderPhysicalTab(div) {
     </div>
   `;
 
+  // 2C) Headline vs. Reality Cross-Check (Electorate + State/National Macro + Blind Spots)
+  let hvrHtml = "";
+  const hvrDiv = state.headlineVsReality?.by_division_key?.[div.key];
+  const hvrSt = state.headlineVsReality?.state_macro?.[div.state];
+  const hvrNat = state.headlineVsReality?.national_macro || {};
+  const hvrBlind = state.headlineVsReality?.blind_spots || [];
+  if (hvrDiv) {
+    const stLu = hvrSt?.labour || {};
+    const stBa = hvrSt?.building_activity || {};
+    const natBa = hvrNat.building_activity || {};
+    const natGdp = hvrNat.gdp_per_capita || {};
+    const waBk = hvrDiv.working_age_support_breakdown || {};
+    const bondGapText =
+      hvrDiv.bond_vs_cpi_rent_gap_pp != null
+        ? `<strong>+${fmtNum(hvrDiv.observed_bond_rent_growth_pct, 1)}%</strong> new bonds vs. <strong>+${fmtNum(hvrDiv.state_cpi_rent_5y_pct, 1)}%</strong> CPI Rent (<span class="warn">+${fmtNum(hvrDiv.bond_vs_cpi_rent_gap_pp, 1)} pp</span>)`
+        : `CPI Rent <strong>+${fmtNum(hvrDiv.state_cpi_rent_5y_pct, 1)}%</strong> <span class="muted">(no open state bond register)</span>`;
+
+    hvrHtml = `
+      <div class="physical-section-card hvr-card" id="card-headline-vs-reality">
+        <div class="physical-section-head">
+          <span class="physical-section-title">Headline vs. Reality Cross-Check</span>
+          <span class="tag tag-cat">ABS · DSS · ATO · Bonds</span>
+        </div>
+        <div class="hvr-rows">
+          <div class="hvr-row">
+            <div class="hvr-label">Jobs &amp; Labour Slack</div>
+            <div class="hvr-vals">
+              <span>Headline SALM: <strong>${fmtNum(hvrDiv.headline_unemployment_rate_pct, 2)}%</strong> (${fmtNum(hvrDiv.headline_unemployed_persons)})</span>
+              <span>Unemp. Payments (JS + YA-Other): <strong class="warn">${fmtNum(hvrDiv.unemployment_payment_rate_pct, 2)}%</strong> (${fmtNum(hvrDiv.unemployment_payment_count)} · ${fmtNum(hvrDiv.unemployment_payment_to_headline_ratio, 2)}×)</span>
+              <span>Broad Working-Age Support: <strong>${fmtNum(hvrDiv.working_age_support_pct_residents, 1)}%</strong> of residents (${fmtNum(hvrDiv.working_age_support_count)}: JS ${fmtNum(waBk.jobseeker)}, YA-O ${fmtNum(waBk.youth_allowance_other)}, DSP ${fmtNum(waBk.disability_support_pension)}, PPS ${fmtNum(waBk.parenting_payment_single)}, Carer ${fmtNum(waBk.carer_payment)})</span>
+              ${stLu.underutilisation_rate_pct != null ? `<span class="muted">${escapeHtml(div.state)} ABS Underutilisation (${escapeHtml(stLu.period || "")}, ${escapeHtml(stLu.series_type || "")}): <strong>${fmtNum(stLu.underutilisation_rate_pct, 2)}%</strong> (${fmtNum(stLu.unemployment_rate_pct, 2)}% unemp + ${fmtNum(stLu.underemployment_rate_pct, 2)}% underemp)</span>` : ""}
+            </div>
+          </div>
+          <div class="hvr-row">
+            <div class="hvr-label">Rents &amp; Local Pay</div>
+            <div class="hvr-vals">
+              <span>${bondGapText}</span>
+              <span>Local 2026 rent ÷ local ATO median wage: <strong class="warn">${fmtNum(hvrDiv.local_rent_to_local_wage_pct, 1)}%</strong> ($${fmtNum(hvrDiv.est_weekly_rent_2026)}/wk vs. $${fmtNum(hvrDiv.median_weekly_wage_aud, 0)}/wk)</span>
+              <span>"Average" income skew: <strong>${fmtNum(hvrDiv.mean_to_median_income_ratio, 2)}×</strong> (mean ${fmtAud(hvrDiv.mean_taxable_income_aud)} vs. median ${fmtAud(hvrDiv.median_taxable_income_aud)})</span>
+            </div>
+          </div>
+          <div class="hvr-row">
+            <div class="hvr-label">Cost Squeeze &amp; Builds</div>
+            <div class="hvr-vals">
+              <span>${escapeHtml(div.state)} 5-yr Employee LCI (incl. mortgage): <strong class="warn">+${fmtNum(hvrDiv.employee_lci_5y_pct, 1)}%</strong> vs. WPI <strong>+${fmtNum(hvrDiv.state_wpi_5y_pct, 1)}%</strong> (${hvrDiv.lci_minus_wpi_pp >= 0 ? "+" : ""}${fmtNum(hvrDiv.lci_minus_wpi_pp, 1)} pp gap)</span>
+              ${stBa.dwellings_completed_4q != null ? `<span>${escapeHtml(div.state)} ABS Completions (${escapeHtml(stBa.rolling_4q_window || "4q")}): <strong>${fmtNum(stBa.dwellings_completed_4q)}</strong> completed vs. <strong>${fmtNum(stBa.dwellings_approved_12m)}</strong> approved (${fmtNum(stBa.dwellings_under_construction)} under construction)</span>` : ""}
+              ${natBa.dwellings_completed_4q != null ? `<span class="muted">Australia: <strong>${fmtNum(natBa.dwellings_completed_4q)}</strong> completed/yr (${fmtNum(natBa.accord_delivery_pct, 1)}% of 240k Accord pace) · 5-yr GDP +${fmtNum(natGdp.five_year_gdp_pct, 1)}% vs. GDP/capita <strong>+${fmtNum(natGdp.five_year_gdp_per_capita_pct, 2)}%</strong></span>` : ""}
+            </div>
+          </div>
+        </div>
+        ${
+          hvrBlind.length
+            ? `<details class="weights-box method-box" style="margin-top:8px;margin-bottom:0">
+                 <summary>2 Public Data Blind Spots (unreported nationally)</summary>
+                 <div class="md-body">
+                   <ul>
+                     ${hvrBlind.map((b) => `<li><strong>${escapeHtml(b.title)}:</strong> ${escapeHtml(b.what_is_missing)}</li>`).join("")}
+                   </ul>
+                 </div>
+               </details>`
+            : ""
+        }
+      </div>
+    `;
+  }
+
   el.innerHTML =
     scorecardHtml +
     ladderHtml +
     incomeNegHtml +
+    hvrHtml +
     baHtml +
     macroHtml +
     energyHtml +
@@ -4507,10 +4714,11 @@ async function boot() {
     return;
   }
 
-  // Wave 2: Wave 3 living floor, income/labour, parliamentary & money (5 concurrent requests)
-  const [hlfData, ilData, pdData, moneyData, votesData] = await Promise.all([
+  // Wave 2: Wave 3 living floor, income/labour, headline-vs-reality, parliamentary & money (6 concurrent requests)
+  const [hlfData, ilData, hvrData, pdData, moneyData, votesData] = await Promise.all([
     fetchJsonWithRetry("/api/housing-living-floor"),
     fetchJsonWithRetry("/api/income-labour"),
+    fetchJsonWithRetry("/api/headline-vs-reality"),
     fetchJsonWithRetry("/data/parliament_direct.json"),
     fetchJsonWithRetry("/data/money_and_da.json"),
     fetchJsonWithRetry("/data/direct_votes.json"),
@@ -4532,6 +4740,7 @@ async function boot() {
   state.buildingApprovals = baData;
   state.housingLivingFloor = hlfData;
   state.incomeLabour = ilData;
+  state.headlineVsReality = hvrData;
   state.parliamentDirect = pdData;
   state.moneyData = moneyData;
   state.directVotes = votesData;

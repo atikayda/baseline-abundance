@@ -112,6 +112,10 @@
       full: "Full-Text Search (SQLite FTS5)",
       desc: "Local full-text search index used on this site to search 2026 Hansard transcripts instantly.",
     },
+    GDP: {
+      full: "Gross Domestic Product",
+      desc: "Total value of goods and services produced in Australia. Aggregate GDP can grow from population growth even while GDP per person stalls or falls.",
+    },
     HCC: {
       full: "Health Care Card",
       desc: "Centrelink concession card providing cheaper medicines and healthcare concessions for eligible low-income households.",
@@ -127,6 +131,10 @@
     IER: {
       full: "Index of Economic Resources",
       desc: "An ABS SEIFA index summarising household income, housing wealth, and financial resources in an area.",
+    },
+    ILO: {
+      full: "International Labour Organization",
+      desc: "UN agency setting the standard labour-force survey definitions used by the ABS (where working 1 paid hour counts as employed).",
     },
     IRSAD: {
       full: "Index of Relative Socio-economic Advantage and Disadvantage",
@@ -151,6 +159,10 @@
     LGA: {
       full: "Local Government Area",
       desc: "Official geographic boundary of a local city, town, or regional council.",
+    },
+    LULUCF: {
+      full: "Land Use, Land-Use Change and Forestry",
+      desc: "Greenhouse gas inventory category covering land clearing and forest regrowth carbon sinks; included in Australia's headline net Paris figures.",
     },
     LVR: {
       full: "Loan-to-Value Ratio",

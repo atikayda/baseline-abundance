@@ -1778,3 +1778,35 @@ html, body {
 .md-body .md-label {
   margin-bottom: 4px;
 }
+
+/* Headline vs. Reality Cross-Check Card (Drawer) */
+.hvr-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.hvr-row {
+  padding: 7px 9px;
+  background: var(--bg);
+  border: 1px solid var(--border-light);
+  border-radius: 3px;
+}
+.hvr-label {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--accent);
+  margin-bottom: 4px;
+}
+.hvr-vals {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font-size: 11px;
+  line-height: 1.45;
+  color: var(--text);
+}
+.hvr-vals .warn {
+  color: var(--amber);
+}

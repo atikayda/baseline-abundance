@@ -1143,6 +1143,161 @@ a:hover {
   }
 }
 
+/* Figure 4: Headline Numbers vs. Defined Primary Reality Infographic (Section 05) */
+.hvr-figure {
+  margin-top: 26px;
+}
+
+.hvr-grid {
+  margin-top: 16px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.hvr-item {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  padding: 13px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.hvr-item-kicker {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--accent);
+}
+
+.hvr-compare {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 8px;
+  align-items: stretch;
+  flex: 1;
+}
+
+.hvr-col {
+  padding: 8px 9px;
+  border-radius: 3px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.hvr-col-headline {
+  background: var(--panel);
+  border: 1px solid var(--border);
+}
+
+.hvr-col-reality {
+  background: var(--ochre-tint);
+  border: 1px solid rgba(180, 83, 9, 0.28);
+}
+
+.hvr-col-tag {
+  font-size: 0.67rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+}
+
+.hvr-col-reality .hvr-col-tag {
+  color: var(--ochre);
+}
+
+.hvr-big {
+  font-family: var(--font-serif);
+  font-size: 1.18rem;
+  line-height: 1.2;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.hvr-big-warn {
+  color: var(--brick);
+}
+
+.hvr-desc {
+  font-size: 0.78rem;
+  line-height: 1.42;
+  color: var(--muted);
+}
+
+.hvr-col-reality .hvr-desc {
+  color: var(--ink);
+}
+
+.hvr-arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--muted);
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+.hvr-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding-top: 7px;
+  border-top: 1px solid var(--panel);
+  font-size: 0.76rem;
+  color: var(--muted);
+}
+
+.hvr-foot code {
+  font-size: 0.9em;
+  background: var(--panel);
+  padding: 0 3px;
+  border-radius: 2px;
+}
+
+.hvr-foot a {
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.hvr-blindspots {
+  margin-top: 14px;
+  padding: 12px 14px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--ochre);
+  border-radius: 3px;
+  font-size: 0.83rem;
+  line-height: 1.5;
+  color: var(--ink);
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+@media (max-width: 780px) {
+  .hvr-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .hvr-compare {
+    grid-template-columns: 1fr;
+  }
+
+  .hvr-arrow {
+    transform: rotate(90deg);
+    line-height: 1;
+  }
+}
+
 /* Two Halves Comparison (Section 06) */
 .halves-grid {
   display: grid;
