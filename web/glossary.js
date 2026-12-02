@@ -32,6 +32,10 @@
       full: "Australian Statistical Geography Standard",
       desc: "The ABS geographic framework defining official statistical and electorate boundaries across Australia.",
     },
+    ASR: {
+      full: "Age-Standardised Rate",
+      desc: "Mortality or health rate adjusted to a standard age structure so areas with older populations can be compared fairly with younger areas.",
+    },
     ATO: {
       full: "Australian Taxation Office",
       desc: "Australia's federal revenue agency; publishes annual Corporate Tax Transparency and postcode individual income/rental taxation statistics.",
@@ -168,6 +172,10 @@
       full: "Loan-to-Value Ratio",
       desc: "Percentage of a property's purchase price borrowed as a mortgage (for example, 80% LVR means a 20% deposit).",
     },
+    MORT: {
+      full: "Mortality Over Regions and Time (AIHW)",
+      desc: "Official AIHW regional mortality dataset tracking all-cause deaths, premature deaths, and potentially avoidable deaths across Australia.",
+    },
     NGER: {
       full: "National Greenhouse and Energy Reporting scheme",
       desc: "Mandatory annual federal register tracking greenhouse gas emissions and energy use by large Australian corporations.",
@@ -200,6 +208,10 @@
       full: "OpenStreetMap",
       desc: "Community-built, open-source map of the world used as an optional street context basemap here.",
     },
+    PAD: {
+      full: "Potentially Avoidable Deaths",
+      desc: "Deaths under age 75 from conditions considered preventable or treatable through timely primary care, screening, or hospital treatment.",
+    },
     PCC: {
       full: "Pensioner Concession Card",
       desc: "Centrelink concession card providing eligible pensioners discounts on medicines, healthcare, and household bills.",
@@ -208,6 +220,10 @@
       full: "Photovoltaic",
       desc: "Solar panels that convert sunlight directly into electricity.",
     },
+    PYLL: {
+      full: "Potential Years of Life Lost",
+      desc: "Years of life lost when deaths occur before age 75, highlighting premature mortality burden per 1,000 residents.",
+    },
     RBA: {
       full: "Reserve Bank of Australia",
       desc: "Australia's central bank; sets the official cash rate and publishes actual average owner-occupier and investor housing mortgage rates.",
@@ -215,6 +231,10 @@
     SA2: {
       full: "Statistical Area Level 2",
       desc: "Medium-sized ABS neighbourhood unit (typically 3,000 to 25,000 residents) used for building approvals, SALM unemployment, and Census stats.",
+    },
+    SA3: {
+      full: "Statistical Area Level 3",
+      desc: "Regional ABS area (340 across Australia, typically 30,000 to 130,000 residents) used by AIHW for local Medicare and mortality reporting.",
     },
     SALM: {
       full: "Small Area Labour Markets",
@@ -267,6 +287,7 @@
     KPIs: "KPI",
     LGAs: "LGA",
     SA2s: "SA2",
+    SA3s: "SA3",
   };
 
   const TOKENS = [...Object.keys(GLOSSARY), ...Object.keys(ALIASES)].sort(

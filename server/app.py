@@ -336,6 +336,16 @@ class BaselineAbundanceHandler(SimpleHTTPRequestHandler):
                     "by_division_key": {},
                 },
             )
+        if path in ("/api/medicare-health", "/data/medicare_health.json"):
+            return self._serve_optional_json(
+                DATA_DIR / "medicare_health.json",
+                fallback={
+                    "available": False,
+                    "national_summary": {},
+                    "correlations": {},
+                    "by_division_key": {},
+                },
+            )
         if path == "/api/hansard_fts":
             return self._handle_hansard_fts(qs)
         if path == "/api/hansard":
@@ -365,6 +375,7 @@ class BaselineAbundanceHandler(SimpleHTTPRequestHandler):
                     "housing_living_floor": (DATA_DIR / "housing_living_floor.json").exists(),
                     "income_and_labour": (DATA_DIR / "income_and_labour.json").exists(),
                     "headline_vs_reality": (DATA_DIR / "headline_vs_reality.json").exists(),
+                    "medicare_health": (DATA_DIR / "medicare_health.json").exists(),
                 },
                 "hansard_fts_meta": read_fts_meta(db_path),
             })

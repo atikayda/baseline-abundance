@@ -149,6 +149,7 @@ const state = {
   housingLivingFloor: null,
   incomeLabour: null,
   headlineVsReality: null,
+  medicareHealth: null,
   indexWeights: { ...DEFAULT_INDEX_WEIGHTS },
   indexPillarsByKey: {},
   weightsExpanded: false,
@@ -1328,6 +1329,121 @@ const MAP_LAYERS = [
 
   // ---- Group 6: Mobility, Health & Parliament ----
   {
+    id: "pad_asr_per_100k",
+    group: "Mobility, Health & Parliament",
+    name: "Potentially Avoidable Deaths (Age-Adjusted / 100k)",
+    shortName: "Avoidable Deaths",
+    scale: "pressure",
+    swatch: "#991b1b",
+    sourceLabel: "AIHW MORT Books SA3 (2020–2024, CC BY 4.0)",
+    sourceUrl: "https://www.aihw.gov.au/reports/life-expectancy-deaths/mort-books/contents/mort-books",
+    description:
+      "Age-standardised rate of potentially avoidable deaths under age 75 per 100,000 residents (2020–2024 pooled). Removes demographic age bias so older retirement divisions are not unfairly ranked worse.",
+    getUnit: () => "age-adjusted deaths / 100k",
+    getValue(key) {
+      const d = state.medicareHealth?.by_division_key?.[key];
+      return d && d.pad_asr_per_100k != null ? Number(d.pad_asr_per_100k) : null;
+    },
+    formatValue(val) {
+      return val === null || val === undefined ? "—" : `${fmtNum(val, 1)} / 100k`;
+    },
+    formatTick(val) {
+      return `${fmtNum(val, 0)}`;
+    },
+  },
+  {
+    id: "gp_avg_oop_aud",
+    group: "Mobility, Health & Parliament",
+    name: "Medicare GP Out-of-Pocket Gap ($ / visit, 2024–25)",
+    shortName: "GP Gap Fee ($)",
+    scale: "pressure",
+    swatch: "#b45309",
+    sourceLabel: "AIHW Medicare Across Local Areas SA3 (2024–25, CC BY 4.0)",
+    sourceUrl: "https://www.aihw.gov.au/reports/primary-health-care/medicare-subsidised-gp-allied-health-specialist/data",
+    description:
+      "Average patient out-of-pocket gap fee per Medicare-subsidised GP attendance across all GP visits (including $0 bulk-billed visits), apportioned from 340 SA3s via 2025 population weights.",
+    getUnit: () => "$ / GP visit",
+    getValue(key) {
+      const d = state.medicareHealth?.by_division_key?.[key];
+      return d && d.gp_avg_oop_aud != null ? Number(d.gp_avg_oop_aud) : null;
+    },
+    formatValue(val) {
+      return val === null || val === undefined ? "—" : `$${fmtNum(val, 2)}/visit`;
+    },
+    formatTick(val) {
+      return `$${fmtNum(val, 0)}`;
+    },
+  },
+  {
+    id: "specialist_avg_oop_aud",
+    group: "Mobility, Health & Parliament",
+    name: "Medicare Specialist Out-of-Pocket Gap ($ / visit, 2024–25)",
+    shortName: "Specialist Gap ($)",
+    scale: "pressure",
+    swatch: "#be123c",
+    sourceLabel: "AIHW Medicare Across Local Areas SA3 (2024–25, CC BY 4.0)",
+    sourceUrl: "https://www.aihw.gov.au/reports/primary-health-care/medicare-subsidised-gp-allied-health-specialist/data",
+    description:
+      "Average patient out-of-pocket gap fee per Medicare-subsidised specialist attendance across all visits (2024–25). Nationally, Medicare covers just 55.9% of specialist fees.",
+    getUnit: () => "$ / specialist visit",
+    getValue(key) {
+      const d = state.medicareHealth?.by_division_key?.[key];
+      return d && d.specialist_avg_oop_aud != null ? Number(d.specialist_avg_oop_aud) : null;
+    },
+    formatValue(val) {
+      return val === null || val === undefined ? "—" : `$${fmtNum(val, 2)}/visit`;
+    },
+    formatTick(val) {
+      return `$${fmtNum(val, 0)}`;
+    },
+  },
+  {
+    id: "gp_services_per_person",
+    group: "Mobility, Health & Parliament",
+    name: "GP Attendances per Person (Annual, 2024–25)",
+    shortName: "GP Visits / Person",
+    scale: "abundance",
+    swatch: "#0f766e",
+    sourceLabel: "AIHW Medicare Across Local Areas SA3 (2024–25, CC BY 4.0)",
+    sourceUrl: "https://www.aihw.gov.au/reports/primary-health-care/medicare-subsidised-gp-allied-health-specialist/data",
+    description:
+      "Average Medicare-subsidised GP attendances per resident per year (2024–25). Very low counts in remote electorates reflect GP scarcity rather than lower need.",
+    getUnit: () => "GP visits / person / yr",
+    getValue(key) {
+      const d = state.medicareHealth?.by_division_key?.[key];
+      return d && d.gp_services_per_person != null ? Number(d.gp_services_per_person) : null;
+    },
+    formatValue(val) {
+      return val === null || val === undefined ? "—" : `${fmtNum(val, 2)} / yr`;
+    },
+    formatTick(val) {
+      return `${fmtNum(val, 1)}`;
+    },
+  },
+  {
+    id: "avg_age_est_years",
+    group: "Mobility, Health & Parliament",
+    name: "Average Resident Age (Years, Age Control)",
+    shortName: "Average Age",
+    scale: "index",
+    swatch: "#475569",
+    sourceLabel: "ABS Census 2021 CED G01/G02 & AIHW SA3 (CC BY 4.0)",
+    sourceUrl: "https://data.api.abs.gov.au/",
+    description:
+      "Estimated average resident age per electorate (from 11 ABS Census age bands). Strongly correlates with crude mortality (r = +0.85) but NOT with age-standardised avoidable deaths (r = +0.10).",
+    getUnit: () => "years",
+    getValue(key) {
+      const d = state.medicareHealth?.by_division_key?.[key];
+      return d && d.avg_age_est_years != null ? Number(d.avg_age_est_years) : null;
+    },
+    formatValue(val) {
+      return val === null || val === undefined ? "—" : `${fmtNum(val, 1)} yrs`;
+    },
+    formatTick(val) {
+      return `${fmtNum(val, 0)}y`;
+    },
+  },
+  {
     id: "commute_active_public",
     group: "Mobility, Health & Parliament",
     name: "Active & Public Commute (% transit/walk/cycle)",
@@ -1649,6 +1765,27 @@ function renderLayerInfoCard() {
       extraNote = `Across 150 divisions, mean taxable income sits a median **${fmtNum(hns.median_mean_to_median_income_ratio, 2)}×** above median taxable income — showing why quoted "average" pay overstates typical local earnings.`;
     }
     methodNote = state.headlineVsReality?.methodology_note || "";
+  } else if (
+    layer.id === "pad_asr_per_100k" ||
+    layer.id === "gp_avg_oop_aud" ||
+    layer.id === "specialist_avg_oop_aud" ||
+    layer.id === "gp_services_per_person" ||
+    layer.id === "avg_age_est_years"
+  ) {
+    const mns = state.medicareHealth?.national_summary || {};
+    const mc = state.medicareHealth?.correlations || {};
+    if (layer.id === "pad_asr_per_100k") {
+      extraNote = `AIHW MORT 2020–2024: **${fmtNum(mns.pad_pct_of_premature, 1)}%** of deaths under 75 (**${fmtNum(mns.pad_deaths_5y_total)}** over 5 yrs) were potentially avoidable (median **${fmtNum(mns.median_division_pad_asr_per_100k, 1)}/100k**). Age-adjusted correlation with division age is **r = ${mc.avg_age_vs_pad_asr?.r >= 0 ? "+" : ""}${fmtNum(mc.avg_age_vs_pad_asr?.r, 2)}** vs. SEIFA advantage **r = ${fmtNum(mc.seifa_irsad_vs_pad_asr?.r, 2)}**.`;
+    } else if (layer.id === "gp_avg_oop_aud") {
+      extraNote = `AIHW FY 2024–25 across all **150** divisions: national average GP gap is **$${fmtNum(mns.gp_avg_oop_aud, 2)}/visit** (**$${fmtNum(mns.gp_annual_oop_per_patient_aud, 0)}/patient/yr**); Medicare covers **${fmtNum(mns.gp_medicare_coverage_pct, 1)}%** of total GP fees (averaged across both bulk-billed and privately billed visits).`;
+    } else if (layer.id === "specialist_avg_oop_aud") {
+      extraNote = `AIHW FY 2024–25: national average specialist gap is **$${fmtNum(mns.specialist_avg_oop_aud, 2)}/visit** (**$${fmtNum(mns.specialist_annual_oop_per_patient_aud, 0)}/patient/yr**); Medicare covers only **${fmtNum(mns.specialist_medicare_coverage_pct, 1)}%** of total specialist fees.`;
+    } else if (layer.id === "gp_services_per_person") {
+      extraNote = `AIHW FY 2024–25: **${fmtNum(mns.gp_services_per_person, 2)}** Medicare-subsidised GP visits per person/year nationally (**${fmtNum(mns.gp_services_total)}** total services); correlation with division average age is **r = +${fmtNum(mc.avg_age_vs_gp_attendances?.r, 2)}** (Chronic Care Plans: **r = +${fmtNum(mc.avg_age_vs_chronic_plans?.r, 2)}**).`;
+    } else {
+      extraNote = `Across all **150** divisions, average age strongly predicts **crude mortality** (**r = +${fmtNum(mc.avg_age_vs_crude_mortality?.r, 2)}**) yet drops to **r = +${fmtNum(mc.avg_age_vs_all_cause_asr?.r, 2)}** for age-standardised mortality and **r = +${fmtNum(mc.avg_age_vs_pad_asr?.r, 2)}** for potentially avoidable deaths.`;
+    }
+    methodNote = state.medicareHealth?.methodology_note || "";
   } else if (layer.id === "dss_rent_assistance") {
     extraNote = `Native quarterly DSS payment counts keyed directly by ABS 2024/2025 Commonwealth Electoral Division (no spatial interpolation).`;
     methodNote = state.equitySurvival?.dss_by_division?.methodology_note || "";
@@ -3582,6 +3719,58 @@ function renderPhysicalTab(div) {
     `;
   }
 
+  // 3B) Medicare Out-of-Pocket Gaps, Avoidable Mortality & Age Correlation (AIHW SA3 + ABS Census)
+  let medicareHealthHtml = "";
+  const mhDiv = state.medicareHealth?.by_division_key?.[div.key];
+  const mhCorr = state.medicareHealth?.correlations || {};
+  if (mhDiv) {
+    const ratioBadge =
+      mhDiv.mortality_rate_ratio_vs_aus != null
+        ? `${fmtNum(mhDiv.mortality_rate_ratio_vs_aus, 2)}× Aust. avg`
+        : "—";
+    medicareHealthHtml = `
+      <div class="physical-section-card" id="card-medicare-health">
+        <div class="physical-section-head">
+          <span class="physical-section-title">Medicare Gaps, Health Outcomes &amp; Age</span>
+          <span class="tag tag-cat">AIHW 2024–25 &amp; MORT · CC BY 4.0</span>
+        </div>
+        <div class="physical-kpi-grid">
+          <div class="physical-kpi">
+            <div class="physical-kpi-val warn">$${fmtNum(mhDiv.gp_avg_oop_aud, 2)}</div>
+            <div class="physical-kpi-lbl">Avg GP Gap Fee / Visit</div>
+            <div class="physical-kpi-sub">$${fmtNum(mhDiv.gp_annual_oop_per_patient_aud, 0)}/patient/yr · Medicare covers ${fmtNum(mhDiv.gp_medicare_coverage_pct, 1)}%</div>
+          </div>
+          <div class="physical-kpi">
+            <div class="physical-kpi-val warn">$${fmtNum(mhDiv.specialist_avg_oop_aud, 2)}</div>
+            <div class="physical-kpi-lbl">Avg Specialist Gap / Visit</div>
+            <div class="physical-kpi-sub">$${fmtNum(mhDiv.specialist_annual_oop_per_patient_aud, 0)}/patient/yr · Medicare covers ${fmtNum(mhDiv.specialist_medicare_coverage_pct, 1)}%</div>
+          </div>
+          <div class="physical-kpi">
+            <div class="physical-kpi-val ${mhDiv.pad_asr_per_100k > 110 ? "warn" : "accent"}">${fmtNum(mhDiv.pad_asr_per_100k, 1)}</div>
+            <div class="physical-kpi-lbl">Avoidable Deaths / 100k (Age-Adj)</div>
+            <div class="physical-kpi-sub">${fmtNum(mhDiv.pad_pct_of_premature, 1)}% of &lt;75 deaths · All-cause ${ratioBadge}</div>
+          </div>
+          <div class="physical-kpi">
+            <div class="physical-kpi-val">${fmtNum(mhDiv.avg_age_est_years, 1)} yrs</div>
+            <div class="physical-kpi-lbl">Avg Resident Age (Median ${fmtNum(mhDiv.median_age_years, 0)})</div>
+            <div class="physical-kpi-sub">${fmtNum(mhDiv.pct_aged_65_plus, 1)}% aged 65+ · Median death ${fmtNum(mhDiv.median_age_at_death_years, 1)} yrs</div>
+          </div>
+        </div>
+        <div class="data-row" style="margin-top:6px">
+          <span>GP Visits &amp; Chronic/Mental Care</span>
+          <span><strong>${fmtNum(mhDiv.gp_services_per_person, 2)}</strong> GP visits/person · <strong>${fmtNum(mhDiv.gp_chronic_mgmt_per_100, 1)}</strong> chronic plans · <strong>${fmtNum(mhDiv.gp_mental_health_per_100, 1)}</strong> GP mental health /100</span>
+        </div>
+        <div class="data-row">
+          <span>Crude vs. Age-Standardised Mortality</span>
+          <span>Crude <strong>${fmtNum(mhDiv.crude_mortality_per_100k, 0)}</strong>/100k → Age-adjusted <strong>${fmtNum(mhDiv.all_cause_asr_per_100k, 0)}</strong>/100k · PYLL &lt;75: <strong>${fmtNum(mhDiv.pyll_rate_per_1k, 1)}</strong>/1k</span>
+        </div>
+        <div class="muted" style="font-size:10.5px;margin-top:6px;line-height:1.45">
+          <strong>150-division age check:</strong> Avg age predicts crude deaths (<code>r = +${fmtNum(mhCorr.avg_age_vs_crude_mortality?.r, 2)}</code>) but vanishes after age-standardising avoidable deaths (<code>r = +${fmtNum(mhCorr.avg_age_vs_pad_asr?.r, 2)}</code>), which track SEIFA disadvantage instead (<code>r = ${fmtNum(mhCorr.seifa_irsad_vs_pad_asr?.r, 2)}</code>).
+        </div>
+      </div>
+    `;
+  }
+
   el.innerHTML =
     scorecardHtml +
     ladderHtml +
@@ -3593,6 +3782,7 @@ function renderPhysicalTab(div) {
     housingHtml +
     dssHtml +
     mobHtml +
+    medicareHealthHtml +
     hospitalsHtml +
     envHtml +
     repHtml;
@@ -4724,10 +4914,11 @@ async function boot() {
     fetchJsonWithRetry("/data/direct_votes.json"),
   ]);
 
-  // Wave 3: direct DAs, health/env, equity/WGEA/NGER, mobility/waits & attention (5 concurrent requests)
-  const [natDaData, heiData, eqData, mobData, attnData] = await Promise.all([
+  // Wave 3: direct DAs, health/env, medicare/MORT, equity/WGEA/NGER, mobility/waits & attention (6 concurrent requests)
+  const [natDaData, heiData, mhData, eqData, mobData, attnData] = await Promise.all([
     fetchJsonWithRetry("/data/national_direct_das.json"),
     fetchJsonWithRetry("/data/health_env_integrity.json"),
+    fetchJsonWithRetry("/api/medicare-health"),
     fetchJsonWithRetry("/data/equity_survival.json"),
     fetchJsonWithRetry("/data/mobility_waits.json"),
     fetchJsonWithRetry("/data/parliament_attention.json"),
@@ -4741,6 +4932,7 @@ async function boot() {
   state.housingLivingFloor = hlfData;
   state.incomeLabour = ilData;
   state.headlineVsReality = hvrData;
+  state.medicareHealth = mhData;
   state.parliamentDirect = pdData;
   state.moneyData = moneyData;
   state.directVotes = votesData;
