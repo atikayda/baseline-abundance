@@ -106,6 +106,31 @@ const INDEX_PILLARS = [
   { id: "mobility", label: "Mobility & Environment", short: "Mobility", sources: "ABS G62 + NPI" },
 ];
 
+const RENT_SOURCE_LABELS = {
+  nsw_fair_trading_2026_10: "NSW Fair Trading Bonds (Oct 2026)",
+  vic_dffh_2026_06: "VIC DFFH Rental Report (Jun 2026)",
+  sa_cbs_2026_06: "SA CBS Bonds (Jun 2026)",
+  abs_c21_cpi_rent_indexed: "ABS Census 2021 + CPI Rent Indexed (2026-Q3)",
+};
+
+const LAYER_GROUPS = [
+  "Overall Index",
+  "Housing Affordability & Living Floor",
+  "Housing Supply, Population & Crowding",
+  "Income, Tax & Labour",
+  "Clean Energy & Environment",
+  "Mobility, Health & Parliament",
+];
+
+const QUICK_PICK_LAYERS = [
+  { id: "overall_index", label: "Overall 0–100" },
+  { id: "rungs_affordable_30pct", label: "Affordability /9" },
+  { id: "min_wage_rent_share_pct", label: "Min-Wage Rent %" },
+  { id: "housing_approvals_rate", label: "New Homes /1k" },
+  { id: "solar_per_dwelling", label: "Solar kW/dw" },
+  { id: "unemployment_rate_pct", label: "Unemployment %" },
+];
+
 const state = {
   dataset: null,
   geojson: null,
@@ -120,6 +145,8 @@ const state = {
   equitySurvival: null,
   mobilityWaits: null,
   parliamentAttention: null,
+  housingLivingFloor: null,
+  incomeLabour: null,
   indexWeights: { ...DEFAULT_INDEX_WEIGHTS },
   indexPillarsByKey: {},
   weightsExpanded: false,
@@ -211,6 +238,31 @@ function getNpiCount(divRec) {
   if (typeof np.count === "number") return np.count;
   if (Array.isArray(np.facilities)) return np.facilities.length;
   return 0;
+}
+
+function getNpiPer100SqKm(key) {
+  const rec = state.healthEnvIntegrity?.by_division_key?.[key];
+  const cnt = getNpiCount(rec);
+  if (cnt === null) return null;
+  const area = Number(state.dataset?.divisions?.[key]?.area_sqkm);
+  if (!Number.isFinite(area) || area <= 0) return null;
+  return cnt / (area / 100);
+}
+
+function getCarLockedPct(key) {
+  const cm = state.mobilityWaits?.by_division_key?.[key]?.commute;
+  if (!cm || cm.car_pct === null || cm.car_pct === undefined || cm.wfh_pct === null || cm.wfh_pct === undefined) {
+    return null;
+  }
+  return (1 - Number(cm.wfh_pct) / 100) * Number(cm.car_pct);
+}
+
+function getSeifaIeoMinusIer(key) {
+  const sf = state.mobilityWaits?.by_division_key?.[key]?.seifa;
+  if (!sf || sf.ieo_score === null || sf.ieo_score === undefined || sf.ier_score === null || sf.ier_score === undefined) {
+    return null;
+  }
+  return Number(sf.ieo_score) - Number(sf.ier_score);
 }
 
 /* ==================== OVERALL "HOW ARE WE DOING?" INDEX ENGINE (0–100) ==================== */
@@ -307,9 +359,9 @@ function buildIndexPillars() {
     if (mob?.commute?.transit_and_active_pct != null) {
       raw.commutePct[k] = Number(mob.commute.transit_and_active_pct);
     }
-    const npiCnt = getNpiCount(hei);
-    if (npiCnt !== null) {
-      raw.npiLog[k] = Math.log1p(Number(npiCnt));
+    const npiDens = getNpiPer100SqKm(k);
+    if (npiDens !== null) {
+      raw.npiLog[k] = Math.log1p(npiDens);
     }
   }
 
@@ -430,19 +482,21 @@ function pillarScoreColor(val) {
   return quadColorForScore(val);
 }
 
-/* ==================== 15 DIRECT-FROM-SOURCE NATIONAL MAP LAYERS ==================== */
+/* ==================== 30 DIRECT-FROM-SOURCE NATIONAL MAP LAYERS ==================== */
 const MAP_LAYERS = [
+  // ---- Group 1: Overall Index ----
   {
     id: "overall_index",
+    group: "Overall Index",
     name: "\"How Are We Doing?\" — Physical Baseline Index (0–100)",
     shortName: "How Are We Doing?",
     scale: "index",
     fixedDomain: { min: 0, mid: 50, max: 100 },
     swatch: "#0f5c52",
-    sourceLabel: "ABS, CER, AIHW, DSS & NPI (CC BY 4.0 / 2.5 AU)",
+    sourceLabel: "ABS, CER, AIHW, DSS & NPI Density (CC BY 4.0 / 2.5 AU)",
     sourceUrl: "https://data.api.abs.gov.au/",
     description:
-      "Composite of objective physical and socioeconomic indicators per electorate (ABS, CER, AIHW, DSS, NPI) — not a rating of individual MPs or parties. Clipped p5–p95 normalization across 5 transparent, user-adjustable pillars.",
+      "Composite of objective physical and socioeconomic indicators per electorate (ABS, CER, AIHW, DSS, area-normalized NPI density) — not a rating of individual MPs or parties. Clipped p5–p95 normalization across 5 transparent, user-adjustable pillars.",
     getUnit: () => "score 0–100",
     getValue(key) {
       return computeOverallIndex(key).score;
@@ -454,8 +508,184 @@ const MAP_LAYERS = [
       return `${fmtNum(val, 0)}`;
     },
   },
+
+  // ---- Group 2: Housing Affordability & Living Floor ----
+  {
+    id: "rungs_affordable_30pct",
+    group: "Housing Affordability & Living Floor",
+    name: "Who Can Afford to Live Here (Rungs / 9 at 30%)",
+    shortName: "Affordability Rungs",
+    scale: "abundance",
+    fixedDomain: { min: 0, mid: 4.5, max: 9 },
+    swatch: "#0f766e",
+    sourceLabel: "NSW/VIC/SA Open Bonds, ABS CPI & Fair Work / Services Australia (2026)",
+    sourceUrl: "https://data.api.abs.gov.au/",
+    description:
+      "How many of 9 everyday income rungs (from solo JobSeeker to Nurse & Teacher) can pay local 2026 median rent for 30% or less of weekly income.",
+    getUnit: () => "rungs of 9 at ≤30% rent",
+    getValue(key) {
+      const d = state.housingLivingFloor?.by_division_key?.[key];
+      return d && d.rungs_affordable_30pct != null ? Number(d.rungs_affordable_30pct) : null;
+    },
+    formatValue(val) {
+      return val === null || val === undefined ? "—" : `${fmtNum(val, 0)} / 9 rungs`;
+    },
+    formatTick(val) {
+      return `${fmtNum(val, 0)}/9`;
+    },
+  },
+  {
+    id: "min_wage_rent_share_pct",
+    group: "Housing Affordability & Living Floor",
+    name: "Minimum-Wage Rent Burden (% of $1,005/wk)",
+    shortName: "Min-Wage Rent Burden",
+    scale: "pressure",
+    swatch: "#b91c1c",
+    sourceLabel: "Fair Work Minimum Wage & 2026 Open Bonds / ABS CPI",
+    sourceUrl: "https://www.fairwork.gov.au/pay-and-wages/minimum-wages",
+    description:
+      "Share of full-time National Minimum Wage ($1,004.90/wk) consumed by local 2026 median weekly rent. Above 30% indicates housing stress.",
+    getUnit: () => "% of $1,005/wk",
+    getValue(key) {
+      const d = state.housingLivingFloor?.by_division_key?.[key];
+      return d && d.min_wage_rent_share_pct != null ? Number(d.min_wage_rent_share_pct) : null;
+    },
+    formatValue(val) {
+      return val === null || val === undefined ? "—" : `${fmtNum(val, 1)}%`;
+    },
+    formatTick(val) {
+      return `${fmtNum(val, 0)}%`;
+    },
+  },
+  {
+    id: "jobseeker_solo_rent_share_pct",
+    group: "Housing Affordability & Living Floor",
+    name: "JobSeeker Solo Rent Burden (% of $524/wk incl. CRA)",
+    shortName: "JobSeeker Rent Burden",
+    scale: "pressure",
+    swatch: "#991b1b",
+    sourceLabel: "Services Australia Sep 2026 Rates & 2026 Open Bonds / ABS CPI",
+    sourceUrl: "https://www.servicesaustralia.gov.au/how-much-jobseeker-payment-you-can-get",
+    description:
+      "Share of solo JobSeeker + maximum Commonwealth Rent Assistance ($524.35/wk) consumed by local 2026 median rent. Over 100% means rent exceeds total weekly income.",
+    getUnit: () => "% of $524/wk",
+    getValue(key) {
+      const d = state.housingLivingFloor?.by_division_key?.[key];
+      return d && d.jobseeker_solo_rent_share_pct != null ? Number(d.jobseeker_solo_rent_share_pct) : null;
+    },
+    formatValue(val) {
+      return val === null || val === undefined ? "—" : `${fmtNum(val, 1)}%`;
+    },
+    formatTick(val) {
+      return `${fmtNum(val, 0)}%`;
+    },
+  },
+  {
+    id: "rent_to_mortgage_pct",
+    group: "Housing Affordability & Living Floor",
+    name: "Rent vs. Local Mortgage Ratio (%)",
+    shortName: "Rent vs. Mortgage",
+    scale: "pressure",
+    swatch: "#c2410c",
+    sourceLabel: "ABS Census 2021 CED C21_G02_CED (CC BY 4.0)",
+    sourceUrl: "https://data.api.abs.gov.au/",
+    description:
+      "Annualised local median rent expressed as a percentage of local median monthly mortgage repayment (Census G02). Values near or above 100% show renters paying roughly as much as existing mortgage holders.",
+    getUnit: () => "% of median mortgage",
+    getValue(key) {
+      const d = state.housingLivingFloor?.by_division_key?.[key];
+      return d && d.rent_to_mortgage_pct != null ? Number(d.rent_to_mortgage_pct) : null;
+    },
+    formatValue(val) {
+      return val === null || val === undefined ? "—" : `${fmtNum(val, 1)}%`;
+    },
+    formatTick(val) {
+      return `${fmtNum(val, 0)}%`;
+    },
+  },
+  {
+    id: "high_rent_pct",
+    group: "Housing Affordability & Living Floor",
+    name: "High-Rent Pressure (% of renters)",
+    shortName: "High-Rent Pressure",
+    scale: "pressure",
+    swatch: "#b91c1c",
+    sourceLabel: "ABS Census 2021 CED C21_G40_CED (CC BY 4.0)",
+    sourceUrl: "https://data.api.abs.gov.au/",
+    description:
+      "Share of renting households paying weekly rent at or above the high-rent threshold ($550+/week) recorded in ABS Census table C21_G40_CED.",
+    getUnit: () => "% of renting households",
+    getValue(key) {
+      const h = state.physicalHousing?.by_division_key?.[key];
+      if (!h || h.census_2021_available === false || h.high_rent_pct === null || h.high_rent_pct === undefined) {
+        return null;
+      }
+      return Number(h.high_rent_pct);
+    },
+    formatValue(val) {
+      return val === null || val === undefined ? "—" : `${fmtNum(val, 1)}%`;
+    },
+    formatTick(val) {
+      return `${fmtNum(val, 0)}%`;
+    },
+  },
+  {
+    id: "high_mortgage_pct",
+    group: "Housing Affordability & Living Floor",
+    name: "High-Mortgage Pressure (% of mortgaged)",
+    shortName: "High-Mortgage Pressure",
+    scale: "pressure",
+    swatch: "#b45309",
+    sourceLabel: "ABS Census 2021 CED C21_G38_CED (CC BY 4.0)",
+    sourceUrl: "https://data.api.abs.gov.au/",
+    description:
+      "Share of mortgaged households making monthly repayments at or above the high-mortgage threshold ($3,000+/month) in ABS Census table C21_G38_CED.",
+    getUnit: () => "% of mortgaged households",
+    getValue(key) {
+      const h = state.physicalHousing?.by_division_key?.[key];
+      if (!h || h.census_2021_available === false || h.high_mortgage_pct === null || h.high_mortgage_pct === undefined) {
+        return null;
+      }
+      return Number(h.high_mortgage_pct);
+    },
+    formatValue(val) {
+      return val === null || val === undefined ? "—" : `${fmtNum(val, 1)}%`;
+    },
+    formatTick(val) {
+      return `${fmtNum(val, 0)}%`;
+    },
+  },
+  {
+    id: "social_housing_pct",
+    group: "Housing Affordability & Living Floor",
+    name: "Social & Public Housing (% of dwellings)",
+    shortName: "Social Housing",
+    scale: "abundance",
+    swatch: "#1d4ed8",
+    sourceLabel: "ABS Census 2021 CED C21_G40_CED & C21_G37_CED (CC BY 4.0)",
+    sourceUrl: "https://data.api.abs.gov.au/",
+    description:
+      "Share of occupied private dwellings rented from a State or Territory housing authority or community housing provider.",
+    getUnit: () => "% of dwellings",
+    getValue(key) {
+      const h = state.physicalHousing?.by_division_key?.[key];
+      if (!h || h.census_2021_available === false || h.social_housing_pct === null || h.social_housing_pct === undefined) {
+        return null;
+      }
+      return Number(h.social_housing_pct);
+    },
+    formatValue(val) {
+      return val === null || val === undefined ? "—" : `${fmtNum(val, 1)}%`;
+    },
+    formatTick(val) {
+      return `${fmtNum(val, 1)}%`;
+    },
+  },
+
+  // ---- Group 3: Housing Supply, Population & Crowding ----
   {
     id: "housing_approvals_rate",
+    group: "Housing Supply, Population & Crowding",
     name: "New Housing Approvals (12m / 1k dwellings)",
     shortName: "New Housing Approvals",
     scale: "abundance",
@@ -481,11 +711,58 @@ const MAP_LAYERS = [
     },
   },
   {
+    id: "approvals_per_1k_residents",
+    group: "Housing Supply, Population & Crowding",
+    name: "New Homes Approved per 1,000 Residents",
+    shortName: "Approvals / 1k Residents",
+    scale: "abundance",
+    swatch: "#0d9488",
+    sourceLabel: "ABS BA_SA2 & ABS ERP 2025 (CC BY 4.0)",
+    sourceUrl: "https://data.api.abs.gov.au/",
+    description:
+      "Rolling 12-month residential dwelling approvals per 1,000 estimated residents (2025 ERP), covering all 150 divisions including Bullwinkel.",
+    getUnit: () => "approvals / 1k residents",
+    getValue(key) {
+      const d = state.housingLivingFloor?.by_division_key?.[key];
+      return d && d.approvals_per_1k_residents != null ? Number(d.approvals_per_1k_residents) : null;
+    },
+    formatValue(val) {
+      return val === null || val === undefined ? "—" : `${fmtNum(val, 1)} / 1k`;
+    },
+    formatTick(val) {
+      return `${fmtNum(val, 0)}/1k`;
+    },
+  },
+  {
+    id: "new_residents_per_approved_home",
+    group: "Housing Supply, Population & Crowding",
+    name: "Population Growth vs. New Homes (New Residents / Approval)",
+    shortName: "Residents per Approval",
+    scale: "pressure",
+    swatch: "#b45309",
+    sourceLabel: "ABS Annual ERP (2024–2025) & ABS BA_SA2 (CC BY 4.0)",
+    sourceUrl: "https://data.api.abs.gov.au/",
+    description:
+      "1-year Estimated Resident Population growth divided by 12-month dwelling approvals. Higher ratios indicate population growing faster than new homes are approved.",
+    getUnit: () => "new residents / approval",
+    getValue(key) {
+      const d = state.housingLivingFloor?.by_division_key?.[key];
+      return d && d.new_residents_per_approved_home != null ? Number(d.new_residents_per_approved_home) : null;
+    },
+    formatValue(val) {
+      return val === null || val === undefined ? "—" : `${fmtNum(val, 2)} / home`;
+    },
+    formatTick(val) {
+      return `${fmtNum(val, 1)}`;
+    },
+  },
+  {
     id: "higher_density_share",
+    group: "Housing Supply, Population & Crowding",
     name: "Higher-Density Approvals (% attached)",
     shortName: "Higher-Density Share",
     scale: "abundance",
-    swatch: "#0d9488",
+    swatch: "#0284c7",
     sourceLabel: "ABS Building Approvals BA_SA2 (CC BY 4.0)",
     sourceUrl: "https://data.api.abs.gov.au/",
     description:
@@ -504,7 +781,246 @@ const MAP_LAYERS = [
     },
   },
   {
+    id: "people_per_occupied_dwelling",
+    group: "Housing Supply, Population & Crowding",
+    name: "People per Occupied Dwelling (Crowding)",
+    shortName: "People / Dwelling",
+    scale: "pressure",
+    swatch: "#9a3412",
+    sourceLabel: "ABS Census 2021 CED G01 & G36 (CC BY 4.0)",
+    sourceUrl: "https://data.api.abs.gov.au/",
+    description:
+      "Total enumerated population divided by occupied private dwellings (Census 2021). Higher figures reflect larger household sizes or crowding pressure.",
+    getUnit: () => "people / occupied dwelling",
+    getValue(key) {
+      const d = state.housingLivingFloor?.by_division_key?.[key];
+      return d && d.people_per_occupied_dwelling != null ? Number(d.people_per_occupied_dwelling) : null;
+    },
+    formatValue(val) {
+      return val === null || val === undefined ? "—" : `${fmtNum(val, 2)}`;
+    },
+    formatTick(val) {
+      return `${fmtNum(val, 1)}`;
+    },
+  },
+  {
+    id: "unoccupied_dwelling_pct",
+    group: "Housing Supply, Population & Crowding",
+    name: "Unoccupied Dwellings (%)",
+    shortName: "Unoccupied Dwellings",
+    scale: "pressure",
+    swatch: "#b45309",
+    sourceLabel: "ABS Census 2021 CED C21_G36_CED (CC BY 4.0)",
+    sourceUrl: "https://data.api.abs.gov.au/",
+    description:
+      "Share of private dwellings unoccupied on Census night (includes holiday homes, short-stay rentals, dwellings between tenants/renovations, and vacant stock).",
+    getUnit: () => "% of private dwellings",
+    getValue(key) {
+      const d = state.housingLivingFloor?.by_division_key?.[key];
+      return d && d.unoccupied_dwelling_pct != null ? Number(d.unoccupied_dwelling_pct) : null;
+    },
+    formatValue(val) {
+      return val === null || val === undefined ? "—" : `${fmtNum(val, 1)}%`;
+    },
+    formatTick(val) {
+      return `${fmtNum(val, 0)}%`;
+    },
+  },
+
+  // ---- Group 4: Income, Tax & Labour ----
+  {
+    id: "median_taxable_income_aud",
+    group: "Income, Tax & Labour",
+    name: "Median Taxable Income (ATO FY 2023–24)",
+    shortName: "Median Taxable Income",
+    scale: "abundance",
+    swatch: "#0f5c52",
+    sourceLabel: "ATO Taxation Statistics FY 2023–24 Table 25 (CC BY 3.0 AU)",
+    sourceUrl: "https://data.gov.au/",
+    description:
+      "Taxpayer-weighted median individual taxable income from ATO FY 2023–24 postcode tax statistics mapped across all 150 federal divisions.",
+    getUnit: () => "AUD / year",
+    getValue(key) {
+      const d = state.incomeLabour?.by_division_key?.[key];
+      return d && d.median_taxable_income_aud != null ? Number(d.median_taxable_income_aud) : null;
+    },
+    formatValue(val) {
+      return val === null || val === undefined ? "—" : fmtAudExact(val);
+    },
+    formatTick(val) {
+      return `$${Math.round(val / 1000)}k`;
+    },
+  },
+  {
+    id: "net_rent_loss_share_pct",
+    group: "Income, Tax & Labour",
+    name: "Landlord Negative Gearing (% of Rental Filers)",
+    shortName: "Negative Gearing %",
+    scale: "pressure",
+    swatch: "#9f1239",
+    sourceLabel: "ATO Taxation Statistics FY 2023–24 Table 6B (CC BY 3.0 AU)",
+    sourceUrl: "https://data.gov.au/",
+    description:
+      "Share of individuals declaring rental income who reported a net rental loss (negatively geared) in ATO FY 2023–24 returns.",
+    getUnit: () => "% of rental filers",
+    getValue(key) {
+      const d = state.incomeLabour?.by_division_key?.[key];
+      return d && d.net_rent_loss_share_pct != null ? Number(d.net_rent_loss_share_pct) : null;
+    },
+    formatValue(val) {
+      return val === null || val === undefined ? "—" : `${fmtNum(val, 1)}%`;
+    },
+    formatTick(val) {
+      return `${fmtNum(val, 0)}%`;
+    },
+  },
+  {
+    id: "unemployment_rate_pct",
+    group: "Income, Tax & Labour",
+    name: "Unemployment Rate (JSA SALM Jun 2026)",
+    shortName: "Unemployment Rate",
+    scale: "pressure",
+    swatch: "#b91c1c",
+    sourceLabel: "Jobs & Skills Australia SALM Jun 2026 (CC BY 4.0)",
+    sourceUrl: "https://www.jobsandskills.gov.au/data/small-area-labour-markets",
+    description:
+      "Official smoothed Small Area Labour Markets (SALM Jun 2026) unemployment rate aggregated from SA2 unemployed & labour force counts across all 150 divisions.",
+    getUnit: () => "% of labour force",
+    getValue(key) {
+      const d = state.incomeLabour?.by_division_key?.[key];
+      return d && d.unemployment_rate_pct != null ? Number(d.unemployment_rate_pct) : null;
+    },
+    formatValue(val) {
+      return val === null || val === undefined ? "—" : `${fmtNum(val, 2)}%`;
+    },
+    formatTick(val) {
+      return `${fmtNum(val, 1)}%`;
+    },
+  },
+  {
+    id: "jobseeker_to_unemployed_ratio",
+    group: "Income, Tax & Labour",
+    name: "JobSeeker vs. Headline Unemployment Ratio (×)",
+    shortName: "JobSeeker / Unemployed",
+    scale: "pressure",
+    swatch: "#be123c",
+    sourceLabel: "DSS Sep 2026 vs. JSA SALM Jun 2026",
+    sourceUrl: "https://data.gov.au/dataset/ds-dga-cff2ae8a-55e4-47db-a66d-e177fe0ac6a0",
+    description:
+      "Ratio of DSS JobSeeker recipients (Sep 2026) to headline SALM unemployed persons (Jun 2026). Ratios above 1.0× highlight underemployment and part-time low-income workers still relying on JobSeeker.",
+    getUnit: () => "× headline unemployed",
+    getValue(key) {
+      const d = state.incomeLabour?.by_division_key?.[key];
+      return d && d.jobseeker_to_unemployed_ratio != null ? Number(d.jobseeker_to_unemployed_ratio) : null;
+    },
+    formatValue(val) {
+      return val === null || val === undefined ? "—" : `${fmtNum(val, 2)}×`;
+    },
+    formatTick(val) {
+      return `${fmtNum(val, 1)}×`;
+    },
+  },
+  {
+    id: "concession_cards_per_100_residents",
+    group: "Income, Tax & Labour",
+    name: "Concession-Card Reliance (Cards per 100 Residents)",
+    shortName: "Concession Cards / 100",
+    scale: "pressure",
+    swatch: "#9a3412",
+    sourceLabel: "DSS Sep 2026 & ABS Population (CC BY 2.5 AU)",
+    sourceUrl: "https://data.gov.au/dataset/ds-dga-cff2ae8a-55e4-47db-a66d-e177fe0ac6a0",
+    description:
+      "Total Pensioner Concession, Health Care, and Low Income Health Care Cards per 100 resident population.",
+    getUnit: () => "cards / 100 residents",
+    getValue(key) {
+      const d = state.incomeLabour?.by_division_key?.[key];
+      return d && d.concession_cards_per_100_residents != null ? Number(d.concession_cards_per_100_residents) : null;
+    },
+    formatValue(val) {
+      return val === null || val === undefined ? "—" : `${fmtNum(val, 1)} / 100`;
+    },
+    formatTick(val) {
+      return `${fmtNum(val, 0)}/100`;
+    },
+  },
+  {
+    id: "dss_rent_assistance",
+    group: "Income, Tax & Labour",
+    name: "Income Support & Rent Assistance (DSS)",
+    shortName: "DSS Rent Assistance",
+    scale: "pressure",
+    swatch: "#9f1239",
+    sourceLabel: "DSS Payment Demographics Sept 2026 (CC BY 2.5 AU)",
+    sourceUrl: "https://data.gov.au/dataset/ds-dga-cff2ae8a-55e4-47db-a66d-e177fe0ac6a0",
+    description:
+      "Commonwealth Rent Assistance recipients per division from Department of Social Services Payment Demographics (Sept 2026 quarter, natively keyed across all 150 divisions).",
+    getUnit: () => "CRA recipients",
+    getValue(key) {
+      const d = state.equitySurvival?.dss_by_division?.by_division_key?.[key];
+      if (!d) return null;
+      const v = d.rent_assistance ?? d.total_key_payments;
+      return v !== null && v !== undefined ? Number(v) : null;
+    },
+    formatValue(val) {
+      return val === null || val === undefined ? "—" : `${fmtNum(val, 0)} recipients`;
+    },
+    formatTick(val) {
+      return val >= 1000 ? `${(val / 1000).toFixed(1)}k` : `${fmtNum(val, 0)}`;
+    },
+  },
+  {
+    id: "seifa_irsad",
+    group: "Income, Tax & Labour",
+    name: "Socio-Economic Advantage (ABS SEIFA IRSAD)",
+    shortName: "SEIFA IRSAD",
+    scale: "abundance",
+    swatch: "#1e40af",
+    sourceLabel: "ABS SEIFA 2021 SA2→CED (CC BY 4.0)",
+    sourceUrl: "https://data.api.abs.gov.au/",
+    description:
+      "Population-weighted ABS Index of Relative Socio-economic Advantage and Disadvantage (Australian mean = 1000; higher indicates greater advantage).",
+    getUnit: () => "IRSAD index (mean 1000)",
+    getValue(key) {
+      const sf = state.mobilityWaits?.by_division_key?.[key]?.seifa;
+      if (!sf) return null;
+      const v = sf.irsad_score ?? sf.irsad ?? sf.irsad_mean;
+      return v !== null && v !== undefined ? Number(v) : null;
+    },
+    formatValue(val) {
+      return val === null || val === undefined ? "—" : `${fmtNum(val, 0)}`;
+    },
+    formatTick(val) {
+      return `${fmtNum(val, 0)}`;
+    },
+  },
+  {
+    id: "seifa_ieo_minus_ier",
+    group: "Income, Tax & Labour",
+    name: "Education vs. Wealth Split (SEIFA IEO − IER)",
+    shortName: "SEIFA IEO − IER",
+    scale: "abundance",
+    swatch: "#4f46e5",
+    sourceLabel: "ABS SEIFA 2021 SA2→CED (CC BY 4.0)",
+    sourceUrl: "https://data.api.abs.gov.au/",
+    description:
+      "Difference between SEIFA Index of Education & Occupation (IEO) and Index of Economic Resources (IER). Positive values highlight highly educated renter-heavy urban seats; negative values highlight asset-wealthy or trades-heavy electorates.",
+    getUnit: () => "IEO − IER index pts",
+    getValue(key) {
+      return getSeifaIeoMinusIer(key);
+    },
+    formatValue(val) {
+      if (val === null || val === undefined) return "—";
+      return `${val >= 0 ? "+" : ""}${fmtNum(val, 1)}`;
+    },
+    formatTick(val) {
+      return `${val >= 0 ? "+" : ""}${fmtNum(val, 0)}`;
+    },
+  },
+
+  // ---- Group 5: Clean Energy & Environment ----
+  {
     id: "solar_per_dwelling",
+    group: "Clean Energy & Environment",
     name: "Distributed Solar (kW / dwelling)",
     shortName: "Distributed Solar",
     scale: "abundance",
@@ -534,6 +1050,7 @@ const MAP_LAYERS = [
   },
   {
     id: "battery_per_dwelling",
+    group: "Clean Energy & Environment",
     name: "Home Battery Storage (Wh / dwelling)",
     shortName: "Home Batteries",
     scale: "abundance",
@@ -562,82 +1079,8 @@ const MAP_LAYERS = [
     },
   },
   {
-    id: "high_rent_pct",
-    name: "High-Rent Pressure (% of renters)",
-    shortName: "High-Rent Pressure",
-    scale: "pressure",
-    swatch: "#b91c1c",
-    sourceLabel: "ABS Census 2021 CED C21_G40_CED (CC BY 4.0)",
-    sourceUrl: "https://data.api.abs.gov.au/",
-    description:
-      "Share of renting households paying weekly rent at or above the high-rent threshold ($550+/week) recorded in ABS Census table C21_G40_CED.",
-    getUnit: () => "% of renting households",
-    getValue(key) {
-      const h = state.physicalHousing?.by_division_key?.[key];
-      if (!h || h.census_2021_available === false || h.high_rent_pct === null || h.high_rent_pct === undefined) {
-        return null;
-      }
-      return Number(h.high_rent_pct);
-    },
-    formatValue(val) {
-      return val === null || val === undefined ? "—" : `${fmtNum(val, 1)}%`;
-    },
-    formatTick(val) {
-      return `${fmtNum(val, 0)}%`;
-    },
-  },
-  {
-    id: "social_housing_pct",
-    name: "Social & Public Housing (% of dwellings)",
-    shortName: "Social Housing",
-    scale: "abundance",
-    swatch: "#1d4ed8",
-    sourceLabel: "ABS Census 2021 CED C21_G40_CED & C21_G37_CED (CC BY 4.0)",
-    sourceUrl: "https://data.api.abs.gov.au/",
-    description:
-      "Share of occupied private dwellings rented from a State or Territory housing authority or community housing provider.",
-    getUnit: () => "% of dwellings",
-    getValue(key) {
-      const h = state.physicalHousing?.by_division_key?.[key];
-      if (!h || h.census_2021_available === false || h.social_housing_pct === null || h.social_housing_pct === undefined) {
-        return null;
-      }
-      return Number(h.social_housing_pct);
-    },
-    formatValue(val) {
-      return val === null || val === undefined ? "—" : `${fmtNum(val, 1)}%`;
-    },
-    formatTick(val) {
-      return `${fmtNum(val, 1)}%`;
-    },
-  },
-  {
-    id: "high_mortgage_pct",
-    name: "High-Mortgage Pressure (% of mortgaged)",
-    shortName: "High-Mortgage Pressure",
-    scale: "pressure",
-    swatch: "#b45309",
-    sourceLabel: "ABS Census 2021 CED C21_G38_CED (CC BY 4.0)",
-    sourceUrl: "https://data.api.abs.gov.au/",
-    description:
-      "Share of mortgaged households making monthly repayments at or above the high-mortgage threshold ($3,000+/month) in ABS Census table C21_G38_CED.",
-    getUnit: () => "% of mortgaged households",
-    getValue(key) {
-      const h = state.physicalHousing?.by_division_key?.[key];
-      if (!h || h.census_2021_available === false || h.high_mortgage_pct === null || h.high_mortgage_pct === undefined) {
-        return null;
-      }
-      return Number(h.high_mortgage_pct);
-    },
-    formatValue(val) {
-      return val === null || val === undefined ? "—" : `${fmtNum(val, 1)}%`;
-    },
-    formatTick(val) {
-      return `${fmtNum(val, 0)}%`;
-    },
-  },
-  {
     id: "epbc_referrals_count",
+    group: "Clean Energy & Environment",
     name: "EPBC Environmental Referrals (count)",
     shortName: "EPBC Referrals",
     scale: "pressure",
@@ -659,53 +1102,33 @@ const MAP_LAYERS = [
     },
   },
   {
-    id: "npi_facilities_count",
-    name: "Industrial Pollutant Facilities (NPI)",
-    shortName: "NPI Facilities",
+    id: "npi_per_100sqkm",
+    group: "Clean Energy & Environment",
+    name: "Industrial Pollutant Density (NPI / 100 km²)",
+    shortName: "NPI Density",
     scale: "pressure",
     swatch: "#7c2d12",
-    sourceLabel: "DCCEEW National Pollutant Inventory (CC BY 4.0)",
+    sourceLabel: "DCCEEW National Pollutant Inventory & ABS Area (CC BY 4.0)",
     sourceUrl: "https://www.dcceew.gov.au/environment/protection/npi",
     description:
-      "Count of industrial and commercial facilities reporting emissions to Australia's National Pollutant Inventory located inside each federal division.",
-    getUnit: () => "reporting facilities",
+      "Area-normalized density of National Pollutant Inventory reporting facilities per 100 km², removing geographic area bias so dense urban industrial zones stand out accurately.",
+    getUnit: () => "facilities / 100 km²",
     getValue(key) {
-      const rec = state.healthEnvIntegrity?.by_division_key?.[key];
-      return getNpiCount(rec);
+      return getNpiPer100SqKm(key);
     },
     formatValue(val) {
-      return val === null || val === undefined ? "—" : `${fmtNum(val, 0)} facilities`;
+      if (val === null || val === undefined) return "—";
+      return val >= 10 ? `${fmtNum(val, 1)} / 100 km²` : `${fmtNum(val, 2)} / 100 km²`;
     },
     formatTick(val) {
-      return `${fmtNum(val, 0)}`;
+      return val >= 10 ? `${fmtNum(val, 0)}` : `${fmtNum(val, 1)}`;
     },
   },
-  {
-    id: "dss_rent_assistance",
-    name: "Income Support & Rent Assistance (DSS)",
-    shortName: "DSS Rent Assistance",
-    scale: "pressure",
-    swatch: "#9f1239",
-    sourceLabel: "DSS Payment Demographics Sept 2026 (CC BY 2.5 AU)",
-    sourceUrl: "https://data.gov.au/dataset/ds-dga-cff2ae8a-55e4-47db-a66d-e177fe0ac6a0",
-    description:
-      "Commonwealth Rent Assistance recipients per division from Department of Social Services Payment Demographics (Sept 2026 quarter, natively keyed across all 150 divisions).",
-    getUnit: () => "CRA recipients",
-    getValue(key) {
-      const d = state.equitySurvival?.dss_by_division?.by_division_key?.[key];
-      if (!d) return null;
-      const v = d.rent_assistance ?? d.total_key_payments;
-      return v !== null && v !== undefined ? Number(v) : null;
-    },
-    formatValue(val) {
-      return val === null || val === undefined ? "—" : `${fmtNum(val, 0)} recipients`;
-    },
-    formatTick(val) {
-      return val >= 1000 ? `${(val / 1000).toFixed(1)}k` : `${fmtNum(val, 0)}`;
-    },
-  },
+
+  // ---- Group 6: Mobility, Health & Parliament ----
   {
     id: "commute_active_public",
+    group: "Mobility, Health & Parliament",
     name: "Active & Public Commute (% transit/walk/cycle)",
     shortName: "Active & Public Commute",
     scale: "abundance",
@@ -728,7 +1151,30 @@ const MAP_LAYERS = [
     },
   },
   {
+    id: "car_locked_pct",
+    group: "Mobility, Health & Parliament",
+    name: "Car-Locked Workers (% Driving, Excl. WFH)",
+    shortName: "Car-Locked Workers",
+    scale: "pressure",
+    swatch: "#c2410c",
+    sourceLabel: "ABS Census 2021 CED C21_G62_CED (CC BY 4.0)",
+    sourceUrl: "https://data.api.abs.gov.au/",
+    description:
+      "Share of all employed workers who both cannot work from home and commute by private car, computed as (1 − WFH%) × Car%. Measures structural car dependency.",
+    getUnit: () => "% of employed workers",
+    getValue(key) {
+      return getCarLockedPct(key);
+    },
+    formatValue(val) {
+      return val === null || val === undefined ? "—" : `${fmtNum(val, 1)}%`;
+    },
+    formatTick(val) {
+      return `${fmtNum(val, 0)}%`;
+    },
+  },
+  {
     id: "disability_assistance_pct",
+    group: "Mobility, Health & Parliament",
     name: "Disability Need for Assistance (%)",
     shortName: "Disability Need",
     scale: "pressure",
@@ -751,31 +1197,8 @@ const MAP_LAYERS = [
     },
   },
   {
-    id: "seifa_irsad",
-    name: "Socio-Economic Advantage (ABS SEIFA IRSAD)",
-    shortName: "SEIFA IRSAD",
-    scale: "abundance",
-    swatch: "#1e40af",
-    sourceLabel: "ABS SEIFA 2021 SA2→CED (CC BY 4.0)",
-    sourceUrl: "https://data.api.abs.gov.au/",
-    description:
-      "Population-weighted ABS Index of Relative Socio-economic Advantage and Disadvantage (Australian mean = 1000; higher indicates greater advantage).",
-    getUnit: () => "IRSAD index (mean 1000)",
-    getValue(key) {
-      const sf = state.mobilityWaits?.by_division_key?.[key]?.seifa;
-      if (!sf) return null;
-      const v = sf.irsad_score ?? sf.irsad ?? sf.irsad_mean;
-      return v !== null && v !== undefined ? Number(v) : null;
-    },
-    formatValue(val) {
-      return val === null || val === undefined ? "—" : `${fmtNum(val, 0)}`;
-    },
-    formatTick(val) {
-      return `${fmtNum(val, 0)}`;
-    },
-  },
-  {
     id: "vote_participation_pct",
+    group: "Mobility, Health & Parliament",
     name: "2026 House Roll-Call Participation (%)",
     shortName: "2026 Roll-Call Votes",
     scale: "abundance",
@@ -800,8 +1223,14 @@ const MAP_LAYERS = [
   },
 ];
 
+function resolveLayerId(id) {
+  if (id === "npi_facilities_count") return "npi_per_100sqkm";
+  return id;
+}
+
 function getActiveLayer() {
-  return MAP_LAYERS.find((l) => l.id === state.activeLayerId) || MAP_LAYERS[0];
+  const id = resolveLayerId(state.activeLayerId);
+  return MAP_LAYERS.find((l) => l.id === id) || MAP_LAYERS[0];
 }
 
 function computeLayerDomain(layer) {
@@ -894,28 +1323,49 @@ function matchAecPartyKey(partyName, byPartyObj) {
 
 /* ==================== SIDEBAR RENDERING ==================== */
 function renderLayerSelector() {
-  const el = document.getElementById("layer-list");
-  el.innerHTML = MAP_LAYERS.map((layer) => {
-    const dom = computeLayerDomain(layer);
-    const badge = dom.median !== null ? layer.formatTick(dom.median) : "—";
-    return `
-      <button class="pillar-btn ${state.activeLayerId === layer.id ? "active" : ""}" data-layer="${escapeHtml(layer.id)}">
-        <span class="pillar-left">
-          <span class="pillar-dot" style="background:${layer.swatch}"></span>
-          <span>${escapeHtml(layer.name)}</span>
-        </span>
-        <span class="pillar-count" title="National median across covered divisions">${escapeHtml(badge)}</span>
-      </button>
-    `;
-  }).join("");
+  const selectEl = document.getElementById("metric-select");
+  const activeId = getActiveLayer().id;
 
-  el.querySelectorAll("[data-layer]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      state.activeLayerId = btn.dataset.layer;
-      refreshAll();
-      syncUrlState();
+  if (selectEl) {
+    const groupsHtml = LAYER_GROUPS.map((grp) => {
+      const items = MAP_LAYERS.filter((l) => l.group === grp);
+      if (!items.length) return "";
+      const opts = items
+        .map((layer) => {
+          const dom = computeLayerDomain(layer);
+          const med = dom.median !== null ? ` [med ${layer.formatTick(dom.median)}]` : "";
+          return `<option value="${escapeHtml(layer.id)}" ${layer.id === activeId ? "selected" : ""}>${escapeHtml(layer.name)}${escapeHtml(med)}</option>`;
+        })
+        .join("");
+      return `<optgroup label="${escapeHtml(grp)}">${opts}</optgroup>`;
+    }).join("");
+    selectEl.innerHTML = groupsHtml;
+    selectEl.value = activeId;
+    if (!selectEl.dataset.bound) {
+      selectEl.dataset.bound = "true";
+      selectEl.addEventListener("change", (e) => {
+        state.activeLayerId = resolveLayerId(e.target.value);
+        refreshAll();
+        syncUrlState();
+      });
+    }
+  }
+
+  const quickEl = document.getElementById("layer-list");
+  if (quickEl) {
+    quickEl.innerHTML = QUICK_PICK_LAYERS.map((q) => {
+      const isAct = activeId === q.id;
+      return `<button type="button" class="chip ${isAct ? "active" : ""}" data-layer="${escapeHtml(q.id)}">${escapeHtml(q.label)}</button>`;
+    }).join("");
+
+    quickEl.querySelectorAll("[data-layer]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.activeLayerId = resolveLayerId(btn.dataset.layer);
+        refreshAll();
+        syncUrlState();
+      });
     });
-  });
+  }
 
   renderLayerInfoCard();
 }
@@ -936,15 +1386,37 @@ function renderLayerInfoCard() {
   } else if (layer.id === "vote_participation_pct" && state.directVotes?.window) {
     const w = state.directVotes.window;
     extraNote = `Direct roll-call window: ${w.earliest_date || "2026"} to ${w.latest_date || "2026"} (${state.directVotes.total_divisions || 199} House divisions).`;
-  } else if (layer.id === "epbc_referrals_count" || layer.id === "npi_facilities_count") {
+  } else if (layer.id === "epbc_referrals_count" || layer.id === "npi_per_100sqkm") {
     const ns = state.healthEnvIntegrity?.national_summary || {};
     const epTot = ns.epbc_referrals_mapped ?? ns.epbc_referrals_total;
     const npTot = ns.npi_facilities_mapped ?? ns.npi_facilities_total;
     if (layer.id === "epbc_referrals_count" && epTot !== undefined) {
       extraNote = `${fmtNum(epTot)} EPBC referrals (${ns.epbc_referrals_window || "2023–2026"}) spatially intersected across ${ns.divisions_with_epbc_referrals || 121} divisions.`;
-    } else if (layer.id === "npi_facilities_count" && npTot !== undefined) {
-      extraNote = `${fmtNum(npTot)} NPI industrial reporting facilities mapped across ${ns.divisions_with_npi_facilities || 150} divisions.`;
+    } else if (layer.id === "npi_per_100sqkm" && npTot !== undefined) {
+      extraNote = `${fmtNum(npTot)} NPI industrial reporting facilities normalized by division land area (per 100 km²), removing Outback area bias.`;
     }
+  } else if (
+    layer.id === "rungs_affordable_30pct" ||
+    layer.id === "min_wage_rent_share_pct" ||
+    layer.id === "jobseeker_solo_rent_share_pct" ||
+    layer.id === "rent_to_mortgage_pct" ||
+    layer.id === "approvals_per_1k_residents" ||
+    layer.id === "new_residents_per_approved_home" ||
+    layer.id === "people_per_occupied_dwelling" ||
+    layer.id === "unoccupied_dwelling_pct"
+  ) {
+    const hns = state.housingLivingFloor?.national_summary || {};
+    const sc = hns.rent_2026_source_counts || {};
+    extraNote = `2026 rents: NSW bonds (${sc.nsw_fair_trading_2026_10 || 46}), VIC DFFH (${sc.vic_dffh_2026_06 || 38}), SA CBS (${sc.sa_cbs_2026_06 || 10}), ABS CPI-indexed (${sc.abs_c21_cpi_rent_indexed || 56}). National median 2026 rent: $${fmtNum(hns.median_weekly_rent_2026_aud || 575)}/wk.`;
+  } else if (
+    layer.id === "median_taxable_income_aud" ||
+    layer.id === "net_rent_loss_share_pct" ||
+    layer.id === "unemployment_rate_pct" ||
+    layer.id === "jobseeker_to_unemployed_ratio" ||
+    layer.id === "concession_cards_per_100_residents"
+  ) {
+    const ins = state.incomeLabour?.national_summary || {};
+    extraNote = `ATO FY ${ins.ato_income_year || "2023-24"} (${fmtNum(ins.taxpayers_total)} taxpayers) & JSA SALM ${ins.salm_quarter || "Jun-26"} (${fmtNum(ins.unemployment_rate_pct, 2)}% headline vs. ${fmtNum(ins.jobseeker_to_unemployed_ratio, 2)}× JobSeeker ratio).`;
   }
 
   let weightsHtml = "";
@@ -1066,30 +1538,32 @@ function renderNationalPhysicalSummary() {
     ? attnGap
     : (attnGap?.metric_label ? `${attnGap.title}: ${attnGap.metric_label}` : (attnGap?.summary || ""));
 
+  const hlfSum = state.housingLivingFloor?.national_summary || {};
+  const ilSum = state.incomeLabour?.national_summary || {};
+  const minWageAff = hlfSum.divisions_affordable_at_30pct?.minimum_wage;
+  const medRent26 = hlfSum.median_weekly_rent_2026_aud;
+  const salmUnemp = ilSum.unemployment_rate_pct;
+  const negGearPct = ilSum.net_rent_loss_share_pct;
+
   el.innerHTML = `
+    <div class="physical-mini-row">
+      <span class="muted">2026 Median Rent (150 divs)</span>
+      <strong>${medRent26 ? `$${fmtNum(medRent26, 0)}/wk` : "—"}</strong>
+    </div>
+    ${minWageAff !== undefined ? `<div class="physical-mini-row"><span class="muted">Min-Wage Affordable (≤30%)</span><strong>${minWageAff} / 150 divs</strong></div>` : ""}
+    ${salmUnemp !== undefined ? `<div class="physical-mini-row"><span class="muted">Unemployment (SALM Jun-26)</span><strong>${fmtNum(salmUnemp, 2)}% (${fmtNum(ilSum.jobseeker_to_unemployed_ratio, 2)}× JS)</strong></div>` : ""}
+    ${negGearPct !== undefined ? `<div class="physical-mini-row"><span class="muted">Landlords Neg. Geared (ATO)</span><strong>${fmtNum(negGearPct, 1)}% ($${fmtNum(Number(ilSum.rent_interest_deductions_total_aud || 0) / 1e9, 1)}B int.)</strong></div>` : ""}
     <div class="physical-mini-row">
       <span class="muted">12m Dwellings Approved (ABS)</span>
       <strong>${approvals12m}</strong>
     </div>
     <div class="physical-mini-row">
-      <span class="muted">Rooftop Solar (CER)</span>
-      <strong>${solarGw}</strong>
-    </div>
-    <div class="physical-mini-row">
-      <span class="muted">Home Batteries (CER)</span>
-      <strong>${battVal}</strong>
-    </div>
-    <div class="physical-mini-row">
-      <span class="muted">Occupied Dwellings (ABS)</span>
-      <strong>${dwellings}</strong>
+      <span class="muted">Rooftop Solar / Batteries (CER)</span>
+      <strong>${solarGw} · ${battVal}</strong>
     </div>
     ${craTot ? `<div class="physical-mini-row"><span class="muted">Rent Assistance (DSS ${escapeHtml(state.equitySurvival?.dss_by_division?.quarter || "2026-09")})</span><strong>${fmtNum(craTot, 0)}</strong></div>` : ""}
     ${hospitals ? `<div class="physical-mini-row"><span class="muted">Public Hospitals (AIHW)</span><strong>${fmtNum(hospitals, 0)}</strong></div>` : ""}
     ${directDas ? `<div class="physical-mini-row"><span class="muted">Direct State/Council DAs</span><strong>${fmtNum(directDas, 0)}</strong></div>` : ""}
-    <div class="physical-mini-row">
-      <span class="muted">2026 Raw House Divisions</span>
-      <strong>${vTot ? fmtNum(vTot, 0) : "—"}</strong>
-    </div>
     ${attnBadge ? `<div class="physical-mini-row" style="flex-direction:column;gap:2px"><span class="muted">2026 House Attention Audit</span><span style="font-size:10.5px;color:var(--accent)">${escapeHtml(String(attnBadge).slice(0, 120))}</span></div>` : ""}
   `;
 }
@@ -1569,10 +2043,13 @@ function applyUrlState() {
       }
     }
 
-    // 2. Active map layer
+    // 2. Active map layer (with legacy alias resolution)
     const layerParam = params.get("layer");
-    if (layerParam && MAP_LAYERS.some((l) => l.id === layerParam)) {
-      state.activeLayerId = layerParam;
+    if (layerParam) {
+      const resolved = resolveLayerId(layerParam);
+      if (MAP_LAYERS.some((l) => l.id === resolved)) {
+        state.activeLayerId = resolved;
+      }
     }
 
     // 3. Basemap mode
@@ -1851,6 +2328,27 @@ function buildMarkdownCitations(div) {
     lines.push(`- **Pillar Breakdown:** ${pSummary}`);
   }
 
+  const hlf = state.housingLivingFloor?.by_division_key?.[div.key];
+  const il = state.incomeLabour?.by_division_key?.[div.key];
+
+  if (hlf) {
+    const provLabel = RENT_SOURCE_LABELS[hlf.rent_2026_source] || hlf.rent_2026_source || "2026 Open Bonds / ABS CPI";
+    lines.push("");
+    lines.push("### Who Can Afford to Live Here? (2026 Rent vs. 9 Income Rungs)");
+    lines.push(`- **Est. 2026 Weekly Rent:** $${fmtNum(hlf.est_weekly_rent_2026, 0)}/wk (${provLabel}) | **Rungs Affordable (≤30%):** ${hlf.rungs_affordable_30pct ?? "—"} / 9`);
+    lines.push(`- **Minimum Wage ($1,005/wk):** ${fmtNum(hlf.min_wage_rent_share_pct, 1)}% of pay | **JobSeeker Solo ($524/wk incl. CRA):** ${fmtNum(hlf.jobseeker_solo_rent_share_pct, 1)}% of pay`);
+    if (hlf.erp_2025) {
+      lines.push(`- **2025 ERP:** ${fmtNum(hlf.erp_2025)} (+${fmtNum(hlf.erp_growth_1y)} / yr) | **New Residents per Approved Home:** ${fmtNum(hlf.new_residents_per_approved_home, 2)}`);
+    }
+  }
+
+  if (il) {
+    lines.push("");
+    lines.push("### Income, Landlord Negative Gearing & Labour Market (ATO FY 2023–24 & JSA SALM Jun 2026)");
+    lines.push(`- **Median Taxable Income:** ${fmtAudExact(il.median_taxable_income_aud)}/yr (Median Wage: $${fmtNum(il.median_weekly_wage_aud, 0)}/wk) | **Landlords Negatively Geared:** ${fmtNum(il.net_rent_loss_share_pct, 1)}% (Rental interest deductions: ${fmtAud(il.rent_interest_deductions_aud)})`);
+    lines.push(`- **Headline Unemployment (SALM Jun 2026):** ${fmtNum(il.unemployment_rate_pct, 2)}% (${il.unemployment_rate_yoy_pp >= 0 ? "+" : ""}${fmtNum(il.unemployment_rate_yoy_pp, 2)}pp YoY) | **DSS JobSeeker:** ${fmtNum(il.dss_jobseeker_count)} (${fmtNum(il.jobseeker_to_unemployed_ratio, 2)}× headline) | **Concession Cards:** ${fmtNum(il.concession_cards_per_100_residents, 1)} / 100 residents`);
+  }
+
   if (ba) {
     lines.push("");
     lines.push("### New Housing Approvals (ABS Building Approvals BA_SA2, CC BY 4.0)");
@@ -2071,47 +2569,224 @@ function renderPhysicalTab(div) {
     `;
   }
 
-  // 1) New Housing Supply (ABS Building Approvals BA_SA2)
-  let baHtml = "";
-  if (ba && ba.dwellings_approved_12m !== null && ba.dwellings_approved_12m !== undefined) {
-    const rateTxt =
-      ba.approvals_per_1000_dwellings !== null && ba.approvals_per_1000_dwellings !== undefined
-        ? `${fmtNum(ba.approvals_per_1000_dwellings, 1)} / 1k`
-        : "—";
-    const hdTxt =
-      ba.higher_density_share_pct !== null && ba.higher_density_share_pct !== undefined
-        ? `${fmtNum(ba.higher_density_share_pct, 1)}%`
-        : "—";
-    baHtml = `
+  const hlf = state.housingLivingFloor?.by_division_key?.[div.key];
+  const il = state.incomeLabour?.by_division_key?.[div.key];
+  const stateAbbr = hlf?.state_abbr || div.state;
+  const stateMacro = state.housingLivingFloor?.state_macro_housing?.[stateAbbr] || state.housingLivingFloor?.state_macro_housing?.AUS;
+  const rbaRates = state.housingLivingFloor?.rba_rates || stateMacro?.rba_rates || {};
+
+  // 0b) "Who Can Afford to Live Here?" 9-Rung Visual Ladder
+  let ladderHtml = "";
+  if (hlf && Array.isArray(hlf.affordability_ladder) && hlf.affordability_ladder.length) {
+    const provLabel = RENT_SOURCE_LABELS[hlf.rent_2026_source] || hlf.rent_2026_source || "2026 Rent Benchmark";
+    const bondSub = hlf.rent_2026_bond_count ? ` · ${fmtNum(hlf.rent_2026_bond_count)} bonds` : "";
+    const saPriceSub = hlf.sa_median_house_price_2026_q3
+      ? ` · SA Q3 2026 median house: <strong>${fmtAud(hlf.sa_median_house_price_2026_q3)}</strong> (${fmtNum(hlf.sa_sales_count_2026_q3)} sales)`
+      : "";
+
+    const rowsHtml = hlf.affordability_ladder
+      .map((rung) => {
+        const share = Number(rung.rent_share_pct || 0);
+        const left = Number(rung.left_after_rent_aud || 0);
+        const barW = Math.min(100, Math.max(2, share));
+        let badgeCls = "ok";
+        let badgeTxt = "Affordable";
+        let barCol = "#0f766e";
+        if (share > 100) {
+          badgeCls = "over";
+          badgeTxt = "Exceeds 100%";
+          barCol = "#b91c1c";
+        } else if (!rung.affordable_30pct && share > 30) {
+          badgeCls = "stressed";
+          badgeTxt = "Stressed";
+          barCol = share >= 60 ? "#b91c1c" : "#d97706";
+        }
+        const leftTxt = left < 0 ? `−$${fmtNum(Math.abs(left), 0)}/wk` : `$${fmtNum(left, 0)} left/wk`;
+        return `
+          <div class="ladder-row">
+            <div>
+              <div class="ladder-label">${escapeHtml(rung.label)}</div>
+              <div class="ladder-sub">$${fmtNum(rung.weekly_aud, 0)}/wk income</div>
+              <div class="ladder-bar-wrap" title="Vertical line marks 30% housing stress threshold">
+                <div class="ladder-bar-30mark"></div>
+                <div class="ladder-bar" style="width:${barW.toFixed(1)}%;background:${barCol}"></div>
+              </div>
+            </div>
+            <div class="ladder-nums">
+              <div class="ladder-pct" style="color:${barCol}">${fmtNum(share, 1)}%</div>
+              <div class="ladder-left ${left < 0 ? "neg" : ""}">${leftTxt}</div>
+            </div>
+            <span class="ladder-badge ${badgeCls}">${badgeTxt}</span>
+          </div>
+        `;
+      })
+      .join("");
+
+    ladderHtml = `
       <div class="physical-section-card">
         <div class="physical-section-head">
-          <span class="physical-section-title">New Housing Supply (12m Approvals)</span>
-          <span class="tag tag-cat">ABS BA_SA2 · CC BY 4.0</span>
+          <span class="physical-section-title">Who Can Afford to Live Here? (9-Rung Ladder)</span>
+          <span class="tag tag-cat">${fmtNum(hlf.rungs_affordable_30pct, 0)} / 9 at ≤30%</span>
+        </div>
+        <div class="muted" style="font-size:11px;margin-bottom:6px">
+          Local 2026 median rent: <strong style="color:var(--text)">$${fmtNum(hlf.est_weekly_rent_2026, 0)}/wk</strong> ·
+          <span class="tag">${escapeHtml(provLabel)}${escapeHtml(bondSub)}</span>${saPriceSub}
+        </div>
+        <div class="ladder-table">${rowsHtml}</div>
+        <div class="vote-meta">
+          <span>30% housing stress line · Services Australia Sep 2026, Fair Work &amp; ABS Earnings</span>
+          <a href="https://www.fairwork.gov.au/pay-and-wages/minimum-wages" target="_blank" rel="noopener">Fair Work / ABS ↗</a>
+        </div>
+      </div>
+    `;
+  }
+
+  // 0c) Rent vs. Mortgage, Income & Negative Gearing card
+  let incomeNegHtml = "";
+  if (il || hlf) {
+    const gapVal = hlf?.monthly_rent_minus_mortgage_aud;
+    const gapStr =
+      gapVal !== null && gapVal !== undefined
+        ? `${gapVal >= 0 ? "+" : "−"}$${fmtNum(Math.abs(gapVal), 0)}/mo vs mortgage`
+        : "No 2021 Census baseline";
+    const avgNetRent = il?.avg_net_rent_aud;
+    const avgNetRentStr =
+      avgNetRent !== null && avgNetRent !== undefined
+        ? `${avgNetRent < 0 ? "−" : "+"}$${fmtNum(Math.abs(avgNetRent), 0)} avg net rent`
+        : "—";
+
+    incomeNegHtml = `
+      <div class="physical-section-card">
+        <div class="physical-section-head">
+          <span class="physical-section-title">Rent vs. Mortgage, Income &amp; Negative Gearing</span>
+          <span class="tag tag-cat">ATO FY 2023–24 &amp; ABS G02</span>
         </div>
         <div class="physical-kpi-grid">
           <div class="physical-kpi">
-            <div class="physical-kpi-val accent">${fmtNum(ba.dwellings_approved_12m, 0)}</div>
-            <div class="physical-kpi-lbl">Dwellings Approved (12m)</div>
-            <div class="physical-kpi-sub">Latest month: ${escapeHtml(ba.latest_month || state.buildingApprovals?.window?.latest_month || "—")}</div>
+            <div class="physical-kpi-val warn">${hlf?.rent_to_mortgage_pct != null ? `${fmtNum(hlf.rent_to_mortgage_pct, 1)}%` : "—"}</div>
+            <div class="physical-kpi-lbl">Rent vs. Local Mortgage Ratio</div>
+            <div class="physical-kpi-sub">${escapeHtml(gapStr)}</div>
           </div>
           <div class="physical-kpi">
-            <div class="physical-kpi-val accent">${rateTxt}</div>
-            <div class="physical-kpi-lbl">Approvals per 1,000 Dwellings</div>
-            <div class="physical-kpi-sub">${ba.sa2s_mapped ? `${fmtNum(ba.sa2s_mapped)} SA2 areas mapped` : "Proportional SA2 join"}</div>
+            <div class="physical-kpi-val accent">${il?.median_taxable_income_aud != null ? fmtAudExact(il.median_taxable_income_aud) : "—"}</div>
+            <div class="physical-kpi-lbl">Median Taxable Income (ATO)</div>
+            <div class="physical-kpi-sub">Median wage: ${il?.median_weekly_wage_aud != null ? `$${fmtNum(il.median_weekly_wage_aud, 0)}/wk` : "—"} (${fmtNum(il?.taxpayers_count)} filers)</div>
           </div>
           <div class="physical-kpi">
-            <div class="physical-kpi-val">${fmtNum(ba.houses_approved_12m, 0)}</div>
-            <div class="physical-kpi-lbl">Detached Houses</div>
-            <div class="physical-kpi-sub">Single-dwelling approvals</div>
+            <div class="physical-kpi-val warn">${il?.net_rent_loss_share_pct != null ? `${fmtNum(il.net_rent_loss_share_pct, 1)}%` : "—"}</div>
+            <div class="physical-kpi-lbl">Landlords Negatively Geared</div>
+            <div class="physical-kpi-sub">${fmtNum(il?.net_rent_loss_count)} of ${fmtNum(il?.net_rent_taxpayers_count)} rental filers (${escapeHtml(avgNetRentStr)})</div>
           </div>
           <div class="physical-kpi">
-            <div class="physical-kpi-val">${fmtNum(ba.other_residential_approved_12m, 0)}</div>
-            <div class="physical-kpi-lbl">Townhouses &amp; Apartments</div>
-            <div class="physical-kpi-sub">Higher-density share: ${hdTxt}</div>
+            <div class="physical-kpi-val">${il?.rent_interest_deductions_aud != null ? fmtAud(il.rent_interest_deductions_aud) : "—"}</div>
+            <div class="physical-kpi-lbl">Rental Interest Deductions</div>
+            <div class="physical-kpi-sub">HELP/HECS debt: ${fmtNum(il?.help_debt_holders_count)} holders (avg ${il?.help_debt_avg_aud ? fmtAudExact(il.help_debt_avg_aud) : "—"})</div>
           </div>
         </div>
         <div class="vote-meta">
-          <span>ABS Rolling 12-Month Building Approvals</span>
+          <span>ATO Taxation Statistics Tables 25 &amp; 6B (2,558 postcodes) · ABS C21_G02_CED</span>
+          <a href="https://data.gov.au/" target="_blank" rel="noopener">ATO Tax Stats ↗</a>
+        </div>
+      </div>
+    `;
+  }
+
+  // 0d) State Macro Housing Inflation (2021-Q3 -> 2026-Q3) + ABS LCI
+  let macroHtml = "";
+  if (stateMacro && stateMacro.pct_change_5y) {
+    const ch = stateMacro.pct_change_5y;
+    const fmtCh = (v) => (v === null || v === undefined ? "—" : `${Number(v) >= 0 ? "+" : ""}${fmtNum(v, 1)}%`);
+    const priceCls = Number(ch.dwelling_price_pct) > 25 ? "neg-val" : (Number(ch.dwelling_price_pct) <= 5 ? "pos-val" : "");
+    macroHtml = `
+      <div class="physical-section-card">
+        <div class="physical-section-head">
+          <span class="physical-section-title">${escapeHtml(stateMacro.state)} Macro Housing Inflation (2021–2026 Q3)</span>
+          <span class="tag tag-cat">ABS &amp; RBA F5/F6</span>
+        </div>
+        <div class="macro-delta-grid">
+          <div class="macro-delta-box">
+            <div class="macro-delta-val ${priceCls}">${fmtCh(ch.dwelling_price_pct)}</div>
+            <div class="macro-delta-lbl">Dwelling Prices (5y)</div>
+          </div>
+          <div class="macro-delta-box">
+            <div class="macro-delta-val neg-val">${fmtCh(ch.rent_cpi_pct)}</div>
+            <div class="macro-delta-lbl">CPI Rents (5y)</div>
+          </div>
+          <div class="macro-delta-box">
+            <div class="macro-delta-val pos-val">${fmtCh(ch.wage_wpi_pct)}</div>
+            <div class="macro-delta-lbl">Wage Index WPI (5y)</div>
+          </div>
+        </div>
+        <div class="data-row">
+          <span>Mean Dwelling / Capital Median House (${escapeHtml(stateMacro.latest_quarter || "2026-Q3")})</span>
+          <strong>${fmtAud(stateMacro.mean_dwelling_price_aud)}${stateMacro.median_house_price_capital_aud ? ` · Cap ${fmtAud(stateMacro.median_house_price_capital_aud)}` : ""}${stateMacro.median_house_price_regional_aud ? ` · Reg ${fmtAud(stateMacro.median_house_price_regional_aud)}` : ""}</strong>
+        </div>
+        <div class="data-row">
+          <span>Est. 80% LVR 30-yr Mortgage (RBA F6 ${fmtNum(rbaRates.f6_new_oo_var_pct, 2)}% / F5 ${fmtNum(rbaRates.f5_discounted_oo_var_pct, 2)}%)</span>
+          <strong>${stateMacro.new_purchase_monthly_mortgage_80lvr_aud ? `${fmtAudExact(stateMacro.new_purchase_monthly_mortgage_80lvr_aud)}/mo` : "—"}</strong>
+        </div>
+        <div class="data-row">
+          <span>National ABS Living Cost Indexes (5y LCI)</span>
+          <span>Employee <strong>${fmtCh(ch.lci_employee_pct)}</strong> · Pensioner <strong>${fmtCh(ch.lci_pensioner_pct)}</strong> · Transfer <strong>${fmtCh(ch.lci_transfer_pct)}</strong></span>
+        </div>
+        <div class="vote-meta">
+          <span>ABS RES_DWELL, CPI, WPI, LCI · RBA Tables F5 &amp; F6</span>
+          <a href="https://www.rba.gov.au/statistics/tables/" target="_blank" rel="noopener">RBA F5/F6 ↗</a>
+        </div>
+      </div>
+    `;
+  }
+
+  // 1) Population vs. Dwellings, New Housing Supply & Missing Middle (ABS BA_SA2 + ERP + G36)
+  let baHtml = "";
+  if ((ba && ba.dwellings_approved_12m != null) || hlf?.erp_2025) {
+    const rateTxt =
+      ba?.approvals_per_1000_dwellings != null
+        ? `${fmtNum(ba.approvals_per_1000_dwellings, 1)} / 1k dw`
+        : "—";
+    const resRateTxt =
+      hlf?.approvals_per_1k_residents != null
+        ? `${fmtNum(hlf.approvals_per_1k_residents, 1)} / 1k res`
+        : "—";
+    const thCount = ba?.townhouses_approved_12m;
+    const totApp = Number(ba?.dwellings_approved_12m || 0);
+    const thPct = thCount != null && totApp > 0 ? `${fmtNum((Number(thCount) / totApp) * 100, 1)}%` : "—";
+    const mobWait = state.mobilityWaits?.by_division_key?.[div.key]?.da_wait_times;
+    const preLodgeTxt =
+      mobWait?.pre_lodgement_median_days != null
+        ? ` · NSW pre-lodgement median: ${fmtNum(mobWait.pre_lodgement_median_days, 0)}d`
+        : "";
+
+    baHtml = `
+      <div class="physical-section-card">
+        <div class="physical-section-head">
+          <span class="physical-section-title">Population vs. Dwellings &amp; Missing Middle</span>
+          <span class="tag tag-cat">ABS BA_SA2, ERP &amp; G36</span>
+        </div>
+        <div class="physical-kpi-grid">
+          <div class="physical-kpi">
+            <div class="physical-kpi-val accent">${hlf?.erp_2025 ? fmtNum(hlf.erp_2025, 0) : "—"}</div>
+            <div class="physical-kpi-lbl">2025 Resident Population (ERP)</div>
+            <div class="physical-kpi-sub">1y growth: ${hlf?.erp_growth_1y != null ? `+${fmtNum(hlf.erp_growth_1y, 0)} (${fmtNum(hlf.erp_growth_1y_pct, 1)}%)` : "—"}</div>
+          </div>
+          <div class="physical-kpi">
+            <div class="physical-kpi-val warn">${hlf?.new_residents_per_approved_home != null ? fmtNum(hlf.new_residents_per_approved_home, 2) : "—"}</div>
+            <div class="physical-kpi-lbl">New Residents / Approved Home</div>
+            <div class="physical-kpi-sub">${fmtNum(ba?.dwellings_approved_12m, 0)} homes (12m) · ${resRateTxt} · ${rateTxt}</div>
+          </div>
+          <div class="physical-kpi">
+            <div class="physical-kpi-val">${fmtNum(ba?.houses_approved_12m, 0)} / ${fmtNum(ba?.other_residential_approved_12m, 0)}</div>
+            <div class="physical-kpi-lbl">Houses vs. Attached (12m)</div>
+            <div class="physical-kpi-sub">Missing-middle townhouses: ${fmtNum(thCount, 0)} (${thPct}) · HD: ${fmtNum(ba?.higher_density_share_pct, 1)}%</div>
+          </div>
+          <div class="physical-kpi">
+            <div class="physical-kpi-val">${hlf?.people_per_occupied_dwelling != null ? fmtNum(hlf.people_per_occupied_dwelling, 2) : "—"}</div>
+            <div class="physical-kpi-lbl">People / Occupied Dwelling</div>
+            <div class="physical-kpi-sub">Unoccupied dwellings: ${hlf?.unoccupied_dwelling_pct != null ? `${fmtNum(hlf.unoccupied_dwelling_pct, 1)}% (${fmtNum(hlf.unoccupied_dwellings)})` : "—"}</div>
+          </div>
+        </div>
+        <div class="vote-meta">
+          <span>ABS BA_SA2 (${escapeHtml(ba?.latest_month || "2026-09")}), ERP 2025 &amp; Census G36${escapeHtml(preLodgeTxt)}</span>
           <a href="https://data.api.abs.gov.au/" target="_blank" rel="noopener">ABS Data API ↗</a>
         </div>
       </div>
@@ -2128,6 +2803,10 @@ function renderPhysicalTab(div) {
     const hasDw = h && h.census_2021_available !== false && Number(h.total_dwellings) > 0;
     const solarPerDw = hasDw ? `${fmtNum(Number(e.solar_kw_total) / Number(h.total_dwellings), 2)} kW` : "—";
     const battPerDw = hasDw ? `${fmtNum((Number(e.battery_kwh_total || 0) * 1000) / Number(h.total_dwellings), 0)} Wh` : "—";
+    const battAttachPct =
+      Number(e.solar_installs_total) > 0 && e.battery_installs_total != null
+        ? (Number(e.battery_installs_total) / Number(e.solar_installs_total)) * 100
+        : null;
 
     energyHtml = `
       <div class="physical-section-card">
@@ -2149,7 +2828,7 @@ function renderPhysicalTab(div) {
           <div class="physical-kpi">
             <div class="physical-kpi-val">${fmtNum(battMwh, 2)} MWh</div>
             <div class="physical-kpi-lbl">Home Battery Storage</div>
-            <div class="physical-kpi-sub">${fmtNum(e.battery_installs_total)} installations</div>
+            <div class="physical-kpi-sub">${fmtNum(e.battery_installs_total)} installs${battAttachPct != null ? ` · ${fmtNum(battAttachPct, 1)}% solar attach` : ""}</div>
           </div>
           <div class="physical-kpi">
             <div class="physical-kpi-val">${battPerDw}</div>
@@ -2175,15 +2854,22 @@ function renderPhysicalTab(div) {
           <span class="tag">ABS Census 2021</span>
         </div>
         <p class="muted" style="margin:0">
-          <strong>${escapeHtml(div.division)}</strong> is a newly created 2025 redistribution boundary with no direct 2021 Census CED baseline. Rather than estimating figures, this division is marked unavailable until 2026 Census CED releases.
+          <strong>${escapeHtml(div.division)}</strong> is a newly created 2025 redistribution boundary with no direct 2021 Census CED baseline. Rather than estimating figures, 2021 Census tenure shares are marked unavailable until 2026 Census CED releases (2025 ERP, 2026 rents, ATO &amp; SALM metrics above remain live).
         </p>
       </div>
     `;
   } else if (h && Number(h.total_dwellings) > 0) {
+    const stateH = h.state_housing_dwellings;
+    const commH = h.community_housing_dwellings;
+    const socialSplit =
+      stateH != null || commH != null
+        ? `State ${fmtNum(stateH, 0)} · Community ${fmtNum(commH, 0)}`
+        : `${fmtNum(h.social_housing_dwellings)} dwellings`;
+
     housingHtml = `
       <div class="physical-section-card">
         <div class="physical-section-head">
-          <span class="physical-section-title">Housing Reality</span>
+          <span class="physical-section-title">Housing Reality (Tenure &amp; Social Stock)</span>
           <span class="tag tag-cat">ABS Census CED · CC BY 4.0</span>
         </div>
         <div class="physical-kpi-grid">
@@ -2195,16 +2881,16 @@ function renderPhysicalTab(div) {
           <div class="physical-kpi">
             <div class="physical-kpi-val accent">${fmtNum(h.social_housing_pct, 1)}%</div>
             <div class="physical-kpi-lbl">Social &amp; Public Housing</div>
-            <div class="physical-kpi-sub">${fmtNum(h.social_housing_dwellings)} dwellings</div>
+            <div class="physical-kpi-sub">${fmtNum(h.social_housing_dwellings)} total · ${socialSplit}</div>
           </div>
           <div class="physical-kpi">
             <div class="physical-kpi-val warn">${fmtNum(h.high_rent_pct, 1)}%</div>
-            <div class="physical-kpi-lbl">High-Rent Households</div>
+            <div class="physical-kpi-lbl">High-Rent Households (2021)</div>
             <div class="physical-kpi-sub">${escapeHtml(h.high_rent_threshold || "$550+/week")} · ${fmtNum(h.high_rent_dwellings)} renters</div>
           </div>
           <div class="physical-kpi">
             <div class="physical-kpi-val warn">${fmtNum(h.high_mortgage_pct, 1)}%</div>
-            <div class="physical-kpi-lbl">High-Mortgage Households</div>
+            <div class="physical-kpi-lbl">High-Mortgage Households (2021)</div>
             <div class="physical-kpi-sub">${escapeHtml(h.high_mortgage_threshold || "$3,000+/month")} · ${fmtNum(h.high_mortgage_dwellings)} mortgaged</div>
           </div>
         </div>
@@ -2224,6 +2910,10 @@ function renderPhysicalTab(div) {
       ? hObj
       : (Array.isArray(hObj.hospitals) ? hObj.hospitals : (Array.isArray(hObj.items) ? hObj.items : []));
     const hCount = typeof hObj.count === "number" ? hObj.count : hList.length;
+    const hospSummaryParts = [];
+    if (hObj.ed_4hr_pct_avg != null) hospSummaryParts.push(`Avg ED ≤4hr: ${fmtNum(hObj.ed_4hr_pct_avg, 1)}%`);
+    if (hObj.ed_seen_on_time_pct_avg != null) hospSummaryParts.push(`Avg ED seen on time: ${fmtNum(hObj.ed_seen_on_time_pct_avg, 1)}%`);
+    if (hObj.elective_median_wait_days_avg != null) hospSummaryParts.push(`Avg elective wait: ${fmtNum(hObj.elective_median_wait_days_avg, 0)}d`);
 
     hospitalsHtml = `
       <div class="physical-section-card">
@@ -2231,6 +2921,7 @@ function renderPhysicalTab(div) {
           <span class="physical-section-title">Local Public Hospitals (${fmtNum(hCount)})</span>
           <span class="tag tag-cat">AIHW MyHospitals · CC BY 4.0</span>
         </div>
+        ${hospSummaryParts.length ? `<div class="muted" style="font-size:11px;margin-bottom:6px">${escapeHtml(hospSummaryParts.join(" · "))}</div>` : ""}
         ${
           hList.length
             ? hList
@@ -2252,7 +2943,11 @@ function renderPhysicalTab(div) {
                     hosp.elective_median_wait_days !== undefined && hosp.elective_median_wait_days !== null
                       ? `Elective wait: ${fmtNum(hosp.elective_median_wait_days, 0)}d`
                       : "";
-                  const perfLine = [ed4hr, edOnTime, surgMetric, peer].filter(Boolean).join(" · ");
+                  const surgOnTime =
+                    hosp.elective_on_time_pct !== undefined && hosp.elective_on_time_pct !== null
+                      ? `Elective on time: ${fmtNum(hosp.elective_on_time_pct, 0)}%`
+                      : "";
+                  const perfLine = [ed4hr, edOnTime, surgMetric, surgOnTime, peer].filter(Boolean).join(" · ");
                   const hUrl = hosp.myhospitals_url || "https://www.aihw.gov.au/reports-data/myhospitals";
                   return `
                     <div class="data-row">
@@ -2285,6 +2980,8 @@ function renderPhysicalTab(div) {
 
     const np = hei.npi_facilities || {};
     const npCount = getNpiCount(hei) ?? 0;
+    const npiDens = getNpiPer100SqKm(div.key);
+    const areaSqkm = Number(div.area_sqkm || 0);
     const topInd = Array.isArray(np.top_industries) ? np.top_industries : [];
     const sampleFacs = Array.isArray(np.sample_facilities) ? np.sample_facilities : (Array.isArray(np.facilities) ? np.facilities : []);
 
@@ -2307,9 +3004,9 @@ function renderPhysicalTab(div) {
             <div class="physical-kpi-sub">Federal environmental assessments</div>
           </div>
           <div class="physical-kpi">
-            <div class="physical-kpi-val">${fmtNum(npCount)}</div>
-            <div class="physical-kpi-lbl">NPI Reporting Facilities</div>
-            <div class="physical-kpi-sub">National Pollutant Inventory</div>
+            <div class="physical-kpi-val">${npiDens != null ? `${fmtNum(npiDens, npiDens >= 10 ? 1 : 2)} / 100 km²` : fmtNum(npCount)}</div>
+            <div class="physical-kpi-lbl">NPI Facility Density</div>
+            <div class="physical-kpi-sub">${fmtNum(npCount)} facilities${areaSqkm > 0 ? ` across ${fmtNum(areaSqkm, areaSqkm < 100 ? 1 : 0)} km²` : ""}</div>
           </div>
         </div>
         ${epCatPills ? `<div class="pill-row">${epCatPills}</div>` : ""}
@@ -2373,41 +3070,55 @@ function renderPhysicalTab(div) {
     `;
   }
 
-  // 5b) DSS Income Support & Rent Assistance (Sept 2026) + Mobility / Disability / SEIFA / DA Waits
+  // 5b) Jobs, Unemployment & Safety Net (DEWR/JSA SALM Jun 2026 + DSS Sep 2026)
   const dssDiv = state.equitySurvival?.dss_by_division?.by_division_key?.[div.key];
   let dssHtml = "";
-  if (dssDiv) {
-    const qtr = state.equitySurvival?.dss_by_division?.quarter || "2026-09";
+  if (dssDiv || il) {
+    const qtr = il?.dss_quarter || state.equitySurvival?.dss_by_division?.quarter || "2026-09";
+    const salmQ = il?.salm_quarter || "Jun-26";
+    const yoyPp = il?.unemployment_rate_yoy_pp;
+    const yoyStr = yoyPp != null ? `${yoyPp >= 0 ? "+" : ""}${fmtNum(yoyPp, 2)} pp YoY` : "";
+    const js1y = il?.dss_jobseeker_1y_change_pct;
+    const js1yStr = js1y != null ? `${js1y >= 0 ? "+" : ""}${fmtNum(js1y, 1)}% 1y` : "";
+    const yaSplit =
+      il?.youth_allowance_jobseeker != null && il?.youth_allowance_student != null
+        ? `Youth Allow: ${fmtNum(il.youth_allowance_jobseeker)} JobSeeker (${fmtNum(il.youth_allowance_jobseeker_share_pct, 0)}%) vs. ${fmtNum(il.youth_allowance_student)} Student`
+        : `Youth Allowance: ${fmtNum(dssDiv?.youth_allowance)}`;
+
     dssHtml = `
       <div class="physical-section-card">
         <div class="physical-section-head">
-          <span class="physical-section-title">Income Support &amp; Rent Assistance</span>
-          <span class="tag tag-cat">DSS ${escapeHtml(qtr)} · CC BY 2.5 AU</span>
+          <span class="physical-section-title">Jobs, Unemployment &amp; Safety Net</span>
+          <span class="tag tag-cat">SALM ${escapeHtml(salmQ)} &amp; DSS ${escapeHtml(qtr)}</span>
         </div>
         <div class="physical-kpi-grid">
           <div class="physical-kpi">
-            <div class="physical-kpi-val warn">${fmtNum(dssDiv.rent_assistance)}</div>
+            <div class="physical-kpi-val warn">${il?.unemployment_rate_pct != null ? `${fmtNum(il.unemployment_rate_pct, 2)}%` : "—"}</div>
+            <div class="physical-kpi-lbl">SALM Unemployment (${escapeHtml(salmQ)})</div>
+            <div class="physical-kpi-sub">${fmtNum(il?.unemployed_persons)} unemployed${yoyStr ? ` · ${yoyStr}` : ""}</div>
+          </div>
+          <div class="physical-kpi">
+            <div class="physical-kpi-val warn">${fmtNum(il?.dss_jobseeker_count ?? dssDiv?.jobseeker)}</div>
+            <div class="physical-kpi-lbl">DSS JobSeeker (${escapeHtml(qtr)})</div>
+            <div class="physical-kpi-sub">${il?.jobseeker_to_unemployed_ratio != null ? `${fmtNum(il.jobseeker_to_unemployed_ratio, 2)}× SALM` : ""}${js1yStr ? ` · ${js1yStr}` : ""}</div>
+          </div>
+          <div class="physical-kpi">
+            <div class="physical-kpi-val">${il?.concession_cards_per_100_residents != null ? `${fmtNum(il.concession_cards_per_100_residents, 1)} / 100` : "—"}</div>
+            <div class="physical-kpi-lbl">Concession-Card Reliance</div>
+            <div class="physical-kpi-sub">${fmtNum(il?.concession_cards_total)} cards (PCC + HCC + CSHC)</div>
+          </div>
+          <div class="physical-kpi">
+            <div class="physical-kpi-val">${fmtNum(dssDiv?.rent_assistance)}</div>
             <div class="physical-kpi-lbl">Commonwealth Rent Assistance</div>
-            <div class="physical-kpi-sub">Recipients in division</div>
-          </div>
-          <div class="physical-kpi">
-            <div class="physical-kpi-val">${fmtNum(dssDiv.jobseeker)}</div>
-            <div class="physical-kpi-lbl">JobSeeker Payment</div>
-            <div class="physical-kpi-sub">Youth Allowance: ${fmtNum(dssDiv.youth_allowance)}</div>
-          </div>
-          <div class="physical-kpi">
-            <div class="physical-kpi-val">${fmtNum(dssDiv.disability_support_pension)}</div>
-            <div class="physical-kpi-lbl">Disability Support Pension</div>
-            <div class="physical-kpi-sub">Carer Payment: ${fmtNum(dssDiv.carer_payment)}</div>
-          </div>
-          <div class="physical-kpi">
-            <div class="physical-kpi-val">${fmtNum(dssDiv.age_pension)}</div>
-            <div class="physical-kpi-lbl">Age Pension</div>
-            <div class="physical-kpi-sub">Parenting Single: ${fmtNum(dssDiv.parenting_payment_single)}</div>
+            <div class="physical-kpi-sub">DSP ${fmtNum(dssDiv?.disability_support_pension)} · Age Pension ${fmtNum(dssDiv?.age_pension)}</div>
           </div>
         </div>
+        <div class="data-row">
+          <span>Youth Allowance Split &amp; Carer / Single Parent</span>
+          <span>${escapeHtml(yaSplit)}${dssDiv ? ` · Carer ${fmtNum(dssDiv.carer_payment)} · Single Parent ${fmtNum(dssDiv.parenting_payment_single)}` : ""}</span>
+        </div>
         <div class="vote-meta">
-          <span>Dept. of Social Services Payment Demographics (${escapeHtml(qtr)})</span>
+          <span>Jobs &amp; Skills Australia SALM (${escapeHtml(salmQ)}) &amp; DSS Payment Demographics (${escapeHtml(qtr)})</span>
           <a href="https://data.gov.au/dataset/ds-dga-cff2ae8a-55e4-47db-a66d-e177fe0ac6a0" target="_blank" rel="noopener">DSS Dataset ↗</a>
         </div>
       </div>
@@ -2423,7 +3134,10 @@ function renderPhysicalTab(div) {
     const wt = mobDiv.da_wait_times || {};
     const irsad = sf.irsad_score ?? sf.irsad ?? sf.irsad_mean;
     const irsd = sf.irsd_score ?? sf.irsd ?? sf.irsd_mean;
+    const carLocked = getCarLockedPct(div.key);
+    const ieoMinusIer = getSeifaIeoMinusIer(div.key);
     const hasWait = wt && wt.median_days !== null && wt.median_days !== undefined;
+    const preLodgeStr = wt?.pre_lodgement_median_days != null ? ` · Pre-lodge ${fmtNum(wt.pre_lodgement_median_days, 0)}d` : "";
 
     mobHtml = `
       <div class="physical-section-card">
@@ -2435,22 +3149,22 @@ function renderPhysicalTab(div) {
           <div class="physical-kpi">
             <div class="physical-kpi-val accent">${cm.transit_and_active_pct !== null && cm.transit_and_active_pct !== undefined ? `${fmtNum(cm.transit_and_active_pct, 1)}%` : "—"}</div>
             <div class="physical-kpi-lbl">Active &amp; Public Commute</div>
-            <div class="physical-kpi-sub">Transit ${fmtNum(cm.public_transit_pct, 1)}% · Walk/Bike ${fmtNum(cm.active_transport_pct, 1)}% · Car ${fmtNum(cm.car_pct, 1)}%</div>
+            <div class="physical-kpi-sub">Transit ${fmtNum(cm.public_transit_pct, 1)}% · Walk/Bike ${fmtNum(cm.active_transport_pct, 1)}%${cm.wfh_pct != null ? ` · WFH ${fmtNum(cm.wfh_pct, 1)}%` : ""}</div>
           </div>
           <div class="physical-kpi">
-            <div class="physical-kpi-val">${dis.need_assistance_pct !== null && dis.need_assistance_pct !== undefined ? `${fmtNum(dis.need_assistance_pct, 1)}%` : "—"}</div>
-            <div class="physical-kpi-lbl">Disability Core Need</div>
-            <div class="physical-kpi-sub">${fmtNum(dis.need_assistance_count)} residents needing assistance</div>
+            <div class="physical-kpi-val warn">${carLocked != null ? `${fmtNum(carLocked, 1)}%` : "—"}</div>
+            <div class="physical-kpi-lbl">Car-Locked Workers</div>
+            <div class="physical-kpi-sub">(1 − WFH) × Car ${fmtNum(cm.car_pct, 1)}% · Disability need: ${dis.need_assistance_pct != null ? `${fmtNum(dis.need_assistance_pct, 1)}%` : "—"}</div>
           </div>
           <div class="physical-kpi">
             <div class="physical-kpi-val">${irsad !== null && irsad !== undefined ? fmtNum(irsad, 0) : "—"}</div>
-            <div class="physical-kpi-lbl">ABS SEIFA IRSAD Score</div>
-            <div class="physical-kpi-sub">AU mean 1,000${irsd !== null && irsd !== undefined ? ` · IRSD ${fmtNum(irsd, 0)}` : ""}</div>
+            <div class="physical-kpi-lbl">ABS SEIFA IRSAD${ieoMinusIer != null ? ` · IEO−IER ${ieoMinusIer >= 0 ? "+" : ""}${fmtNum(ieoMinusIer, 0)}` : ""}</div>
+            <div class="physical-kpi-sub">${sf.ieo_score != null && sf.ier_score != null ? `IEO ${fmtNum(sf.ieo_score, 0)} vs. IER ${fmtNum(sf.ier_score, 0)}` : `AU mean 1,000${irsd != null ? ` · IRSD ${fmtNum(irsd, 0)}` : ""}`}</div>
           </div>
           <div class="physical-kpi">
             <div class="physical-kpi-val ${hasWait ? "warn" : ""}">${hasWait ? `${fmtNum(wt.median_days, 0)} days` : "—"}</div>
             <div class="physical-kpi-lbl">DA Median Approval Wait</div>
-            <div class="physical-kpi-sub">${hasWait ? `P90: ${fmtNum(wt.p90_days, 0)}d (${fmtNum(wt.determined_count ?? wt.sample_count ?? wt.count)} determined DAs)` : "NSW & Brisbane determined DAs"}</div>
+            <div class="physical-kpi-sub">${hasWait ? `P90 ${fmtNum(wt.p90_days, 0)}d${preLodgeStr} (${fmtNum(wt.determined_count ?? wt.sample_count ?? wt.count)} DAs)` : "NSW & Brisbane determined DAs"}</div>
           </div>
         </div>
         <div class="vote-meta">
@@ -2461,7 +3175,7 @@ function renderPhysicalTab(div) {
     `;
   }
 
-  // 6) Representative & Accountability Links (APH Handbook + Register of Interests)
+  // 6) Representative & Accountability Links (APH Handbook + Register of Interests + Direct MP Contact)
   const ministries = Array.isArray(pd?.ministries) ? pd.ministries.filter(Boolean) : [];
   const shadowMinistries = Array.isArray(pd?.shadow_ministries) ? pd.shadow_ministries.filter(Boolean) : [];
   const positions = Array.isArray(pd?.parliamentary_positions) ? pd.parliamentary_positions.filter(Boolean) : [];
@@ -2474,6 +3188,16 @@ function renderPhysicalTab(div) {
 
   const rtkUrl = `https://www.righttoknow.org.au/list/all?query=${encodeURIComponent(div.division)}`;
   const interestsUrl = pd?.interests_register_url || "https://www.aph.gov.au/Senators_and_Members/Members/Register";
+  const mpContactLinks = [];
+  if (pd?.mp_email) {
+    mpContactLinks.push(`<a href="mailto:${escapeHtml(pd.mp_email)}">${escapeHtml(pd.mp_email)}</a>`);
+  }
+  if (pd?.mp_contact_form) {
+    mpContactLinks.push(`<a href="${escapeHtml(pd.mp_contact_form)}" target="_blank" rel="noopener">APH Contact Form ↗</a>`);
+  }
+  if (pd?.mp_website) {
+    mpContactLinks.push(`<a href="${escapeHtml(pd.mp_website)}" target="_blank" rel="noopener">MP Website ↗</a>`);
+  }
 
   const repHtml = `
     <div class="physical-section-card">
@@ -2488,6 +3212,15 @@ function renderPhysicalTab(div) {
           <span>Sitting Member</span>
           <strong>${escapeHtml(rep.name)} (${escapeHtml(rep.party)})</strong>
         </div>
+        ${
+          mpContactLinks.length
+            ? `
+        <div class="data-row">
+          <span>Contact Your MP</span>
+          <span class="vote-links">${mpContactLinks.join(" ")}</span>
+        </div>`
+            : ""
+        }
         <div class="data-row">
           <span>Parliamentary Profile</span>
           <a href="${escapeHtml(pd?.aph_profile_url || "https://www.aph.gov.au/Senators_and_Members")}" target="_blank" rel="noopener">Official APH Handbook ↗</a>
@@ -2518,7 +3251,19 @@ function renderPhysicalTab(div) {
     </div>
   `;
 
-  el.innerHTML = scorecardHtml + baHtml + energyHtml + housingHtml + dssHtml + mobHtml + hospitalsHtml + envHtml + repHtml;
+  el.innerHTML =
+    scorecardHtml +
+    ladderHtml +
+    incomeNegHtml +
+    baHtml +
+    macroHtml +
+    energyHtml +
+    housingHtml +
+    dssHtml +
+    mobHtml +
+    hospitalsHtml +
+    envHtml +
+    repHtml;
 }
 
 /* ==================== TAB 2: DIRECT 2026 HOUSE VOTES (RAW PARLPARSE XML) ==================== */
@@ -3620,7 +4365,7 @@ async function fetchJsonWithRetry(url, retries = 2) {
 }
 
 async function boot() {
-  // Wave 1: core map geometry + primary physical layers (5 concurrent requests)
+  // Wave 1: core map geometry + primary physical & living-floor layers (5 concurrent requests)
   const [dsData, gjData, energyData, housingData, baData] = await Promise.all([
     fetchJsonWithRetry("/data/divisions_dataset.json"),
     fetchJsonWithRetry("/data/electorates.geojson"),
@@ -3637,11 +4382,17 @@ async function boot() {
     return;
   }
 
-  // Wave 2: parliamentary, money, health/env, direct DAs, mobility & attention (6 concurrent requests)
-  const [pdData, moneyData, votesData, natDaData, heiData, eqData, mobData, attnData] = await Promise.all([
+  // Wave 2: Wave 3 living floor, income/labour, parliamentary & money (5 concurrent requests)
+  const [hlfData, ilData, pdData, moneyData, votesData] = await Promise.all([
+    fetchJsonWithRetry("/api/housing-living-floor"),
+    fetchJsonWithRetry("/api/income-labour"),
     fetchJsonWithRetry("/data/parliament_direct.json"),
     fetchJsonWithRetry("/data/money_and_da.json"),
     fetchJsonWithRetry("/data/direct_votes.json"),
+  ]);
+
+  // Wave 3: direct DAs, health/env, equity/WGEA/NGER, mobility/waits & attention (5 concurrent requests)
+  const [natDaData, heiData, eqData, mobData, attnData] = await Promise.all([
     fetchJsonWithRetry("/data/national_direct_das.json"),
     fetchJsonWithRetry("/data/health_env_integrity.json"),
     fetchJsonWithRetry("/data/equity_survival.json"),
@@ -3654,6 +4405,8 @@ async function boot() {
   state.physicalEnergy = energyData;
   state.physicalHousing = housingData;
   state.buildingApprovals = baData;
+  state.housingLivingFloor = hlfData;
+  state.incomeLabour = ilData;
   state.parliamentDirect = pdData;
   state.moneyData = moneyData;
   state.directVotes = votesData;

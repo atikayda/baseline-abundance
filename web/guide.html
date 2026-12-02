@@ -52,7 +52,7 @@
             At work, your boss sets clear KPIs and sits down with you at review time to ask what you actually delivered. We trust elected leaders with something far bigger: running the country. These are the long-term KPIs they should answer for at every review.
           </blockquote>
           <p class="kpi-callout-metrics">
-            <strong>Tracked live across all <span class="num">150</span> electorates:</strong> housing, clean energy, hospitals, income support, approval waits, emissions, and parliamentary records, linked directly to primary public sources.
+            <strong>Tracked across <span class="num">17</span> live keyless official datasets and all <span class="num">150</span> electorates:</strong> rent affordability for everyday workers, housing inflation vs. wages, approval waits, clean energy, hospitals, unemployment vs. JobSeeker, emissions, and parliamentary records (zero WAF scraping, zero private paywalls).
           </p>
         </aside>
 
@@ -518,15 +518,59 @@
           <div class="vitals-panel" id="vital-signs">
             <h3>Measuring whether Australia is moving forward or backwards</h3>
             <p>
-              To keep long-term KPIs honest, we track concrete human vital signs alongside infrastructure counts, checking whether daily life is actually getting safer and more affordable:
+              To keep long-term KPIs honest, we track real living costs and human vital signs across all <span class="num">150</span> divisions alongside infrastructure counts. One plain test is whether everyday workers can afford local <span class="num">2026</span> median rent without crossing the <span class="num">30%</span> housing-stress line:
             </p>
+
+            <table class="clocks-table" style="margin: 14px 0 18px;" aria-label="Can you afford to live where you work across 150 divisions">
+              <thead>
+                <tr>
+                  <th scope="col">Worker or household rung</th>
+                  <th scope="col">Weekly income</th>
+                  <th scope="col">Divisions under 30% rent</th>
+                  <th scope="col">National 2026 reality</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>JobSeeker (solo + max Rent Assistance)</strong></td>
+                  <td class="num">$524/wk</td>
+                  <td class="clock-span">0 of 150</td>
+                  <td>Median rent exceeds <span class="num">100%</span> of entire income in <span class="num">96</span> of <span class="num">150</span> divisions.</td>
+                </tr>
+                <tr>
+                  <td><strong>National Minimum Wage (full-time)</strong></td>
+                  <td class="num">$1,005/wk</td>
+                  <td class="clock-span">4 of 150</td>
+                  <td><span class="num">57.2%</span> median share of gross weekly pay eaten by rent.</td>
+                </tr>
+                <tr>
+                  <td><strong>Cafe / hospitality worker (full-time)</strong></td>
+                  <td class="num">$1,300/wk</td>
+                  <td class="clock-span">13 of 150</td>
+                  <td><span class="num">44.2%</span> median share of gross weekly pay eaten by rent.</td>
+                </tr>
+                <tr>
+                  <td><strong>Nurse / health worker (full-time)</strong></td>
+                  <td class="num">$1,689/wk</td>
+                  <td class="clock-span">48 of 150</td>
+                  <td><span class="num">34.0%</span> median share of gross weekly pay eaten by rent.</td>
+                </tr>
+                <tr class="long-horizon">
+                  <td><strong>School teacher (full-time)</strong></td>
+                  <td class="num">$1,903/wk</td>
+                  <td class="clock-span">74 of 150</td>
+                  <td><span class="num">30.2%</span> median share; still stretched in roughly half the country.</td>
+                </tr>
+              </tbody>
+            </table>
+
             <ul class="vitals-list">
-              <li><strong>Household stress &amp; income support:</strong> DSS September <span class="num">2026</span> records across all <span class="num">150</span> divisions show <span class="num">1.44</span> million households on Commonwealth Rent Assistance, <span class="num">925,000</span> on JobSeeker, and <span class="num">856,000</span> on the Disability Support Pension.</li>
+              <li><strong>Housing inflation vs. wages (<span class="num">2021</span> to <span class="num">2026 Q3</span>, ABS):</strong> WA dwelling prices rose <span class="num">75.0%</span> and rents <span class="num">45.5%</span> vs. wages up <span class="num">20.6%</span>; QLD rose <span class="num">59.2%</span> / <span class="num">34.3%</span> vs. <span class="num">20.5%</span>; SA rose <span class="num">67.2%</span> / <span class="num">28.5%</span> vs. <span class="num">19.5%</span>. Victoria built faster and dwelling prices moved <span class="num">-1.0%</span>. Alongside this, ATO FY <span class="num">2023</span>&ndash;<span class="num">24</span> records <span class="num">$31.35</span> billion in landlord rental interest deductions (<span class="num">55.2%</span> of rental filers negatively geared).</li>
+              <li><strong>Jobs, income support &amp; concession reliance:</strong> Headline unemployment is <span class="num">4.30%</span> (JSA SALM Jun <span class="num">2026</span>), yet <span class="num">925,790</span> people receive JobSeeker (<span class="num">6.03%</span> of the labour force, <span class="num">1.40</span>&times; headline unemployment), <span class="num">1.44</span> million households receive Rent Assistance, <span class="num">856,000</span> receive DSP, and <span class="num">6.22</span> million hold concession cards (<span class="num">24.5</span> per <span class="num">100</span> residents).</li>
               <li><strong>Pay gaps, disability &amp; inclusion:</strong> <span class="num">7.9%</span> median employer gender pay gap across <span class="num">8,617</span> WGEA employers (<span class="num">279</span> matched by ABN to AusTender federal contractors), <span class="num">6.15%</span> national core-activity disability need, and ABS SEIFA socio-economic scores by division.</li>
               <li><strong>Transport &amp; corporate emissions:</strong> <span class="num">11.4%</span> national public and active commute share (ABS Census), alongside <span class="num">363.5</span> Mt CO<sub>2</sub>-e reported by <span class="num">398</span> major corporate emitters under the Clean Energy Regulator&rsquo;s NGER register.</li>
-              <li><strong>Thermal safety in homes:</strong> whether rentals and older stock stay safely warm in winter (at least <span class="num">18&deg;C</span>) and cool in heatwaves, rather than driving winter cold mortality and bill rationing.</li>
-              <li><strong>Preventable deaths:</strong> nearly half (<span class="num">~49%</span>) of Australian deaths under age <span class="num">75</span> are classified by the AIHW as potentially avoidable, with much wider gaps in remote and First Nations communities.</li>
-              <li><strong>Parliamentary floor time:</strong> checking whether floor speeches translate into actual legislation (<span class="num">1,590</span> housing speeches vs. <span class="num">0</span> of <span class="num">199</span> housing-titled divisions in the <span class="num">2026</span> House window).</li>
+              <li><strong>Thermal safety &amp; preventable deaths:</strong> keeping rentals safely warm in winter (at least <span class="num">18&deg;C</span>) and cool in heatwaves, and tackling the nearly half (<span class="num">~49%</span>) of Australian deaths under age <span class="num">75</span> classified by AIHW as potentially avoidable.</li>
+              <li><strong>Parliamentary floor time:</strong> checking whether floor speeches translate into actual legislation (<span class="num">1,590</span> housing speeches, or <span class="num">14.5%</span>, vs. <span class="num">0</span> of <span class="num">199</span> housing-titled divisions in the <span class="num">2026</span> House window; <span class="num">3.26%</span> and <span class="num">0</span> divisions on infrastructure).</li>
             </ul>
           </div>
         </div>
@@ -565,16 +609,16 @@
             </div>
 
             <div class="half-panel map-panel">
-              <span class="half-kicker">Part 2 &middot; <span class="num">15</span> layers &middot; <span class="num">15</span> live datasets</span>
+              <span class="half-kicker">Part 2 &middot; <span class="num">17</span> live keyless datasets</span>
               <h3>The Live Australia Map</h3>
               <p>
-                Opens to an overall <strong>&ldquo;How Are We Doing?&rdquo; Physical Baseline Index (<span class="num">0&ndash;100</span>)</strong> across all <span class="num">150</span> electorates with adjustable weights, backed by <span class="num">14</span> underlying KPI layers:
+                Opens to an overall <strong>&ldquo;How Are We Doing?&rdquo; Physical Baseline Index (<span class="num">0&ndash;100</span>)</strong> across all <span class="num">150</span> electorates with adjustable weights, built strictly from <span class="num">17</span> keyless official Australian datasets (zero WAF scraping, zero private paywalls):
               </p>
               <ul>
-                <li><strong>Housing &amp; approvals:</strong> ABS building approvals, Census rent and mortgage stress, social housing, and council DA wait times.</li>
-                <li><strong>Energy, mobility &amp; environment:</strong> CER solar and home batteries, commute modes, EPBC referrals, NPI sites, and NGER emissions.</li>
-                <li><strong>Health &amp; social floor:</strong> AIHW public hospital waits, DSS Rent Assistance and income support, SEIFA scores, and disability need.</li>
-                <li><strong>Parliament &amp; public money:</strong> <span class="num">2026</span> House votes, speech audit, Hansard search, AusTender, AEC, ATO, WGEA, and FOI data.</li>
+                <li><strong>Housing, rents &amp; approvals:</strong> <span class="num">9</span>-rung worker rent affordability ladder, <span class="num">2021</span>&ndash;<span class="num">2026</span> state housing inflation vs. wages, ABS approvals, population vs. new homes, unoccupied dwellings, and council DA wait times.</li>
+                <li><strong>Incomes, jobs &amp; social floor:</strong> ATO taxable income and landlord negative gearing, JSA SALM unemployment vs. DSS JobSeeker, Rent Assistance, <span class="num">6.22</span>M concession cards, SEIFA, and disability need.</li>
+                <li><strong>Energy, mobility, health &amp; environment:</strong> CER solar and home batteries, AIHW public hospital waits, car-locked commute share, EPBC referrals, NPI sites, and NGER corporate emissions.</li>
+                <li><strong>Parliament &amp; public money:</strong> <span class="num">2026</span> House votes, speech-vs-bills audit, local Hansard search, AusTender contracts, AEC disclosures, ATO corporate tax, WGEA pay gaps, and OAIC FOI data.</li>
               </ul>
               <div class="half-action">
                 <a class="btn-primary" href="/map">Open the Live Map &rarr;</a>

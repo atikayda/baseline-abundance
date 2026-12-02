@@ -62,9 +62,10 @@
         <!-- Direct-from-Source Map Layers -->
         <section class="panel">
           <div class="section-header">
-            <span class="section-label">Physical &amp; Parliamentary Layers</span>
+            <label class="section-label" for="metric-select">Map Layers (30 Direct KPIs)</label>
           </div>
-          <div id="layer-list" class="pillar-list"></div>
+          <select id="metric-select" class="metric-select" aria-label="Choose a direct-from-source map layer"></select>
+          <div id="layer-list" class="layer-quick-picks"></div>
 
           <!-- Active Layer Context & Citation Card -->
           <div id="layer-info-card" class="evidence-card"></div>
@@ -199,15 +200,71 @@
 
         <div class="license-item">
           <div class="license-top">
-            <strong>Australian Bureau of Statistics (ABS) — Building Approvals, Census 2021 (Housing, Commute, Disability), SEIFA &amp; ASGS 2025</strong>
+            <strong>Australian Bureau of Statistics (ABS) — Building Approvals, Census 2021 (G01/G02/G18/G36–G40/G62), ERP, SEIFA, Housing Macro (RES_DWELL, CPI, WPI, LCI) &amp; ASGS 2025</strong>
             <span class="tag tag-cat">CC BY 4.0</span>
           </div>
           <p>
-            Rolling 12-month dwelling approvals (<code>BA_SA2</code>), Census 2021 CED housing tables (<code>C21_G40_CED</code>, <code>C21_G38_CED</code>, <code>C21_G37_CED</code>), active/public commute shares (<code>C21_G62_CED</code>), core activity need for assistance (<code>C21_G18_CED</code>), SEIFA 2021 socio-economic indices (<code>ABS_SEIFA2021_SA2</code>), and ASGS 2025 CED vector boundaries. © Commonwealth of Australia (ABS).
+            Rolling 12-month dwelling approvals (<code>BA_SA2</code>), Census 2021 CED housing, medians, unoccupied stock, commute &amp; disability tables (<code>C21_G01/G02/G18/G36/G37/G38/G40/G62_CED</code>), Estimated Resident Population (<code>ABS_ANNUAL_ERP_ASGS2021</code>), SEIFA 2021 (<code>ABS_SEIFA2021_SA2</code>), State Residential Dwelling Values (<code>RES_DWELL</code>), CPI Rents, Wage Price Index (<code>WPI</code>), Living Cost Indexes (<code>LCI</code>), and ASGS 2025 CED vector boundaries. © Commonwealth of Australia (ABS).
           </p>
           <div class="license-links">
             <a href="https://data.api.abs.gov.au/" target="_blank" rel="noopener">ABS Data API ↗</a>
             <a href="https://geo.abs.gov.au/arcgis/rest/services/ASGS2025/CED/MapServer" target="_blank" rel="noopener">ABS ASGS 2025 CED Service ↗</a>
+          </div>
+        </div>
+
+        <div class="license-item">
+          <div class="license-top">
+            <strong>Reserve Bank of Australia (RBA) — Housing Lending Rates (Tables F5 &amp; F6)</strong>
+            <span class="tag tag-cat">CC BY 4.0</span>
+          </div>
+          <p>
+            Official published owner-occupier and investor variable &amp; fixed housing interest rates (<code>F6</code> new &amp; outstanding owner-occupier rates, <code>F5</code> discounted standard variable rates) used to compute live 80% LVR 30-year mortgage benchmarks. © Reserve Bank of Australia.
+          </p>
+          <div class="license-links">
+            <a href="https://www.rba.gov.au/statistics/tables/" target="_blank" rel="noopener">RBA Statistical Tables (F5 / F6) ↗</a>
+          </div>
+        </div>
+
+        <div class="license-item">
+          <div class="license-top">
+            <strong>Open State Rental Bonds &amp; Sales — NSW Fair Trading, VIC DFFH, SA CBS &amp; Land Services SA</strong>
+            <span class="tag tag-cat">CC BY 4.0 / Open State Data</span>
+          </div>
+          <p>
+            Direct 2026 unit-record and LGA rental bond medians from NSW Fair Trading (Oct 2026), VIC Dept. of Families, Fairness and Housing (Jun 2026), and SA Consumer &amp; Business Services (Jun 2026) plus Land Services SA Q3 2026 residential property sales — with transparent ABS CPI-indexed fallback for states without open bond registers. Zero WAF-blocked private real estate portals are scraped.
+          </p>
+          <div class="license-links">
+            <a href="https://www.fairtrading.nsw.gov.au/about-fair-trading/data-and-statistics/rental-bond-data" target="_blank" rel="noopener">NSW Fair Trading Bonds ↗</a>
+            <a href="https://www.dffh.vic.gov.au/publications/rental-report" target="_blank" rel="noopener">VIC DFFH Rental Report ↗</a>
+            <a href="https://data.sa.gov.au/" target="_blank" rel="noopener">Data.SA (CBS &amp; Land Services) ↗</a>
+          </div>
+        </div>
+
+        <div class="license-item">
+          <div class="license-top">
+            <strong>Fair Work Commission, ABS Earnings (AWE / CoE) &amp; Services Australia Payment Rates (Sep 2026)</strong>
+            <span class="tag tag-cat">CC BY 4.0 / Public Statutory Floor</span>
+          </div>
+          <p>
+            9-rung weekly income benchmarks powering the "Who Can Afford to Live Here?" living-floor ladder: Services Australia Sep 2026 statutory JobSeeker &amp; Age/DSP Pension + Max Rent Assistance rates, Fair Work National Minimum Wage, and ABS Characteristics of Employment / Average Weekly Earnings occupation medians.
+          </p>
+          <div class="license-links">
+            <a href="https://www.fairwork.gov.au/pay-and-wages/minimum-wages" target="_blank" rel="noopener">Fair Work Minimum Wage ↗</a>
+            <a href="https://www.servicesaustralia.gov.au/" target="_blank" rel="noopener">Services Australia Rates ↗</a>
+          </div>
+        </div>
+
+        <div class="license-item">
+          <div class="license-top">
+            <strong>ATO Taxation Statistics (FY 2023–24 Postcode Income, Negative Gearing &amp; HELP Debt) &amp; DEWR / JSA SALM (Jun 2026)</strong>
+            <span class="tag tag-cat">CC BY 4.0 / CC BY 3.0 AU</span>
+          </div>
+          <p>
+            ATO Taxation Statistics Tables 25 &amp; 6B (taxable income, salary &amp; wages, landlord rental interest deductions, net rental losses, and HELP/HECS debt across 2,558 postcodes) paired with Jobs and Skills Australia Small Area Labour Markets (SALM Jun 2026) SA2 unemployment &amp; labour force figures mapped across all 150 divisions.
+          </p>
+          <div class="license-links">
+            <a href="https://data.gov.au/" target="_blank" rel="noopener">ATO Tax Stats (data.gov.au) ↗</a>
+            <a href="https://www.jobsandskills.gov.au/data/small-area-labour-markets" target="_blank" rel="noopener">JSA SALM Labour Markets ↗</a>
           </div>
         </div>
 
@@ -379,7 +436,7 @@
         </div>
 
         <div class="notice" style="margin-top:12px">
-          <strong>Methodology Note:</strong> Map choropleths display raw physical measurements (kW solar per dwelling, Wh home battery per dwelling, Census housing percentages) and direct 2026 House roll-call participation straight from government and parliamentary datasets. Divisions without matching 2021 Census history (such as newly created 2025 divisions) are shown in cool stone grey rather than estimated. AEC political disclosures and AusTender contract notices are presented strictly as official public records with direct primary citations and imply no wrongdoing.
+          <strong>Methodology &amp; Open-Data Policy (17 Keyless Official Datasets):</strong> Every figure on this site comes directly from public government, parliamentary, and statutory open-data APIs or bulk releases. Zero WAF-blocked portals or private real-estate paywalls are scraped. Divisions without 2021 Census history (such as newly created 2025 divisions like Bullwinkel) display neutral cool stone grey on 2021 Census layers rather than invented estimates. AEC political disclosures, AusTender contract notices, ATO corporate tax returns, WGEA gender pay gaps, and NGER emissions are presented strictly as official public records with direct primary citations and imply no wrongdoing.
         </div>
       </div>
     </div>

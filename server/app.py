@@ -303,6 +303,27 @@ class BaselineAbundanceHandler(SimpleHTTPRequestHandler):
                     "by_division_key": {},
                 },
             )
+        if path in ("/api/housing-living-floor", "/data/housing_living_floor.json"):
+            return self._serve_optional_json(
+                DATA_DIR / "housing_living_floor.json",
+                fallback={
+                    "available": False,
+                    "rba_rates": {},
+                    "wage_benchmarks": [],
+                    "national_summary": {},
+                    "state_macro_housing": {},
+                    "by_division_key": {},
+                },
+            )
+        if path in ("/api/income-labour", "/data/income_and_labour.json"):
+            return self._serve_optional_json(
+                DATA_DIR / "income_and_labour.json",
+                fallback={
+                    "available": False,
+                    "national_summary": {},
+                    "by_division_key": {},
+                },
+            )
         if path == "/api/hansard_fts":
             return self._handle_hansard_fts(qs)
         if path == "/api/hansard":
@@ -329,6 +350,8 @@ class BaselineAbundanceHandler(SimpleHTTPRequestHandler):
                     "equity_survival": (DATA_DIR / "equity_survival.json").exists(),
                     "mobility_waits": (DATA_DIR / "mobility_waits.json").exists(),
                     "parliament_attention": (DATA_DIR / "parliament_attention.json").exists(),
+                    "housing_living_floor": (DATA_DIR / "housing_living_floor.json").exists(),
+                    "income_and_labour": (DATA_DIR / "income_and_labour.json").exists(),
                 },
                 "hansard_fts_meta": read_fts_meta(db_path),
             })
