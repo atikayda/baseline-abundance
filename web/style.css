@@ -581,8 +581,9 @@ html, body {
 
 .hover-card {
   position: absolute;
-  top: 14px;
-  left: 16px;
+  top: 10px;
+  left: 54px;
+  max-width: calc(100% - 70px);
   z-index: 460;
   background: var(--surface);
   border: 1px solid var(--border);
