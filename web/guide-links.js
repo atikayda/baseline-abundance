@@ -65,10 +65,10 @@
     // 2. KPI callout, Figure boxes, Note box, Vitals panel
     document.querySelectorAll(".kpi-callout[id], .note-box[id], .vitals-panel[id], figure.figure-box[id]").forEach((box) => {
       const host =
-        box.querySelector(".kpi-callout-label") ||
-        box.querySelector(".figure-title") ||
-        box.querySelector("h3") ||
-        box.querySelector("strong");
+        box.querySelector(":scope > .kpi-callout-label") ||
+        box.querySelector(":scope > figcaption .figure-title") ||
+        box.querySelector(":scope > h3") ||
+        box.querySelector(":scope > strong");
       if (!host || box.querySelector(":scope > .guide-share-btn") || host.querySelector(".guide-share-btn")) return;
       if (host.tagName === "STRONG") {
         host.insertAdjacentElement("afterend", makeLinkButton(box.id, host.textContent.trim()));

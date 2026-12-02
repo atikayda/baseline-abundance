@@ -521,48 +521,123 @@
               To keep long-term KPIs honest, we track real living costs and human vital signs across all <span class="num">150</span> divisions alongside infrastructure counts. One plain test is whether everyday workers can afford local <span class="num">2026</span> median rent without crossing the <span class="num">30%</span> housing-stress line:
             </p>
 
-            <table class="clocks-table" style="margin: 14px 0 18px;" aria-label="Can you afford to live where you work across 150 divisions">
-              <thead>
-                <tr>
-                  <th scope="col">Worker or household rung</th>
-                  <th scope="col">Weekly income</th>
-                  <th scope="col">Divisions under 30% rent</th>
-                  <th scope="col">National 2026 reality</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td><strong>JobSeeker (solo + max Rent Assistance)</strong></td>
-                  <td class="num">$524/wk</td>
-                  <td class="clock-span">0 of 150</td>
-                  <td>Median rent exceeds <span class="num">100%</span> of entire income in <span class="num">96</span> of <span class="num">150</span> divisions.</td>
-                </tr>
-                <tr>
-                  <td><strong>National Minimum Wage (full-time)</strong></td>
-                  <td class="num">$1,005/wk</td>
-                  <td class="clock-span">4 of 150</td>
-                  <td><span class="num">57.2%</span> median share of gross weekly pay eaten by rent.</td>
-                </tr>
-                <tr>
-                  <td><strong>Cafe / hospitality worker (full-time)</strong></td>
-                  <td class="num">$1,300/wk</td>
-                  <td class="clock-span">13 of 150</td>
-                  <td><span class="num">44.2%</span> median share of gross weekly pay eaten by rent.</td>
-                </tr>
-                <tr>
-                  <td><strong>Nurse / health worker (full-time)</strong></td>
-                  <td class="num">$1,689/wk</td>
-                  <td class="clock-span">48 of 150</td>
-                  <td><span class="num">34.0%</span> median share of gross weekly pay eaten by rent.</td>
-                </tr>
-                <tr class="long-horizon">
-                  <td><strong>School teacher (full-time)</strong></td>
-                  <td class="num">$1,903/wk</td>
-                  <td class="clock-span">74 of 150</td>
-                  <td><span class="num">30.2%</span> median share; still stretched in roughly half the country.</td>
-                </tr>
-              </tbody>
-            </table>
+            <figure class="figure-box rent-ladder-figure" id="figure-rent-ladder">
+              <figcaption>
+                <p class="figure-title">Figure 3. Where everyday workers can afford 2026 local median rent</p>
+                <p class="figure-subtitle">Electorates out of <span class="num">150</span> where local <span class="num">2026</span> median rent (<span class="num">$575/wk</span> national median) stays at or below the <span class="num">30%</span> housing-stress threshold.</p>
+              </figcaption>
+
+              <div class="rent-ladder-chart" role="list" aria-label="Electorates out of 150 affordable at 30 percent of weekly income across five worker rungs">
+                <div class="rent-ladder-head" aria-hidden="true">
+                  <span>Worker rung &amp; weekly pay</span>
+                  <span class="rent-ladder-scale-head">
+                    <span>0</span>
+                    <span>75 (half)</span>
+                    <span>150 electorates</span>
+                  </span>
+                  <span class="rent-ladder-share-head">Median rent share</span>
+                </div>
+
+                <div class="rent-row rent-row-critical" role="listitem">
+                  <div class="rent-meta">
+                    <strong class="rent-role">JobSeeker (solo + max Rent Assistance)</strong>
+                    <span class="rent-pay"><span class="num">$524/wk</span> statutory income</span>
+                  </div>
+                  <div class="rent-bar-col">
+                    <div class="rent-track" aria-hidden="true">
+                      <span class="rent-midline"></span>
+                      <div class="rent-fill rent-fill-critical" style="width: 0%"></div>
+                      <span class="rent-count rent-count-zero"><span class="num">0</span> of 150 electorates</span>
+                    </div>
+                    <p class="rent-subnote">Median rent exceeds <span class="num">100%</span> of total income in <span class="num">96</span> of <span class="num">150</span> divisions.</p>
+                  </div>
+                  <div class="rent-share-col">
+                    <span class="rent-pill rent-pill-critical num">109.7%</span>
+                    <span class="rent-share-lbl">of weekly income</span>
+                  </div>
+                </div>
+
+                <div class="rent-row rent-row-critical" role="listitem">
+                  <div class="rent-meta">
+                    <strong class="rent-role">National Minimum Wage</strong>
+                    <span class="rent-pay">Full-time &middot; <span class="num">$1,005/wk</span></span>
+                  </div>
+                  <div class="rent-bar-col">
+                    <div class="rent-track" aria-hidden="true">
+                      <span class="rent-midline"></span>
+                      <div class="rent-fill rent-fill-critical" style="width: 2.7%"></div>
+                      <span class="rent-count" style="left: calc(2.7% + 8px)"><span class="num">4</span> of 150 (<span class="num">3%</span>)</span>
+                    </div>
+                    <p class="rent-subnote">Affordable in just <span class="num">4</span> divisions nationwide at the <span class="num">30%</span> line.</p>
+                  </div>
+                  <div class="rent-share-col">
+                    <span class="rent-pill rent-pill-critical num">57.2%</span>
+                    <span class="rent-share-lbl">of gross pay</span>
+                  </div>
+                </div>
+
+                <div class="rent-row rent-row-strained" role="listitem">
+                  <div class="rent-meta">
+                    <strong class="rent-role">Cafe / hospitality worker</strong>
+                    <span class="rent-pay">Full-time &middot; <span class="num">$1,300/wk</span></span>
+                  </div>
+                  <div class="rent-bar-col">
+                    <div class="rent-track" aria-hidden="true">
+                      <span class="rent-midline"></span>
+                      <div class="rent-fill rent-fill-strained" style="width: 8.7%"></div>
+                      <span class="rent-count" style="left: calc(8.7% + 8px)"><span class="num">13</span> of 150 (<span class="num">9%</span>)</span>
+                    </div>
+                    <p class="rent-subnote">Priced out of more than <span class="num">9</span> in <span class="num">10</span> electorates.</p>
+                  </div>
+                  <div class="rent-share-col">
+                    <span class="rent-pill rent-pill-strained num">44.2%</span>
+                    <span class="rent-share-lbl">of gross pay</span>
+                  </div>
+                </div>
+
+                <div class="rent-row rent-row-strained" role="listitem">
+                  <div class="rent-meta">
+                    <strong class="rent-role">Nurse / health worker</strong>
+                    <span class="rent-pay">Full-time &middot; <span class="num">$1,689/wk</span></span>
+                  </div>
+                  <div class="rent-bar-col">
+                    <div class="rent-track" aria-hidden="true">
+                      <span class="rent-midline"></span>
+                      <div class="rent-fill rent-fill-strained" style="width: 32%"></div>
+                      <span class="rent-count" style="left: calc(32% + 8px)"><span class="num">48</span> of 150 (<span class="num">32%</span>)</span>
+                    </div>
+                    <p class="rent-subnote">Locked out of two-thirds of the country at median rent.</p>
+                  </div>
+                  <div class="rent-share-col">
+                    <span class="rent-pill rent-pill-strained num">34.0%</span>
+                    <span class="rent-share-lbl">of gross pay</span>
+                  </div>
+                </div>
+
+                <div class="rent-row rent-row-borderline" role="listitem">
+                  <div class="rent-meta">
+                    <strong class="rent-role">School teacher</strong>
+                    <span class="rent-pay">Full-time &middot; <span class="num">$1,903/wk</span></span>
+                  </div>
+                  <div class="rent-bar-col">
+                    <div class="rent-track" aria-hidden="true">
+                      <span class="rent-midline"></span>
+                      <div class="rent-fill rent-fill-borderline" style="width: 49.3%"></div>
+                      <span class="rent-count" style="left: calc(49.3% + 8px)"><span class="num">74</span> of 150 (<span class="num">49%</span>)</span>
+                    </div>
+                    <p class="rent-subnote">Still stretched above <span class="num">30%</span> in roughly half the country.</p>
+                  </div>
+                  <div class="rent-share-col">
+                    <span class="rent-pill rent-pill-borderline num">30.2%</span>
+                    <span class="rent-share-lbl">of gross pay</span>
+                  </div>
+                </div>
+              </div>
+
+              <p class="figure-note">
+                Benchmark: <span class="num">30%</span> of gross weekly income against <span class="num">2026</span> local median rent (NSW Fair Trading, VIC DFFH, SA CBS bond medians, and ABS CPI-Rent-indexed state series; Services Australia Sep <span class="num">2026</span>, Fair Work Commission, and ABS Earnings). <a href="/map?layer=rungs_affordable_30pct">Explore all 9 rungs by electorate on the Live Map &rarr;</a>
+              </p>
+            </figure>
 
             <ul class="vitals-list">
               <li><strong>Housing inflation vs. wages (<span class="num">2021</span> to <span class="num">2026 Q3</span>, ABS):</strong> WA dwelling prices rose <span class="num">75.0%</span> and rents <span class="num">45.5%</span> vs. wages up <span class="num">20.6%</span>; QLD rose <span class="num">59.2%</span> / <span class="num">34.3%</span> vs. <span class="num">20.5%</span>; SA rose <span class="num">67.2%</span> / <span class="num">28.5%</span> vs. <span class="num">19.5%</span>. Victoria built faster and dwelling prices moved <span class="num">-1.0%</span>. Alongside this, ATO FY <span class="num">2023</span>&ndash;<span class="num">24</span> records <span class="num">$31.35</span> billion in landlord rental interest deductions (<span class="num">55.2%</span> of rental filers negatively geared).</li>
