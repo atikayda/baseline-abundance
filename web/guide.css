@@ -439,6 +439,30 @@ a:hover {
   color: var(--muted);
 }
 
+.figure-links {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 12px;
+  margin-top: 6px;
+}
+
+.figure-links a {
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.note-box-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+  font-size: 0.86rem;
+  font-weight: 600;
+}
+
 /* Structured Reference Table for Five Essentials (Section 02) */
 .essentials-table {
   width: 100%;
@@ -1832,12 +1856,19 @@ a:hover {
   display: flex;
   justify-content: space-between;
   align-items: baseline;
-  gap: 8px;
+  flex-wrap: wrap;
+  gap: 4px 8px;
   margin-top: 11px;
   padding-top: 8px;
   border-top: 1px solid var(--panel);
   font-size: 0.73rem;
   color: var(--muted);
+}
+
+.hg-panel-links {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
 }
 
 .hg-panel-foot a {

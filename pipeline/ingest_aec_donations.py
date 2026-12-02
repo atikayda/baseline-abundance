@@ -556,10 +556,10 @@ def parse_aec_zip(zip_path: Path, years_count: int = 3) -> Dict[str, Any]:
                 "mp_return_count": len(mp_returns),
             },
             "methodology_note": (
-                "Party totals come directly from AEC 'Party Returns.csv' (Total Receipts) across the "
+                "Party totals are taken from AEC 'Party Returns.csv' (Total Receipts) across the "
                 "selected financial years. Top donors are aggregated from 'Detailed Receipts.csv' "
-                "(Receipt Type = 'Donation Received') excluding electoral commissions, tax refunds, "
-                "and same-party internal transfers. Separate 'top_other_receipts' capture non-donation "
+                "(Receipt Type = 'Donation Received'), excluding electoral commissions, tax refunds, "
+                "and same-party internal transfers. Separate 'top_other_receipts' cover non-donation "
                 "external receipts above disclosure thresholds. See primary AEC Transparency Register records."
             ),
             "by_party": by_party,

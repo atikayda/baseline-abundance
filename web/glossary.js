@@ -1,8 +1,8 @@
 (() => {
   "use strict";
 
-  // Plain-English glossary for civic, agency, and dataset abbreviations across openabundance.au.
-  // Each entry has a canonical key, full expansion, and short plain-English explanation.
+  // Glossary of civic, agency, and dataset abbreviations used across openabundance.au.
+  // Each entry has a canonical key, full expansion, and short explanation.
   const GLOSSARY = {
     ABN: {
       full: "Australian Business Number",
@@ -58,7 +58,7 @@
     },
     CPI: {
       full: "Consumer Price Index",
-      desc: "ABS quarterly measure of consumer price inflation across Australian capital cities, including actual rents paid by tenants.",
+      desc: "ABS quarterly measure of consumer price inflation across Australian capital cities, including rents paid by tenants.",
     },
     CRA: {
       full: "Commonwealth Rent Assistance",
@@ -158,7 +158,7 @@
     },
     KPI: {
       full: "Key Performance Indicator",
-      desc: "A concrete, measurable benchmark used to check whether real-world delivery is improving or falling behind.",
+      desc: "A measurable indicator used to track whether public services and infrastructure are keeping up.",
     },
     LCI: {
       full: "Living Cost Indexes",
@@ -186,7 +186,7 @@
     },
     NHWDS: {
       full: "National Health Workforce Dataset",
-      desc: "Official Department of Health, Disability and Ageing dataset combining AHPRA practitioner registrations and annual workforce surveys by location, speciality, and FTE.",
+      desc: "Official Department of Health, Disability and Ageing dataset combining AHPRA practitioner registrations and annual workforce surveys by location, specialty, and FTE.",
     },
     NPI: {
       full: "National Pollutant Inventory",
@@ -230,11 +230,11 @@
     },
     PYLL: {
       full: "Potential Years of Life Lost",
-      desc: "Years of life lost when deaths occur before age 75, highlighting premature mortality burden per 1,000 residents.",
+      desc: "Years of life lost when deaths occur before age 75, measured per 1,000 residents.",
     },
     RBA: {
       full: "Reserve Bank of Australia",
-      desc: "Australia's central bank; sets the official cash rate and publishes actual average owner-occupier and investor housing mortgage rates.",
+      desc: "Australia's central bank; sets the official cash rate and publishes average owner-occupier and investor housing loan rates.",
     },
     SA2: {
       full: "Statistical Area Level 2",

@@ -873,9 +873,9 @@ def ingest_ato_tax_transparency(force: bool = False) -> Dict[str, Any]:
         "dataset_download_url": ATO_TAX_2024_25_URL,
         "license": "CC BY 3.0 AU — Australian Taxation Office",
         "note": (
-            "Covers corporate tax entities reporting total income of $100M+ in ATO 2024-25 returns (cut-off 1 Aug 2026). "
-            "Per ATO guidance, $0 income tax payable can arise from capital deductions, prior-year losses, or accounting/tax "
-            "timing differences and is presented strictly as factual public tax disclosure alongside AusTender ABN records."
+            "Covers corporate tax entities reporting total income of $100M+ in ATO 2024–25 returns (cut-off 1 Aug 2026). "
+            "Under ATO guidance, $0 income tax payable can reflect capital deductions, prior-year losses, or accounting "
+            "and tax timing differences; figures are reported from public tax disclosures alongside AusTender ABN records."
         ),
         "summary": {
             "entities_2024_25": len(primary_entities),

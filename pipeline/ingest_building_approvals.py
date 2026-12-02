@@ -615,9 +615,9 @@ def build_building_approvals(force: bool = False) -> Dict[str, Any]:
             "label": window_label,
         },
         "methodology_note": (
-            f"- **Source & filter:** Rolling 12-month monthly new residential dwelling approvals ({window_label}) directly from ABS Data API `BA_SA2` (`MEASURE=1` dwelling units, `SECTOR=9` total sectors, `WORK_TYPE=1` new, `BUILDING_TYPE` `100` Total Residential = `110` Houses + `150` Other Residential [`120` Townhouses/Semi-detached + `130` Apartments]).\n"
-            "- **Spatial mapping:** ABS ASGS 2021 SA2 polygons (`geo.abs.gov.au`) intersected onto all 150 ASGS 2025 Commonwealth Electoral Divisions (`electorates.geojson`) using deterministic interior-grid area-weighted proportional splitting for straddling SA2s.\n"
-            "- **Per-1,000 rate & Bullwinkel WA:** `approvals_per_1000_dwellings` divides 12-month approvals by 2021 Census occupied private dwellings (`physical_housing.json`). Marked `null` for Bullwinkel WA (created after the 2021 Census), while its raw 12-month approvals and higher-density share are fully computed via SA2 intersection."
+            f"- **Source & filter:** Rolling 12-month new residential dwelling approvals ({window_label}) from ABS Data API `BA_SA2` (`MEASURE=1` dwelling units, `SECTOR=9` total sectors, `WORK_TYPE=1` new, `BUILDING_TYPE` `100` Total Residential = `110` Houses + `150` Other Residential [`120` Townhouses/Semi-detached + `130` Apartments]).\n"
+            "- **Spatial mapping:** ABS ASGS 2021 SA2 polygons (`geo.abs.gov.au`) intersected with all 150 ASGS 2025 Commonwealth Electoral Divisions (`electorates.geojson`), using area-weighted proportional splitting (interior grid) for SA2s crossing division boundaries.\n"
+            "- **Per-1,000 rate & Bullwinkel WA:** `approvals_per_1000_dwellings` divides 12-month approvals by 2021 Census occupied private dwellings (`physical_housing.json`). Set to `null` for Bullwinkel WA (created after the 2021 Census), while its 12-month approvals and higher-density share are calculated via SA2 intersection."
         ),
         "national_totals": {
             "divisions_covered": nonzero_divs,

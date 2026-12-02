@@ -64,7 +64,7 @@
       "unique_external_donor_entities": 3393,
       "mp_return_count": 17
     },
-    "methodology_note": "Party totals come directly from AEC 'Party Returns.csv' (Total Receipts) across the selected financial years. Top donors are aggregated from 'Detailed Receipts.csv' (Receipt Type = 'Donation Received') excluding electoral commissions, tax refunds, and same-party internal transfers. Separate 'top_other_receipts' capture non-donation external receipts above disclosure thresholds. See primary AEC Transparency Register records.",
+    "methodology_note": "Party totals are taken from AEC 'Party Returns.csv' (Total Receipts) across the selected financial years. Top donors are aggregated from 'Detailed Receipts.csv' (Receipt Type = 'Donation Received'), excluding electoral commissions, tax refunds, and same-party internal transfers. Separate 'top_other_receipts' cover non-donation external receipts above disclosure thresholds. See primary AEC Transparency Register records.",
     "by_party": {
       "Australian Labor Party": {
         "party": "Australian Labor Party",
@@ -6430,7 +6430,7 @@
       }
     ],
     "donor_supplier_overlaps_label": "Entities appearing in both AEC disclosed returns and recent AusTender contract notices — see primary citations",
-    "donor_supplier_overlaps_note": "Strictly factual exact normalized legal-name overlap between organisations appearing in official AEC Transparency Register returns and suppliers in recent AusTender OCDS contract notices. Appearance in both public registers is common for large Australian enterprises and implies no impropriety or causal link; always inspect the linked primary citations.",
+    "donor_supplier_overlaps_note": "Exact normalised legal-name match between organisations in AEC Transparency Register returns and suppliers in recent AusTender OCDS contract notices. Large Australian enterprises commonly appear in both public registers; inclusion does not indicate a causal link or impropriety. Refer to the linked primary records.",
     "donor_supplier_overlaps": [
       {
         "entity_name": "ALLENS",

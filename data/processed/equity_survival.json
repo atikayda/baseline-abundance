@@ -39,7 +39,7 @@
     "source_url": "https://data.gov.au/data/dataset/dss-payments-by-commonwealth-electoral-division",
     "download_url": "https://data.gov.au/data/dataset/1c3745c2-ccd7-4a9f-be73-c08328c9cbe6/resource/a0a40699-d0d6-45da-8528-09037b49d297/download/dss-benefit-and-payment-recipient-demographics-2024-ced-september-2026.csv",
     "license": "CC BY 2.5 AU (Department of Social Services)",
-    "methodology_note": "- **Geography:** Native quarterly recipient counts keyed directly by ABS 2024/2025 Commonwealth Electoral Division (no spatial interpolation).\n- **Overlap caveat:** Individuals can receive both an income-support payment and Commonwealth Rent Assistance; `total_key_payments` sums the 7 tracked payment streams.",
+    "methodology_note": "- **Geography:** Quarterly recipient counts published by ABS 2024/2025 Commonwealth Electoral Division (no spatial interpolation).\n- **Payment overlap:** Individuals can receive both an income-support payment and Commonwealth Rent Assistance; `total_key_payments` sums the 7 tracked payment streams.",
     "national_totals": {
       "divisions_covered": 150,
       "total_divisions": 150,
@@ -3075,7 +3075,7 @@
     "download_url": "https://www.wgea.gov.au/sites/default/files/documents/Employer-Gender-Pay-Gaps-Spreadsheet.xlsx",
     "data_explorer_url": "https://www.wgea.gov.au/data-explorer",
     "license": "CC BY 3.0 AU (Workplace Gender Equality Agency)",
-    "methodology_note": "Official WGEA 2024–25 employer gender pay gaps (total remuneration and base salary). Positive values indicate men's median/average pay exceeds women's; WGEA defines the neutral target range as -5% to +5%. Federal contractor matches are strictly factual exact 11-digit ABN joins against recent AusTender OCDS notices.",
+    "methodology_note": "WGEA 2024–25 employer gender pay gaps (total remuneration and base salary). Positive values indicate men's median or average pay exceeds women's; WGEA sets the neutral target range at -5% to +5%. Federal contractor matches are exact 11-digit ABN joins against recent AusTender OCDS notices.",
     "summary": {
       "employers_reported": 8617,
       "employers_with_median_gpg": 8600,
@@ -3916,7 +3916,7 @@
     "source_url": "https://cer.gov.au/markets/reports-and-data/nger-reporting-data-and-registers/corporate-emissions-and-energy-data-2024-25",
     "download_url": "https://cer.gov.au/document/greenhouse-and-energy-information-registered-corporation-2024-25-0",
     "license": "CC BY 4.0 (Clean Energy Regulator)",
-    "methodology_note": "Reported corporate Scope 1 (direct) and Scope 2 (purchased electricity) greenhouse gas emissions (t CO2-e) and net energy consumed (GJ) under the National Greenhouse and Energy Reporting Act 2007. Corporate overlaps match strictly on verified 11-digit ABN or exact normalized legal name across ATO Corporate Tax Transparency, AusTender OCDS, and AEC returns — see primary citations.",
+    "methodology_note": "Reported corporate Scope 1 (direct) and Scope 2 (purchased electricity) greenhouse gas emissions (t CO2-e) and net energy consumed (GJ) under the National Greenhouse and Energy Reporting Act 2007. Cross-register overlaps are matched on 11-digit ABN or exact normalised legal name across ATO Corporate Tax Transparency, AusTender OCDS, and AEC returns; see linked primary records.",
     "summary": {
       "corporations_reported": 398,
       "total_scope1_t_co2e": 294624540,

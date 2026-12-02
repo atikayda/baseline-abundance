@@ -282,10 +282,10 @@ def build_attention_audit() -> Dict[str, Any]:
         "source": "data.openaustralia.org raw ParlParse XML / Parliament of Australia (local hansard_fts.sqlite)",
         "license": "CC BY-NC-ND 3.0 AU (OpenAustralia / Commonwealth of Australia Hansard)",
         "methodology_note": (
-            "Computed directly over all House of Representatives speeches in hansard_fts.sqlite using "
-            "exact case-insensitive word-boundary regexes from config/livability_benchmarks.json. "
-            "Avoids SQLite FTS5 Porter-stemmer collisions (where 'House' stems to 'hous' and falsely matches 'housing'). "
-            "Domains are non-exclusive because a single speech may discuss multiple topics."
+            "Calculated across all House of Representatives speeches in hansard_fts.sqlite using "
+            "case-insensitive word-boundary regexes from config/livability_benchmarks.json, "
+            "avoiding SQLite FTS5 Porter-stemmer collisions (where 'House' stems to 'hous' and matches 'housing'). "
+            "Domains are non-exclusive because a single speech can cover multiple topics."
         ),
         "window": {
             "earliest_date": meta.get("earliest_date", ""),

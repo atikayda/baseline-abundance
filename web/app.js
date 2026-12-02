@@ -581,7 +581,7 @@ const MAP_LAYERS = [
     sourceLabel: "ABS, CER, AIHW, DSS & NPI Density (CC BY 4.0 / 2.5 AU)",
     sourceUrl: "https://data.api.abs.gov.au/",
     description:
-      "Composite of objective physical and socioeconomic indicators per electorate (ABS, CER, AIHW, DSS, area-normalized NPI density) — not a rating of individual MPs or parties. Clipped p5–p95 normalization across 5 transparent, user-adjustable pillars.",
+      "Composite of physical and socio-economic indicators per electorate (ABS, CER, AIHW, DSS, and area-normalised NPI density), measuring local conditions rather than MPs or parties. Uses clipped p5–p95 scaling across 5 user-adjustable pillars.",
     getUnit: () => "score 0–100",
     getValue(key) {
       return computeOverallIndex(key).score;
@@ -651,7 +651,7 @@ const MAP_LAYERS = [
     sourceLabel: "2026 State Rental Bonds (NSW/VIC/SA) vs. ABS 5-Yr CPI Rent",
     sourceUrl: "https://www.fairtrading.nsw.gov.au/about-fair-trading/data-and-statistics/rental-bond-data",
     description:
-      "Percentage-point gap between observed 2021 → 2026 new-lease bond rent growth and 5-year ABS CPI Rent across the 94 NSW, VIC & SA divisions with open bond registers (other states marked unavailable rather than estimated).",
+      "Percentage-point difference between 2021–2026 new-lease bond rent growth and 5-year ABS CPI Rent across the 94 NSW, VIC, and SA divisions with open bond registers (other states and territories are left blank).",
     getUnit: () => "pp above 5-yr CPI rent",
     getValue(key) {
       const d = state.headlineVsReality?.by_division_key?.[key];
@@ -674,7 +674,7 @@ const MAP_LAYERS = [
     sourceLabel: "2026 Local Median Rent ÷ ATO FY 2023–24 Median Weekly Wage",
     sourceUrl: "https://data.gov.au/",
     description:
-      "Local 2026 weekly median rent divided by the local electorate's ATO median weekly salary/wage — showing actual local rental squeeze against typical local pay rather than national average earnings.",
+      "Local 2026 weekly median rent as a percentage of the electorate's ATO median weekly wage, comparing local rents with typical local pay.",
     getUnit: () => "% of local median wage",
     getValue(key) {
       const d = state.headlineVsReality?.by_division_key?.[key];
@@ -697,7 +697,7 @@ const MAP_LAYERS = [
     sourceLabel: "ATO Taxation Statistics FY 2023–24 (CC BY 4.0)",
     sourceUrl: "https://data.gov.au/",
     description:
-      "Ratio of local mean (average) taxable income to median taxable income. Higher ratios show how top earners pull quoted 'average' incomes far above what a typical local taxpayer actually earns.",
+      "Ratio of mean taxable income to median taxable income in each electorate. Higher ratios indicate that high earners pull the mean well above the median.",
     getUnit: () => "× median income",
     getValue(key) {
       const d = state.headlineVsReality?.by_division_key?.[key];
@@ -1109,7 +1109,7 @@ const MAP_LAYERS = [
     sourceLabel: "DSS Sep 2026 vs. JSA SALM Jun 2026",
     sourceUrl: "https://data.gov.au/dataset/ds-dga-cff2ae8a-55e4-47db-a66d-e177fe0ac6a0",
     description:
-      "Ratio of DSS JobSeeker recipients (Sep 2026) to headline SALM unemployed persons (Jun 2026). Ratios above 1.0× highlight underemployment and part-time low-income workers still relying on JobSeeker.",
+      "Ratio of DSS JobSeeker recipients (Sep 2026) to headline SALM unemployed people (Jun 2026). Values above 1.0× reflect part-time workers and partial-capacity recipients who remain on JobSeeker.",
     getUnit: () => "× headline unemployed",
     getValue(key) {
       const d = state.incomeLabour?.by_division_key?.[key];
@@ -1205,7 +1205,7 @@ const MAP_LAYERS = [
     sourceLabel: "ABS SEIFA 2021 SA2→CED (CC BY 4.0)",
     sourceUrl: "https://data.api.abs.gov.au/",
     description:
-      "Difference between SEIFA Index of Education & Occupation (IEO) and Index of Economic Resources (IER). Positive values highlight highly educated renter-heavy urban seats; negative values highlight asset-wealthy or trades-heavy electorates.",
+      "Difference between the SEIFA Index of Education and Occupation (IEO) and the Index of Economic Resources (IER). Positive scores indicate higher education and occupation scores relative to household wealth; negative scores indicate the reverse.",
     getUnit: () => "IEO − IER index pts",
     getValue(key) {
       return getSeifaIeoMinusIer(key);
@@ -1313,7 +1313,7 @@ const MAP_LAYERS = [
     sourceLabel: "DCCEEW National Pollutant Inventory & ABS Area (CC BY 4.0)",
     sourceUrl: "https://www.dcceew.gov.au/environment/protection/npi",
     description:
-      "Area-normalized density of National Pollutant Inventory reporting facilities per 100 km², removing geographic area bias so dense urban industrial zones stand out accurately.",
+      "Density of National Pollutant Inventory reporting facilities per 100 km², adjusting for electorate land area.",
     getUnit: () => "facilities / 100 km²",
     getValue(key) {
       return getNpiPer100SqKm(key);
@@ -1338,7 +1338,7 @@ const MAP_LAYERS = [
     sourceLabel: "AIHW MORT Books SA3 (2020–2024, CC BY 4.0)",
     sourceUrl: "https://www.aihw.gov.au/reports/life-expectancy-deaths/mort-books/contents/mort-books",
     description:
-      "Age-standardised rate of potentially avoidable deaths under age 75 per 100,000 residents (2020–2024 pooled). Removes demographic age bias so older retirement divisions are not unfairly ranked worse.",
+      "Age-standardised rate of potentially avoidable deaths under age 75 per 100,000 residents (2020–2024 pooled). Adjusting for age allows electorates with older populations to be compared directly with younger ones.",
     getUnit: () => "age-adjusted deaths / 100k",
     getValue(key) {
       const d = state.medicareHealth?.by_division_key?.[key];
@@ -1384,7 +1384,7 @@ const MAP_LAYERS = [
     sourceLabel: "AIHW Medicare Across Local Areas SA3 (2024–25, CC BY 4.0)",
     sourceUrl: "https://www.aihw.gov.au/reports/primary-health-care/medicare-subsidised-gp-allied-health-specialist/data",
     description:
-      "Average patient out-of-pocket gap fee per Medicare-subsidised specialist attendance across all visits (2024–25). Nationally, Medicare covers just 55.9% of specialist fees.",
+      "Average patient out-of-pocket gap fee per Medicare-subsidised specialist attendance across all visits (2024–25). Nationally, Medicare covers 55.9% of specialist fees.",
     getUnit: () => "$ / specialist visit",
     getValue(key) {
       const d = state.medicareHealth?.by_division_key?.[key];
@@ -1453,7 +1453,7 @@ const MAP_LAYERS = [
     sourceLabel: "AIHW Medicare (2024–25) ÷ DoHDA NHWDS Clinical GP FTE (2025)",
     sourceUrl: "https://hwd.health.gov.au/resources/information/datatool.html",
     description:
-      "Weekly Medicare-subsidised GP visits by division residents divided by local Clinical GP FTE. High ratios highlight outer-suburban/regional supply strain (and cross-boundary commuting into nearby clinics).",
+      "Weekly Medicare-subsidised GP visits by division residents divided by local Clinical GP FTE. Higher ratios indicate fewer local GPs relative to resident visits, including outer-suburban and regional areas where patients travel to nearby clinics.",
     getUnit: () => "visits / GP FTE / wk",
     getValue(key) {
       const d = state.medicareHealth?.by_division_key?.[key];
@@ -1476,7 +1476,7 @@ const MAP_LAYERS = [
     sourceLabel: "ABS Census 2021 CED G01/G02 & AIHW SA3 (CC BY 4.0)",
     sourceUrl: "https://data.api.abs.gov.au/",
     description:
-      "Estimated average resident age per electorate (from 11 ABS Census age bands). Strongly correlates with crude mortality (r = +0.85) but NOT with age-standardised avoidable deaths (r = +0.10).",
+      "Estimated average resident age per electorate (from 11 ABS Census age bands). Correlates strongly with crude mortality (r = +0.85), while age-standardised avoidable deaths show little correlation with age (r = +0.10).",
     getUnit: () => "years",
     getValue(key) {
       const d = state.medicareHealth?.by_division_key?.[key];
@@ -1492,7 +1492,7 @@ const MAP_LAYERS = [
   {
     id: "commute_active_public",
     group: "Mobility, Health & Parliament",
-    name: "Active & Public Commute (% transit/walk/cycle)",
+    name: "Active & Public Commute (% public transport/walk/cycle)",
     shortName: "Active & Public Commute",
     scale: "abundance",
     swatch: "#0369a1",
@@ -1570,7 +1570,7 @@ const MAP_LAYERS = [
     sourceLabel: "Raw APH / OpenAustralia ParlParse XML (CC BY-NC-ND 3.0 AU)",
     sourceUrl: "https://data.openaustralia.org/scrapedxml/representatives_debates/",
     description:
-      "Share of 2026 House of Representatives roll-call divisions in which the sitting MP's Aye or No vote is recorded in raw Hansard XML (no editorial scoring).",
+      "Share of 2026 House of Representatives roll-call divisions in which the sitting MP's Aye or No vote is recorded in Hansard XML.",
     getUnit: () => "% of 2026 divisions",
     getValue(key) {
       const v = state.directVotes?.by_division_key?.[key];
@@ -1587,8 +1587,27 @@ const MAP_LAYERS = [
 ];
 
 function resolveLayerId(id) {
-  if (id === "npi_facilities_count") return "npi_per_100sqkm";
-  return id;
+  const norm = String(id || "").trim().toLowerCase();
+  if (norm === "npi_facilities_count") return "npi_per_100sqkm";
+  return norm;
+}
+
+function resolveTabId(tab) {
+  const norm = String(tab || "").trim().toLowerCase();
+  if (norm === "speeches" || norm === "speech" || norm === "hansard") return "hansard";
+  if (norm === "votes" || norm === "vote" || norm === "parliament" || norm === "attention") return "votes";
+  if (norm === "money" || norm === "donors" || norm === "tenders") return "money";
+  if (norm === "planning" || norm === "da" || norm === "das" || norm === "councils") return "planning";
+  return "physical";
+}
+
+function resolveDivisionKey(raw) {
+  if (!raw || !state.dataset?.divisions) return null;
+  const direct = String(raw).trim().toLowerCase();
+  if (state.dataset.divisions[direct]) return direct;
+  const slug = direct.replace(/[^a-z0-9]/g, "");
+  if (state.dataset.divisions[slug]) return slug;
+  return null;
 }
 
 function getActiveLayer() {
@@ -1756,7 +1775,11 @@ function renderLayerInfoCard() {
     methodNote = state.physicalHousing?.methodology_note || "";
   } else if (layer.id === "vote_participation_pct" && state.directVotes?.window) {
     const w = state.directVotes.window;
-    extraNote = `Direct roll-call window: ${w.earliest_date || "2026"} to ${w.latest_date || "2026"} (**${state.directVotes.total_divisions || 199}** House divisions).`;
+    const paWin = state.parliamentAttention?.window;
+    const attnPart = paWin?.total_speeches
+      ? ` Indexed alongside **${fmtNum(paWin.total_speeches)}** floor speeches across **${paWin.sitting_days || 40}** sitting days (click any electorate → **Votes** tab for the 2026 House Attention vs. Bills chart).`
+      : "";
+    extraNote = `Direct roll-call window: ${w.earliest_date || "2026"} to ${w.latest_date || "2026"} (**${state.directVotes.total_divisions || 199}** House divisions).${attnPart}`;
   } else if (layer.id === "epbc_referrals_count" || layer.id === "npi_per_100sqkm") {
     const ns = state.healthEnvIntegrity?.national_summary || {};
     const epTot = ns.epbc_referrals_mapped ?? ns.epbc_referrals_total;
@@ -1764,7 +1787,7 @@ function renderLayerInfoCard() {
     if (layer.id === "epbc_referrals_count" && epTot !== undefined) {
       extraNote = `**${fmtNum(epTot)}** EPBC referrals (${ns.epbc_referrals_window || "2023–2026"}) spatially intersected across ${ns.divisions_with_epbc_referrals || 121} divisions.`;
     } else if (layer.id === "npi_per_100sqkm" && npTot !== undefined) {
-      extraNote = `**${fmtNum(npTot)}** NPI industrial reporting facilities normalized by division land area (per 100 km²), removing Outback area bias.`;
+      extraNote = `**${fmtNum(npTot)}** NPI industrial reporting facilities normalised by electorate land area (per 100 km²).`;
     }
   } else if (
     layer.id === "rungs_affordable_30pct" ||
@@ -1804,11 +1827,11 @@ function renderLayerInfoCard() {
     } else if (layer.id === "working_age_support_pct_residents") {
       extraNote = `**${fmtNum(hns.working_age_support_total)}** Australians (**${fmtNum(hns.working_age_support_pct_residents, 2)}%** of total residents) receive working-age non-student income support (JobSeeker, YA-Other, DSP, Parenting Single, Carer). *Note: a modest share also work part-time hours.*`;
     } else if (layer.id === "bond_vs_cpi_rent_gap_pp") {
-      extraNote = `Across all **${hns.direct_bond_divisions_count || 94}** open-bond divisions (NSW, VIC, SA), observed 2021 → 2026 new-lease bond rent growth sits a median **+${fmtNum(hns.median_bond_vs_cpi_rent_gap_pp, 1)} pp** above 5-year ABS CPI Rent. Non-bond states are marked unavailable rather than estimated.`;
+      extraNote = `Across the **${hns.direct_bond_divisions_count || 94}** open-bond divisions (NSW, VIC, SA), 2021–2026 new-lease bond rent growth sits a median **+${fmtNum(hns.median_bond_vs_cpi_rent_gap_pp, 1)} pp** above 5-year ABS CPI Rent. States and territories without open bond registers are left blank.`;
     } else if (layer.id === "local_rent_to_local_wage_pct") {
-      extraNote = `National median **${fmtNum(hns.median_local_rent_to_local_wage_pct, 1)}%** of local ATO median weekly wage absorbed by local 2026 median rent; meanwhile 5-year ABS Employee LCI (**+${fmtNum(hns.employee_lci_5y_pct, 1)}%**) outpaced WPI (**+${fmtNum(hns.wpi_5y_pct, 1)}%**) by **+${fmtNum(hns.lci_minus_wpi_pp, 1)} pp**.`;
+      extraNote = `Across all 150 divisions, local 2026 median rent equals a median **${fmtNum(hns.median_local_rent_to_local_wage_pct, 1)}%** of local ATO median weekly pay; over 5 years, the ABS Employee LCI (**+${fmtNum(hns.employee_lci_5y_pct, 1)}%**) rose **+${fmtNum(hns.lci_minus_wpi_pp, 1)} pp** faster than the WPI (**+${fmtNum(hns.wpi_5y_pct, 1)}%**).`;
     } else {
-      extraNote = `Across 150 divisions, mean taxable income sits a median **${fmtNum(hns.median_mean_to_median_income_ratio, 2)}×** above median taxable income — showing why quoted "average" pay overstates typical local earnings.`;
+      extraNote = `Across 150 divisions, mean taxable income sits a median **${fmtNum(hns.median_mean_to_median_income_ratio, 2)}×** above median taxable income, well above what a typical local taxpayer earns.`;
     }
     methodNote = state.headlineVsReality?.methodology_note || "";
   } else if (
@@ -1827,7 +1850,7 @@ function renderLayerInfoCard() {
     } else if (layer.id === "gp_avg_oop_aud") {
       extraNote = `AIHW FY 2024–25 across all **150** divisions: national average GP gap is **$${fmtNum(mns.gp_avg_oop_aud, 2)}/visit** (**$${fmtNum(mns.gp_annual_oop_per_patient_aud, 0)}/patient/yr**); Medicare covers **${fmtNum(mns.gp_medicare_coverage_pct, 1)}%** of total GP fees (averaged across both bulk-billed and privately billed visits).`;
     } else if (layer.id === "specialist_avg_oop_aud") {
-      extraNote = `AIHW FY 2024–25: national average specialist gap is **$${fmtNum(mns.specialist_avg_oop_aud, 2)}/visit** (**$${fmtNum(mns.specialist_annual_oop_per_patient_aud, 0)}/patient/yr**); Medicare covers only **${fmtNum(mns.specialist_medicare_coverage_pct, 1)}%** of total specialist fees.`;
+      extraNote = `AIHW FY 2024–25: national average specialist gap is **$${fmtNum(mns.specialist_avg_oop_aud, 2)}/visit** (**$${fmtNum(mns.specialist_annual_oop_per_patient_aud, 0)}/patient/yr**); Medicare covers **${fmtNum(mns.specialist_medicare_coverage_pct, 1)}%** of total specialist fees.`;
     } else if (layer.id === "gp_services_per_person") {
       extraNote = `AIHW FY 2024–25: **${fmtNum(mns.gp_services_per_person, 2)}** Medicare-subsidised GP visits per person/year nationally (**${fmtNum(mns.gp_services_total)}** total services); correlation with division average age is **r = +${fmtNum(mc.avg_age_vs_gp_attendances?.r, 2)}** (Chronic Care Plans: **r = +${fmtNum(mc.avg_age_vs_chronic_plans?.r, 2)}**).`;
     } else if (layer.id === "gp_fte_per_100k") {
@@ -1853,7 +1876,7 @@ function renderLayerInfoCard() {
     } else if (layer.id === "disability_assistance_pct") {
       extraNote = `Native ABS 2021 Census (\`C21_G18_CED\`) share of stated population needing assistance with core activities (149 divisions; Bullwinkel WA \`null\`).`;
     } else {
-      extraNote = `ABS 2021 Census (\`C21_G62_CED\`) travel-to-work shares calculated over workers who physically travelled, preventing Aug 2021 WFH lockdowns from distorting mode split.`;
+      extraNote = `ABS 2021 Census (\`C21_G62_CED\`) travel-to-work shares calculated over workers who physically travelled, so August 2021 work-from-home lockdowns do not skew transport mode shares.`;
     }
     methodNote = state.mobilityWaits?.methodology_note || "";
   }
@@ -2358,8 +2381,7 @@ function syncUrlState(hashOverride = null) {
 }
 
 function switchDrawerTab(tab, opts = {}) {
-  const validTabs = ["physical", "votes", "hansard", "money", "planning"];
-  const nextTab = validTabs.includes(tab) ? tab : "physical";
+  const nextTab = resolveTabId(tab);
   state.activeTab = nextTab;
   document.querySelectorAll("#drawer-tabs button").forEach((b) => {
     b.classList.toggle("active", b.dataset.tab === nextTab);
@@ -2497,13 +2519,17 @@ function applyUrlState() {
       }
     }
 
-    // 2. Active map layer (with legacy alias resolution)
+    // 2. Active map layer (with legacy alias resolution) + report shortcuts (?report=votes / ?open=votes)
+    const reportParam = (params.get("report") || params.get("open") || "").trim().toLowerCase();
+    const drawerParam = (params.get("drawer") || "").trim().toLowerCase();
     const layerParam = params.get("layer");
     if (layerParam) {
       const resolved = resolveLayerId(layerParam);
       if (MAP_LAYERS.some((l) => l.id === resolved)) {
         state.activeLayerId = resolved;
       }
+    } else if (reportParam === "votes" || reportParam === "attention" || reportParam === "parliament") {
+      state.activeLayerId = "vote_participation_pct";
     }
 
     // 3. Basemap mode
@@ -2531,13 +2557,41 @@ function applyUrlState() {
       state.hansardQuery = qParam;
     }
 
-    // 6. Selected electorate + tab: always center dead-on the division at an appropriate zoom level on load/reload
-    const divParam = params.get("division");
-    const tabParam = params.get("tab") || "physical";
-    if (divParam && state.dataset?.divisions?.[divParam]) {
-      selectDivision(divParam, true, { animate: false });
-      switchDrawerTab(tabParam, { silent: true });
-      if (hash) scrollToAnchorTarget(hash);
+    // 6. Selected electorate + tab (?division= or ?div=, ?tab=physical|votes|speeches|hansard|money|planning)
+    //    Also supports report/open deep-links (?report=votes, ?open=votes, ?report=speeches, ?drawer=summary)
+    let divKey = resolveDivisionKey(params.get("division") || params.get("div"));
+    let tabParam = params.get("tab") ? resolveTabId(params.get("tab")) : null;
+    let targetHash = hash;
+
+    const reportTabMap = {
+      votes: "votes",
+      attention: "votes",
+      parliament: "votes",
+      speeches: "hansard",
+      hansard: "hansard",
+      money: "money",
+      planning: "planning",
+      da: "planning",
+      das: "planning",
+    };
+    if (reportParam && reportTabMap[reportParam]) {
+      if (!tabParam) tabParam = reportTabMap[reportParam];
+      if (!divKey && state.dataset?.divisions) {
+        divKey = state.dataset.divisions.canberra
+          ? "canberra"
+          : Object.keys(state.dataset.divisions)[0];
+      }
+      if (!targetHash && (reportParam === "votes" || reportParam === "attention" || reportParam === "parliament")) {
+        targetHash = "sec-2026-house-attention-vs-bills";
+      }
+    }
+
+    if (divKey && state.dataset?.divisions?.[divKey]) {
+      selectDivision(divKey, true, { animate: false });
+      switchDrawerTab(tabParam || "physical", { silent: true });
+      if (targetHash) scrollToAnchorTarget(targetHash);
+    } else if (drawerParam === "summary" || reportParam === "summary") {
+      scrollToAnchorTarget("national-physical-summary");
     }
 
     // 7. Sources & Licences modal
@@ -3016,7 +3070,7 @@ function renderPhysicalTab(div) {
             <span class="scorecard-score" style="color:${pillarScoreColor(idx.score)}">${fmtNum(idx.score, 1)}</span>
             <span class="muted" style="font-size:12px"> / 100</span>
           </div>
-          <span class="muted" style="font-size:10.5px;text-align:right">Composite of objective physical indicators<br/>(not a rating of individual MPs or parties)</span>
+          <span class="muted" style="font-size:10.5px;text-align:right">Composite of physical &amp; socio-economic indicators<br/>(measures local conditions, not MPs or parties)</span>
         </div>
         <div class="scorecard-bars">${barsHtml}</div>
       </div>
@@ -3308,7 +3362,7 @@ function renderPhysicalTab(div) {
           <span class="tag">ABS Census 2021</span>
         </div>
         <p class="muted" style="margin:0">
-          <strong>${escapeHtml(div.division)}</strong> is a newly created 2025 redistribution boundary with no direct 2021 Census CED baseline. Rather than estimating figures, 2021 Census tenure shares are marked unavailable until 2026 Census CED releases (2025 ERP, 2026 rents, ATO &amp; SALM metrics above remain live).
+          <strong>${escapeHtml(div.division)}</strong> is a newly created 2025 redistribution boundary with no direct 2021 Census CED baseline. 2021 Census tenure shares are left blank until 2026 Census CED figures are published (2025 ERP, 2026 rents, ATO, and SALM figures above are live).
         </p>
       </div>
     `;
@@ -3414,7 +3468,7 @@ function renderPhysicalTab(div) {
                   `;
                 })
                 .join("")
-            : `<p class="muted" style="margin:0;font-size:11.5px">No public hospital campus is situated inside ${escapeHtml(div.division)}'s boundary (residents typically use neighbouring regional or metro hospitals).</p>`
+            : `<p class="muted" style="margin:0;font-size:11.5px">No public hospital is located inside ${escapeHtml(div.division)} (residents use nearby metropolitan or regional hospitals).</p>`
         }
         <div class="vote-meta">
           <span>Australian Institute of Health and Welfare</span>
@@ -3603,7 +3657,7 @@ function renderPhysicalTab(div) {
           <div class="physical-kpi">
             <div class="physical-kpi-val accent">${cm.transit_and_active_pct !== null && cm.transit_and_active_pct !== undefined ? `${fmtNum(cm.transit_and_active_pct, 1)}%` : "—"}</div>
             <div class="physical-kpi-lbl">Active &amp; Public Commute</div>
-            <div class="physical-kpi-sub">Transit ${fmtNum(cm.public_transit_pct, 1)}% · Walk/Bike ${fmtNum(cm.active_transport_pct, 1)}%${cm.wfh_pct != null ? ` · WFH ${fmtNum(cm.wfh_pct, 1)}%` : ""}</div>
+            <div class="physical-kpi-sub">Public transport ${fmtNum(cm.public_transit_pct, 1)}% · Walk/Bike ${fmtNum(cm.active_transport_pct, 1)}%${cm.wfh_pct != null ? ` · WFH ${fmtNum(cm.wfh_pct, 1)}%` : ""}</div>
           </div>
           <div class="physical-kpi">
             <div class="physical-kpi-val warn">${carLocked != null ? `${fmtNum(carLocked, 1)}%` : "—"}</div>
@@ -3696,7 +3750,7 @@ function renderPhysicalTab(div) {
         ${committees.length ? `<div style="margin-top:6px"><span class="muted" style="font-size:10.5px">Committees (${committees.length}):</span><div class="role-list">${renderChips(committees)}</div></div>` : ""}
         ${
           rep.tvfy_url
-            ? `<div class="quiet-ref">External reference: <a href="${escapeHtml(rep.tvfy_url)}" target="_blank" rel="noopener">They Vote For You profile ↗</a> (external policy summaries — not used as a score on this site).</div>`
+            ? `<div class="quiet-ref">External reference: <a href="${escapeHtml(rep.tvfy_url)}" target="_blank" rel="noopener">They Vote For You profile ↗</a> (external voting summaries; not used in the map index).</div>`
             : ""
         }
       `
@@ -3827,7 +3881,7 @@ function renderPhysicalTab(div) {
           <span>Crude <strong>${fmtNum(mhDiv.crude_mortality_per_100k, 0)}</strong>/100k → Age-adjusted <strong>${fmtNum(mhDiv.all_cause_asr_per_100k, 0)}</strong>/100k · PYLL &lt;75: <strong>${fmtNum(mhDiv.pyll_rate_per_1k, 1)}</strong>/1k</span>
         </div>
         <div class="muted" style="font-size:10.5px;margin-top:6px;line-height:1.45">
-          <strong>150-division patterns:</strong> Avg age predicts crude deaths (<code>r = +${fmtNum(mhCorr.avg_age_vs_crude_mortality?.r, 2)}</code>) but vanishes after age-standardising avoidable deaths (<code>r = +${fmtNum(mhCorr.avg_age_vs_pad_asr?.r, 2)}</code>), which track SEIFA disadvantage (<code>r = ${fmtNum(mhCorr.seifa_irsad_vs_pad_asr?.r, 2)}</code>). Clinical GPs/100k track higher SEIFA (<code>r = +${fmtNum(mhCorr.gp_fte_per_100k_vs_seifa_irsad?.r, 2)}</code>) and higher gaps (<code>r = +${fmtNum(mhCorr.gp_fte_per_100k_vs_gp_oop_gap?.r, 2)}</code>); GP workload tracks lower gaps (<code>r = ${fmtNum(mhCorr.gp_workload_vs_gp_oop_gap?.r, 2)}</code>).
+          <strong>150-division patterns:</strong> Average age correlates with crude deaths (<code>r = +${fmtNum(mhCorr.avg_age_vs_crude_mortality?.r, 2)}</code>) but not with age-standardised avoidable deaths (<code>r = +${fmtNum(mhCorr.avg_age_vs_pad_asr?.r, 2)}</code>), which track SEIFA disadvantage (<code>r = ${fmtNum(mhCorr.seifa_irsad_vs_pad_asr?.r, 2)}</code>). Clinical GPs/100k track higher SEIFA (<code>r = +${fmtNum(mhCorr.gp_fte_per_100k_vs_seifa_irsad?.r, 2)}</code>) and higher gaps (<code>r = +${fmtNum(mhCorr.gp_fte_per_100k_vs_gp_oop_gap?.r, 2)}</code>); GP workload tracks lower gaps (<code>r = ${fmtNum(mhCorr.gp_workload_vs_gp_oop_gap?.r, 2)}</code>).
         </div>
       </div>
     `;
@@ -4011,7 +4065,7 @@ function renderDirectVotesTab(div, activeTopic = "all") {
   el.innerHTML = `
     <div class="notice">
       Raw 2026 House of Representatives roll-call votes extracted directly from official
-      <strong>OpenAustralia / APH ParlParse XML</strong> (${escapeHtml(winStr)}, ${dv.total_divisions || 199} divisions). Zero editorial weighting — inspect each bill heading and Aye/No vote directly.
+      <strong>OpenAustralia / APH ParlParse XML</strong> (${escapeHtml(winStr)}, ${dv.total_divisions || 199} divisions). Each bill heading and recorded Aye/No vote is shown directly without weighting.
     </div>
     ${attentionHtml}
     <div class="money-kpi-grid">
@@ -4192,7 +4246,7 @@ function renderHansardTab(div) {
     }
   };
 
-  el._triggerLoad = () => loadLocalFts(document.getElementById("hansard-query").value.trim(), currentScope);
+  el._triggerLoad = () => loadLocalFts(document.getElementById("hansard-query")?.value?.trim() || defaultQuery, currentScope);
 
   document.getElementById("hansard-form").addEventListener("submit", (e) => {
     e.preventDefault();
@@ -4425,7 +4479,7 @@ function renderMoneyTab(div, overridePartyKey = null) {
     ausHtml += `
       <div class="money-card">
         <div class="section-label" style="margin-bottom:4px">AEC ↔ AusTender Entity Overlaps (${overlaps.length})</div>
-        <p class="muted" style="font-size:10.5px;margin:0 0 6px">Factual exact-name matches between AEC disclosed returns and recent AusTender contract notices — see primary citations.</p>
+        <p class="muted" style="font-size:10.5px;margin:0 0 6px">Exact-name matches between AEC disclosed returns and recent AusTender contract notices — see primary citations.</p>
         ${overlaps
           .slice(0, 6)
           .map((ov) => {
@@ -4484,7 +4538,7 @@ function renderMoneyTab(div, overridePartyKey = null) {
         abnMatches.length
           ? `<div class="money-card">
                <div class="section-label" style="margin-bottom:4px">AusTender Suppliers Matched by ABN in ATO Tax Transparency</div>
-               <p class="muted" style="font-size:10.5px;margin:0 0 6px">Factual ABN join between recent AusTender contract notices and ATO published corporate tax returns. Zero tax payable may reflect legitimate losses, deductions, or R&amp;D offsets — see ATO report.</p>
+               <p class="muted" style="font-size:10.5px;margin:0 0 6px">ABN matches between recent AusTender contract notices and ATO published corporate tax returns. Zero tax payable may reflect legitimate losses, deductions, or R&amp;D offsets — see ATO report.</p>
                ${abnMatches
                  .slice(0, 8)
                  .map((m) => `
@@ -4613,7 +4667,7 @@ function renderMoneyTab(div, overridePartyKey = null) {
         wMatches.length
           ? `<div class="money-card">
                <div class="section-label" style="margin-bottom:4px">AusTender Federal Contractors in WGEA Gender Pay Gap Data</div>
-               <p class="muted" style="font-size:10.5px;margin:0 0 6px">Factual 11-digit ABN match between recent AusTender contractors and WGEA published employer median total remuneration gender pay gaps (positive % = higher median male pay).</p>
+               <p class="muted" style="font-size:10.5px;margin:0 0 6px">11-digit ABN matches between recent AusTender contractors and WGEA published employer median total remuneration gender pay gaps (positive % = higher median male pay).</p>
                ${wMatches
                  .slice(0, 8)
                  .map((m) => {
@@ -4836,7 +4890,7 @@ function renderPlanningTab(div) {
 
   el.innerHTML = `
     <div class="notice">
-      Development Applications ingested directly from <strong>official state &amp; council open portals</strong> across all 8 states &amp; territories (zero calls to the PlanningAlerts API; council scraper patterns credited to <a href="https://github.com/planningalerts-scrapers" target="_blank" rel="noopener">planningalerts-scrapers ↗</a>).
+      Development Applications ingested directly from <strong>official state &amp; council open portals</strong> across all 8 states &amp; territories (council scraper patterns credited to <a href="https://github.com/planningalerts-scrapers" target="_blank" rel="noopener">planningalerts-scrapers ↗</a>).
     </div>
     ${activeFeedBadges ? `<div class="pill-row">${activeFeedBadges}</div>` : ""}
     <div id="planning-results">${bodyHtml}</div>

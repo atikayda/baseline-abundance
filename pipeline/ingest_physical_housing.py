@@ -394,10 +394,10 @@ def build_physical_housing(force: bool = False) -> Dict[str, Any]:
         },
         "license": "CC BY 4.0 — Australian Bureau of Statistics",
         "methodology_note": (
-            "- **Source:** Directly ingested from ABS 2021 Census CED tables via `data.api.abs.gov.au` (no interpolation or modelling).\n"
+            "- **Source:** ABS 2021 Census CED tables via `data.api.abs.gov.au` (no spatial interpolation or modelling).\n"
             "- **Tenure & social housing:** `total_dwellings`, `rented_dwellings`, and `social_housing_dwellings` (State/Territory + Community housing) from `C21_G37_CED` (`STRD=_T` occupied private dwellings); `rented_pct` and `social_housing_pct` are shares of `total_dwellings`.\n"
             "- **High-rent & high-mortgage pressure:** `high_rent_pct` is the share of stated renters paying **$550+/week** from `C21_G40_CED` (`RNTRD` codes `10–14`, `LLDD=_T`); `high_mortgage_pct` is the share of stated mortgaged households paying **$3,000+/month** from `C21_G38_CED` (`MRERD` codes `10–11`, `STRD=_T`), both excluding Census *Not stated*.\n"
-            "- **2024–25 redistribution caveat:** Bullwinkel WA did not exist in the 2021 Census CED geography and is flagged `census_2021_available: false` with `null` values rather than synthesised estimates."
+            "- **2024–25 redistribution:** Bullwinkel WA was created after the 2021 Census and is set to `census_2021_available: false` with `null` values."
         ),
         "national_summary": {
             "divisions_total": len(divisions),

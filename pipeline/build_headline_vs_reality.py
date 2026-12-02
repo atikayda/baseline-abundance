@@ -556,11 +556,11 @@ def run(force: bool = False) -> dict[str, Any]:
             },
         ],
         "methodology_note": (
-            "- **Strict non-fabrication rule:** Every indicator pairs an official headline metric with an explicitly named, reproducible primary-record metric computed directly from ABS, DSS, ATO, JSA, and state rental bond releases — zero guessed or synthetic estimates.\n"
-            "- **Jobs & income support (`unemployment_payment_rate_pct`, `working_age_support_pct_residents`):** Contrasts narrow ILO headline unemployment (`SALM`, 1-hour rule) against DSS `JobSeeker + Youth Allowance (Other)` over the labour force, and against total working-age non-student income support (`JobSeeker + YA-Other + DSP + Parenting Single + Carer`) over ERP residents (noting a modest share work part-time). National & state **ABS Underutilisation** (`LF_UNDER`) adds part-time workers wanting more hours.\n"
-            "- **Market rent vs. CPI rent (`bond_vs_cpi_rent_gap_pp`):** Across the **94** NSW/VIC/SA divisions with open 2026 rental bond registers, compares observed 2021 Census → 2026 new-bond rent growth against 5-year ABS CPI Rent (which tracks all existing stock leases). Non-bond states remain `null` rather than interpolated.\n"
-            "- **Housing completions vs. approvals (`BUILDING_ACTIVITY`):** Compares rolling 4-quarter actual residential completions and the under-construction backlog against 12-month `BA_SA2` approvals and the **240,000/yr** National Housing Accord benchmark.\n"
-            "- **Macro & living costs (`ANA_AGG`, `LCI`, `WPI`):** Contrasts headline Real GDP against **Real GDP per Capita** and **Real Net National Disposable Income per Capita**, and compares **ABS Employee LCI** (which includes mortgage interest) against **ABS Wage Price Index**."
+            "- **Sources & scope:** Every indicator pairs a headline series with a primary-record series from ABS, DSS, ATO, JSA, and state rental bond releases.\n"
+            "- **Jobs & income support (`unemployment_payment_rate_pct`, `working_age_support_pct_residents`):** Compares ILO headline unemployment (`SALM`, 1-hour rule) with DSS `JobSeeker + Youth Allowance (Other)` as a share of the labour force, and with total working-age non-student income support (`JobSeeker + YA-Other + DSP + Parenting Single + Carer`) as a share of ERP residents (some recipients also work part-time). National and state **ABS Underutilisation** (`LF_UNDER`) adds part-time workers wanting more hours.\n"
+            "- **Market rent vs. CPI rent (`bond_vs_cpi_rent_gap_pp`):** Across the **94** NSW, VIC, and SA divisions with open 2026 rental bond registers, compares observed 2021 Census → 2026 new-bond rent growth with 5-year ABS CPI Rent (which covers all existing leases). States without published 2026 bond registers are set to `null`.\n"
+            "- **Housing completions vs. approvals (`BUILDING_ACTIVITY`):** Compares rolling 4-quarter residential completions and dwellings under construction with 12-month `BA_SA2` approvals and the **240,000/yr** National Housing Accord benchmark.\n"
+            "- **Macro & living costs (`ANA_AGG`, `LCI`, `WPI`):** Compares headline Real GDP with **Real GDP per Capita** and **Real Net National Disposable Income per Capita**, and compares **ABS Employee LCI** (which includes mortgage interest) with the **ABS Wage Price Index**."
         ),
         "national_summary": {
             "divisions_total": len(by_division_key),
@@ -595,8 +595,8 @@ def run(force: bool = False) -> dict[str, Any]:
                 "cer_nger_corporations_count": nger_sum.get("corporations_reported", 398),
                 "note": (
                     "Headline Paris target reporting includes LULUCF (land-use and forestry carbon sinks modelled via FullCAM). "
-                    "Independent analysts track gross emissions excluding LULUCF alongside net totals because large land-sink "
-                    "revisions since 2005 can show steep net reductions even while industrial, energy, and transport emissions fall far slower."
+                    "Gross emissions excluding LULUCF are reported alongside net totals because post-2005 land-sink "
+                    "revisions can reduce net figures even when industrial, energy, and transport emissions decline much more slowly."
                 ),
                 "source_url": "https://www.dcceew.gov.au/climate-change/publications/national-greenhouse-gas-inventory-quarterly-updates",
             },
@@ -608,14 +608,14 @@ def run(force: bool = False) -> dict[str, Any]:
                 "title": "Hospital 'Wait-to-Wait' (GP Referral → First Outpatient Specialist Appointment)",
                 "what_is_reported": "AIHW MyHospitals elective surgery wait times start only after a hospital specialist places a patient onto the surgical waitlist.",
                 "what_is_missing": "No uniform national dataset tracks how many months patients wait between a GP referral and seeing a public hospital specialist in the first place (only selected states publish partial outpatient queues).",
-                "status": "Unreported nationally — flagged explicitly rather than estimated.",
+                "status": "Not reported nationally; omitted from electorate metrics.",
             },
             {
                 "id": "dss_electorate_zero_hours_split",
                 "title": "Exact 'Zero-Hours Jobless' Share Inside Working-Age Pensions by Electorate",
                 "what_is_reported": "DSS publishes quarterly electorate counts for JobSeeker, Youth Allowance, DSP, Parenting Payment Single, and Carer Payment.",
-                "what_is_missing": "DSS does not publish per-electorate earnings-free splits across every working-age payment, so a modest share of recipients earn part-time wages while on income support.",
-                "status": "Labelled strictly as Working-Age Income Support Rate rather than '100% jobless'.",
+                "what_is_missing": "DSS does not publish per-electorate earnings-free splits across every working-age payment, so some recipients also earn part-time wages while on income support.",
+                "status": "Reported as Working-Age Income Support Rate, not a zero-hours jobless rate.",
             },
         ],
         "by_division_key": by_division_key,

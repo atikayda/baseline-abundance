@@ -1430,10 +1430,10 @@ def build_housing_living_floor(force: bool = False) -> Dict[str, Any]:
             },
         },
         "methodology_note": (
-            "- **Census & supply baseline:** Combines native 2021 Census CED medians/dwellings (149 divisions; Bullwinkel WA flagged `census_2021_available: false`) with SA2 → CED2025 population growth (ABS ERP 2021–2025) vs. `BA_SA2` 12-month dwelling approvals (all 150 divisions).\n"
-            "- **Macro housing inflation:** Quarterly 2021-Q3 – 2026-Q3 state series from ABS `RES_DWELL_ST`, `RES_DWELL`, spliced CPI `1.1.0` + `2.0.0` capital-city Rents, WPI, LCI, and RBA `F6`/`F5` lending rates.\n"
-            "- **2026 market rent provenance:** Direct 2026 rental bond medians for **NSW** (Oct 2026 Fair Trading), **VIC** (Jun 2026 DFFH LGA), and **SA** (Apr–Jun 2026 CBS plus Q3 2026 Adelaide metro house sales), and state CPI-Rent-indexed 2021 → 2026-Q3 medians for **QLD, WA, TAS, ACT, and NT** (Bullwinkel WA uses outer-Perth neighbour CPI-indexed rent for the 2026 ladder while keeping 2021 Census fields `null`).\n"
-            "- **Affordability ladder:** Tests each division's 2026 weekly median rent against 9 official statutory payments and full-time median worker earnings at the standard **30%** housing stress benchmark."
+            "- **Census & supply baseline:** Combines 2021 Census CED medians and dwelling counts (149 divisions; Bullwinkel WA marked `census_2021_available: false`) with SA2 → CED2025 population growth (ABS ERP 2021–2025) and `BA_SA2` 12-month dwelling approvals (all 150 divisions).\n"
+            "- **Macro housing inflation:** Quarterly 2021-Q3 to 2026-Q3 state series from ABS `RES_DWELL_ST`, `RES_DWELL`, spliced CPI `1.1.0` + `2.0.0` capital-city Rents, WPI, LCI, and RBA `F6`/`F5` lending rates.\n"
+            "- **2026 market rent sources:** 2026 rental bond medians for **NSW** (Oct 2026 Fair Trading), **VIC** (Jun 2026 DFFH LGA), and **SA** (Apr–Jun 2026 CBS plus Q3 2026 Adelaide metro house sales), and state CPI-Rent-indexed 2021 → 2026-Q3 medians for **QLD, WA, TAS, ACT, and NT** (Bullwinkel WA uses adjoining outer-Perth CPI-indexed rent for the 2026 comparison while keeping 2021 Census fields `null`).\n"
+            "- **Affordability ladder:** Compares each division's 2026 weekly median rent with 9 statutory payment and full-time median wage benchmarks at the **30%** housing-stress threshold."
         ),
         "rba_rates": rba_rates,
         "wage_benchmarks": wage_benchmarks,

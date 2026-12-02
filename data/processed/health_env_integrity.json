@@ -49153,7 +49153,7 @@
     "source_url": "https://data.gov.au/data/dataset/corporate-transparency",
     "dataset_download_url": "https://data.gov.au/data/dataset/c2524c87-cea4-4636-acac-599a82048a26/resource/15bf4eaa-7a14-48e9-8a3f-092df32a644e/download/2024-25-corporate-report-of-entity-tax-information.xlsx",
     "license": "CC BY 3.0 AU — Australian Taxation Office",
-    "note": "Covers corporate tax entities reporting total income of $100M+ in ATO 2024-25 returns (cut-off 1 Aug 2026). Per ATO guidance, $0 income tax payable can arise from capital deductions, prior-year losses, or accounting/tax timing differences and is presented strictly as factual public tax disclosure alongside AusTender ABN records.",
+    "note": "Covers corporate tax entities reporting total income of $100M+ in ATO 2024–25 returns (cut-off 1 Aug 2026). Under ATO guidance, $0 income tax payable can reflect capital deductions, prior-year losses, or accounting and tax timing differences; figures are reported from public tax disclosures alongside AusTender ABN records.",
     "summary": {
       "entities_2024_25": 4267,
       "entities_total_rows": 4378,

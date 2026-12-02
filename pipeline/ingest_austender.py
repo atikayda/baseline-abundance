@@ -49,10 +49,10 @@ OVERLAP_LABEL = (
     "see primary citations"
 )
 OVERLAP_METHODOLOGY_NOTE = (
-    "Strictly factual exact normalized legal-name overlap between organisations appearing in "
-    "official AEC Transparency Register returns and suppliers in recent AusTender OCDS contract "
-    "notices. Appearance in both public registers is common for large Australian enterprises and "
-    "implies no impropriety or causal link; always inspect the linked primary citations."
+    "Exact normalised legal-name match between organisations in AEC Transparency Register returns "
+    "and suppliers in recent AusTender OCDS contract notices. Large Australian enterprises commonly "
+    "appear in both public registers; inclusion does not indicate a causal link or impropriety. "
+    "Refer to the linked primary records."
 )
 
 

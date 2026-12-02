@@ -447,8 +447,8 @@ def ingest_dss_by_ced(force: bool = False) -> Dict[str, Any]:
         "download_url": DSS_CSV_URL,
         "license": "CC BY 2.5 AU (Department of Social Services)",
         "methodology_note": (
-            "- **Geography:** Native quarterly recipient counts keyed directly by ABS 2024/2025 Commonwealth Electoral Division (no spatial interpolation).\n"
-            "- **Overlap caveat:** Individuals can receive both an income-support payment and Commonwealth Rent Assistance; `total_key_payments` sums the 7 tracked payment streams."
+            "- **Geography:** Quarterly recipient counts published by ABS 2024/2025 Commonwealth Electoral Division (no spatial interpolation).\n"
+            "- **Payment overlap:** Individuals can receive both an income-support payment and Commonwealth Rent Assistance; `total_key_payments` sums the 7 tracked payment streams."
         ),
         "national_totals": national_totals,
         "medians": medians,
@@ -573,9 +573,9 @@ def ingest_wgea_gender_pay_gap(
         "data_explorer_url": WGEA_EXPLORER_URL,
         "license": "CC BY 3.0 AU (Workplace Gender Equality Agency)",
         "methodology_note": (
-            "Official WGEA 2024–25 employer gender pay gaps (total remuneration and base salary). "
-            "Positive values indicate men's median/average pay exceeds women's; WGEA defines the neutral "
-            "target range as -5% to +5%. Federal contractor matches are strictly factual exact 11-digit "
+            "WGEA 2024–25 employer gender pay gaps (total remuneration and base salary). "
+            "Positive values indicate men's median or average pay exceeds women's; WGEA sets the neutral "
+            "target range at -5% to +5%. Federal contractor matches are exact 11-digit "
             "ABN joins against recent AusTender OCDS notices."
         ),
         "summary": {
@@ -704,8 +704,8 @@ def ingest_cer_nger_emissions(
         "methodology_note": (
             "Reported corporate Scope 1 (direct) and Scope 2 (purchased electricity) greenhouse gas emissions "
             "(t CO2-e) and net energy consumed (GJ) under the National Greenhouse and Energy Reporting Act 2007. "
-            "Corporate overlaps match strictly on verified 11-digit ABN or exact normalized legal name across "
-            "ATO Corporate Tax Transparency, AusTender OCDS, and AEC returns — see primary citations."
+            "Cross-register overlaps are matched on 11-digit ABN or exact normalised legal name across "
+            "ATO Corporate Tax Transparency, AusTender OCDS, and AEC returns; see linked primary records."
         ),
         "summary": {
             "corporations_reported": len(corporations),
