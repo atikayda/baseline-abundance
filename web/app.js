@@ -180,6 +180,10 @@ function escapeHtml(str) {
     .replace(/"/g, "&quot;");
 }
 
+function formatInlineCode(str) {
+  return escapeHtml(str).replace(/`([^`]+)`/g, "<code>$1</code>");
+}
+
 function fmtNum(val, decimals = 0) {
   const n = Number(val);
   if (!Number.isFinite(n)) return "—";
@@ -1453,7 +1457,7 @@ function renderLayerInfoCard() {
     </div>
     <div class="evidence-tagline">${escapeHtml(layer.name)}</div>
     <p class="evidence-summary">${escapeHtml(layer.description)}</p>
-    ${extraNote ? `<div class="evidence-debate"><strong>Data note:</strong> ${escapeHtml(extraNote)}</div>` : ""}
+    ${extraNote ? `<div class="evidence-debate"><strong>Data note:</strong> ${formatInlineCode(extraNote)}</div>` : ""}
     ${weightsHtml}
     <div class="evidence-citations" style="margin-top:6px">
       <a href="${escapeHtml(layer.sourceUrl)}" target="_blank" rel="noopener">${escapeHtml(layer.sourceLabel)} ↗</a>
