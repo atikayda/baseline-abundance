@@ -112,6 +112,10 @@
       full: "Freedom of Information",
       desc: "Legal right to request official documents held by Australian government agencies.",
     },
+    FTE: {
+      full: "Full-Time Equivalent",
+      desc: "Standardised workforce measure combining full-time and part-time hours into full-time equivalents (for NHWDS medical practitioners, 1.0 FTE equals 40 hours per week).",
+    },
     FTS5: {
       full: "Full-Text Search (SQLite FTS5)",
       desc: "Local full-text search index used on this site to search 2026 Hansard transcripts instantly.",
@@ -179,6 +183,10 @@
     NGER: {
       full: "National Greenhouse and Energy Reporting scheme",
       desc: "Mandatory annual federal register tracking greenhouse gas emissions and energy use by large Australian corporations.",
+    },
+    NHWDS: {
+      full: "National Health Workforce Dataset",
+      desc: "Official Department of Health, Disability and Ageing dataset combining AHPRA practitioner registrations and annual workforce surveys by location, speciality, and FTE.",
     },
     NPI: {
       full: "National Pollutant Inventory",

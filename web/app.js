@@ -1421,6 +1421,52 @@ const MAP_LAYERS = [
     },
   },
   {
+    id: "gp_fte_per_100k",
+    group: "Mobility, Health & Parliament",
+    name: "Clinical GPs per 100k Residents (NHWDS 2025)",
+    shortName: "Clinical GPs / 100k",
+    scale: "abundance",
+    swatch: "#047857",
+    sourceLabel: "DoHDA National Health Workforce Dataset SA3 (NHWDS 2025, CC BY 4.0)",
+    sourceUrl: "https://hwd.health.gov.au/resources/information/datatool.html",
+    description:
+      "Employed Specialist General Practitioners (Clinical FTE, 40 hrs/wk = 1 FTE) per 100,000 residents by primary practice location, apportioned from 335 SA3s across all 150 divisions.",
+    getUnit: () => "Clinical GP FTE / 100k",
+    getValue(key) {
+      const d = state.medicareHealth?.by_division_key?.[key];
+      return d && d.gp_fte_per_100k != null ? Number(d.gp_fte_per_100k) : null;
+    },
+    formatValue(val) {
+      return val === null || val === undefined ? "—" : `${fmtNum(val, 1)} / 100k`;
+    },
+    formatTick(val) {
+      return `${fmtNum(val, 0)}`;
+    },
+  },
+  {
+    id: "gp_visits_per_gp_fte_per_week",
+    group: "Mobility, Health & Parliament",
+    name: "GP Workload (Weekly Resident Visits / Local GP FTE)",
+    shortName: "GP Workload / Wk",
+    scale: "pressure",
+    swatch: "#c2410c",
+    sourceLabel: "AIHW Medicare (2024–25) ÷ DoHDA NHWDS Clinical GP FTE (2025)",
+    sourceUrl: "https://hwd.health.gov.au/resources/information/datatool.html",
+    description:
+      "Weekly Medicare-subsidised GP visits by division residents divided by local Clinical GP FTE. High ratios highlight outer-suburban/regional supply strain (and cross-boundary commuting into nearby clinics).",
+    getUnit: () => "visits / GP FTE / wk",
+    getValue(key) {
+      const d = state.medicareHealth?.by_division_key?.[key];
+      return d && d.gp_visits_per_gp_fte_per_week != null ? Number(d.gp_visits_per_gp_fte_per_week) : null;
+    },
+    formatValue(val) {
+      return val === null || val === undefined ? "—" : `${fmtNum(val, 1)} / wk`;
+    },
+    formatTick(val) {
+      return `${fmtNum(val, 0)}`;
+    },
+  },
+  {
     id: "avg_age_est_years",
     group: "Mobility, Health & Parliament",
     name: "Average Resident Age (Years, Age Control)",
@@ -1770,6 +1816,8 @@ function renderLayerInfoCard() {
     layer.id === "gp_avg_oop_aud" ||
     layer.id === "specialist_avg_oop_aud" ||
     layer.id === "gp_services_per_person" ||
+    layer.id === "gp_fte_per_100k" ||
+    layer.id === "gp_visits_per_gp_fte_per_week" ||
     layer.id === "avg_age_est_years"
   ) {
     const mns = state.medicareHealth?.national_summary || {};
@@ -1782,6 +1830,10 @@ function renderLayerInfoCard() {
       extraNote = `AIHW FY 2024–25: national average specialist gap is **$${fmtNum(mns.specialist_avg_oop_aud, 2)}/visit** (**$${fmtNum(mns.specialist_annual_oop_per_patient_aud, 0)}/patient/yr**); Medicare covers only **${fmtNum(mns.specialist_medicare_coverage_pct, 1)}%** of total specialist fees.`;
     } else if (layer.id === "gp_services_per_person") {
       extraNote = `AIHW FY 2024–25: **${fmtNum(mns.gp_services_per_person, 2)}** Medicare-subsidised GP visits per person/year nationally (**${fmtNum(mns.gp_services_total)}** total services); correlation with division average age is **r = +${fmtNum(mc.avg_age_vs_gp_attendances?.r, 2)}** (Chronic Care Plans: **r = +${fmtNum(mc.avg_age_vs_chronic_plans?.r, 2)}**).`;
+    } else if (layer.id === "gp_fte_per_100k") {
+      extraNote = `NHWDS ${mns.nhwds_year || "2025"}: **${fmtNum(mns.gp_headcount_total)}** employed specialist GPs (**${fmtNum(mns.gp_fte_clinical_total, 0)}** Clinical FTE = **${fmtNum(mns.gp_fte_per_100k, 1)}/100k**, or 1 Clinical GP FTE per **${fmtNum(mns.residents_per_gp_fte)}** residents). Higher-SEIFA divisions attract more GPs (**r = +${fmtNum(mc.gp_fte_per_100k_vs_seifa_irsad?.r, 2)}**) and charge higher gaps (**r = +${fmtNum(mc.gp_fte_per_100k_vs_gp_oop_gap?.r, 2)}**).`;
+    } else if (layer.id === "gp_visits_per_gp_fte_per_week") {
+      extraNote = `National average **${fmtNum(mns.gp_visits_per_gp_fte_per_week, 1)}** resident Medicare GP visits per local Clinical GP FTE/week (strongly inverse to GP gap fees: **r = ${fmtNum(mc.gp_workload_vs_gp_oop_gap?.r, 2)}**). Reflects both local GP strain and cross-boundary commuting from outer suburbs to CBD/hub clinics.`;
     } else {
       extraNote = `Across all **150** divisions, average age strongly predicts **crude mortality** (**r = +${fmtNum(mc.avg_age_vs_crude_mortality?.r, 2)}**) yet drops to **r = +${fmtNum(mc.avg_age_vs_all_cause_asr?.r, 2)}** for age-standardised mortality and **r = +${fmtNum(mc.avg_age_vs_pad_asr?.r, 2)}** for potentially avoidable deaths.`;
     }
@@ -3731,10 +3783,20 @@ function renderPhysicalTab(div) {
     medicareHealthHtml = `
       <div class="physical-section-card" id="card-medicare-health">
         <div class="physical-section-head">
-          <span class="physical-section-title">Medicare Gaps, Health Outcomes &amp; Age</span>
-          <span class="tag tag-cat">AIHW 2024–25 &amp; MORT · CC BY 4.0</span>
+          <span class="physical-section-title">GP Workforce, Medicare Gaps &amp; Health Outcomes</span>
+          <span class="tag tag-cat">AIHW 2024–25, NHWDS 2025 &amp; MORT · CC BY 4.0</span>
         </div>
         <div class="physical-kpi-grid">
+          <div class="physical-kpi">
+            <div class="physical-kpi-val ${mhDiv.gp_fte_per_100k < 85 ? "warn" : "accent"}">${fmtNum(mhDiv.gp_fte_per_100k, 1)}</div>
+            <div class="physical-kpi-lbl">Clinical GPs / 100k (NHWDS)</div>
+            <div class="physical-kpi-sub">${fmtNum(mhDiv.gp_headcount)} specialist GPs (${fmtNum(mhDiv.gp_fte_clinical, 0)} FTE) · 1 per ${fmtNum(mhDiv.residents_per_gp_fte)}</div>
+          </div>
+          <div class="physical-kpi">
+            <div class="physical-kpi-val ${mhDiv.gp_visits_per_gp_fte_per_week > 140 ? "warn" : ""}">${fmtNum(mhDiv.gp_visits_per_gp_fte_per_week, 1)} / wk</div>
+            <div class="physical-kpi-lbl">Resident Visits / Local GP FTE</div>
+            <div class="physical-kpi-sub">${fmtNum(mhDiv.avg_clinical_hours_per_gp, 1)} clinical hrs/GP/wk · ${fmtNum(mhDiv.gp_services_per_person, 2)} visits/resident/yr</div>
+          </div>
           <div class="physical-kpi">
             <div class="physical-kpi-val warn">$${fmtNum(mhDiv.gp_avg_oop_aud, 2)}</div>
             <div class="physical-kpi-lbl">Avg GP Gap Fee / Visit</div>
@@ -3757,15 +3819,15 @@ function renderPhysicalTab(div) {
           </div>
         </div>
         <div class="data-row" style="margin-top:6px">
-          <span>GP Visits &amp; Chronic/Mental Care</span>
-          <span><strong>${fmtNum(mhDiv.gp_services_per_person, 2)}</strong> GP visits/person · <strong>${fmtNum(mhDiv.gp_chronic_mgmt_per_100, 1)}</strong> chronic plans · <strong>${fmtNum(mhDiv.gp_mental_health_per_100, 1)}</strong> GP mental health /100</span>
+          <span>Chronic &amp; Mental Health Access</span>
+          <span><strong>${fmtNum(mhDiv.gp_chronic_mgmt_per_100, 1)}</strong> chronic plans · <strong>${fmtNum(mhDiv.gp_mental_health_per_100, 1)}</strong> GP mental health · <strong>${fmtNum(mhDiv.allied_mental_health_per_100, 1)}</strong> allied MH /100</span>
         </div>
         <div class="data-row">
           <span>Crude vs. Age-Standardised Mortality</span>
           <span>Crude <strong>${fmtNum(mhDiv.crude_mortality_per_100k, 0)}</strong>/100k → Age-adjusted <strong>${fmtNum(mhDiv.all_cause_asr_per_100k, 0)}</strong>/100k · PYLL &lt;75: <strong>${fmtNum(mhDiv.pyll_rate_per_1k, 1)}</strong>/1k</span>
         </div>
         <div class="muted" style="font-size:10.5px;margin-top:6px;line-height:1.45">
-          <strong>150-division age check:</strong> Avg age predicts crude deaths (<code>r = +${fmtNum(mhCorr.avg_age_vs_crude_mortality?.r, 2)}</code>) but vanishes after age-standardising avoidable deaths (<code>r = +${fmtNum(mhCorr.avg_age_vs_pad_asr?.r, 2)}</code>), which track SEIFA disadvantage instead (<code>r = ${fmtNum(mhCorr.seifa_irsad_vs_pad_asr?.r, 2)}</code>).
+          <strong>150-division patterns:</strong> Avg age predicts crude deaths (<code>r = +${fmtNum(mhCorr.avg_age_vs_crude_mortality?.r, 2)}</code>) but vanishes after age-standardising avoidable deaths (<code>r = +${fmtNum(mhCorr.avg_age_vs_pad_asr?.r, 2)}</code>), which track SEIFA disadvantage (<code>r = ${fmtNum(mhCorr.seifa_irsad_vs_pad_asr?.r, 2)}</code>). Clinical GPs/100k track higher SEIFA (<code>r = +${fmtNum(mhCorr.gp_fte_per_100k_vs_seifa_irsad?.r, 2)}</code>) and higher gaps (<code>r = +${fmtNum(mhCorr.gp_fte_per_100k_vs_gp_oop_gap?.r, 2)}</code>); GP workload tracks lower gaps (<code>r = ${fmtNum(mhCorr.gp_workload_vs_gp_oop_gap?.r, 2)}</code>).
         </div>
       </div>
     `;
