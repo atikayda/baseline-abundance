@@ -615,16 +615,9 @@ def build_building_approvals(force: bool = False) -> Dict[str, Any]:
             "label": window_label,
         },
         "methodology_note": (
-            f"Ingested rolling 12-month monthly new residential dwelling approvals ({window_label}) directly from "
-            "ABS Data API `BA_SA2` (MEASURE=1 Number of dwelling units, SECTOR=9 Total Sectors, WORK_TYPE=1 "
-            "New, BUILDING_TYPE 100 Total Residential = 110 Houses + 150 Total Other Residential [120 Townhouses "
-            "& Semi-detached + 130 Apartments]). ABS ASGS 2021 SA2 polygons (`geo.abs.gov.au`) were "
-            "spatially intersected onto all 150 ASGS 2025 Commonwealth Electoral Divisions (`electorates.geojson`) "
-            "using deterministic interior-grid area-weighted proportional splitting for SA2s straddling electorate "
-            "boundaries. `approvals_per_1000_dwellings` divides 12-month approved dwellings by 2021 Census occupied "
-            "private dwellings from `physical_housing.json` (marked `null` for Bullwinkel WA, which did not exist "
-            "in the 2021 Census CED geography, while its raw 12-month approvals and higher-density share are fully "
-            "computed via SA2 spatial intersection)."
+            f"- **Source & filter:** Rolling 12-month monthly new residential dwelling approvals ({window_label}) directly from ABS Data API `BA_SA2` (`MEASURE=1` dwelling units, `SECTOR=9` total sectors, `WORK_TYPE=1` new, `BUILDING_TYPE` `100` Total Residential = `110` Houses + `150` Other Residential [`120` Townhouses/Semi-detached + `130` Apartments]).\n"
+            "- **Spatial mapping:** ABS ASGS 2021 SA2 polygons (`geo.abs.gov.au`) intersected onto all 150 ASGS 2025 Commonwealth Electoral Divisions (`electorates.geojson`) using deterministic interior-grid area-weighted proportional splitting for straddling SA2s.\n"
+            "- **Per-1,000 rate & Bullwinkel WA:** `approvals_per_1000_dwellings` divides 12-month approvals by 2021 Census occupied private dwellings (`physical_housing.json`). Marked `null` for Bullwinkel WA (created after the 2021 Census), while its raw 12-month approvals and higher-density share are fully computed via SA2 intersection."
         ),
         "national_totals": {
             "divisions_covered": nonzero_divs,

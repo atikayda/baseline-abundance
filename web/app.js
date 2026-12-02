@@ -180,8 +180,86 @@ function escapeHtml(str) {
     .replace(/"/g, "&quot;");
 }
 
-function formatInlineCode(str) {
-  return escapeHtml(str).replace(/`([^`]+)`/g, "<code>$1</code>");
+function renderInlineMarkdown(str) {
+  const codeSpans = [];
+  let s = escapeHtml(str).replace(/`([^`\n]+)`/g, (_, code) => {
+    const idx = codeSpans.push(`<code>${code}</code>`) - 1;
+    return `\u0000CODE${idx}\u0000`;
+  });
+
+  // Safe links: [label](https://...) or [label](/path)
+  s = s.replace(/\[([^\]]+)\]\(((?:https?:\/\/|\/)[^\s)]+)\)/g, (_, label, url) => {
+    const external = /^https?:\/\//i.test(url);
+    const attrs = external ? ' target="_blank" rel="noopener"' : "";
+    return `<a href="${url}"${attrs}>${label}</a>`;
+  });
+
+  // Bold (**text**) then italic (*text*) — avoids _text_ so snake_case identifiers stay intact
+  s = s.replace(/\*\*([^\s*](?:[^*\n]*?[^\s*])?)\*\*/g, "<strong>$1</strong>");
+  s = s.replace(/(^|[^*])\*([^\s*](?:[^*\n]*?[^\s*])?)\*(?!\*)/g, "$1<em>$2</em>");
+
+  return s.replace(/\u0000CODE(\d+)\u0000/g, (_, idx) => codeSpans[Number(idx)] || "");
+}
+
+function renderMarkdown(str) {
+  const raw = String(str ?? "").replace(/\r\n?/g, "\n").trim();
+  if (!raw) return "";
+
+  const lines = raw.split("\n");
+  const blocks = [];
+  let i = 0;
+
+  while (i < lines.length) {
+    const line = lines[i];
+    if (!line.trim()) {
+      i++;
+      continue;
+    }
+
+    const headingMatch = line.match(/^(#{1,4})\s+(.+)$/);
+    if (headingMatch) {
+      blocks.push(`<div class="md-heading">${renderInlineMarkdown(headingMatch[2].trim())}</div>`);
+      i++;
+      continue;
+    }
+
+    if (/^\s*[-*]\s+/.test(line)) {
+      const items = [];
+      while (i < lines.length && /^\s*[-*]\s+/.test(lines[i])) {
+        const itemText = lines[i].replace(/^\s*[-*]\s+/, "").trim();
+        items.push(`<li>${renderInlineMarkdown(itemText)}</li>`);
+        i++;
+      }
+      blocks.push(`<ul>${items.join("")}</ul>`);
+      continue;
+    }
+
+    if (/^\s*\d+\.\s+/.test(line)) {
+      const items = [];
+      while (i < lines.length && /^\s*\d+\.\s+/.test(lines[i])) {
+        const itemText = lines[i].replace(/^\s*\d+\.\s+/, "").trim();
+        items.push(`<li>${renderInlineMarkdown(itemText)}</li>`);
+        i++;
+      }
+      blocks.push(`<ol>${items.join("")}</ol>`);
+      continue;
+    }
+
+    const paraLines = [];
+    while (
+      i < lines.length &&
+      lines[i].trim() &&
+      !/^(#{1,4})\s+/.test(lines[i]) &&
+      !/^\s*[-*]\s+/.test(lines[i]) &&
+      !/^\s*\d+\.\s+/.test(lines[i])
+    ) {
+      paraLines.push(renderInlineMarkdown(lines[i].trim()));
+      i++;
+    }
+    blocks.push(`<p>${paraLines.join("<br>")}</p>`);
+  }
+
+  return blocks.join("");
 }
 
 function fmtNum(val, decimals = 0) {
@@ -1379,25 +1457,33 @@ function renderLayerInfoCard() {
   const layer = getActiveLayer();
 
   let extraNote = "";
+  let methodNote = "";
   if (layer.id === "housing_approvals_rate" || layer.id === "higher_density_share") {
     const bw = state.buildingApprovals?.window;
-    const wTxt = bw ? `${bw.earliest_month || bw.start || ""} to ${bw.latest_month || bw.end || ""}`.trim() : "";
-    extraNote = state.buildingApprovals?.methodology_note || (wTxt ? `Window: ${wTxt}` : "");
+    const bns = state.buildingApprovals?.national_summary || {};
+    const wTxt = bw ? `${bw.earliest_month || bw.start || "2025-10"} to ${bw.latest_month || bw.end || "2026-09"}` : "rolling 12 months";
+    const totApp = bns.total_approvals_12m ?? bns.total_dwellings_approved_12m;
+    extraNote = `Rolling 12-month ABS \`BA_SA2\` new dwelling approvals (${wTxt})${totApp ? ` — **${fmtNum(totApp)}** homes nationally` : ""}, spatially apportioned from SA2s onto all 150 divisions.`;
+    methodNote = state.buildingApprovals?.methodology_note || "";
   } else if (layer.id === "solar_per_dwelling" || layer.id === "battery_per_dwelling") {
-    extraNote = state.physicalEnergy?.methodology_note || "";
+    const src = state.physicalEnergy?.source || {};
+    extraNote = `Official CER small-scale rooftop solar PV (2001–present) & SRES battery storage (Jul 2025–present${src.battery_recent_12m_window ? `, recent window ${src.battery_recent_12m_window}` : ""}), mapped from **2,634** residential postcodes onto 150 divisions.`;
+    methodNote = state.physicalEnergy?.methodology_note || "";
   } else if (layer.id === "high_rent_pct" || layer.id === "social_housing_pct" || layer.id === "high_mortgage_pct") {
-    extraNote = state.physicalHousing?.methodology_note || "";
+    const pns = state.physicalHousing?.national_summary || {};
+    extraNote = `Native ABS 2021 Census CED tables (\`C21_G37\`, \`C21_G38\`, \`C21_G40\`) across 149 divisions; thresholds **${pns.high_rent_threshold || "$550+/week"}** rent and **${pns.high_mortgage_threshold || "$3,000+/month"}** mortgage. Bullwinkel WA is marked \`null\` (created after 2021 Census).`;
+    methodNote = state.physicalHousing?.methodology_note || "";
   } else if (layer.id === "vote_participation_pct" && state.directVotes?.window) {
     const w = state.directVotes.window;
-    extraNote = `Direct roll-call window: ${w.earliest_date || "2026"} to ${w.latest_date || "2026"} (${state.directVotes.total_divisions || 199} House divisions).`;
+    extraNote = `Direct roll-call window: ${w.earliest_date || "2026"} to ${w.latest_date || "2026"} (**${state.directVotes.total_divisions || 199}** House divisions).`;
   } else if (layer.id === "epbc_referrals_count" || layer.id === "npi_per_100sqkm") {
     const ns = state.healthEnvIntegrity?.national_summary || {};
     const epTot = ns.epbc_referrals_mapped ?? ns.epbc_referrals_total;
     const npTot = ns.npi_facilities_mapped ?? ns.npi_facilities_total;
     if (layer.id === "epbc_referrals_count" && epTot !== undefined) {
-      extraNote = `${fmtNum(epTot)} EPBC referrals (${ns.epbc_referrals_window || "2023–2026"}) spatially intersected across ${ns.divisions_with_epbc_referrals || 121} divisions.`;
+      extraNote = `**${fmtNum(epTot)}** EPBC referrals (${ns.epbc_referrals_window || "2023–2026"}) spatially intersected across ${ns.divisions_with_epbc_referrals || 121} divisions.`;
     } else if (layer.id === "npi_per_100sqkm" && npTot !== undefined) {
-      extraNote = `${fmtNum(npTot)} NPI industrial reporting facilities normalized by division land area (per 100 km²), removing Outback area bias.`;
+      extraNote = `**${fmtNum(npTot)}** NPI industrial reporting facilities normalized by division land area (per 100 km²), removing Outback area bias.`;
     }
   } else if (
     layer.id === "rungs_affordable_30pct" ||
@@ -1411,7 +1497,8 @@ function renderLayerInfoCard() {
   ) {
     const hns = state.housingLivingFloor?.national_summary || {};
     const sc = hns.rent_2026_source_counts || {};
-    extraNote = `2026 rents: NSW bonds (${sc.nsw_fair_trading_2026_10 || 46}), VIC DFFH (${sc.vic_dffh_2026_06 || 38}), SA CBS (${sc.sa_cbs_2026_06 || 10}), ABS CPI-indexed (${sc.abs_c21_cpi_rent_indexed || 56}). National median 2026 rent: $${fmtNum(hns.median_weekly_rent_2026_aud || 575)}/wk.`;
+    extraNote = `2026 rents: NSW bonds (${sc.nsw_fair_trading_2026_10 || 46}), VIC DFFH (${sc.vic_dffh_2026_06 || 38}), SA CBS (${sc.sa_cbs_2026_06 || 10}), ABS CPI-indexed (${sc.abs_c21_cpi_rent_indexed || 56}). National median 2026 rent: **$${fmtNum(hns.median_weekly_rent_2026_aud || 575)}/wk**.`;
+    methodNote = state.housingLivingFloor?.methodology_note || "";
   } else if (
     layer.id === "median_taxable_income_aud" ||
     layer.id === "net_rent_loss_share_pct" ||
@@ -1420,7 +1507,26 @@ function renderLayerInfoCard() {
     layer.id === "concession_cards_per_100_residents"
   ) {
     const ins = state.incomeLabour?.national_summary || {};
-    extraNote = `ATO FY ${ins.ato_income_year || "2023-24"} (${fmtNum(ins.taxpayers_total)} taxpayers) & JSA SALM ${ins.salm_quarter || "Jun-26"} (${fmtNum(ins.unemployment_rate_pct, 2)}% headline vs. ${fmtNum(ins.jobseeker_to_unemployed_ratio, 2)}× JobSeeker ratio).`;
+    extraNote = `ATO FY ${ins.ato_income_year || "2023–24"} (${fmtNum(ins.taxpayers_total)} taxpayers) & JSA SALM ${ins.salm_quarter || "Jun-26"} (**${fmtNum(ins.unemployment_rate_pct, 2)}%** headline vs. **${fmtNum(ins.jobseeker_to_unemployed_ratio, 2)}×** JobSeeker ratio).`;
+    methodNote = state.incomeLabour?.methodology_note || "";
+  } else if (layer.id === "dss_rent_assistance") {
+    extraNote = `Native quarterly DSS payment counts keyed directly by ABS 2024/2025 Commonwealth Electoral Division (no spatial interpolation).`;
+    methodNote = state.equitySurvival?.dss_by_division?.methodology_note || "";
+  } else if (
+    layer.id === "seifa_irsad" ||
+    layer.id === "seifa_ieo_minus_ier" ||
+    layer.id === "commute_active_public" ||
+    layer.id === "car_locked_pct" ||
+    layer.id === "disability_assistance_pct"
+  ) {
+    if (layer.id === "seifa_irsad" || layer.id === "seifa_ieo_minus_ier") {
+      extraNote = `Population-weighted ABS SEIFA 2021 scores (national mean **1,000**) aggregated from SA2s across all 150 divisions, including Bullwinkel WA.`;
+    } else if (layer.id === "disability_assistance_pct") {
+      extraNote = `Native ABS 2021 Census (\`C21_G18_CED\`) share of stated population needing assistance with core activities (149 divisions; Bullwinkel WA \`null\`).`;
+    } else {
+      extraNote = `ABS 2021 Census (\`C21_G62_CED\`) travel-to-work shares calculated over workers who physically travelled, preventing Aug 2021 WFH lockdowns from distorting mode split.`;
+    }
+    methodNote = state.mobilityWaits?.methodology_note || "";
   }
 
   let weightsHtml = "";
@@ -1450,6 +1556,20 @@ function renderLayerInfoCard() {
     `;
   }
 
+  const extraNoteIsBlock = /\n|^\s*[-*]\s+|^\s*\d+\.\s+/m.test(extraNote);
+  const extraNoteHtml = extraNote
+    ? extraNoteIsBlock
+      ? `<div class="evidence-debate md-body"><div class="md-label"><strong>Data note:</strong></div>${renderMarkdown(extraNote)}</div>`
+      : `<div class="evidence-debate"><strong>Data note:</strong> ${renderInlineMarkdown(extraNote)}</div>`
+    : "";
+
+  const methodHtml = methodNote
+    ? `<details class="weights-box method-box">
+         <summary>Technical methodology</summary>
+         <div class="md-body">${renderMarkdown(methodNote)}</div>
+       </details>`
+    : "";
+
   card.innerHTML = `
     <div class="evidence-head">
       <span class="evidence-kicker">Active Map Layer · ${escapeHtml(layer.getUnit())}</span>
@@ -1457,7 +1577,8 @@ function renderLayerInfoCard() {
     </div>
     <div class="evidence-tagline">${escapeHtml(layer.name)}</div>
     <p class="evidence-summary">${escapeHtml(layer.description)}</p>
-    ${extraNote ? `<div class="evidence-debate"><strong>Data note:</strong> ${formatInlineCode(extraNote)}</div>` : ""}
+    ${extraNoteHtml}
+    ${methodHtml}
     ${weightsHtml}
     <div class="evidence-citations" style="margin-top:6px">
       <a href="${escapeHtml(layer.sourceUrl)}" target="_blank" rel="noopener">${escapeHtml(layer.sourceLabel)} ↗</a>
@@ -3419,7 +3540,7 @@ function renderDirectVotesTab(div, activeTopic = "all") {
         ${
           findings.length
             ? `<div class="evidence-debate" style="margin-top:6px;margin-bottom:0">
-                 <strong>${escapeHtml(findings[0].title || "Key Finding")}:</strong> ${escapeHtml(findings[0].summary || findings[0].metric_label || "")}
+                 <strong>${escapeHtml(findings[0].title || "Key Finding")}:</strong> ${renderInlineMarkdown(findings[0].summary || findings[0].metric_label || "")}
                </div>`
             : ""
         }

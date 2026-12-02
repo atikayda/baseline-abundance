@@ -447,9 +447,8 @@ def ingest_dss_by_ced(force: bool = False) -> Dict[str, Any]:
         "download_url": DSS_CSV_URL,
         "license": "CC BY 2.5 AU (Department of Social Services)",
         "methodology_note": (
-            "Native quarterly recipient counts keyed directly by ABS 2024/2025 Commonwealth Electoral Division "
-            "(no spatial interpolation). Note: individuals can receive both an income-support payment and "
-            "Commonwealth Rent Assistance; total_key_payments sums the 7 tracked payment streams."
+            "- **Geography:** Native quarterly recipient counts keyed directly by ABS 2024/2025 Commonwealth Electoral Division (no spatial interpolation).\n"
+            "- **Overlap caveat:** Individuals can receive both an income-support payment and Commonwealth Rent Assistance; `total_key_payments` sums the 7 tracked payment streams."
         ),
         "national_totals": national_totals,
         "medians": medians,

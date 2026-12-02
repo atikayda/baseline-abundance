@@ -26,7 +26,7 @@
       "license": "CC BY 2.5 AU (Department of Social Services)"
     }
   ],
-  "methodology_note": "ATO FY 2023–24 Table 25 (postcode medians/means) and Table 6B (postcode gross rent, rental interest deductions, net rental profit/loss, and HELP balances) are apportioned across all 150 ASGS 2025 electorates using `poa_to_ced2025_weights.json`, weighting averages and medians by postcode taxpayer counts × spatial overlap. DEWR SALM June Quarter 2026 SA2 smoothed unemployment and labour force counts are apportioned via `sa2_to_ced2025_weights.json` so each division's unemployment rate is an exact ratio of summed unemployed / summed labour force. JobSeeker-to-unemployed ratios compare DSS Sept 2026 recipients (which include part-time earners and partial-capacity jobseekers) against SALM June 2026 headline ILO-definition unemployment.",
+  "methodology_note": "- **ATO FY 2023–24 Tax Stats:** Table 25 (postcode medians/means) and Table 6B (gross rent, rental interest deductions, net rental profit/loss, and HELP balances) apportioned across all 150 ASGS 2025 electorates via `poa_to_ced2025_weights.json`, weighting averages and medians by postcode taxpayer counts × spatial overlap.\n- **JSA / DEWR SALM (Jun 2026):** SA2 smoothed unemployment and labour force counts apportioned via `sa2_to_ced2025_weights.json` so each division's unemployment rate is an exact ratio of summed unemployed ÷ summed labour force.\n- **JobSeeker ratio:** Compares DSS Sept 2026 recipients (which include part-time earners and partial-capacity jobseekers) against SALM June 2026 headline ILO-definition unemployment.",
   "coverage_meta": {
     "ato": {
       "income_year": "2023-24",

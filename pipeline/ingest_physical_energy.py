@@ -610,17 +610,9 @@ def main() -> None:
         },
         "license": "CC BY 4.0 — Clean Energy Regulator",
         "methodology_note": (
-            "Ingested directly from official Clean Energy Regulator (CER) monthly postcode CSVs "
-            "(small-scale rooftop solar PV 2001–present and SRES small-scale battery storage Jul 2025–present). "
-            "Each Australian postcode is mapped to the 150 ABS ASGS 2025 Commonwealth Electoral Divisions by "
-            "intersecting official ABS ASGS 2021 Postal Area (POA) polygons against ASGS 2025 CED polygons: "
-            f"{map_stats['poas_single_division']} POAs lie cleanly within a single division, "
-            f"{map_stats['poas_split_proportionally']} shared POAs spanning multiple divisions are allocated "
-            "proportionally by spatial area overlap (regular interior grid sampling), and "
-            f"{map_stats['poas_coastal_nearest_fallback']} tiny coastal/island POAs use nearest-boundary fallback. "
-            f"{mapped_postcodes} CER residential postcodes mapped directly ({solar_cov_pct}% of national solar kW, "
-            f"{batt_cov_pct}% of national battery kWh); {unmapped_postcodes} non-spatial PO-box/special postcodes "
-            "without ABS POA polygons are excluded from division totals rather than guessed."
+            "- **Sources:** Official Clean Energy Regulator (CER) monthly postcode CSVs — small-scale rooftop solar PV (2001–present) and SRES small-scale battery storage (Jul 2025–present).\n"
+            f"- **Spatial mapping:** ABS ASGS 2021 Postal Area (POA) polygons intersected onto all 150 ASGS 2025 CEDs: **{map_stats['poas_single_division']:,}** single-division POAs, **{map_stats['poas_split_proportionally']:,}** shared POAs split proportionally by interior-grid area overlap, and **{map_stats['poas_coastal_nearest_fallback']:,}** tiny coastal/island {'POA using' if map_stats['poas_coastal_nearest_fallback'] == 1 else 'POAs using'} nearest-boundary fallback.\n"
+            f"- **Coverage:** **{mapped_postcodes:,}** residential postcodes mapped directly (**{solar_cov_pct}%** of national solar kW, **{batt_cov_pct}%** of national battery kWh); **{unmapped_postcodes:,}** non-spatial PO-box/special postcodes without ABS POA polygons are excluded rather than guessed."
         ),
         "national_totals": {
             "divisions_covered": divisions_nonzero,

@@ -39,7 +39,7 @@
     "source_url": "https://data.gov.au/data/dataset/dss-payments-by-commonwealth-electoral-division",
     "download_url": "https://data.gov.au/data/dataset/1c3745c2-ccd7-4a9f-be73-c08328c9cbe6/resource/a0a40699-d0d6-45da-8528-09037b49d297/download/dss-benefit-and-payment-recipient-demographics-2024-ced-september-2026.csv",
     "license": "CC BY 2.5 AU (Department of Social Services)",
-    "methodology_note": "Native quarterly recipient counts keyed directly by ABS 2024/2025 Commonwealth Electoral Division (no spatial interpolation). Note: individuals can receive both an income-support payment and Commonwealth Rent Assistance; total_key_payments sums the 7 tracked payment streams.",
+    "methodology_note": "- **Geography:** Native quarterly recipient counts keyed directly by ABS 2024/2025 Commonwealth Electoral Division (no spatial interpolation).\n- **Overlap caveat:** Individuals can receive both an income-support payment and Commonwealth Rent Assistance; `total_key_payments` sums the 7 tracked payment streams.",
     "national_totals": {
       "divisions_covered": 150,
       "total_divisions": 150,

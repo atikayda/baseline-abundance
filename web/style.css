@@ -1711,16 +1711,70 @@ html, body {
   animation: deepLinkPulse 1.8s ease-out;
 }
 
-/* Inline code tokens in methodology/data notes and citations modal */
+/* Inline code tokens & lightweight Markdown formatting in methodology/data notes */
 .evidence-debate code,
+.method-box code,
 .notice code,
-.modal-body code {
+.modal-body code,
+.md-body code {
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  font-size: 0.92em;
+  font-size: 0.91em;
   background: var(--panel-2);
   border: 1px solid var(--border-light);
   border-radius: 3px;
   padding: 0 4px;
   color: var(--text);
+  overflow-wrap: anywhere;
   word-break: break-word;
+}
+.evidence-debate code {
+  background: var(--bg);
+}
+
+.method-box {
+  margin-top: 0;
+  margin-bottom: 7px;
+}
+.method-box .md-body {
+  margin-top: 7px;
+  padding-top: 7px;
+  border-top: 1px solid var(--border-light);
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.md-body p {
+  margin: 0 0 6px;
+}
+.md-body p:last-child,
+.md-body ul:last-child,
+.md-body ol:last-child {
+  margin-bottom: 0;
+}
+.md-body ul,
+.md-body ol {
+  margin: 4px 0 6px;
+  padding-left: 16px;
+}
+.md-body li {
+  margin-bottom: 3px;
+}
+.md-body li:last-child {
+  margin-bottom: 0;
+}
+.md-body strong {
+  color: var(--text);
+}
+.md-body a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.md-body .md-heading {
+  font-weight: 700;
+  color: var(--text);
+  margin: 6px 0 3px;
+}
+.md-body .md-label {
+  margin-bottom: 4px;
 }
