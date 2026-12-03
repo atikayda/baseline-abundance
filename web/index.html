@@ -60,9 +60,13 @@
         <section class="panel">
           <label class="section-label" for="search-input">Find Division or Representative</label>
           <div class="search-wrap">
-            <input id="search-input" type="text" placeholder="e.g. Longman, Brisbane, Grayndler, Albanese..." autocomplete="off" />
+            <div class="search-input-row">
+              <input id="search-input" type="text" placeholder="e.g. Longman, Brisbane, Grayndler, Albanese..." autocomplete="off" />
+              <button id="map-locate-btn" class="map-locate-btn" type="button" title="Find my electorate on this device (coordinates never leave your browser)" aria-label="Find my electorate on this device">⌖</button>
+            </div>
             <div id="search-results" class="search-results hidden"></div>
           </div>
+          <div id="map-locate-status" class="locate-status hidden" aria-live="polite"></div>
           <div class="city-jumps">
             <button class="chip" data-view="au">Australia</button>
             <button class="chip" data-view="bne">Brisbane / SEQ</button>
@@ -79,7 +83,7 @@
         <!-- Direct-from-Source Map Layers -->
         <section class="panel">
           <div class="section-header">
-            <label class="section-label" for="metric-select">Map Layers (57 Direct KPIs)</label>
+            <label class="section-label" for="metric-select">Map Layers (58 Direct KPIs)</label>
           </div>
           <select id="metric-select" class="metric-select" aria-label="Choose a direct-from-source map layer"></select>
           <div id="layer-list" class="layer-quick-picks"></div>
@@ -147,12 +151,13 @@
       <div id="legend" class="legend">
         <div id="legend-title" class="legend-title">How Are We Doing? (0–100)</div>
         <div id="legend-bar" class="legend-bar legend-index"></div>
-        <div class="legend-ticks">
+        <div id="legend-ticks" class="legend-ticks">
           <span id="legend-low">—</span>
           <span id="legend-mid">—</span>
           <span id="legend-high">—</span>
         </div>
-        <div class="legend-nodata">
+        <div id="legend-categorical" class="legend-categorical hidden"></div>
+        <div id="legend-nodata" class="legend-nodata">
           <span class="swatch-nodata"></span>
           <span id="legend-nodata-text">No data / new 2025 division</span>
         </div>
@@ -453,7 +458,7 @@
             <span class="tag tag-pos">CC BY-NC-ND 3.0 AU (Hansard) / CC BY-SA 2.5 AU (Metadata)</span>
           </div>
           <p>
-            Verbatim Parliamentary Hansard debate XML transcripts and raw House of Representatives division roll-call votes indexed locally in SQLite FTS5 (© Commonwealth of Australia, CC BY-NC-ND 3.0 AU; OpenAustralia XML metadata CC BY-SA 2.5 AU).
+            Verbatim Parliamentary Hansard debate XML transcripts, raw House of Representatives division roll-call votes, and the verbatim-verified 2026 Bills Spotlight scorecard indexed locally in SQLite FTS5 (© Commonwealth of Australia, CC BY-NC-ND 3.0 AU; OpenAustralia XML metadata CC BY-SA 2.5 AU).
           </p>
           <div class="license-links">
             <a href="https://www.openaustralia.org.au/" target="_blank" rel="noopener">openaustralia.org.au ↗</a>
@@ -533,7 +538,7 @@
         </div>
 
         <div class="notice" style="margin-top:12px">
-          <strong>Methodology &amp; Sources (19 Official Public Datasets):</strong> Every figure on this site comes from public Australian government, parliamentary, and statutory releases. Divisions created after the 2021 Census (such as Bullwinkel) are shaded grey on 2021 Census layers with no estimated fill-in. AEC disclosures, AusTender contracts, ATO corporate tax figures, WGEA gender pay gaps, and NGER emissions are reproduced as published official records with links to their primary sources and imply no wrongdoing.
+          <strong>Methodology &amp; Sources (28 Official Public Datasets):</strong> Every figure on this site comes from public Australian government, parliamentary, and statutory releases. Divisions created after the 2021 Census (such as Bullwinkel) are shaded grey on 2021 Census layers with no estimated fill-in. AEC disclosures, AusTender contracts, ATO corporate tax figures, WGEA gender pay gaps, and NGER emissions are reproduced as published official records with links to their primary sources and imply no wrongdoing.
         </div>
       </div>
     </div>

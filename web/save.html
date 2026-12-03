@@ -35,7 +35,7 @@
         <p class="hero-kicker">Free public utility · Official Australian open data</p>
         <h1>Save on everyday household bills</h1>
         <p class="hero-lead">
-          Six practical calculators built directly from live Consumer Data Right (CDR) electricity and banking feeds, official state fuel registers, ACCC broadband speed tests, and APRA insurance reports. No ads, no affiliate commissions, and no tracking.
+          Six practical calculators built directly from live Consumer Data Right (CDR) electricity and banking feeds, official state fuel registers, ACCC broadband speed tests, and APRA insurance reports. We do not promote or favour any provider, we take no money or commissions from any company, and we run no tracking on this site. Everything here is built from publicly available government data, provided solely to help Australians pay less on everyday bills and utilities and make life a little more affordable.
         </p>
 
         <!-- Personalisation Controls -->
@@ -43,16 +43,39 @@
           <div class="personalise-controls">
             <div class="control-group">
               <label for="save-division-select">Your Federal Electorate (150 divisions)</label>
-              <select id="save-division-select" aria-label="Choose your federal electorate"></select>
+              <div class="select-with-tools">
+                <select id="save-division-select" aria-label="Choose your federal electorate">
+                  <option value="">Select your federal electorate (150 divisions)</option>
+                </select>
+                <button
+                  type="button"
+                  id="save-locate-btn"
+                  class="icon-tool-btn"
+                  title="Find my electorate on this device (coordinates never leave your browser)"
+                  aria-label="Find my electorate on this device"
+                >⌖</button>
+                <button
+                  type="button"
+                  id="save-clear-btn"
+                  class="icon-tool-btn clear-btn hidden"
+                  title="Clear saved electorate"
+                  aria-label="Clear saved electorate"
+                >&#10005; Clear</button>
+              </div>
             </div>
             <div class="control-group">
               <label for="save-distributor-select">Electricity Distribution Network</label>
-              <select id="save-distributor-select" aria-label="Choose your electricity distribution network"></select>
+              <select id="save-distributor-select" aria-label="Choose your electricity distribution network">
+                <option value="">Select an electricity network (15 zones)</option>
+              </select>
             </div>
             <div class="control-actions">
               <a id="save-open-map-link" class="btn-secondary" href="/map">Inspect on Live Map &rarr;</a>
             </div>
           </div>
+          <p id="save-locate-status" class="locate-privacy-note" aria-live="polite">
+            Optional: select your electorate or tap ⌖ to match it on your device. Your location never leaves your browser and is never sent to our server.
+          </p>
 
           <!-- Live Estimated Annual Savings Summary -->
           <div class="savings-summary" id="savings-summary" aria-live="polite">
@@ -102,8 +125,11 @@
           <span class="source-pill">AER CDR Energy PRD + AEMO NEMWeb</span>
         </div>
         <p class="section-intro">
-          Midday rooftop solar regularly pushes wholesale electricity prices below zero across eastern and southern Australia. Several retail plans now offer $0/kWh midday windows alongside higher evening peak rates. Test how much shifting everyday loads could save on your network.
+          Since 1 July 2026, retailers with more than 1,000 residential customers in NSW, South East Queensland, and South Australia are federally required under the AER Default Market Offer (DMO) to offer the <strong>Solar Sharer Offer</strong>: 3 hours of free electricity ($0/kWh, up to 24 kWh/day) every day (11 am to 2 pm in NSW and SE QLD, 12 pm to 3 pm in SA), while Victoria runs its own <strong>Midday Power Saver</strong> equivalent.
         </p>
+        <div class="notice-box">
+          <strong>Important opt-in rule:</strong> No rooftop solar is needed, so renters with a smart meter outside embedded networks can opt in. However, it is strictly opt-in (retailers do not switch customers automatically), and daily supply charges plus higher evening peak rates still apply outside the 3-hour window. Use the controls below to check whether shifting daytime loads (hot water, laundry, dishwasher, EV, or battery) beats a flat rate on your network.
+        </div>
 
         <div class="calc-grid">
           <div class="calc-panel">
@@ -314,23 +340,23 @@
       </div>
     </section>
 
-    <!-- 5. Insurance Payout Ratio & Inflation Reality Check -->
+    <!-- 5. Insurance Payout Ratios, Policy Finder & APRA Insurer Tables -->
     <section class="calc-section" id="insurance">
       <div class="container">
         <div class="section-head">
           <div>
             <span class="section-num">05 · Insurance</span>
-            <h2>Insurance payout ratios &amp; 5-year premium inflation</h2>
+            <h2>Private health policy finder, insurer payout ratios &amp; 5-year inflation</h2>
           </div>
-          <span class="source-pill">APRA Sep 2026 Statistics + ABS CPI</span>
+          <span class="source-pill">PrivateHealth.gov.au (1 Dec 2026) · APRA Statistics · ABS CPI</span>
         </div>
         <p class="section-intro">
-          Australian insurance prices rose 46.9% over five years, far faster than wages. APRA statutory returns show how many cents of every premium dollar each insurance class actually pays back in claims, from CTP and hospital cover down to direct retail funeral cover and Lenders Mortgage Insurance.
+          Australian insurance prices rose 46.9% over five years, far faster than wages. Compare 16,137 live open hospital policies across 23 open funds from PrivateHealth.gov.au, check APRA insurer-by-insurer payout ratios across all 29 health funds, and compare life insurance claims acceptance, speed, and disputes.
         </p>
 
         <div class="calc-grid">
           <div class="calc-panel">
-            <h3 id="ins-state-heading">Your state insurance inflation vs. wages</h3>
+            <h3 id="ins-state-heading">Australian insurance inflation (All 8 Capitals)</h3>
             <div id="ins-state-kpis" class="kpi-row-3"></div>
             <div id="ins-state-table"></div>
             <div class="official-callout">
@@ -348,12 +374,111 @@
             </p>
           </div>
         </div>
+
+        <!-- Interactive Private Health Hospital Policy Finder -->
+        <div class="calc-panel full-width" id="phi-policy-finder-panel">
+          <div class="panel-head-inline">
+            <h3>Private health hospital policy finder (16,137 open policies, 23 open funds)</h3>
+            <span class="muted" id="phi-snapshot-meta">PrivateHealth.gov.au snapshot: 1 Dec 2026</span>
+          </div>
+          <div class="filter-bar-3">
+            <div class="control-group">
+              <label for="phi-state-select">State / Territory</label>
+              <select id="phi-state-select">
+                <option value="NSW">NSW (New South Wales)</option>
+                <option value="VIC">VIC (Victoria)</option>
+                <option value="QLD">QLD (Queensland)</option>
+                <option value="SA">SA (South Australia)</option>
+                <option value="WA">WA (Western Australia)</option>
+                <option value="TAS">TAS (Tasmania)</option>
+                <option value="ACT">ACT (Australian Capital Territory)</option>
+                <option value="NT">NT (Northern Territory)</option>
+              </select>
+            </div>
+            <div class="control-group">
+              <label for="phi-household-select">Household</label>
+              <select id="phi-household-select">
+                <option value="Single">Single</option>
+                <option value="Couple">Couple</option>
+                <option value="Family">Family</option>
+                <option value="SingleParent">Single Parent</option>
+              </select>
+            </div>
+            <div class="control-group">
+              <label for="phi-tier-select">Hospital Tier</label>
+              <select id="phi-tier-select">
+                <option value="Basic">Basic</option>
+                <option value="Bronze">Bronze</option>
+                <option value="Silver">Silver</option>
+                <option value="Gold" selected>Gold</option>
+              </select>
+            </div>
+          </div>
+          <div id="phi-finder-kpis" class="kpi-row-3"></div>
+          <div id="phi-finder-table"></div>
+          <p class="calc-note" id="phi-finder-note"></p>
+        </div>
+
+        <!-- APRA Insurer-by-Insurer Health Fund Payout Ratios -->
+        <div class="calc-panel full-width" id="apra-health-funds-panel">
+          <div class="panel-head-inline">
+            <h3>APRA health fund payout ratios by insurer (FY 2024-25, 29 funds)</h3>
+            <span class="muted" id="phi-funds-summary"></span>
+          </div>
+          <div class="toolbar-inline">
+            <div class="preset-row" id="phi-funds-access-chips" role="group" aria-label="Health fund membership access filter" style="margin-bottom:0">
+              <button type="button" class="chip active" data-fund-access="Open">Open Funds (Anyone can join)</button>
+              <button type="button" class="chip" data-fund-access="Restricted">Restricted Funds (If eligible)</button>
+              <button type="button" class="chip" data-fund-access="All">All 29 Funds</button>
+            </div>
+            <div class="sort-inline">
+              <label for="phi-funds-sort">Sort by</label>
+              <select id="phi-funds-sort">
+                <option value="payout_ratio_pct" selected>Overall Payout % (High to Low)</option>
+                <option value="hospital_payout_ratio_pct">Hospital Payout % (High to Low)</option>
+                <option value="extras_payout_ratio_pct">Extras Payout % (High to Low)</option>
+                <option value="management_expense_ratio_pct">Lowest Management Expense %</option>
+                <option value="market_share_revenue_pct">Largest Market Share %</option>
+              </select>
+            </div>
+          </div>
+          <div id="phi-funds-table"></div>
+        </div>
+
+        <!-- APRA Life Insurer Claims Acceptance, Speed & Disputes -->
+        <div class="calc-panel full-width" id="apra-life-panel">
+          <div class="panel-head-inline">
+            <h3>APRA life insurer claims acceptance, speed &amp; disputes (12 months to Jun 2026)</h3>
+            <span class="muted" id="life-period-meta">Group Super vs. Advised vs. Direct Non-Advised</span>
+          </div>
+          <div class="filter-bar">
+            <div class="control-group">
+              <label for="life-channel-select">Distribution Channel</label>
+              <select id="life-channel-select">
+                <option value="group_super" selected>Group Super (Through super fund)</option>
+                <option value="individual_advised">Individual Advised (Via financial adviser)</option>
+                <option value="individual_non_advised">Individual Non-Advised (Direct retail)</option>
+              </select>
+            </div>
+            <div class="control-group">
+              <label for="life-cover-select">Cover Type</label>
+              <select id="life-cover-select">
+                <option value="Death">Death Cover</option>
+                <option value="TPD" selected>Total &amp; Permanent Disability (TPD)</option>
+                <option value="DII">Income Protection (Disability Income)</option>
+              </select>
+            </div>
+          </div>
+          <div id="life-headline-strip" class="kpi-row-3"></div>
+          <div id="life-insurers-table"></div>
+        </div>
       </div>
     </section>
 
     <!-- 6. Grocery Inflation, State Rebates & 60-Day PBS Script Checklist -->
     <section class="calc-section" id="rebates">
       <div class="container">
+        <div id="groceries"></div>
         <div class="section-head">
           <div>
             <span class="section-num">06 · Food &amp; Concessions</span>
@@ -364,9 +489,10 @@
 
         <div class="calc-grid">
           <div class="calc-panel">
-            <h3 id="food-state-heading">Grocery inflation &amp; farm-gate vs. shelf gap</h3>
+            <h3 id="food-state-heading">Australian grocery inflation (All 8 Capitals)</h3>
             <div id="food-kpis" class="kpi-row-3"></div>
-            <div id="food-farm-table"></div>
+            <div id="food-capitals-table"></div>
+            <div id="food-farm-table" style="margin-top:12px"></div>
             <p class="calc-note" id="food-remote-note"></p>
           </div>
 
@@ -382,7 +508,7 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <div>
-        <strong>openabundance.au</strong> · Free, open-source Australian civic data viewer (MIT licence). No ads, no affiliate links, no tracking.
+        <strong>openabundance.au</strong> · Free, open-source Australian civic data viewer (MIT licence). We take no money or commissions from any provider and run no tracking on this site.
       </div>
       <div class="footer-links">
         <a href="/">The Guide</a>

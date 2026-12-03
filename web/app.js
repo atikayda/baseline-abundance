@@ -134,6 +134,15 @@ const QUICK_PICK_LAYERS = [
   { id: "unemployment_rate_pct", label: "Unemployment %" },
 ];
 
+const SPOTLIGHT_VOTE_META = {
+  aye:     { code: "aye",     label: "Aye",      pill: "AYE",      pillClass: "vote-pill-aye",     color: "#15803d", rgb: [21, 128, 61] },
+  no:      { code: "no",      label: "No",       pill: "NO",       pillClass: "vote-pill-no",      color: "#b91c1c", rgb: [185, 28, 28] },
+  sat_out: { code: "sat_out", label: "Sat out*", pill: "SAT OUT*", pillClass: "vote-pill-satout",  color: "#d97706", rgb: [217, 119, 6] },
+  absent:  { code: "absent",  label: "Absent",   pill: "ABSENT",   pillClass: "vote-pill-absent",  color: "#9ca3af", rgb: [156, 163, 175] },
+  speaker: { code: "speaker", label: "Speaker",  pill: "SPEAKER",  pillClass: "vote-pill-speaker", color: "#475569", rgb: [71, 85, 105] },
+};
+const SPOTLIGHT_VOTE_ORDER = ["aye", "no", "sat_out", "absent", "speaker"];
+
 const state = {
   dataset: null,
   geojson: null,
@@ -142,6 +151,8 @@ const state = {
   physicalEnergy: null,
   physicalHousing: null,
   directVotes: null,
+  billsSpotlight: null,
+  activeSpotlightBillId: null,
   buildingApprovals: null,
   nationalDirectDas: null,
   healthEnvIntegrity: null,
@@ -1908,6 +1919,32 @@ const MAP_LAYERS = [
     },
   },
   {
+    id: "spotlight_bills_aye_pct",
+    group: "Mobility, Health & Parliament",
+    name: "2026 Bills Spotlight: Recorded Aye %",
+    shortName: "2026 Bills Spotlight",
+    scale: "abundance",
+    fixedDomain: { min: 0, mid: 50, max: 100 },
+    swatch: "#15803d",
+    sourceLabel: "Verbatim-Verified 2026 APH / OpenAustralia Hansard XML (CC BY-NC-ND 3.0 AU)",
+    sourceUrl: "https://data.openaustralia.org/scrapedxml/representatives_debates/",
+    description:
+      "How every House MP voted across 10 verbatim-verified substantive 2026 bills and legislative amendments touching everyday affordability, health, energy, and transparency. Pick an individual bill below to map all 150 seats by Aye, No, Sat out*, Absent, or Speaker.",
+    getUnit: () => (getActiveSpotlightBill() ? "5-category roll-call vote" : "% Aye across 10 bills"),
+    getValue(key) {
+      const mp = state.billsSpotlight?.by_division_key?.[key];
+      if (!mp || mp.is_speaker || mp.aye_pct === null || mp.aye_pct === undefined) return null;
+      return Number(mp.aye_pct);
+    },
+    formatValue(val) {
+      if (val === null || val === undefined) return "—";
+      return `${fmtNum(val, 1)}%`;
+    },
+    formatTick(val) {
+      return `${fmtNum(val, 0)}%`;
+    },
+  },
+  {
     id: "vote_participation_pct",
     group: "Mobility, Health & Parliament",
     name: "2026 House Roll-Call Participation (%)",
@@ -1982,6 +2019,31 @@ function resolveDivisionKey(raw) {
   const slug = direct.replace(/[^a-z0-9]/g, "");
   if (state.dataset.divisions[slug]) return slug;
   return null;
+}
+
+function getSpotlightBillById(rawId) {
+  const bills = state.billsSpotlight?.spotlight_bills;
+  if (!rawId || !Array.isArray(bills)) return null;
+  const norm = String(rawId).trim().toLowerCase();
+  return bills.find((b) => String(b.id || "").toLowerCase() === norm) || null;
+}
+
+function getActiveSpotlightBill() {
+  if (state.activeLayerId !== "spotlight_bills_aye_pct" || !state.activeSpotlightBillId) return null;
+  return getSpotlightBillById(state.activeSpotlightBillId);
+}
+
+function selectSpotlightBill(billId, opts = {}) {
+  const matched = billId ? getSpotlightBillById(billId) : null;
+  state.activeLayerId = "spotlight_bills_aye_pct";
+  state.activeSpotlightBillId = matched ? matched.id : null;
+  refreshAll();
+  if (!opts.silent) {
+    syncUrlState();
+  }
+  if (opts.closeMobileDrawer && isMobileViewport()) {
+    closeMobileDrawer();
+  }
 }
 
 function getActiveLayer() {
@@ -2333,6 +2395,57 @@ function renderLayerInfoCard() {
     const insNat = state.insurance?.national_summary || {};
     extraNote = `ABS Insurance CPI rose **+${fmtNum(insNat.cpi_insurance_5y_pct || 46.9, 1)}%** over 5 years (**+${fmtNum(insNat.insurance_vs_wage_gap_pp || 27.9, 1)} pp** above wages). APRA Home & Contents claims ratio averages **${fmtNum(insNat.home_contents_payout_ratio_pct || 67.2, 1)}%** nationally (QLD **133.2%** vs. NSW **42.1%**).`;
     methodNote = state.insurance?.methodology_note || "";
+  } else if (layer.id === "spotlight_bills_aye_pct") {
+    const bs = state.billsSpotlight;
+    const gaps = bs?.absent_from_floor_gaps || {};
+    if (!getActiveSpotlightBill()) {
+      extraNote = gaps.note || `Across all **199** recorded House divisions in 2026, **0** bills carried housing, supermarket pricing, or insurance affordability in their title (despite housing appearing in **14.5%** of **10,965** House speeches).`;
+    }
+    methodNote = bs?.methodology_note || "";
+  }
+
+  let spotlightSelectorHtml = "";
+  if (layer.id === "spotlight_bills_aye_pct" && Array.isArray(state.billsSpotlight?.spotlight_bills) && state.billsSpotlight.spotlight_bills.length) {
+    const bills = state.billsSpotlight.spotlight_bills;
+    const activeBill = getActiveSpotlightBill();
+    const optsHtml = [
+      `<option value="" ${!activeBill ? "selected" : ""}>All ${bills.length} Spotlighted Bills (Overall Aye %)</option>`,
+      ...bills.map((b) => {
+        const sel = activeBill && activeBill.id === b.id ? "selected" : "";
+        return `<option value="${escapeHtml(b.id)}" ${sel}>${escapeHtml(b.bill_title)} (${escapeHtml(b.date)} · ${escapeHtml(b.outcome)})</option>`;
+      }),
+    ].join("");
+
+    let billBoxHtml = "";
+    if (activeBill) {
+      const t = activeBill.totals || {};
+      const outCls = activeBill.outcome === "Passed" ? "vote-pill-aye" : "vote-pill-no";
+      billBoxHtml = `
+        <div class="spotlight-bill-box">
+          <div class="spotlight-bill-box-head">
+            <span class="tag">${escapeHtml(activeBill.stage || "Division")} · ${escapeHtml(activeBill.date || "")}</span>
+            <span class="${outCls}">${escapeHtml(activeBill.outcome || "")}</span>
+          </div>
+          <div><strong>What Aye supported:</strong> ${escapeHtml(activeBill.question_plain || "")}</div>
+          ${activeBill.mover_note ? `<div class="muted" style="margin-top:4px">${escapeHtml(activeBill.mover_note)}</div>` : ""}
+          <div class="spotlight-bill-counts">
+            <span style="color:#15803d"><strong>${fmtNum(t.aye, 0)} Aye</strong></span>
+            <span>·</span>
+            <span style="color:#b91c1c"><strong>${fmtNum(t.did_not_vote_aye, 0)} Did not vote Aye</strong> (${fmtNum(t.no, 0)} No, ${fmtNum(t.sat_out, 0)} Sat out*, ${fmtNum(t.absent, 0)} Absent)</span>
+            <span>·</span>
+            <span style="color:#475569">${fmtNum(t.speaker, 0)} Speaker</span>
+          </div>
+          ${activeBill.openaustralia_url ? `<div style="margin-top:5px"><a href="${escapeHtml(activeBill.openaustralia_url)}" target="_blank" rel="noopener">Read verbatim Hansard division ↗</a></div>` : ""}
+        </div>
+      `;
+    }
+    spotlightSelectorHtml = `
+      <div class="spotlight-selector-wrap">
+        <label class="spotlight-selector-label" for="spotlight-bill-select">Inspect Individual 2026 Bill on Map</label>
+        <select id="spotlight-bill-select" class="spotlight-bill-select" aria-label="Choose an individual 2026 spotlighted bill to map">${optsHtml}</select>
+        ${billBoxHtml}
+      </div>
+    `;
   }
 
   let weightsHtml = "";
@@ -2383,6 +2496,7 @@ function renderLayerInfoCard() {
     </div>
     <div class="evidence-tagline">${escapeHtml(layer.name)}</div>
     <p class="evidence-summary">${escapeHtml(layer.description)}</p>
+    ${spotlightSelectorHtml}
     ${extraNoteHtml}
     ${methodHtml}
     ${weightsHtml}
@@ -2390,6 +2504,13 @@ function renderLayerInfoCard() {
       <a href="${escapeHtml(layer.sourceUrl)}" target="_blank" rel="noopener">${escapeHtml(layer.sourceLabel)} ↗</a>
     </div>
   `;
+
+  const spotlightSelect = document.getElementById("spotlight-bill-select");
+  if (spotlightSelect) {
+    spotlightSelect.addEventListener("change", (e) => {
+      selectSpotlightBill(e.target.value || null);
+    });
+  }
 
   const layerLinkBtn = document.getElementById("copy-layer-link-btn");
   if (layerLinkBtn) {
@@ -2625,8 +2746,53 @@ function updateLegendAndStats() {
   const domain = computeLayerDomain(layer);
   state.activeDomain = domain;
 
-  document.getElementById("legend-title").textContent = `${layer.shortName} (${layer.getUnit()})`;
+  const activeBill = layer.id === "spotlight_bills_aye_pct" ? getActiveSpotlightBill() : null;
+  const titleEl = document.getElementById("legend-title");
   const barEl = document.getElementById("legend-bar");
+  const ticksEl = document.getElementById("legend-ticks");
+  const catEl = document.getElementById("legend-categorical");
+  const nodataEl = document.getElementById("legend-nodata");
+
+  if (activeBill) {
+    const t = activeBill.totals || {};
+    if (titleEl) titleEl.textContent = `${activeBill.bill_title} (${activeBill.outcome})`;
+    barEl?.classList.add("hidden");
+    ticksEl?.classList.add("hidden");
+    nodataEl?.classList.add("hidden");
+    if (catEl) {
+      catEl.classList.remove("hidden");
+      catEl.innerHTML = SPOTLIGHT_VOTE_ORDER.map((code) => {
+        const m = SPOTLIGHT_VOTE_META[code];
+        const cnt = t[code] ?? 0;
+        return `<span class="legend-cat-item"><span class="legend-cat-swatch" style="background:${m.color}"></span>${escapeHtml(m.label)} (${fmtNum(cnt, 0)})</span>`;
+      }).join("");
+    }
+    const statsEl = document.getElementById("national-stats");
+    if (statsEl) {
+      statsEl.innerHTML = `
+        <div class="stat-box">
+          <div class="stat-val" style="color:#15803d">${fmtNum(t.aye ?? 0, 0)}</div>
+          <div class="stat-lbl">Aye</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val" style="color:#b91c1c">${fmtNum(t.did_not_vote_aye ?? 0, 0)}</div>
+          <div class="stat-lbl">Not Aye</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val" style="color:#d97706">${fmtNum(t.sat_out ?? 0, 0)}</div>
+          <div class="stat-lbl">Sat out*</div>
+        </div>
+      `;
+    }
+    return;
+  }
+
+  barEl?.classList.remove("hidden");
+  ticksEl?.classList.remove("hidden");
+  nodataEl?.classList.remove("hidden");
+  catEl?.classList.add("hidden");
+
+  if (titleEl) titleEl.textContent = `${layer.shortName} (${layer.getUnit()})`;
   barEl.classList.toggle("legend-index", layer.scale === "index");
   barEl.classList.toggle("legend-abundance", layer.scale === "abundance");
   barEl.classList.toggle("legend-pressure", layer.scale === "pressure");
@@ -2913,6 +3079,10 @@ function buildShareUrl(opts = {}) {
   if (layerId && layerId !== "overall_index") {
     params.set("layer", layerId);
   }
+  const billId = opts.bill !== undefined ? opts.bill : state.activeSpotlightBillId;
+  if (layerId === "spotlight_bills_aye_pct" && billId) {
+    params.set("bill", billId);
+  }
   if (isCustomWeights()) {
     params.set("w", INDEX_PILLARS.map((pl) => Number(state.indexWeights[pl.id] ?? 0)).join(","));
   }
@@ -3104,13 +3274,22 @@ function applyUrlState() {
     const reportParam = (params.get("report") || params.get("open") || "").trim().toLowerCase();
     const drawerParam = (params.get("drawer") || "").trim().toLowerCase();
     const layerParam = params.get("layer");
+    const billParam = params.get("bill");
     if (layerParam) {
       const resolved = resolveLayerId(layerParam);
       if (MAP_LAYERS.some((l) => l.id === resolved)) {
         state.activeLayerId = resolved;
       }
+    } else if (billParam && getSpotlightBillById(billParam)) {
+      state.activeLayerId = "spotlight_bills_aye_pct";
     } else if (reportParam === "votes" || reportParam === "attention" || reportParam === "parliament") {
       state.activeLayerId = "vote_participation_pct";
+    }
+    if (billParam) {
+      const matchedBill = getSpotlightBillById(billParam);
+      state.activeSpotlightBillId = matchedBill ? matchedBill.id : null;
+    } else {
+      state.activeSpotlightBillId = null;
     }
 
     // 3. Basemap mode
@@ -3190,8 +3369,19 @@ function applyUrlState() {
 function styleFeature(feature) {
   const key = feature.properties.key;
   const layer = getActiveLayer();
-  const val = layer.getValue(key);
   const isSelected = key === state.selectedKey;
+  const activeBill = layer.id === "spotlight_bills_aye_pct" ? getActiveSpotlightBill() : null;
+  if (activeBill) {
+    const voteCode = activeBill.votes_by_division_key?.[key];
+    const meta = SPOTLIGHT_VOTE_META[voteCode];
+    return {
+      fillColor: meta ? meta.color : "#cbd5e1",
+      fillOpacity: meta ? (state.basemap === "svg" ? 0.84 : 0.60) : (state.basemap === "svg" ? 0.78 : 0.48),
+      color: isSelected ? "#181a1b" : (state.basemap === "svg" ? "#ffffff" : "#475569"),
+      weight: isSelected ? 2.4 : (state.basemap === "svg" ? 1.0 : 0.9),
+    };
+  }
+  const val = layer.getValue(key);
   const fillOpacity =
     val === null
       ? (state.basemap === "svg" ? 0.78 : 0.48)
@@ -3704,6 +3894,28 @@ function showHoverCard(div) {
     } else {
       metricText = `<span class="muted">Insufficient physical metrics</span>`;
     }
+  } else if (layer.id === "spotlight_bills_aye_pct") {
+    const activeBill = getActiveSpotlightBill();
+    if (activeBill) {
+      const code = activeBill.votes_by_division_key?.[div.key];
+      const meta = SPOTLIGHT_VOTE_META[code];
+      if (meta) {
+        metricText = `<span class="${meta.pillClass}">${escapeHtml(meta.pill)}</span> · ${escapeHtml(activeBill.bill_title)}`;
+        extraHoverHtml = `<div class="hover-pillars">${escapeHtml(activeBill.date || "")} · ${escapeHtml(activeBill.outcome || "")} (${activeBill.totals?.aye ?? 0} Aye / ${activeBill.totals?.did_not_vote_aye ?? 0} Did not vote Aye)</div>`;
+      } else {
+        metricText = `<span class="muted">No vote record matched for this division</span>`;
+      }
+    } else {
+      const mp = state.billsSpotlight?.by_division_key?.[div.key];
+      if (mp?.is_speaker) {
+        metricText = `<span class="vote-pill-speaker">SPEAKER</span> · Presides in Chair (Section 40)`;
+      } else if (mp) {
+        metricText = `<span style="color:#15803d">${fmtNum(mp.aye_count, 0)} / ${fmtNum(mp.spotlight_total, 0)} Aye (${fmtNum(mp.aye_pct, 0)}%)</span> · ${fmtNum(mp.did_not_vote_aye_count, 0)} Did not vote Aye`;
+        extraHoverHtml = `<div class="hover-pillars">${fmtNum(mp.no_count, 0)} No · ${fmtNum(mp.sat_out_count, 0)} Sat out* · ${fmtNum(mp.absent_count, 0)} Absent</div>`;
+      } else {
+        metricText = `<span class="muted">No 2026 spotlight record matched</span>`;
+      }
+    }
   } else if (val !== null && val !== undefined) {
     metricText = `<span style="color:var(--accent)">${escapeHtml(layer.formatValue(val))}</span> · ${escapeHtml(layer.shortName)}`;
   } else if (layer.id === "housing_approvals_rate" && ba?.dwellings_approved_12m != null) {
@@ -3765,7 +3977,8 @@ function updateMobileChrome() {
   const layer = getActiveLayer();
 
   const fabName = document.getElementById("mobile-layers-fab-name");
-  if (fabName) fabName.textContent = layer.shortName;
+  const activeSpotlightBill = layer.id === "spotlight_bills_aye_pct" ? getActiveSpotlightBill() : null;
+  if (fabName) fabName.textContent = activeSpotlightBill ? activeSpotlightBill.bill_title : layer.shortName;
 
   const sidebar = document.getElementById("sidebar");
   const fabBtn = document.getElementById("mobile-layers-fab");
@@ -3808,9 +4021,15 @@ function updateMobileChrome() {
       const div = state.dataset.divisions[state.selectedKey];
       if (peekTitle) peekTitle.textContent = `${div.division} (${div.state})`;
       if (peekMetric) {
-        const val = layer.getValue(div.key);
-        const valStr = val !== null && val !== undefined ? layer.formatValue(val) : "No data";
-        peekMetric.textContent = `${layer.shortName}: ${valStr}`;
+        if (activeSpotlightBill) {
+          const vCode = activeSpotlightBill.votes_by_division_key?.[div.key];
+          const vMeta = SPOTLIGHT_VOTE_META[vCode];
+          peekMetric.textContent = `${vMeta ? vMeta.label : "No data"} · ${activeSpotlightBill.bill_title}`;
+        } else {
+          const val = layer.getValue(div.key);
+          const valStr = val !== null && val !== undefined ? layer.formatValue(val) : "No data";
+          peekMetric.textContent = `${layer.shortName}: ${valStr}`;
+        }
       }
     }
   }
@@ -4057,6 +4276,14 @@ function buildMarkdownCitations(div) {
   if (v) {
     lines.push("");
     lines.push("### Direct 2026 House Roll-Call Votes (OpenAustralia / APH ParlParse XML)");
+    const bsMp = state.billsSpotlight?.by_division_key?.[div.key];
+    if (bsMp) {
+      if (bsMp.is_speaker) {
+        lines.push(`- **2026 Bills Spotlight (${bsMp.spotlight_total || 10} verbatim-verified bills):** Speaker of the House (presides in Chair under Section 40; does not vote in ordinary divisions)`);
+      } else {
+        lines.push(`- **2026 Bills Spotlight (${bsMp.spotlight_total || 10} verbatim-verified bills):** Voted Aye on ${bsMp.aye_count}/${bsMp.spotlight_total || 10} (${fmtNum(bsMp.aye_pct, 1)}%) | Did not vote Aye on ${bsMp.did_not_vote_aye_count}/${bsMp.spotlight_total || 10} (${bsMp.no_count} No, ${bsMp.sat_out_count} Sat out*, ${bsMp.absent_count} Absent)`);
+      }
+    }
     const sameDay = v.same_day_non_votes ?? 0;
     const speakerCnt = v.speaker_non_votes ?? (v.is_speaker ? Math.max(0, (state.directVotes?.total_divisions || 199) - (v.votes_recorded || 0)) : 0);
     const fullDay = v.full_day_absences ?? Math.max(0, (state.directVotes?.total_divisions || 199) - (v.votes_recorded || 0) - sameDay - speakerCnt);
@@ -5653,11 +5880,80 @@ function renderDirectVotesTab(div, activeTopic = "all") {
     </div>
   `;
 
+  // Build "2026 Bills Spotlight Scorecard" card from bills_spotlight.json
+  let spotlightCardHtml = "";
+  const bs = state.billsSpotlight;
+  const bsMp = bs?.by_division_key?.[div.key];
+  if (bs && bs.available !== false && bsMp && Array.isArray(bsMp.bills) && bsMp.bills.length) {
+    const billLookup = new Map((bs.spotlight_bills || []).map((b) => [b.id, b]));
+    const totSpot = Number(bsMp.spotlight_total || bsMp.bills.length);
+    const headerTag = bsMp.is_speaker
+      ? "Speaker in Chair"
+      : `${fmtNum(bsMp.aye_count, 0)} / ${fmtNum(totSpot, 0)} Aye (${fmtNum(bsMp.aye_pct, 0)}%)`;
+
+    const summaryHtml = bsMp.is_speaker
+      ? `<div class="notice" style="margin-bottom:8px">
+           <strong>Speaker of the House (Section 40):</strong> Presides in the Chair across all ${fmtNum(totSpot, 0)} spotlighted divisions and votes only to break a tie.
+         </div>`
+      : `<div class="spotlight-summary-grid">
+           <div class="spotlight-summary-box">
+             <div class="spotlight-summary-num" style="color:#15803d">${fmtNum(bsMp.aye_count, 0)} of ${fmtNum(totSpot, 0)}</div>
+             <div class="spotlight-summary-lbl">Voted Aye</div>
+             <div class="spotlight-summary-sub">${fmtNum(bsMp.aye_pct, 1)}% recorded support</div>
+           </div>
+           <div class="spotlight-summary-box">
+             <div class="spotlight-summary-num" style="color:#b91c1c">${fmtNum(bsMp.did_not_vote_aye_count, 0)} of ${fmtNum(totSpot, 0)}</div>
+             <div class="spotlight-summary-lbl">Did not vote Aye</div>
+             <div class="spotlight-summary-sub">${fmtNum(bsMp.no_count, 0)} No · ${fmtNum(bsMp.sat_out_count, 0)} Sat out* · ${fmtNum(bsMp.absent_count, 0)} Absent</div>
+           </div>
+         </div>
+         <p class="spotlight-rule-note">
+           On substantive easing-the-burden bills and legislative amendments, only a recorded <strong>Aye</strong> advances the measure. Procedural gag and delay motions are excluded.
+         </p>`;
+
+    const billRowsHtml = bsMp.bills
+      .map((item) => {
+        const meta = SPOTLIGHT_VOTE_META[item.vote] || SPOTLIGHT_VOTE_META.absent;
+        const full = billLookup.get(item.id) || {};
+        const qPlain = full.question_plain || "";
+        const oaUrl = item.openaustralia_url || full.openaustralia_url || "https://www.openaustralia.org.au/";
+        return `
+          <div class="spotlight-bill-row">
+            <div class="spotlight-bill-row-top">
+              <div class="spotlight-bill-title">${escapeHtml(item.bill_title || full.bill_title || "2026 Bill")}</div>
+              <span class="${meta.pillClass}">${escapeHtml(meta.pill)}</span>
+            </div>
+            ${qPlain ? `<p class="spotlight-bill-q">${escapeHtml(qPlain)}</p>` : ""}
+            <div class="spotlight-bill-actions">
+              <span class="spotlight-bill-meta">${escapeHtml(item.date || "")} · ${escapeHtml(item.outcome || full.outcome || "")}</span>
+              <span class="spotlight-bill-links">
+                <button type="button" class="spotlight-map-btn" data-map-spotlight-bill="${escapeHtml(item.id)}">Map this bill</button>
+                <a href="${escapeHtml(oaUrl)}" target="_blank" rel="noopener">Hansard ↗</a>
+              </span>
+            </div>
+          </div>
+        `;
+      })
+      .join("");
+
+    spotlightCardHtml = `
+      <div class="physical-section-card spotlight-scorecard" id="card-bills-spotlight">
+        <div class="physical-section-head">
+          <span class="physical-section-title">2026 Bills Spotlight Scorecard</span>
+          <span class="tag tag-cat">${escapeHtml(headerTag)}</span>
+        </div>
+        ${summaryHtml}
+        <div class="spotlight-bill-list">${billRowsHtml}</div>
+      </div>
+    `;
+  }
+
   el.innerHTML = `
     <div class="notice">
       Raw 2026 House of Representatives roll-call votes extracted directly from official
       <strong>OpenAustralia / APH ParlParse XML</strong> (${escapeHtml(winStr)}, ${dv.total_divisions || 199} divisions). Each bill heading and recorded Aye/No vote is shown directly without weighting.
     </div>
+    ${spotlightCardHtml}
     ${breakdownHtml}
     ${attentionHtml}
     <div class="pill-row">${topicChipsHtml}</div>
@@ -5665,6 +5961,12 @@ function renderDirectVotesTab(div, activeTopic = "all") {
     <div class="section-label">Recorded Roll-Call Divisions (${escapeHtml(TOPIC_LABELS[activeTopic] || activeTopic)} · ${filteredVotes.length})</div>
     ${votesListHtml}
   `;
+
+  el.querySelectorAll("[data-map-spotlight-bill]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      selectSpotlightBill(btn.dataset.mapSpotlightBill, { closeMobileDrawer: true });
+    });
+  });
 
   el.querySelectorAll("[data-vote-topic]").forEach((btn) => {
     btn.addEventListener("click", () => {
@@ -6585,6 +6887,103 @@ async function fetchJsonWithRetry(url, retries = 2) {
   return null;
 }
 
+/* ==================== ON-DEVICE GEOLOCATION -> LOCALSTORAGE ONLY ==================== */
+const SAVED_DIVISION_STORAGE_KEY = "openabundance_my_division";
+
+function pointInRing(lon, lat, ring) {
+  let inside = false;
+  for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+    const xi = ring[i][0], yi = ring[i][1];
+    const xj = ring[j][0], yj = ring[j][1];
+    const intersect = ((yi > lat) !== (yj > lat)) && (lon < ((xj - xi) * (lat - yi)) / ((yj - yi) || 1e-12) + xi);
+    if (intersect) inside = !inside;
+  }
+  return inside;
+}
+
+function pointInPolygonRings(lon, lat, rings) {
+  if (!Array.isArray(rings) || !rings.length) return false;
+  if (!pointInRing(lon, lat, rings[0])) return false;
+  for (let i = 1; i < rings.length; i++) {
+    if (pointInRing(lon, lat, rings[i])) return false;
+  }
+  return true;
+}
+
+function findDivisionKeyForCoords(lat, lon, geojson) {
+  if (!Number.isFinite(lat) || !Number.isFinite(lon) || !Array.isArray(geojson?.features)) return null;
+  for (const feat of geojson.features) {
+    const geom = feat?.geometry;
+    const key = feat?.properties?.key;
+    if (!geom || !key) continue;
+    if (geom.type === "Polygon") {
+      if (pointInPolygonRings(lon, lat, geom.coordinates)) return key;
+    } else if (geom.type === "MultiPolygon") {
+      for (const poly of geom.coordinates) {
+        if (pointInPolygonRings(lon, lat, poly)) return key;
+      }
+    }
+  }
+  return null;
+}
+
+function setupMapLocateButton() {
+  const btn = document.getElementById("map-locate-btn");
+  const statusEl = document.getElementById("map-locate-status");
+  if (!btn) return;
+
+  const setStatus = (msg, isError = false) => {
+    if (!statusEl) return;
+    if (!msg) {
+      statusEl.textContent = "";
+      statusEl.classList.add("hidden");
+      statusEl.classList.remove("is-error");
+      return;
+    }
+    statusEl.textContent = msg;
+    statusEl.classList.remove("hidden");
+    statusEl.classList.toggle("is-error", isError);
+  };
+
+  btn.addEventListener("click", () => {
+    if (!navigator?.geolocation?.getCurrentPosition) {
+      setStatus("Geolocation is unavailable in this browser. Search or pick your electorate manually.", true);
+      return;
+    }
+    btn.disabled = true;
+    setStatus("Checking location on your device...");
+    navigator.geolocation.getCurrentPosition(
+      (pos) => {
+        btn.disabled = false;
+        const lat = Number(pos?.coords?.latitude);
+        const lon = Number(pos?.coords?.longitude);
+        const key = findDivisionKeyForCoords(lat, lon, state.geojson);
+        if (!key || !state.dataset?.divisions?.[key]) {
+          setStatus("Could not match an Australian federal electorate for those coordinates. Search manually above.", true);
+          return;
+        }
+        try {
+          window.localStorage?.setItem(SAVED_DIVISION_STORAGE_KEY, key);
+        } catch (_err) {
+          // Ignore private-browsing storage restrictions
+        }
+        const div = state.dataset.divisions[key];
+        setStatus(`Matched ${div.division} on your device. Your location never leaves your browser and is never sent to our server.`);
+        if (isMobileViewport()) closeMobileSidebar();
+        selectDivision(key, true);
+      },
+      (err) => {
+        btn.disabled = false;
+        const msg = err?.code === 1
+          ? "Location permission denied. Search or pick your electorate manually."
+          : "Could not read device location. Search or pick your electorate manually.";
+        setStatus(msg, true);
+      },
+      { enableHighAccuracy: false, timeout: 10000, maximumAge: 300000 }
+    );
+  });
+}
+
 async function boot() {
   // Wave 1: core map geometry + primary physical & living-floor layers (5 concurrent requests)
   const [dsData, gjData, energyData, housingData, baData] = await Promise.all([
@@ -6624,11 +7023,12 @@ async function boot() {
     fetchJsonWithRetry("/data/parliament_attention.json"),
   ]);
 
-  // Wave 4: Wave 5 fuel/excise, food prices & insurance (3 compact requests)
-  const [fuelData, foodData, insData] = await Promise.all([
+  // Wave 4: Wave 5 fuel/excise, food prices, insurance & Wave 6 bills spotlight (4 compact requests)
+  const [fuelData, foodData, insData, billsSpotlightData] = await Promise.all([
     fetchJsonWithRetry("/api/fuel-excise"),
     fetchJsonWithRetry("/api/food-prices"),
     fetchJsonWithRetry("/api/insurance"),
+    fetchJsonWithRetry("/api/bills-spotlight"),
   ]);
 
   state.dataset = dsData;
@@ -6644,6 +7044,7 @@ async function boot() {
   state.fuelExcise = fuelData;
   state.foodPrices = foodData;
   state.insurance = insData;
+  state.billsSpotlight = billsSpotlightData;
   state.parliamentDirect = pdData;
   state.moneyData = moneyData;
   state.directVotes = votesData;
@@ -6813,6 +7214,7 @@ async function boot() {
   window.addEventListener("orientationchange", () => setTimeout(handleViewportResize, 120));
 
   setupSearch();
+  setupMapLocateButton();
   setupLicensesModal();
   refreshAll();
   applyUrlState();

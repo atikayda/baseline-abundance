@@ -4,14 +4,18 @@
  * ACCC Measuring Broadband Australia Report 33, APRA Insurance + ABS CPI, ABARES + NT Health.
  */
 
+const SAVED_DIVISION_STORAGE_KEY = "openabundance_my_division";
+
 const SAVE_STATE = {
   divisions: null,
   billSavers: null,
   fuelExcise: null,
   foodPrices: null,
   insurance: null,
-  selectedDivKey: "longman",
-  selectedDistributor: "energex",
+  insuranceProviders: null,
+  geojsonCache: null,
+  selectedDivKey: null,
+  selectedDistributor: "",
   dailyKwh: 19,
   shiftKwh: 6.5,
   mortBalance: 550000,
@@ -22,6 +26,13 @@ const SAVE_STATE = {
   fuelLitres: 50,
   nbnTier: "100_mbps",
   nbnTech: "Fibre to the Premises",
+  phiState: "NSW",
+  phiHousehold: "Single",
+  phiTier: "Gold",
+  phiFundAccess: "Open",
+  phiFundSort: "payout_ratio_pct",
+  lifeChannel: "group_super",
+  lifeCover: "TPD",
   totals: { elec: 0, mortgage: 0, savings: 0, fuel: 0 },
 };
 
@@ -92,34 +103,122 @@ function fmtAud(val, dec = 0) {
 }
 
 function getSelectedDivision() {
+  if (!SAVE_STATE.selectedDivKey) return null;
   return SAVE_STATE.divisions?.divisions?.[SAVE_STATE.selectedDivKey] || null;
 }
 
 function getSelectedStateAbbr() {
   const d = getSelectedDivision();
-  const full = String(d?.state || "Queensland").toLowerCase();
-  return STATE_ABBR_BY_NAME[full] || "QLD";
+  if (!d) return null;
+  const full = String(d.state || "").toLowerCase();
+  return STATE_ABBR_BY_NAME[full] || null;
+}
+
+function readSavedDivisionKey() {
+  try {
+    const raw = window.localStorage?.getItem(SAVED_DIVISION_STORAGE_KEY);
+    if (!raw) return null;
+    const norm = String(raw).trim().toLowerCase().replace(/[^a-z0-9]/g, "");
+    return norm || null;
+  } catch (_err) {
+    return null;
+  }
+}
+
+function writeSavedDivisionKey(key) {
+  try {
+    if (key) {
+      window.localStorage?.setItem(SAVED_DIVISION_STORAGE_KEY, key);
+    } else {
+      window.localStorage?.removeItem(SAVED_DIVISION_STORAGE_KEY);
+    }
+  } catch (_err) {
+    // Ignore storage restrictions
+  }
+}
+
+function pointInRing(lon, lat, ring) {
+  let inside = false;
+  for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+    const xi = ring[i][0], yi = ring[i][1];
+    const xj = ring[j][0], yj = ring[j][1];
+    const intersect = ((yi > lat) !== (yj > lat)) && (lon < ((xj - xi) * (lat - yi)) / ((yj - yi) || 1e-12) + xi);
+    if (intersect) inside = !inside;
+  }
+  return inside;
+}
+
+function pointInPolygonRings(lon, lat, rings) {
+  if (!Array.isArray(rings) || !rings.length) return false;
+  if (!pointInRing(lon, lat, rings[0])) return false;
+  for (let i = 1; i < rings.length; i++) {
+    if (pointInRing(lon, lat, rings[i])) return false;
+  }
+  return true;
+}
+
+function findDivisionKeyForCoords(lat, lon, geojson) {
+  if (!Number.isFinite(lat) || !Number.isFinite(lon) || !Array.isArray(geojson?.features)) return null;
+  for (const feat of geojson.features) {
+    const geom = feat?.geometry;
+    const key = feat?.properties?.key;
+    if (!geom || !key) continue;
+    if (geom.type === "Polygon") {
+      if (pointInPolygonRings(lon, lat, geom.coordinates)) return key;
+    } else if (geom.type === "MultiPolygon") {
+      for (const poly of geom.coordinates) {
+        if (pointInPolygonRings(lon, lat, poly)) return key;
+      }
+    }
+  }
+  return null;
+}
+
+function updateLocateControlsUI() {
+  const clearBtn = document.getElementById("save-clear-btn");
+  if (clearBtn) {
+    clearBtn.classList.toggle("hidden", !SAVE_STATE.selectedDivKey);
+  }
+}
+
+function setLocateStatus(msg, tone = "default") {
+  const el = document.getElementById("save-locate-status");
+  if (!el) return;
+  el.textContent = msg;
+  el.classList.toggle("is-matched", tone === "matched");
+  el.classList.toggle("is-error", tone === "error");
 }
 
 function updateSummaryBanner() {
   const { elec, mortgage, savings, fuel } = SAVE_STATE.totals;
   const total = Math.max(0, elec) + Math.max(0, mortgage) + Math.max(0, savings) + Math.max(0, fuel);
-  const set = (id, v) => {
+  const set = (id, v, emptyText = "$0/yr") => {
     const el = document.getElementById(id);
-    if (el) el.textContent = v > 0 ? `${fmtAud(Math.round(v))}/yr` : "$0/yr";
+    if (!el) return;
+    if (v === null) {
+      el.textContent = emptyText;
+    } else {
+      el.textContent = v > 0 ? `${fmtAud(Math.round(v))}/yr` : "$0/yr";
+    }
   };
-  set("sum-elec", elec);
+  set("sum-elec", SAVE_STATE.selectedDistributor ? elec : null, "Pick network");
   set("sum-mortgage", mortgage);
   set("sum-savings", savings);
-  set("sum-fuel", fuel);
+  set("sum-fuel", SAVE_STATE.selectedDivKey ? fuel : null, "Pick electorate");
   set("sum-total", total);
 
   const mapLink = document.getElementById("save-open-map-link");
   const div = getSelectedDivision();
-  if (mapLink && div) {
-    mapLink.href = `/map?div=${encodeURIComponent(div.key)}`;
-    mapLink.textContent = `Inspect ${div.division} on Live Map →`;
+  if (mapLink) {
+    if (div) {
+      mapLink.href = `/map?div=${encodeURIComponent(div.key)}`;
+      mapLink.textContent = `Inspect ${div.division} on Live Map →`;
+    } else {
+      mapLink.href = "/map";
+      mapLink.textContent = "Inspect on Live Map →";
+    }
   }
+  updateLocateControlsUI();
 }
 
 /* ==================== 1. ELECTRICITY TOU & SOLAR-SPONGE ==================== */
@@ -164,6 +263,22 @@ function renderElectricity() {
   const effShift = Math.min(dailyKwh * 0.85, SAVE_STATE.shiftKwh);
   if (shiftNote) {
     shiftNote.textContent = `Shifting ${fmtNum(effShift, 1)} kWh/day (${fmtNum((effShift / dailyKwh) * 100, 0)}% of daily use) into midday solar-sponge or off-peak hours; remaining ${fmtNum(dailyKwh - effShift, 1)} kWh/day split across evening peak (32%), shoulder (40%), and off-peak (28%).`;
+  }
+
+  if (!SAVE_STATE.selectedDistributor) {
+    SAVE_STATE.totals.elec = 0;
+    if (kpiEl) kpiEl.innerHTML = "";
+    if (tblEl) {
+      tblEl.innerHTML = `
+        <div class="notice-box">
+          <strong>Select your electorate above (or tap ⌖) to see your electricity network's Solar Sharer and Time-of-Use plans.</strong>
+          You can also choose any of the 15 Australian electricity distribution networks directly from the dropdown above.
+        </div>
+      `;
+    }
+    renderAemoChart("NSW1");
+    updateSummaryBanner();
+    return;
   }
 
   if (!dist || dist.market_type === "regulated" || !dist.flat_median_c_kwh) {
@@ -444,11 +559,42 @@ function renderFuel() {
   const headEl = document.getElementById("fuel-div-heading");
   const kpiEl = document.getElementById("fuel-div-kpis");
   const tblEl = document.getElementById("fuel-stations-table");
-  if (headEl && div) {
-    headEl.textContent = `Cheapest local servos in ${div.division} (${stAbbr})`;
+  if (headEl) {
+    headEl.textContent = div
+      ? `Cheapest local servos in ${div.division} (${stAbbr})`
+      : "Cheapest local servos (select your electorate above)";
   }
 
-  if (fDiv && fDiv.station_data_available && Array.isArray(fDiv.cheapest_stations) && fDiv.cheapest_stations.length) {
+  if (!div) {
+    SAVE_STATE.totals.fuel = 0;
+    const bwNat = fe.bowser_breakdown_national || {};
+    if (kpiEl) {
+      kpiEl.innerHTML = `
+        <div class="kpi-box">
+          <div class="kpi-val accent">${bwNat.observed_median_retail_ulp_cpl ? `${fmtNum(bwNat.observed_median_retail_ulp_cpl, 1)} c/L` : "199.9 c/L"}</div>
+          <div class="kpi-lbl">National Median ULP</div>
+          <div class="kpi-sub">4,739 live WA/QLD/NSW/ACT servos</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-val">${bwNat.federal_excise_cpl ? `${fmtNum(bwNat.federal_excise_cpl, 1)} c/L` : "53.7 c/L"}</div>
+          <div class="kpi-lbl">Federal Fuel Excise</div>
+          <div class="kpi-sub">Indexed from 3 Aug 2026</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-val">${bwNat.gross_retail_margin_ex_gst_cpl ? `+${fmtNum(bwNat.gross_retail_margin_ex_gst_cpl, 1)} c/L` : "+14.6 c/L"}</div>
+          <div class="kpi-lbl">Median Margin Over TGP</div>
+          <div class="kpi-sub">Retailer gross margin ex-GST</div>
+        </div>
+      `;
+    }
+    if (tblEl) {
+      tblEl.innerHTML = `
+        <div class="notice-box">
+          <strong>Select your electorate above (or tap ⌖)</strong> to see cheapest local servos, your electricity network's Solar Sharer plans, and state rebates.
+        </div>
+      `;
+    }
+  } else if (fDiv && fDiv.station_data_available && Array.isArray(fDiv.cheapest_stations) && fDiv.cheapest_stations.length) {
     const spreadMinMed = Math.max(0, Number(fDiv.ulp_median_cpl || 0) - Number(fDiv.ulp_min_cpl || 0));
     const saveYr = (spreadMinMed / 100) * litresWk * 52;
     SAVE_STATE.totals.fuel = saveYr;
@@ -556,7 +702,7 @@ function renderFuel() {
     `;
   }
 
-  // Excise vs FTC vs Roads Reconciliation
+  // Excise vs FTC vs Roads Running-Total Ledger (Part A ATO FY 2024-25 + Part B BITRE FY 2023-24)
   const ex = fe.excise_and_roads || {};
   const ato = ex.ato_fy2024_25_excise || {};
   const ftc = Array.isArray(ex.ato_fy2024_25_ftc_by_industry) ? ex.ato_fy2024_25_ftc_by_industry : [];
@@ -565,30 +711,94 @@ function renderFuel() {
   const taxes = bitre.taxes_and_charges_aud_m || {};
   const exEl = document.getElementById("fuel-excise-table");
   if (exEl && ato.gross_petroleum_excise_aud_m) {
-    const mining = ftc.find((x) => String(x.industry).toLowerCase().includes("mining"));
+    const findFtc = (needle) => ftc.find((x) => String(x.industry).toLowerCase().includes(needle));
+    const miningM = Number(findFtc("mining")?.aud_m || 0);
+    const transportM = Number(findFtc("transport")?.aud_m || 0);
+    const agM = Number(findFtc("agriculture")?.aud_m || 0);
+    const totalFtcM = Number(ato.total_ftc_paid_aud_m || 0);
+    const otherFtcM = Math.max(0, totalFtcM - miningM - transportM - agM);
+    const grossExciseM = Number(ato.gross_petroleum_excise_aud_m || 0);
+    const netExciseM = Number(ato.net_petroleum_excise_retained_aud_m || (grossExciseM - totalFtcM));
+    const rateCpl = ex.statutory_rates_2026_27?.petrol_diesel_excise_cpl ?? bw.federal_excise_cpl ?? 53.7;
+
+    const netRoadExciseM = Number(taxes.commonwealth_net_road_petroleum_excise || 0);
+    const cthSpendM = Number(spend.commonwealth || 0);
+    const runAfterCthM = netRoadExciseM - cthSpendM;
+    const regoM = Number(taxes.state_vehicle_registration_fees || 0);
+    const stampM = Number(taxes.state_vehicle_stamp_duty || 0);
+    const licParkM = Number(taxes.state_drivers_licence_fees || 0) + Number(taxes.state_parking_levies || 0);
+    const pmvM = Number(taxes.commonwealth_pmv_customs_duty || 0);
+    const otherTaxesM = regoM + stampM + licParkM + pmvM;
+    const runAfterOtherTaxM = runAfterCthM + otherTaxesM;
+    const stateSpendM = Number(spend.state_territory || 0);
+    const runAfterStateM = runAfterOtherTaxM - stateSpendM;
+    const localSpendM = Number(spend.local_government || 0);
+    const runAfterLocalM = runAfterStateM - localSpendM;
+    const tollsM = Number(taxes.road_tolls_public_and_private || 0);
+    const runWithTollsM = runAfterLocalM + tollsM;
+
+    const fmtSignedB = (m, forceSign = true) => {
+      const b = Number(m || 0) / 1000;
+      const sign = b < 0 ? "-" : (forceSign ? "+" : "");
+      return `${sign}$${fmtNum(Math.abs(b), 2)}B`;
+    };
+
     exEl.innerHTML = `
       <div class="table-wrap">
-        <table class="data-table">
+        <table class="data-table ledger-table">
+          <thead>
+            <tr>
+              <th>Line item</th>
+              <th class="num">Amount</th>
+              <th class="num">Running total</th>
+            </tr>
+          </thead>
           <tbody>
-            <tr>
-              <td><strong>ATO Gross Petroleum Excise (FY 2024–25)</strong><br/><span class="muted">Petrol $${fmtNum(ato.petrol_aud_m / 1000, 2)}B · Diesel $${fmtNum(ato.diesel_aud_m / 1000, 2)}B</span></td>
-              <td class="num"><strong>$${fmtNum(ato.gross_petroleum_excise_aud_m / 1000, 2)}B</strong></td>
+            <tr class="ledger-group-row">
+              <td colspan="3">Part A: Federal Fuel Excise Ledger (ATO FY 2024-25)</td>
             </tr>
             <tr>
-              <td><strong>Less Fuel Tax Credits Claimed (${fmtNum(ato.ftc_share_of_gross_pct, 1)}%)</strong><br/><span class="muted">${mining ? `Mining alone: $${fmtNum(mining.aud_m / 1000, 2)}B (${fmtNum(mining.share_pct, 1)}% of all FTC)` : ""}</span></td>
-              <td class="num" style="color:var(--amber)"><strong>-$${fmtNum(ato.total_ftc_paid_aud_m / 1000, 2)}B</strong></td>
+              <td><strong>Gross petroleum excise collected</strong> (${fmtNum(rateCpl, 1)} c/L)<br/><span class="muted">Petrol $${fmtNum(ato.petrol_aud_m / 1000, 2)}B · Diesel $${fmtNum(ato.diesel_aud_m / 1000, 2)}B</span></td>
+              <td class="num ledger-in">${fmtSignedB(grossExciseM)}</td>
+              <td class="num">${fmtSignedB(grossExciseM, false)}</td>
+            </tr>
+            <tr class="ledger-subtotal">
+              <td>Less: Fuel Tax Credits refunded (${fmtNum(ato.ftc_share_of_gross_pct, 1)}%)<br/><span class="muted" style="font-weight:400">Mining $${fmtNum(miningM / 1000, 2)}B, Transport $${fmtNum(transportM / 1000, 2)}B, Agriculture $${fmtNum(agM / 1000, 2)}B, Construction &amp; Other $${fmtNum(otherFtcM / 1000, 2)}B · Net enters Consolidated Revenue</span></td>
+              <td class="num ledger-out">${fmtSignedB(-totalFtcM)}</td>
+              <td class="num ledger-bal-pos">${fmtSignedB(netExciseM, false)}</td>
+            </tr>
+            <tr class="ledger-group-row">
+              <td colspan="3">Part B: All-Government Road Taxes vs. Road Spend (BITRE Yearbook 2025, FY 2023-24)</td>
             </tr>
             <tr>
-              <td><strong>Net Fuel Excise Retained (Consolidated Revenue)</strong><br/><span class="muted">Not hypothecated into a dedicated roads trust fund</span></td>
-              <td class="num"><strong>$${fmtNum(ato.net_petroleum_excise_retained_aud_m / 1000, 2)}B</strong></td>
+              <td><strong>Net road-related fuel excise</strong></td>
+              <td class="num ledger-in">${fmtSignedB(netRoadExciseM)}</td>
+              <td class="num">${fmtSignedB(netRoadExciseM)}</td>
+            </tr>
+            <tr class="ledger-subtotal">
+              <td>Less: Commonwealth direct road spend<br/><span class="muted" style="font-weight:400">Federal excise surplus over direct Commonwealth road spend</span></td>
+              <td class="num ledger-out">${fmtSignedB(-cthSpendM)}</td>
+              <td class="num ledger-bal-pos">${fmtSignedB(runAfterCthM)}</td>
             </tr>
             <tr>
-              <td><strong>All-Government Public Road Spend (BITRE FY 2023–24)</strong><br/><span class="muted">Commonwealth $${fmtNum(spend.commonwealth / 1000, 2)}B · States $${fmtNum(spend.state_territory / 1000, 2)}B · Councils $${fmtNum(spend.local_government / 1000, 2)}B</span></td>
-              <td class="num"><strong>$${fmtNum(spend.total_public_road_spend / 1000, 2)}B</strong></td>
+              <td>Plus: State rego ($${fmtNum(regoM / 1000, 2)}B), vehicle stamp duty ($${fmtNum(stampM / 1000, 2)}B), licences &amp; parking ($${fmtNum(licParkM / 1000, 2)}B), PMV customs ($${fmtNum(pmvM / 1000, 2)}B)</td>
+              <td class="num ledger-in">${fmtSignedB(otherTaxesM)}</td>
+              <td class="num">${fmtSignedB(runAfterOtherTaxM)}</td>
             </tr>
             <tr>
-              <td><strong>Total Public Road Taxes (BITRE FY 2023–24)</strong><br/><span class="muted">Net road excise + rego + stamp duty (+ $${fmtNum(taxes.road_tolls_public_and_private / 1000, 2)}B tolls)</span></td>
-              <td class="num"><strong>$${fmtNum(taxes.total_public_road_taxes / 1000, 2)}B</strong></td>
+              <td>Less: State &amp; Territory road spend</td>
+              <td class="num ledger-out">${fmtSignedB(-stateSpendM)}</td>
+              <td class="num">${fmtSignedB(runAfterStateM)}</td>
+            </tr>
+            <tr class="ledger-subtotal">
+              <td>Less: Local council road spend<br/><span class="muted" style="font-weight:400">All-government net shortfall (public road spend exceeds public road taxes)</span></td>
+              <td class="num ledger-out">${fmtSignedB(-localSpendM)}</td>
+              <td class="num ledger-bal-neg">${fmtSignedB(runAfterLocalM)}</td>
+            </tr>
+            <tr class="ledger-memo">
+              <td>Memo: Private &amp; public road tolls collected separately</td>
+              <td class="num">${fmtSignedB(tollsM)}</td>
+              <td class="num">${fmtSignedB(runWithTollsM)} if included</td>
             </tr>
           </tbody>
         </table>
@@ -676,66 +886,81 @@ function renderBroadband() {
   }
 }
 
-/* ==================== 5. INSURANCE PAYOUT RATIOS & INFLATION ==================== */
-function renderInsurance() {
-  const ins = SAVE_STATE.insurance;
-  if (!ins) return;
-  const stAbbr = getSelectedStateAbbr();
-  const cpiSt = ins.cpi_insurance?.by_state?.[stAbbr] || ins.cpi_insurance?.by_state?.AUS;
-  const homeSt = ins.general_insurance?.by_class?.home_and_contents?.by_state?.[stAbbr];
+/* ==================== 5. INSURANCE PAYOUT RATIOS, POLICY FINDER & APRA TABLES ==================== */
+function renderPrivateHealthFinder() {
+  const ip = SAVE_STATE.insuranceProviders;
+  const php = ip?.private_health_pricing;
+  const kpiEl = document.getElementById("phi-finder-kpis");
+  const tblEl = document.getElementById("phi-finder-table");
+  const noteEl = document.getElementById("phi-finder-note");
+  const metaEl = document.getElementById("phi-snapshot-meta");
+  if (!php) return;
 
-  const headEl = document.getElementById("ins-state-heading");
-  if (headEl) headEl.textContent = `${stAbbr} insurance inflation vs. wages (2021–2026 Q3)`;
+  if (metaEl) {
+    metaEl.textContent = `PrivateHealth.gov.au snapshot: ${php.snapshot_date || "2026-12-01"} (${fmtNum(php.eligible_general_public_products || 16137)} open policies, ${php.open_insurers_count || 23} open funds)`;
+  }
 
-  const kpiEl = document.getElementById("ins-state-kpis");
-  if (kpiEl && cpiSt) {
+  const st = SAVE_STATE.phiState || "NSW";
+  const hh = SAVE_STATE.phiHousehold || "Single";
+  const tier = SAVE_STATE.phiTier || "Gold";
+  const bucket = php.by_state?.[st]?.[hh]?.[tier];
+  const hhLabel = hh === "SingleParent" ? "Single Parent" : hh;
+
+  if (!bucket) {
+    if (kpiEl) kpiEl.innerHTML = "";
+    if (tblEl) tblEl.innerHTML = `<p class="muted">No open hospital policies found for ${escapeHtml(st)} ${escapeHtml(hhLabel)} ${escapeHtml(tier)}.</p>`;
+    return;
+  }
+
+  if (kpiEl) {
     kpiEl.innerHTML = `
       <div class="kpi-box">
-        <div class="kpi-val bad">+${fmtNum(cpiSt.insurance_5y_pct, 1)}%</div>
-        <div class="kpi-lbl">${stAbbr} Insurance CPI (5y)</div>
-        <div class="kpi-sub">1y change: +${fmtNum(cpiSt.insurance_1y_pct, 1)}%</div>
+        <div class="kpi-val">${fmtAud(bucket.median_monthly_aud, 2)}/mo</div>
+        <div class="kpi-lbl">${escapeHtml(st)} ${escapeHtml(hhLabel)} ${escapeHtml(tier)} Median</div>
+        <div class="kpi-sub">${fmtNum(bucket.policy_count, 0)} open policies (range ${fmtAud(bucket.min_monthly_aud, 0)} to ${fmtAud(bucket.max_monthly_aud, 0)}/mo)</div>
       </div>
       <div class="kpi-box">
-        <div class="kpi-val warn">+${fmtNum(cpiSt.insurance_vs_wage_gap_pp, 1)} pp</div>
-        <div class="kpi-lbl">Faster Than Wages</div>
-        <div class="kpi-sub">${stAbbr} WPI 5y: +${fmtNum(cpiSt.wpi_5y_pct, 1)}%</div>
+        <div class="kpi-val accent">${fmtAud(bucket.min_monthly_aud, 2)}/mo</div>
+        <div class="kpi-lbl">Cheapest Open Policy</div>
+        <div class="kpi-sub">${fmtAud(Math.round(bucket.min_monthly_aud * 12))}/yr pre-rebate base rate</div>
       </div>
       <div class="kpi-box">
-        <div class="kpi-val ${homeSt && homeSt.claims_payout_ratio_pct < 50 ? "warn" : "accent"}">${homeSt ? `${fmtNum(homeSt.claims_payout_ratio_pct, 1)}%` : "67.2%"}</div>
-        <div class="kpi-lbl">${stAbbr} Home Claims Ratio</div>
-        <div class="kpi-sub">National Home average: 67.2%</div>
+        <div class="kpi-val good">${fmtAud(bucket.annual_spread_aud, 0)}/yr</div>
+        <div class="kpi-lbl">Median vs. Cheapest Spread</div>
+        <div class="kpi-sub">Before income-tested Australian Government rebate</div>
       </div>
     `;
   }
 
-  const stTbl = document.getElementById("ins-state-table");
-  if (stTbl && ins.cpi_insurance?.by_state) {
-    const order = ["SA", "QLD", "VIC", "NSW", "TAS", "WA", "NT", "ACT"];
-    const homeBySt = ins.general_insurance?.by_class?.home_and_contents?.by_state || {};
-    stTbl.innerHTML = `
+  const list = Array.isArray(bucket.cheapest_policies) ? bucket.cheapest_policies : [];
+  if (tblEl) {
+    tblEl.innerHTML = `
       <div class="table-wrap">
         <table class="data-table">
           <thead>
             <tr>
-              <th>State / Capital</th>
-              <th class="num">5y Insurance CPI</th>
-              <th class="num">Home Payout Ratio</th>
+              <th>Insurer</th>
+              <th>Policy Name</th>
+              <th class="num">Excess</th>
+              <th class="num">Monthly</th>
+              <th class="num">Annual</th>
+              <th>Portal</th>
             </tr>
           </thead>
           <tbody>
-            ${order
-              .filter((k) => ins.cpi_insurance.by_state[k])
-              .map((k) => {
-                const row = ins.cpi_insurance.by_state[k];
-                const h = homeBySt[k];
-                return `
-                  <tr class="${k === stAbbr ? "row-best" : ""}">
-                    <td><strong>${escapeHtml(k)}</strong> <span class="muted">(${escapeHtml(row.capital_city)})</span></td>
-                    <td class="num"><strong>+${fmtNum(row.insurance_5y_pct, 1)}%</strong></td>
-                    <td class="num">${h ? `${fmtNum(h.claims_payout_ratio_pct, 1)}%` : "—"}</td>
-                  </tr>
-                `;
-              })
+            ${list
+              .slice(0, 6)
+              .map(
+                (p, i) => `
+              <tr class="${i === 0 ? "row-best" : ""}">
+                <td><strong>${escapeHtml(p.insurer)}</strong>${p.is_not_for_profit ? `<br/><span class="badge good">Not-for-profit</span>` : ""}</td>
+                <td>${escapeHtml(p.product_name)}</td>
+                <td class="num">${p.excess_aud != null ? fmtAud(p.excess_aud, 0) : "$0"}</td>
+                <td class="num"><strong>${fmtAud(p.monthly_aud, 2)}</strong></td>
+                <td class="num">${fmtAud(p.annual_aud, 0)}</td>
+                <td>${p.url ? `<a href="${escapeHtml(p.url)}" target="_blank" rel="noopener">Site ↗</a>` : "—"}</td>
+              </tr>`
+              )
               .join("")}
           </tbody>
         </table>
@@ -743,65 +968,336 @@ function renderInsurance() {
     `;
   }
 
-  const gi = ins.general_insurance?.by_class || {};
-  const phi = ins.private_health_insurance?.performance_4q || {};
-  const life = ins.life_insurance?.claims_paid_ratios_jun2026_pct || {};
-  const bars = [
-    { lbl: "CTP Motor", sub: "Compulsory third party", val: gi.ctp_motor?.claims_payout_ratio_pct ?? 93.8, col: "#15803d" },
-    { lbl: "Health Hospital", sub: "Private health (APRA)", val: phi.hospital_payout_ratio_pct ?? 85.8, col: "#0f5c52" },
-    { lbl: "Group Super Life (TPD)", sub: "Through super fund", val: life["Group Super"]?.TPD ?? 84.7, col: "#0f766e" },
-    { lbl: "Group Super Life (Death)", sub: "Through super fund", val: life["Group Super"]?.Death ?? 75.0, col: "#0284c7" },
-    { lbl: "Domestic Motor (Car)", sub: "Comprehensive / third party", val: gi.domestic_motor?.claims_payout_ratio_pct ?? 68.9, col: "#0284c7" },
-    { lbl: "Home & Contents", sub: `AUS avg (${stAbbr}: ${homeSt ? fmtNum(homeSt.claims_payout_ratio_pct, 1) + "%" : "—"})`, val: gi.home_and_contents?.claims_payout_ratio_pct ?? 67.2, col: "#d97706" },
-    { lbl: "Direct Retail Life (Death)", sub: "Non-advised direct", val: life["Individual Non-Advised"]?.Death ?? 41.7, col: "#b45309" },
-    { lbl: "Direct Funeral Cover", sub: "Non-advised direct", val: life["Individual Non-Advised"]?.Funeral ?? 37.6, col: "#b91c1c" },
-    { lbl: "Direct Accident Cover", sub: "Non-advised direct", val: life["Individual Non-Advised"]?.Accident ?? 18.1, col: "#b91c1c" },
-    { lbl: "Lenders Mortgage (LMI)", sub: "Protects the bank, not buyer", val: gi.lenders_mortgage?.claims_payout_ratio_pct ?? 12.3, col: "#991b1b" },
-  ];
-
-  const barEl = document.getElementById("ins-payout-bars");
-  if (barEl) {
-    barEl.innerHTML = bars
-      .map(
-        (b) => `
-      <div class="payout-row">
-        <div class="payout-lbl">${escapeHtml(b.lbl)}<span class="payout-sub">${escapeHtml(b.sub)}</span></div>
-        <div class="payout-track"><div class="payout-fill" style="width:${Math.min(100, b.val).toFixed(1)}%;background:${b.col}"></div></div>
-        <div class="payout-num">${fmtNum(b.val, 1)}c</div>
-      </div>`
-      )
-      .join("");
+  if (noteEl) {
+    const actNote = (st === "ACT" || st === "NSW") && php.act_pricing_note ? ` ${php.act_pricing_note}` : "";
+    noteEl.textContent = `${php.rebate_note || "Prices shown are pre-rebate base monthly rates (before the income-tested Australian Government Rebate, Lifetime Health Cover loading, or youth discounts)."}${actNote}`;
   }
 }
 
-/* ==================== 6. FOOD INFLATION & STATE REBATES ==================== */
+function renderApraHealthFunds() {
+  const phf = SAVE_STATE.insuranceProviders?.private_health_funds_apra;
+  const sumEl = document.getElementById("phi-funds-summary");
+  const tblEl = document.getElementById("phi-funds-table");
+  if (!phf || !Array.isArray(phf.insurers)) return;
+
+  const nfp = phf.summary_by_fund_type?.not_for_profit;
+  const fp = phf.summary_by_fund_type?.for_profit;
+  if (sumEl && nfp && fp) {
+    sumEl.textContent = `Weighted average payout: Not-for-profit ${fmtNum(nfp.weighted_payout_ratio_pct, 1)}% vs. For-profit ${fmtNum(fp.weighted_payout_ratio_pct, 1)}% (${phf.reporting_period || "FY 2024-25"})`;
+  }
+
+  const access = SAVE_STATE.phiFundAccess || "Open";
+  const sortKey = SAVE_STATE.phiFundSort || "payout_ratio_pct";
+  const asc = sortKey === "management_expense_ratio_pct";
+  const filtered = phf.insurers.filter((x) => access === "All" || x.membership_access === access);
+  const sorted = [...filtered].sort((a, b) => {
+    const av = Number(a[sortKey] ?? (asc ? 999 : -999));
+    const bv = Number(b[sortKey] ?? (asc ? 999 : -999));
+    return asc ? av - bv : bv - av;
+  });
+
+  if (tblEl) {
+    tblEl.innerHTML = `
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Health Fund (${sorted.length})</th>
+              <th>Type &amp; Access</th>
+              <th class="num">Overall Payout</th>
+              <th class="num">Hospital</th>
+              <th class="num">Extras</th>
+              <th class="num">Mgmt Expense</th>
+              <th class="num">Share</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${sorted
+              .map(
+                (f, i) => `
+              <tr class="${i < 3 ? "row-best" : ""}">
+                <td><strong>${escapeHtml(f.insurer)}</strong></td>
+                <td><span class="badge ${f.is_not_for_profit ? "good" : ""}">${escapeHtml(f.fund_type)}</span> <span class="badge">${escapeHtml(f.membership_access)}</span></td>
+                <td class="num"><strong>${fmtNum(f.payout_ratio_pct, 1)}%</strong></td>
+                <td class="num">${f.hospital_payout_ratio_pct != null ? `${fmtNum(f.hospital_payout_ratio_pct, 1)}%` : "—"}</td>
+                <td class="num">${f.extras_payout_ratio_pct != null ? `${fmtNum(f.extras_payout_ratio_pct, 1)}%` : "—"}</td>
+                <td class="num">${f.management_expense_ratio_pct != null ? `${fmtNum(f.management_expense_ratio_pct, 1)}%` : "—"}</td>
+                <td class="num">${f.market_share_revenue_pct != null ? `${fmtNum(f.market_share_revenue_pct, 1)}%` : "—"}</td>
+              </tr>`
+              )
+              .join("")}
+          </tbody>
+        </table>
+      </div>
+    `;
+  }
+}
+
+function renderApraLifeInsurers() {
+  const li = SAVE_STATE.insuranceProviders?.life_insurers_apra;
+  const kpiEl = document.getElementById("life-headline-strip");
+  const tblEl = document.getElementById("life-insurers-table");
+  const metaEl = document.getElementById("life-period-meta");
+  if (!li || !li.by_channel) return;
+
+  if (metaEl && li.reporting_period) {
+    metaEl.textContent = `APRA Life Insurance Claims & Disputes (${li.reporting_period})`;
+  }
+
+  const chKey = SAVE_STATE.lifeChannel || "group_super";
+  const covKey = SAVE_STATE.lifeCover || "TPD";
+  const chLabels = {
+    group_super: "Group Super",
+    individual_advised: "Individual Advised",
+    individual_non_advised: "Direct Non-Advised",
+  };
+  const covLabels = { Death: "Death", TPD: "TPD", DII: "Income Protection" };
+
+  const cur = li.by_channel?.[chKey]?.by_cover?.[covKey];
+  const grpRef = li.by_channel?.group_super?.by_cover?.[covKey]?.industry_total;
+  const dirRef = li.by_channel?.individual_non_advised?.by_cover?.[covKey]?.industry_total;
+  const ind = cur?.industry_total;
+
+  if (kpiEl && ind) {
+    kpiEl.innerHTML = `
+      <div class="kpi-box">
+        <div class="kpi-val ${ind.admitted_pct >= 90 ? "good" : ind.admitted_pct < 80 ? "bad" : "warn"}">${fmtNum(ind.admitted_pct, 1)}%</div>
+        <div class="kpi-lbl">${escapeHtml(chLabels[chKey])} ${escapeHtml(covLabels[covKey])} Admitted</div>
+        <div class="kpi-sub">${fmtNum(ind.finalised_claims, 0)} finalised claims (Group Super: ${fmtNum(grpRef?.admitted_pct, 1)}% vs. Direct: ${fmtNum(dirRef?.admitted_pct, 1)}%)</div>
+      </div>
+      <div class="kpi-box">
+        <div class="kpi-val">${ind.avg_decision_days != null ? `${fmtNum(ind.avg_decision_days, 0)} days` : "—"}</div>
+        <div class="kpi-lbl">Average Decision Time</div>
+        <div class="kpi-sub">Group Super: ${fmtNum(grpRef?.avg_decision_days, 0)}d vs. Direct: ${fmtNum(dirRef?.avg_decision_days, 0)}d</div>
+      </div>
+      <div class="kpi-box">
+        <div class="kpi-val ${ind.dispute_rate_per_100k > 50 ? "bad" : ""}">${ind.dispute_rate_per_100k != null ? `${fmtNum(ind.dispute_rate_per_100k, 1)} / 100k` : "—"}</div>
+        <div class="kpi-lbl">Disputes per 100k Lives</div>
+        <div class="kpi-sub">${fmtNum(ind.disputes_lodged, 0)} disputes lodged</div>
+      </div>
+    `;
+  }
+
+  const rows = Array.isArray(cur?.insurers) ? [...cur.insurers].sort((a, b) => Number(b.admitted_pct ?? -1) - Number(a.admitted_pct ?? -1)) : [];
+  if (tblEl) {
+    tblEl.innerHTML = rows.length
+      ? `
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Life Insurer</th>
+                <th class="num">Claims Admitted</th>
+                <th class="num">Avg Decision</th>
+                <th class="num">Disputes / 100k</th>
+                <th class="num">Finalised Claims</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${rows
+                .map(
+                  (r, i) => `
+                <tr class="${i === 0 ? "row-best" : ""}">
+                  <td><strong>${escapeHtml(r.insurer)}</strong><br/><span class="muted">${escapeHtml(r.legal_name || "")}</span></td>
+                  <td class="num"><strong>${r.admitted_pct != null ? `${fmtNum(r.admitted_pct, 1)}%` : "—"}</strong></td>
+                  <td class="num">${r.avg_decision_days != null ? `${fmtNum(r.avg_decision_days, 0)} days` : "—"}</td>
+                  <td class="num">${r.dispute_rate_per_100k != null ? fmtNum(r.dispute_rate_per_100k, 1) : "—"}</td>
+                  <td class="num">${fmtNum(r.finalised_claims, 0)}</td>
+                </tr>`
+                )
+                .join("")}
+            </tbody>
+          </table>
+        </div>
+      `
+      : `<p class="muted">No insurer-level records available for this channel and cover type.</p>`;
+  }
+}
+
+function renderInsurance() {
+  const ins = SAVE_STATE.insurance;
+  if (ins) {
+    const stAbbr = getSelectedStateAbbr();
+    const cpiRow = (stAbbr && ins.cpi_insurance?.by_state?.[stAbbr]) || ins.cpi_insurance?.by_state?.AUS;
+    const homeSt = stAbbr ? ins.general_insurance?.by_class?.home_and_contents?.by_state?.[stAbbr] : null;
+    const natHomeRatio = ins.general_insurance?.by_class?.home_and_contents?.claims_payout_ratio_pct ?? 67.2;
+
+    const headEl = document.getElementById("ins-state-heading");
+    if (headEl) {
+      headEl.textContent = stAbbr
+        ? `${stAbbr} insurance inflation vs. All 8 Capitals (2021 to 2026 Q3)`
+        : "Australian insurance inflation (All 8 Capitals, 2021 to 2026 Q3)";
+    }
+
+    const kpiEl = document.getElementById("ins-state-kpis");
+    if (kpiEl && cpiRow) {
+      const scopeLbl = stAbbr || "AUS";
+      kpiEl.innerHTML = `
+        <div class="kpi-box">
+          <div class="kpi-val bad">+${fmtNum(cpiRow.insurance_5y_pct, 1)}%</div>
+          <div class="kpi-lbl">${scopeLbl} Insurance CPI (5y)</div>
+          <div class="kpi-sub">1y change: +${fmtNum(cpiRow.insurance_1y_pct, 1)}%</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-val warn">+${fmtNum(cpiRow.insurance_vs_wage_gap_pp, 1)} pp</div>
+          <div class="kpi-lbl">Faster Than Wages</div>
+          <div class="kpi-sub">${scopeLbl} WPI 5y: +${fmtNum(cpiRow.wpi_5y_pct, 1)}%</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-val ${homeSt && homeSt.claims_payout_ratio_pct < 50 ? "warn" : "accent"}">${homeSt ? `${fmtNum(homeSt.claims_payout_ratio_pct, 1)}%` : `${fmtNum(natHomeRatio, 1)}%`}</div>
+          <div class="kpi-lbl">${stAbbr ? `${stAbbr} Home Claims Ratio` : "National Home Claims Ratio"}</div>
+          <div class="kpi-sub">${stAbbr ? `National Home average: ${fmtNum(natHomeRatio, 1)}%` : "QLD 133.2% vs. NSW 42.1%"}</div>
+        </div>
+      `;
+    }
+
+    const stTbl = document.getElementById("ins-state-table");
+    if (stTbl && ins.cpi_insurance?.by_state) {
+      const order = ["SA", "QLD", "VIC", "NSW", "TAS", "WA", "NT", "ACT"];
+      const homeBySt = ins.general_insurance?.by_class?.home_and_contents?.by_state || {};
+      stTbl.innerHTML = `
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>State / Capital</th>
+                <th class="num">5y Insurance CPI</th>
+                <th class="num">Home Payout Ratio</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${order
+                .filter((k) => ins.cpi_insurance.by_state[k])
+                .map((k) => {
+                  const row = ins.cpi_insurance.by_state[k];
+                  const h = homeBySt[k];
+                  return `
+                    <tr class="${stAbbr && k === stAbbr ? "row-best" : ""}">
+                      <td><strong>${escapeHtml(k)}</strong> <span class="muted">(${escapeHtml(row.capital_city)})</span></td>
+                      <td class="num"><strong>+${fmtNum(row.insurance_5y_pct, 1)}%</strong></td>
+                      <td class="num">${h ? `${fmtNum(h.claims_payout_ratio_pct, 1)}%` : "—"}</td>
+                    </tr>
+                  `;
+                })
+                .join("")}
+            </tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    const gi = ins.general_insurance?.by_class || {};
+    const phi = ins.private_health_insurance?.performance_4q || {};
+    const life = ins.life_insurance?.claims_paid_ratios_jun2026_pct || {};
+    const bars = [
+      { lbl: "CTP Motor", sub: "Compulsory third party", val: gi.ctp_motor?.claims_payout_ratio_pct ?? 93.8, col: "#15803d" },
+      { lbl: "Health Hospital", sub: "Private health (APRA)", val: phi.hospital_payout_ratio_pct ?? 85.8, col: "#0f5c52" },
+      { lbl: "Group Super Life (TPD)", sub: "Through super fund", val: life["Group Super"]?.TPD ?? 84.7, col: "#0f766e" },
+      { lbl: "Group Super Life (Death)", sub: "Through super fund", val: life["Group Super"]?.Death ?? 75.0, col: "#0284c7" },
+      { lbl: "Domestic Motor (Car)", sub: "Comprehensive / third party", val: gi.domestic_motor?.claims_payout_ratio_pct ?? 68.9, col: "#0284c7" },
+      { lbl: "Home & Contents", sub: stAbbr ? `AUS avg (${stAbbr}: ${homeSt ? fmtNum(homeSt.claims_payout_ratio_pct, 1) + "%" : "—"})` : "AUS average across all states", val: natHomeRatio, col: "#d97706" },
+      { lbl: "Direct Retail Life (Death)", sub: "Non-advised direct", val: life["Individual Non-Advised"]?.Death ?? 41.7, col: "#b45309" },
+      { lbl: "Direct Funeral Cover", sub: "Non-advised direct", val: life["Individual Non-Advised"]?.Funeral ?? 37.6, col: "#b91c1c" },
+      { lbl: "Direct Accident Cover", sub: "Non-advised direct", val: life["Individual Non-Advised"]?.Accident ?? 18.1, col: "#b91c1c" },
+      { lbl: "Lenders Mortgage (LMI)", sub: "Protects the bank, not buyer", val: gi.lenders_mortgage?.claims_payout_ratio_pct ?? 12.3, col: "#991b1b" },
+    ];
+
+    const barEl = document.getElementById("ins-payout-bars");
+    if (barEl) {
+      barEl.innerHTML = bars
+        .map(
+          (b) => `
+        <div class="payout-row">
+          <div class="payout-lbl">${escapeHtml(b.lbl)}<span class="payout-sub">${escapeHtml(b.sub)}</span></div>
+          <div class="payout-track"><div class="payout-fill" style="width:${Math.min(100, b.val).toFixed(1)}%;background:${b.col}"></div></div>
+          <div class="payout-num">${fmtNum(b.val, 1)}c</div>
+        </div>`
+        )
+        .join("");
+    }
+  }
+
+  renderPrivateHealthFinder();
+  renderApraHealthFunds();
+  renderApraLifeInsurers();
+}
+
+/* ==================== 6. FOOD INFLATION (ALL 8 CAPITALS) & STATE REBATES ==================== */
 function renderFoodAndRebates() {
   const food = SAVE_STATE.foodPrices;
   const rebates = SAVE_STATE.billSavers?.state_rebates;
   const stAbbr = getSelectedStateAbbr();
 
   const fHead = document.getElementById("food-state-heading");
-  if (fHead) fHead.textContent = `${stAbbr} grocery inflation & farm-gate vs. shelf prices`;
+  if (fHead) {
+    fHead.textContent = stAbbr
+      ? `${stAbbr} grocery inflation vs. All 8 Capitals & farm-gate prices`
+      : "Australian grocery inflation (All 8 Capitals) & farm-gate prices";
+  }
 
   if (food) {
-    const fSt = food.by_state?.[stAbbr] || food.by_state?.AUS;
+    const fRow = (stAbbr && food.by_state?.[stAbbr]) || food.by_state?.AUS;
+    const scopeLbl = stAbbr || "AUS";
     const fKpis = document.getElementById("food-kpis");
-    if (fKpis && fSt) {
+    if (fKpis && fRow) {
       fKpis.innerHTML = `
         <div class="kpi-box">
-          <div class="kpi-val warn">+${fmtNum(fSt.food_overall_5y_pct, 1)}%</div>
-          <div class="kpi-lbl">${stAbbr} Food CPI (5y)</div>
-          <div class="kpi-sub">1y change: +${fmtNum(fSt.food_overall_1y_pct, 1)}%</div>
+          <div class="kpi-val warn">+${fmtNum(fRow.food_overall_5y_pct, 1)}%</div>
+          <div class="kpi-lbl">${scopeLbl} Food CPI (5y)</div>
+          <div class="kpi-sub">1y change: +${fmtNum(fRow.food_overall_1y_pct, 1)}%</div>
         </div>
         <div class="kpi-box">
-          <div class="kpi-val bad">+${fmtNum(fSt.food_vs_wage_gap_pp, 1)} pp</div>
-          <div class="kpi-lbl">Above ${stAbbr} Wages</div>
-          <div class="kpi-sub">WPI 5y: +${fmtNum(fSt.wpi_5y_pct, 1)}%</div>
+          <div class="kpi-val bad">+${fmtNum(fRow.food_vs_wage_gap_pp, 1)} pp</div>
+          <div class="kpi-lbl">Above ${scopeLbl} Wages</div>
+          <div class="kpi-sub">WPI 5y: +${fmtNum(fRow.wpi_5y_pct, 1)}%</div>
         </div>
         <div class="kpi-box">
           <div class="kpi-val warn">+${fmtNum(food.regional_remote_basket?.nt_average?.remote_vs_supermarket_hfb_pct ?? 40.4, 1)}%</div>
           <div class="kpi-lbl">NT Remote Basket Gap</div>
           <div class="kpi-sub">$1,017 remote vs. $724 urban</div>
+        </div>
+      `;
+    }
+
+    const capEl = document.getElementById("food-capitals-table");
+    if (capEl && food.by_state) {
+      const capOrder = ["QLD", "SA", "WA", "NSW", "TAS", "VIC", "NT", "ACT"];
+      const capRows = capOrder
+        .filter((k) => food.by_state[k])
+        .map((k) => ({ code: k, ...food.by_state[k] }))
+        .sort((a, b) => Number(b.food_overall_5y_pct || 0) - Number(a.food_overall_5y_pct || 0));
+      const maxPct = Math.max(30, ...capRows.map((r) => Number(r.food_overall_5y_pct || 0)));
+
+      capEl.innerHTML = `
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>All 8 Capitals (5y Food CPI vs. Wages)</th>
+                <th class="num">5y Food CPI</th>
+                <th class="num">Gap Over Wages</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${capRows
+                .map((r) => {
+                  const w = Math.min(100, (Number(r.food_overall_5y_pct || 0) / maxPct) * 100);
+                  return `
+                    <tr class="${stAbbr && r.code === stAbbr ? "row-best" : ""}">
+                      <td><strong>${escapeHtml(r.code)}</strong> <span class="muted">(${escapeHtml(r.capital_city)})</span></td>
+                      <td class="num">
+                        <div class="mini-bar-cell">
+                          <div class="mini-bar-track"><div class="mini-bar-fill" style="width:${w.toFixed(1)}%"></div></div>
+                          <strong>+${fmtNum(r.food_overall_5y_pct, 1)}%</strong>
+                        </div>
+                      </td>
+                      <td class="num"><strong>+${fmtNum(r.food_vs_wage_gap_pp, 1)} pp</strong></td>
+                    </tr>
+                  `;
+                })
+                .join("")}
+            </tbody>
+          </table>
         </div>
       `;
     }
@@ -843,37 +1339,50 @@ function renderFoodAndRebates() {
   }
 
   const rHead = document.getElementById("rebates-state-heading");
-  if (rHead) rHead.textContent = `Official ${stAbbr} & national rebates, fare caps & PBS scripts`;
+  if (rHead) {
+    rHead.textContent = stAbbr
+      ? `Official ${stAbbr} & national rebates, fare caps & PBS scripts`
+      : "Official national rebates, PBS scripts & state portals";
+  }
 
   const rList = document.getElementById("rebates-list");
   if (rList && rebates) {
-    const stObj = rebates[stAbbr] || {};
+    const stObj = stAbbr ? (rebates[stAbbr] || {}) : {};
     const nat = rebates.national || {};
     const cards = [];
 
-    if (stObj.concessions_finder) {
+    if (!stAbbr) {
       cards.push({
-        title: `${stAbbr} Concessions & Rebates Finder`,
-        body: stObj.energy_rebates || "Check energy rebates, rates concessions, and cost-of-living payments.",
-        url: stObj.concessions_finder.url,
-        linkText: `${stObj.concessions_finder.name} ↗`,
+        title: "Select your electorate above (or tap ⌖) for state rebates & fare caps",
+        body: "State energy rebates, concessions portals, public transport fare caps, and state fuel price checkers will appear here once you select your federal electorate.",
+        url: null,
+        linkText: "",
       });
-    }
-    if (stObj.public_transport_cap) {
-      cards.push({
-        title: `${stAbbr} Public Transport Fare Cap`,
-        body: stObj.public_transport_cap,
-        url: stObj.concessions_finder?.url || null,
-        linkText: "Official state concessions portal ↗",
-      });
-    }
-    if (stObj.fuel_checker) {
-      cards.push({
-        title: `${stAbbr} Official Fuel Price Checker`,
-        body: "Compare live station prices against wholesale terminal prices before filling up.",
-        url: stObj.fuel_checker.url,
-        linkText: `${stObj.fuel_checker.name} ↗`,
-      });
+    } else {
+      if (stObj.concessions_finder) {
+        cards.push({
+          title: `${stAbbr} Concessions & Rebates Finder`,
+          body: stObj.energy_rebates || "Check energy rebates, rates concessions, and cost-of-living payments.",
+          url: stObj.concessions_finder.url,
+          linkText: `${stObj.concessions_finder.name} ↗`,
+        });
+      }
+      if (stObj.public_transport_cap) {
+        cards.push({
+          title: `${stAbbr} Public Transport Fare Cap`,
+          body: stObj.public_transport_cap,
+          url: stObj.concessions_finder?.url || null,
+          linkText: "Official state concessions portal ↗",
+        });
+      }
+      if (stObj.fuel_checker) {
+        cards.push({
+          title: `${stAbbr} Official Fuel Price Checker`,
+          body: "Compare live station prices against wholesale terminal prices before filling up.",
+          url: stObj.fuel_checker.url,
+          linkText: `${stObj.fuel_checker.name} ↗`,
+        });
+      }
     }
     for (const ec of nat.energy_comparison || []) {
       cards.push({
@@ -925,40 +1434,139 @@ function renderAllCalculators() {
 function populateSelectors() {
   const divSel = document.getElementById("save-division-select");
   const distSel = document.getElementById("save-distributor-select");
+  const phiStSel = document.getElementById("phi-state-select");
 
   if (divSel && SAVE_STATE.divisions?.divisions) {
     const sorted = Object.values(SAVE_STATE.divisions.divisions).sort((a, b) =>
       a.division.localeCompare(b.division)
     );
-    divSel.innerHTML = sorted
-      .map((d) => {
+    divSel.innerHTML = [
+      `<option value="">Select your federal electorate (150 divisions)</option>`,
+      ...sorted.map((d) => {
         const st = STATE_ABBR_BY_NAME[String(d.state || "").toLowerCase()] || d.state;
         return `<option value="${escapeHtml(d.key)}">${escapeHtml(d.division)} (${escapeHtml(st)})</option>`;
-      })
-      .join("");
-    divSel.value = SAVE_STATE.selectedDivKey;
+      }),
+    ].join("");
+    divSel.value = SAVE_STATE.selectedDivKey || "";
   }
 
   if (distSel && SAVE_STATE.billSavers?.electricity_tariffs?.by_distributor) {
     const dists = Object.values(SAVE_STATE.billSavers.electricity_tariffs.by_distributor);
-    distSel.innerHTML = dists
-      .map((d) => `<option value="${escapeHtml(d.distributor)}">${escapeHtml(d.label)}</option>`)
-      .join("");
-    distSel.value = SAVE_STATE.selectedDistributor;
+    distSel.innerHTML = [
+      `<option value="">Select an electricity network (15 zones)</option>`,
+      ...dists.map((d) => `<option value="${escapeHtml(d.distributor)}">${escapeHtml(d.label)}</option>`),
+    ].join("");
+    distSel.value = SAVE_STATE.selectedDistributor || "";
   }
+
+  if (phiStSel) {
+    phiStSel.value = SAVE_STATE.phiState || "NSW";
+  }
+  updateLocateControlsUI();
+}
+
+function applyDivisionSelection(divKey, opts = {}) {
+  const validKey = divKey && SAVE_STATE.divisions?.divisions?.[divKey] ? divKey : null;
+  SAVE_STATE.selectedDivKey = validKey;
+
+  const divSel = document.getElementById("save-division-select");
+  if (divSel) divSel.value = validKey || "";
+
+  const stAbbr = getSelectedStateAbbr();
+  if (validKey && stAbbr) {
+    SAVE_STATE.selectedDistributor = defaultDistributorForDivision(validKey, stAbbr);
+    SAVE_STATE.phiState = stAbbr;
+  } else {
+    SAVE_STATE.selectedDistributor = "";
+    SAVE_STATE.phiState = "NSW";
+  }
+
+  const distSel = document.getElementById("save-distributor-select");
+  if (distSel) distSel.value = SAVE_STATE.selectedDistributor;
+  const phiStSel = document.getElementById("phi-state-select");
+  if (phiStSel) phiStSel.value = SAVE_STATE.phiState;
+
+  if (opts.persist !== false) {
+    writeSavedDivisionKey(validKey);
+  }
+  if (opts.syncUrl !== false) {
+    const params = new URLSearchParams(window.location.search);
+    if (validKey) {
+      params.set("div", validKey);
+    } else {
+      params.delete("div");
+      params.delete("division");
+    }
+    const qs = params.toString();
+    history.replaceState(null, "", `/save${qs ? `?${qs}` : ""}${window.location.hash}`);
+  }
+  renderAllCalculators();
+}
+
+async function handleOnDeviceLocate() {
+  const btn = document.getElementById("save-locate-btn");
+  if (!navigator?.geolocation?.getCurrentPosition) {
+    setLocateStatus("Geolocation is unavailable in this browser. Pick your electorate manually above.", "error");
+    return;
+  }
+  if (btn) btn.disabled = true;
+  setLocateStatus("Matching your electorate on this device...", "default");
+
+  navigator.geolocation.getCurrentPosition(
+    async (pos) => {
+      try {
+        const lat = Number(pos?.coords?.latitude);
+        const lon = Number(pos?.coords?.longitude);
+        if (!SAVE_STATE.geojsonCache) {
+          // Fetch static public boundaries only: ZERO coordinates ever sent to the server
+          SAVE_STATE.geojsonCache = await fetch("/data/electorates.geojson").then((r) => (r.ok ? r.json() : null));
+        }
+        const key = findDivisionKeyForCoords(lat, lon, SAVE_STATE.geojsonCache);
+        if (!key || !SAVE_STATE.divisions?.divisions?.[key]) {
+          setLocateStatus("Could not match an Australian federal electorate for those coordinates. Pick manually above.", "error");
+          return;
+        }
+        applyDivisionSelection(key, { persist: true, syncUrl: true });
+        const d = getSelectedDivision();
+        const st = getSelectedStateAbbr();
+        setLocateStatus(
+          `Matched ${d?.division || key} (${st || ""}) on your device. Your location never leaves your browser and is never sent to our server.`,
+          "matched"
+        );
+      } catch (_err) {
+        setLocateStatus("Could not load electorate boundaries for on-device lookup. Pick your electorate manually above.", "error");
+      } finally {
+        if (btn) btn.disabled = false;
+      }
+    },
+    (err) => {
+      if (btn) btn.disabled = false;
+      const msg = err?.code === 1
+        ? "Location permission denied. Pick your electorate manually above."
+        : "Could not read device location. Pick your electorate manually above.";
+      setLocateStatus(msg, "error");
+    },
+    { enableHighAccuracy: false, timeout: 10000, maximumAge: 300000 }
+  );
 }
 
 function bindEvents() {
   document.getElementById("save-division-select")?.addEventListener("change", (e) => {
-    SAVE_STATE.selectedDivKey = e.target.value;
-    const stAbbr = getSelectedStateAbbr();
-    SAVE_STATE.selectedDistributor = defaultDistributorForDivision(SAVE_STATE.selectedDivKey, stAbbr);
-    const distSel = document.getElementById("save-distributor-select");
-    if (distSel) distSel.value = SAVE_STATE.selectedDistributor;
-    const params = new URLSearchParams(window.location.search);
-    params.set("div", SAVE_STATE.selectedDivKey);
-    history.replaceState(null, "", `/save?${params.toString()}${window.location.hash}`);
-    renderAllCalculators();
+    const val = e.target.value || null;
+    applyDivisionSelection(val, { persist: true, syncUrl: true });
+    if (val) {
+      const d = getSelectedDivision();
+      setLocateStatus(`Saved ${d?.division || val} on this device (localStorage only, no cookies or tracking).`, "matched");
+    } else {
+      setLocateStatus("Cleared saved electorate. Showing national All 8 Capitals benchmarks.", "default");
+    }
+  });
+
+  document.getElementById("save-locate-btn")?.addEventListener("click", handleOnDeviceLocate);
+
+  document.getElementById("save-clear-btn")?.addEventListener("click", () => {
+    applyDivisionSelection(null, { persist: true, syncUrl: true });
+    setLocateStatus("Cleared saved electorate. Showing national All 8 Capitals benchmarks.", "default");
   });
 
   document.getElementById("save-distributor-select")?.addEventListener("change", (e) => {
@@ -1037,15 +1645,53 @@ function bindEvents() {
     SAVE_STATE.nbnTech = e.target.value;
     renderBroadband();
   });
+
+  // Private Health Policy Finder & APRA Insurance Tables
+  document.getElementById("phi-state-select")?.addEventListener("change", (e) => {
+    SAVE_STATE.phiState = e.target.value || "NSW";
+    renderPrivateHealthFinder();
+  });
+  document.getElementById("phi-household-select")?.addEventListener("change", (e) => {
+    SAVE_STATE.phiHousehold = e.target.value || "Single";
+    renderPrivateHealthFinder();
+  });
+  document.getElementById("phi-tier-select")?.addEventListener("change", (e) => {
+    SAVE_STATE.phiTier = e.target.value || "Gold";
+    renderPrivateHealthFinder();
+  });
+
+  document.querySelectorAll("#phi-funds-access-chips [data-fund-access]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      SAVE_STATE.phiFundAccess = btn.dataset.fundAccess || "Open";
+      document.querySelectorAll("#phi-funds-access-chips [data-fund-access]").forEach((b) =>
+        b.classList.toggle("active", b === btn)
+      );
+      renderApraHealthFunds();
+    });
+  });
+  document.getElementById("phi-funds-sort")?.addEventListener("change", (e) => {
+    SAVE_STATE.phiFundSort = e.target.value || "payout_ratio_pct";
+    renderApraHealthFunds();
+  });
+
+  document.getElementById("life-channel-select")?.addEventListener("change", (e) => {
+    SAVE_STATE.lifeChannel = e.target.value || "group_super";
+    renderApraLifeInsurers();
+  });
+  document.getElementById("life-cover-select")?.addEventListener("change", (e) => {
+    SAVE_STATE.lifeCover = e.target.value || "TPD";
+    renderApraLifeInsurers();
+  });
 }
 
 async function bootSave() {
-  const [divs, bs, fe, food, ins] = await Promise.all([
+  const [divs, bs, fe, food, ins, insProv] = await Promise.all([
     fetch("/data/divisions_dataset.json").then((r) => (r.ok ? r.json() : null)),
     fetch("/api/bill-savers").then((r) => (r.ok ? r.json() : null)),
     fetch("/api/fuel-excise").then((r) => (r.ok ? r.json() : null)),
     fetch("/api/food-prices").then((r) => (r.ok ? r.json() : null)),
     fetch("/api/insurance").then((r) => (r.ok ? r.json() : null)),
+    fetch("/api/insurance-providers").then((r) => (r.ok ? r.json() : null)),
   ]);
 
   SAVE_STATE.divisions = divs;
@@ -1053,21 +1699,29 @@ async function bootSave() {
   SAVE_STATE.fuelExcise = fe;
   SAVE_STATE.foodPrices = food;
   SAVE_STATE.insurance = ins;
+  SAVE_STATE.insuranceProviders = insProv;
 
+  // Start empty unless ?div= is explicitly in URL OR a saved choice exists in localStorage (NEVER default to Longman!)
   const params = new URLSearchParams(window.location.search);
   const rawDiv = (params.get("div") || params.get("division") || "").trim().toLowerCase().replace(/[^a-z0-9]/g, "");
+  const savedDiv = readSavedDivisionKey();
+
   if (rawDiv && divs?.divisions?.[rawDiv]) {
     SAVE_STATE.selectedDivKey = rawDiv;
-  } else if (divs?.divisions?.longman) {
-    SAVE_STATE.selectedDivKey = "longman";
-  } else if (divs?.divisions) {
-    SAVE_STATE.selectedDivKey = Object.keys(divs.divisions)[0];
+  } else if (savedDiv && divs?.divisions?.[savedDiv]) {
+    SAVE_STATE.selectedDivKey = savedDiv;
+  } else {
+    SAVE_STATE.selectedDivKey = null;
   }
 
-  SAVE_STATE.selectedDistributor = defaultDistributorForDivision(
-    SAVE_STATE.selectedDivKey,
-    getSelectedStateAbbr()
-  );
+  const stAbbr = getSelectedStateAbbr();
+  if (SAVE_STATE.selectedDivKey && stAbbr) {
+    SAVE_STATE.selectedDistributor = defaultDistributorForDivision(SAVE_STATE.selectedDivKey, stAbbr);
+    SAVE_STATE.phiState = stAbbr;
+  } else {
+    SAVE_STATE.selectedDistributor = "";
+    SAVE_STATE.phiState = "NSW";
+  }
 
   populateSelectors();
   bindEvents();

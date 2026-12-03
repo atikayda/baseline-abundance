@@ -161,6 +161,46 @@ html, body {
 .section-header .section-label { margin-bottom: 0; }
 
 .search-wrap { position: relative; }
+.search-input-row {
+  display: flex;
+  align-items: stretch;
+  gap: 6px;
+}
+.search-input-row input {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.map-locate-btn {
+  flex: 0 0 auto;
+  width: 34px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  background: var(--surface);
+  color: var(--accent);
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+}
+.map-locate-btn:hover {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+.map-locate-btn:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+.locate-status {
+  margin-top: 6px;
+  font-size: 11px;
+  color: var(--accent);
+  line-height: 1.35;
+}
+.locate-status.is-error {
+  color: var(--amber);
+}
 #search-input {
   width: 100%;
   padding: 7px 10px;
@@ -1208,6 +1248,221 @@ html, body {
   color: var(--red);
   border: 1px solid #f3b5b5;
   white-space: nowrap;
+}
+.vote-pill-satout {
+  font-size: 10.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  padding: 2px 7px;
+  border-radius: 2px;
+  background: #fef3c7;
+  color: #b45309;
+  border: 1px solid #f2c97d;
+  white-space: nowrap;
+}
+.vote-pill-absent {
+  font-size: 10.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  padding: 2px 7px;
+  border-radius: 2px;
+  background: #f3f4f6;
+  color: #4b5563;
+  border: 1px solid #d1d5db;
+  white-space: nowrap;
+}
+.vote-pill-speaker {
+  font-size: 10.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  padding: 2px 7px;
+  border-radius: 2px;
+  background: #e2e8f0;
+  color: #334155;
+  border: 1px solid #cbd5e1;
+  white-space: nowrap;
+}
+
+/* Categorical 5-Vote Legend (2026 Bills Spotlight per-bill mode) */
+.legend-categorical {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 5px 8px;
+  margin-top: 4px;
+}
+.legend-cat-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 10.5px;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.legend-cat-swatch {
+  width: 11px;
+  height: 11px;
+  border-radius: 2px;
+  border: 1px solid rgba(24, 26, 27, 0.18);
+  flex-shrink: 0;
+}
+
+/* 2026 Bills Spotlight Selector (Sidebar #layer-info-card) */
+.spotlight-selector-wrap {
+  margin: 8px 0;
+}
+.spotlight-selector-label {
+  display: block;
+  font-size: 10.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  margin-bottom: 4px;
+}
+.spotlight-bill-select {
+  width: 100%;
+  padding: 6px 8px;
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  background: var(--surface);
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 600;
+  font-family: inherit;
+}
+.spotlight-bill-select:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+.spotlight-bill-box {
+  margin-top: 8px;
+  padding: 8px 9px;
+  background: var(--bg);
+  border: 1px solid var(--border-light);
+  border-left: 3px solid var(--accent);
+  border-radius: 3px;
+  font-size: 11.5px;
+  line-height: 1.45;
+}
+.spotlight-bill-box-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 4px;
+  flex-wrap: wrap;
+}
+.spotlight-bill-counts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px 8px;
+  margin-top: 6px;
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* 2026 Bills Spotlight Scorecard (Drawer Tab 2: 2026 Votes) */
+.spotlight-scorecard {
+  margin-bottom: 10px;
+}
+.spotlight-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.spotlight-summary-box {
+  background: var(--bg);
+  border: 1px solid var(--border-light);
+  border-radius: 4px;
+  padding: 8px 10px;
+}
+.spotlight-summary-num {
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+}
+.spotlight-summary-lbl {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text);
+  margin-top: 2px;
+}
+.spotlight-summary-sub {
+  font-size: 10.5px;
+  color: var(--muted);
+  margin-top: 2px;
+  font-variant-numeric: tabular-nums;
+}
+.spotlight-rule-note {
+  font-size: 11px;
+  color: var(--muted);
+  margin: 0 0 8px;
+  line-height: 1.42;
+}
+.spotlight-bill-list {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.spotlight-bill-row {
+  padding: 8px 9px;
+  background: var(--bg);
+  border: 1px solid var(--border-light);
+  border-radius: 4px;
+}
+.spotlight-bill-row-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+}
+.spotlight-bill-title {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1.3;
+}
+.spotlight-bill-q {
+  margin: 4px 0 6px;
+  font-size: 11.5px;
+  color: var(--muted);
+  line-height: 1.4;
+}
+.spotlight-bill-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: 11px;
+}
+.spotlight-bill-meta {
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.spotlight-bill-links {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.spotlight-map-btn {
+  padding: 2px 7px;
+  border-radius: 3px;
+  border: 1px solid var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 10.5px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.spotlight-map-btn:hover {
+  background: var(--accent);
+  color: #ffffff;
 }
 .topic-rules-box {
   background: var(--surface);

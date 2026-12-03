@@ -425,6 +425,44 @@ class BaselineAbundanceHandler(SimpleHTTPRequestHandler):
                     "life_insurance": {},
                 },
             )
+        if path in ("/api/bills-spotlight", "/data/bills_spotlight.json"):
+            return self._serve_optional_json(
+                DATA_DIR / "bills_spotlight.json",
+                fallback={
+                    "available": False,
+                    "window": {},
+                    "absent_from_floor_gaps": {},
+                    "spotlight_bills": [],
+                    "by_division_key": {},
+                },
+            )
+        if path in ("/api/upcoming-parliament", "/data/upcoming_parliament.json"):
+            return self._serve_optional_json(
+                DATA_DIR / "upcoming_parliament.json",
+                fallback={
+                    "available": False,
+                    "next_sitting": None,
+                    "upcoming_sittings": [],
+                    "total_active_bills": 0,
+                    "counts_by_domain": {},
+                    "featured_upcoming_bills": [],
+                    "all_bills": [],
+                    "inquiries_total": 0,
+                    "featured_inquiries": [],
+                    "all_inquiries": [],
+                },
+            )
+        if path in ("/api/insurance-providers", "/data/insurance_providers.json"):
+            return self._serve_optional_json(
+                DATA_DIR / "insurance_providers.json",
+                fallback={
+                    "available": False,
+                    "headline_summary": {},
+                    "private_health_pricing": {},
+                    "private_health_funds_apra": {},
+                    "life_insurers_apra": {},
+                },
+            )
         if path.startswith("/api/subdivision/"):
             div_key = urllib.parse.unquote(path[len("/api/subdivision/"):]).strip().lower().strip("/")
             return self._handle_subdivision(div_key)
@@ -460,6 +498,9 @@ class BaselineAbundanceHandler(SimpleHTTPRequestHandler):
                 "fuel_and_excise": (DATA_DIR / "fuel_and_excise.json").exists(),
                 "food_prices": (DATA_DIR / "food_prices.json").exists(),
                 "insurance": (DATA_DIR / "insurance.json").exists(),
+                "bills_spotlight": (DATA_DIR / "bills_spotlight.json").exists(),
+                "upcoming_parliament": (DATA_DIR / "upcoming_parliament.json").exists(),
+                "insurance_providers": (DATA_DIR / "insurance_providers.json").exists(),
             }
             return self.send_json({
                 "ok": True,

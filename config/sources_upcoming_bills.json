@@ -1,0 +1,279 @@
+{
+  "schema_version": "1.0.0",
+  "project": "openabundance.au",
+  "wave": "wave6_upcoming_bills_calendar_inquiries",
+  "verified_at": "2026-12-03T05:58:30Z",
+  "notes": "All HTTP status codes, live counts, and sample entries were directly observed on 2026-12-03. Important header note: www.aph.gov.au returns HTTP 200 keyless with a standard browser User-Agent header, whereas bare 'Mozilla/5.0' triggers HTTP 403. Zero WAF workarounds; FRL API v1 and Handbook OData confirmed not to expose pending bills.",
+  "live_snapshot_2026_12_03": {
+    "bills_before_parliament_total": 121,
+    "next_parliament_sitting_dates": [
+      {"start": "2027-02-02", "end": "2027-02-05", "event": "Parliament Sitting - Both Houses"},
+      {"start": "2027-02-08", "end": "2027-02-12", "event": "House Sitting Only, Additional Estimates"},
+      {"start": "2027-03-09", "end": "2027-03-12", "event": "Parliament Sitting - Both Houses"},
+      {"start": "2027-03-22", "end": "2027-03-25", "event": "Parliament Sitting - Both Houses"}
+    ],
+    "senate_new_inquiries_rss_count": 29,
+    "senate_upcoming_hearings_rss_count": 45,
+    "house_divisions_rss_count": 10,
+    "sample_upcoming_bills": [
+      {
+        "bId": "r7575",
+        "title": "Treasury Laws Amendment (Better Financial Frameworks and Other Measures) Bill 2026",
+        "date": "2026-11-26",
+        "chamber": "House of Representatives",
+        "status": "Before House of Representatives",
+        "sponsor_or_portfolio": "Treasury",
+        "url": "https://www.aph.gov.au/Parliamentary_Business/Bills_Legislation/Bills_Search_Results/Result?bId=r7575"
+      },
+      {
+        "bId": "r7576",
+        "title": "Universities Accord (Strengthening Governance) Bill 2026",
+        "date": "2026-11-26",
+        "chamber": "House of Representatives",
+        "status": "Before House of Representatives",
+        "sponsor_or_portfolio": "Education",
+        "url": "https://www.aph.gov.au/Parliamentary_Business/Bills_Legislation/Bills_Search_Results/Result?bId=r7576"
+      },
+      {
+        "bId": "r7566",
+        "title": "Treasury Laws Amendment (Tax Reform No. 4) Bill 2026",
+        "date": "2026-10-27",
+        "chamber": "House of Representatives",
+        "status": "Before Senate",
+        "sponsor_or_portfolio": "Treasury",
+        "url": "https://www.aph.gov.au/Parliamentary_Business/Bills_Legislation/Bills_Search_Results/Result?bId=r7566"
+      },
+      {
+        "bId": "s1524",
+        "title": "Water Amendment (Ending Further Murray-Darling Basin Water Buybacks) Bill 2026",
+        "date": "2026-10-15",
+        "chamber": "Senate",
+        "status": "Before Senate",
+        "sponsor_or_portfolio": "Sen Matthew Canavan",
+        "url": "https://www.aph.gov.au/Parliamentary_Business/Bills_Legislation/Bills_Search_Results/Result?bId=s1524"
+      },
+      {
+        "bId": "s1504",
+        "title": "Treasury Laws Amendment (Removing the Widows and Spouses Tax) Bill 2026",
+        "date": "2026-08-13",
+        "chamber": "Senate",
+        "status": "Before Senate",
+        "sponsor_or_portfolio": "Sen Matthew Canavan, Sen David Pocock",
+        "url": "https://www.aph.gov.au/Parliamentary_Business/Bills_Legislation/Bills_Search_Results/Result?bId=s1504"
+      },
+      {
+        "bId": "s1481",
+        "title": "Unlocking Supply of Family Homes Bill 2025",
+        "date": "2025-11-26",
+        "chamber": "Senate",
+        "status": "Before Senate",
+        "sponsor_or_portfolio": "Sen Jane Hume",
+        "url": "https://www.aph.gov.au/Parliamentary_Business/Bills_Legislation/Bills_Search_Results/Result?bId=s1481"
+      },
+      {
+        "bId": "s1436",
+        "title": "Whistleblower Protection Authority Bill 2025",
+        "date": "2025-02-11",
+        "chamber": "Senate",
+        "status": "Before Senate",
+        "sponsor_or_portfolio": "Sen David Pocock, Sen Jacqui Lambie",
+        "url": "https://www.aph.gov.au/Parliamentary_Business/Bills_Legislation/Bills_Search_Results/Result?bId=s1436"
+      }
+    ],
+    "sample_active_inquiries": [
+      {
+        "title": "Domestic Gas Reservation Bill 2026 and related bills",
+        "committee": "Senate Economics",
+        "date": "2026-10-15",
+        "url": "https://www.aph.gov.au/Parliamentary_Business/Committees/Senate/Economics/DomesticGasRes2026"
+      },
+      {
+        "title": "Social Housing",
+        "committee": "Senate Economics",
+        "date": "2026-08-20",
+        "url": "https://www.aph.gov.au/Parliamentary_Business/Committees/Senate/Economics/SocialHousing"
+      },
+      {
+        "title": "Mortgage Offset Accounts",
+        "committee": "Senate Economics",
+        "date": "2026-09-15",
+        "url": "https://www.aph.gov.au/Parliamentary_Business/Committees/Senate/Economics/Mortgage"
+      },
+      {
+        "title": "Treasury Laws Amendment (Tax Reform No. 3) Bill 2026 and Income Tax Rates Amendment (Minimum Tax on Discretionary Trusts) Bill 2026",
+        "committee": "Senate Economics",
+        "date": "2026-10-15",
+        "url": "https://www.aph.gov.au/Parliamentary_Business/Committees/Senate/Economics/TLAB3ITRDT2026"
+      },
+      {
+        "title": "Child Support and Family Assistance Legislation Amendment (Ending Financial Abuse in the Child Support Scheme No. 1) Bill 2026",
+        "committee": "Senate Community Affairs",
+        "date": "2026-09-17",
+        "url": "https://www.aph.gov.au/Parliamentary_Business/Committees/Senate/Community_Affairs/ChildSupportFinancial"
+      },
+      {
+        "title": "Superannuation Legislation Amendment (Fair Super for Young Workers) Bill 2026",
+        "committee": "Senate Economics",
+        "date": "2026-08-20",
+        "url": "https://www.aph.gov.au/Parliamentary_Business/Committees/Senate/Economics/SuperAmendFairWork2026"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "aph_bills_before_parliament",
+      "name": "APH Bills before Parliament (Active Listing)",
+      "category": "upcoming_bills",
+      "url": "https://www.aph.gov.au/Parliamentary_Business/Bills_Legislation/Bills_before_Parliament",
+      "endpoint_or_download": "https://www.aph.gov.au/Parliamentary_Business/Bills_Legislation/Bills_before_Parliament?ps=100&st=2&sr=1",
+      "format": "html",
+      "auth": "none",
+      "http_status_verified": 200,
+      "ua_note": "Requires standard browser User-Agent header (bare Mozilla/5.0 returns 403); ?rss=1 returns HTML rather than RSS.",
+      "latest_period_verified": "2026-12-03 (121 active bills before Parliament)",
+      "license": "Commonwealth of Australia (Parliament of Australia)",
+      "priority_tier": 1,
+      "signal": "Authoritative live list of all 121 bills currently before the House and Senate with bId, date, chamber, status, sponsor/portfolio, summary, and direct bill homepage link."
+    },
+    {
+      "id": "aph_sitting_calendar_2027_ics",
+      "name": "APH 2027 Parliamentary Sitting Calendar (Official iCal .ics)",
+      "category": "sitting_calendar",
+      "url": "https://www.aph.gov.au/About_Parliament/Sitting_Calendar",
+      "endpoint_or_download": "https://static.aph.gov.au/-/media/05_About_Parliament/58_Sitting_Calendars/2026/Parliamentary_Sittings_2027.ics",
+      "format": "ics",
+      "auth": "none",
+      "http_status_verified": 200,
+      "latest_period_verified": "2027 full sitting year (48 VEVENTs agreed 26 Nov 2026; first sitting 2-5 Feb 2027)",
+      "license": "Commonwealth of Australia (Parliament of Australia)",
+      "priority_tier": 1,
+      "signal": "Clean machine-readable RFC 5545 iCalendar feed of every 2027 Both Houses, House-only, Senate, and Estimates sitting week."
+    },
+    {
+      "id": "aph_senate_new_inquiries_rss",
+      "name": "APH Senate New Committee Inquiries RSS Feed",
+      "category": "committee_inquiries",
+      "url": "https://www.aph.gov.au/Help/RSS_Feeds",
+      "endpoint_or_download": "https://www.aph.gov.au/senate/rss/new_inquiries",
+      "format": "rss",
+      "auth": "none",
+      "http_status_verified": 200,
+      "latest_period_verified": "2026-12-03 (29 active Senate inquiries incl. Domestic Gas Reservation, Social Housing, Mortgage Offset Accounts, Tax Reform No. 3)",
+      "license": "Commonwealth of Australia (Parliament of Australia)",
+      "priority_tier": 1,
+      "signal": "Clean XML RSS feed of active Senate committee inquiries linking straight to public submission pages."
+    },
+    {
+      "id": "aph_senate_upcoming_hearings_rss",
+      "name": "APH Senate Upcoming Committee Hearings RSS Feed",
+      "category": "committee_inquiries",
+      "url": "https://www.aph.gov.au/Help/RSS_Feeds",
+      "endpoint_or_download": "https://www.aph.gov.au/senate/rss/upcoming_hearings",
+      "format": "rss",
+      "auth": "none",
+      "http_status_verified": 200,
+      "latest_period_verified": "2026-12-03 (45 upcoming Senate hearings)",
+      "license": "Commonwealth of Australia (Parliament of Australia)",
+      "priority_tier": 1,
+      "signal": "Live XML RSS feed of upcoming public Senate committee hearings."
+    },
+    {
+      "id": "aph_house_divisions_rss",
+      "name": "APH House of Representatives Divisions RSS Feed",
+      "category": "parliament_live",
+      "url": "https://www.aph.gov.au/Help/RSS_Feeds",
+      "endpoint_or_download": "https://www.aph.gov.au/house/rss/divisions",
+      "format": "rss",
+      "auth": "none",
+      "http_status_verified": 200,
+      "latest_period_verified": "2026-11-27 (10 latest House divisions)",
+      "license": "Commonwealth of Australia (Parliament of Australia)",
+      "priority_tier": 1,
+      "signal": "Official near-real-time House division alert feed when Parliament is sitting."
+    },
+    {
+      "id": "aph_house_todays_hearings_rss",
+      "name": "APH House & Joint Committees Today's Hearings RSS Feed",
+      "category": "committee_inquiries",
+      "url": "https://www.aph.gov.au/Help/RSS_Feeds",
+      "endpoint_or_download": "https://www.aph.gov.au/house/rss/todays_hearings",
+      "format": "rss",
+      "auth": "none",
+      "http_status_verified": 200,
+      "latest_period_verified": "2026-12-03 (2 live hearings today; house_inquiries/joint_inquiries/daily_program return 200 with 0 items out of session)",
+      "license": "Commonwealth of Australia (Parliament of Australia)",
+      "priority_tier": 1,
+      "signal": "Daily RSS feed of House and Joint committee public hearings."
+    },
+    {
+      "id": "aph_current_inquiries_html",
+      "name": "APH All Current Parliamentary Committee Inquiries (House, Senate & Joint)",
+      "category": "committee_inquiries",
+      "url": "https://www.aph.gov.au/Parliamentary_Business/Committees/Current_Inquiries",
+      "endpoint_or_download": "https://www.aph.gov.au/Parliamentary_Business/Committees/Current_Inquiries",
+      "format": "html",
+      "auth": "none",
+      "http_status_verified": 200,
+      "latest_period_verified": "2026-12-03 (174 KB live directory)",
+      "license": "Commonwealth of Australia (Parliament of Australia)",
+      "priority_tier": 2,
+      "signal": "Covers House, Senate, and Joint inquiries in one directory (supplements Senate RSS for House/Joint committees)."
+    },
+    {
+      "id": "aph_handbook_odata",
+      "name": "APH Parliamentary Handbook OData API",
+      "category": "parliament_reference",
+      "url": "https://handbookapi.aph.gov.au/api/",
+      "endpoint_or_download": "https://handbookapi.aph.gov.au/api/committees",
+      "format": "odata",
+      "auth": "none",
+      "http_status_verified": 200,
+      "latest_period_verified": "2026-12-03 (16 entity sets: committees, committeemembers, individuals, ministries, shadowministries — no bills entity set)",
+      "license": "CC BY 4.0 (Parliamentary Library)",
+      "priority_tier": 1,
+      "signal": "Clean OData API for committee rosters, memberships, ministries, and shadow ministries; does not serve pending bills."
+    },
+    {
+      "id": "frl_odata_api_v1",
+      "name": "Federal Register of Legislation OData API v1 (Enacted Acts & Disallowable Instruments Only)",
+      "category": "enacted_legislation",
+      "url": "https://www.legislation.gov.au/",
+      "endpoint_or_download": "https://api.prod.legislation.gov.au/v1/titles?$top=20&$orderby=makingDate%20desc",
+      "format": "odata",
+      "auth": "none",
+      "http_status_verified": 200,
+      "latest_period_verified": "2026-12-03 (/v1/bills returns HTTP 404; serves enacted Acts, Legislative/Notifiable Instruments, and _OpenForDisallowanceSearch)",
+      "license": "CC BY 4.0 (Office of Parliamentary Counsel)",
+      "priority_tier": 2,
+      "signal": "Authoritative enacted-law and disallowable-instrument OData API; cannot replace APH Bills_before_Parliament for upcoming bills."
+    },
+    {
+      "id": "openaustralia_data_xml",
+      "name": "OpenAustralia Historical Debates & Members XML Directory",
+      "category": "parliament_archive",
+      "url": "https://data.openaustralia.org.au/",
+      "endpoint_or_download": "https://data.openaustralia.org.au/origxml/",
+      "format": "xml",
+      "auth": "none",
+      "http_status_verified": 200,
+      "latest_period_verified": "2026-12-03 (contains representatives_debates/, senate_debates/, members/ — no pending bills or notice papers)",
+      "license": "OpenAustralia Foundation / Commonwealth Parliamentary Copyright",
+      "priority_tier": 2,
+      "signal": "Historical Hansard debates archive only; does not publish upcoming bills or notice papers."
+    },
+    {
+      "id": "theyvoteforyou_api_v1",
+      "name": "TheyVoteForYou API v1 (Auth Gate Check)",
+      "category": "parliament_archive",
+      "url": "https://theyvoteforyou.org.au/api",
+      "endpoint_or_download": "https://theyvoteforyou.org.au/api/v1/policies.json",
+      "format": "json",
+      "auth": "api_key",
+      "http_status_verified": 401,
+      "latest_period_verified": "2026-12-03 (HTTP 401 without API key; tracks past divisions only)",
+      "license": "OpenAustralia Foundation",
+      "priority_tier": 3,
+      "signal": "Requires API key and covers past votes only, not upcoming bills."
+    }
+  ]
+}
