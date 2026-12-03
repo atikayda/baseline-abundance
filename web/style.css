@@ -555,6 +555,12 @@ html, body {
 .legend-bar.legend-index {
   background: linear-gradient(90deg, #b91c1c 0%, #d97706 33%, #0284c7 67%, #15803d 100%);
 }
+.legend-bar.legend-neutral {
+  background: linear-gradient(90deg, #e2e8f0 0%, #64748b 50%, #312e81 100%);
+}
+.legend-bar.legend-diverging {
+  background: linear-gradient(90deg, #b45309 0%, #f3f1ea 50%, #3730a3 100%);
+}
 .legend-ticks {
   display: flex;
   justify-content: space-between;

@@ -1213,8 +1213,8 @@ const MAP_LAYERS = [
     group: "Income, Tax & Labour",
     name: "Education vs. Wealth Split (SEIFA IEO − IER)",
     shortName: "SEIFA IEO − IER",
-    scale: "abundance",
-    swatch: "#4f46e5",
+    scale: "diverging",
+    swatch: "#3730a3",
     sourceLabel: "ABS SEIFA 2021 SA2→CED (CC BY 4.0)",
     sourceUrl: "https://data.api.abs.gov.au/",
     description:
@@ -1225,10 +1225,10 @@ const MAP_LAYERS = [
     },
     formatValue(val) {
       if (val === null || val === undefined) return "—";
-      return `${val >= 0 ? "+" : ""}${fmtNum(val, 1)}`;
+      return `${val > 0 ? "+" : ""}${fmtNum(val, 1)}`;
     },
     formatTick(val) {
-      return `${val >= 0 ? "+" : ""}${fmtNum(val, 0)}`;
+      return `${val > 0 ? "+" : ""}${fmtNum(val, 0)}`;
     },
   },
 
@@ -1298,8 +1298,8 @@ const MAP_LAYERS = [
     group: "Clean Energy & Environment",
     name: "EPBC Environmental Referrals (count)",
     shortName: "EPBC Referrals",
-    scale: "pressure",
-    swatch: "#9a3412",
+    scale: "neutral",
+    swatch: "#475569",
     sourceLabel: "DCCEEW EPBC Act Spatial Referrals (CC BY 4.0)",
     sourceUrl: "https://epbcpublicportal.environment.gov.au/",
     description:
@@ -1415,8 +1415,8 @@ const MAP_LAYERS = [
     group: "Mobility, Health & Parliament",
     name: "GP Attendances per Person (Annual, 2024–25)",
     shortName: "GP Visits / Person",
-    scale: "abundance",
-    swatch: "#0f766e",
+    scale: "neutral",
+    swatch: "#475569",
     sourceLabel: "AIHW Medicare Across Local Areas SA3 (2024–25, CC BY 4.0)",
     sourceUrl: "https://www.aihw.gov.au/reports/primary-health-care/medicare-subsidised-gp-allied-health-specialist/data",
     description:
@@ -1484,7 +1484,7 @@ const MAP_LAYERS = [
     group: "Mobility, Health & Parliament",
     name: "Average Resident Age (Years, Age Control)",
     shortName: "Average Age",
-    scale: "index",
+    scale: "neutral",
     swatch: "#475569",
     sourceLabel: "ABS Census 2021 CED G01/G02 & AIHW SA3 (CC BY 4.0)",
     sourceUrl: "https://data.api.abs.gov.au/",
@@ -1553,8 +1553,8 @@ const MAP_LAYERS = [
     group: "Mobility, Health & Parliament",
     name: "Disability Need for Assistance (%)",
     shortName: "Disability Need",
-    scale: "pressure",
-    swatch: "#7e22ce",
+    scale: "neutral",
+    swatch: "#475569",
     sourceLabel: "ABS Census 2021 CED C21_G18_CED (CC BY 4.0)",
     sourceUrl: "https://data.api.abs.gov.au/",
     description:
@@ -1677,8 +1677,8 @@ const MAP_LAYERS = [
     group: "Fuel, Food & Insurance (Cost of Living)",
     name: "State Home Insurance Claims Payout Ratio (%)",
     shortName: "Home Claims Payout %",
-    scale: "abundance",
-    swatch: "#0f5c52",
+    scale: "neutral",
+    swatch: "#475569",
     sourceLabel: "APRA General Insurance Performance Statistics (Sep 2026)",
     sourceUrl: "https://www.apra.gov.au/statistics",
     description:
@@ -1750,8 +1750,8 @@ const MAP_LAYERS = [
     group: "Education & Schools (ACARA 2025 + ABS)",
     name: "Public School Share (% of Enrolments)",
     shortName: "Public School Share",
-    scale: "abundance",
-    swatch: "#0f766e",
+    scale: "neutral",
+    swatch: "#475569",
     sourceLabel: "ACARA 2025 School Profile & Location (CC BY 4.0)",
     sourceUrl: "https://www.acara.edu.au/contact-us/acara-data-access",
     description:
@@ -2012,6 +2012,10 @@ function computeLayerDomain(layer) {
   const p95 = vals[Math.floor((vals.length - 1) * 0.95)];
   const min = p95 > p05 ? p05 : vals[0];
   const max = p95 > p05 ? p95 : (vals[vals.length - 1] > min ? vals[vals.length - 1] : min + 1);
+  if (layer.scale === "diverging") {
+    const maxAbs = Math.max(Math.abs(min), Math.abs(max), 1);
+    return { min: -maxAbs, mid: 0, max: maxAbs, median: p50, count: vals.length };
+  }
   return { min, mid: (min + max) / 2, max, median: p50, count: vals.length };
 }
 
@@ -2034,6 +2038,16 @@ function rgbForLayerValue(val, layer = getActiveLayer(), domain = state.activeDo
     if (s <= 33) return lerpRgbTuple([185, 28, 28], [217, 119, 6], s / 33);
     if (s <= 67) return lerpRgbTuple([217, 119, 6], [2, 132, 199], (s - 33) / 34);
     return lerpRgbTuple([2, 132, 199], [21, 128, 61], (s - 67) / 33);
+  }
+  if (layer.scale === "neutral") {
+    if (t < 0.5) return lerpRgbTuple([226, 232, 240], [100, 116, 139], t / 0.5);
+    return lerpRgbTuple([100, 116, 139], [49, 46, 129], (t - 0.5) / 0.5);
+  }
+  if (layer.scale === "diverging") {
+    const maxAbs = Math.max(Math.abs(domain.min), Math.abs(domain.max), 1e-6);
+    const u = Math.max(-1, Math.min(1, val / maxAbs));
+    if (u < 0) return lerpRgbTuple([243, 241, 234], [180, 83, 9], -u);
+    return lerpRgbTuple([243, 241, 234], [55, 48, 163], u);
   }
   if (layer.scale === "pressure") {
     if (t < 0.55) return lerpRgbTuple([230, 242, 240], [217, 119, 6], t / 0.55);
@@ -2616,6 +2630,8 @@ function updateLegendAndStats() {
   barEl.classList.toggle("legend-index", layer.scale === "index");
   barEl.classList.toggle("legend-abundance", layer.scale === "abundance");
   barEl.classList.toggle("legend-pressure", layer.scale === "pressure");
+  barEl.classList.toggle("legend-neutral", layer.scale === "neutral");
+  barEl.classList.toggle("legend-diverging", layer.scale === "diverging");
 
   document.getElementById("legend-low").textContent = domain.count ? layer.formatTick(domain.min) : "—";
   document.getElementById("legend-mid").textContent = domain.count ? layer.formatTick(domain.mid) : "—";
