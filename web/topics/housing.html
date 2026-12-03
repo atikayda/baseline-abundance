@@ -68,7 +68,7 @@
         <div class="section-body">
           <h2>How Australia is tracking on housing</h2>
           <p>
-            National <span class="num">2026</span> median rent sits at <span class="num">$575/wk</span> across Australia&rsquo;s <span class="num">150</span> electorates. At that price, solo JobSeeker recipients sit above the <span class="num">30%</span> rent-stress line in every single electorate (<span class="num">150</span> of <span class="num">150</span>), full-time minimum-wage workers can afford local median rent in just <span class="num">4</span> seats, and full-time nurses face rent stress in <span class="num">102</span> of <span class="num">150</span> divisions.
+            National <span class="num">2026</span> median rent sits at <span class="num">$575/wk</span> across Australia&rsquo;s <span class="num">150</span> electorates. At that price, solo JobSeeker recipients are priced into rental stress (paying more than <span class="num">30%</span> of gross income) in every single electorate (<span class="num">150</span> of <span class="num">150</span>), full-time minimum-wage workers can afford local median rent in just <span class="num">4</span> seats, and full-time nurses face rental stress in <span class="num">102</span> of <span class="num">150</span> divisions.
           </p>
           <p>
             New home building is trailing both population demand and the <span class="num">240,000</span>-home annual Housing Accord target: <span class="num">207,359</span> homes were approved over <span class="num">12</span> months, yet only <span class="num">179,879</span> were finished (<span class="num">74.9%</span> of target) with <span class="num">247,710</span> dwellings stuck under construction. Where states built faster, prices cooled: Victoria&rsquo;s dwelling prices moved <span class="num">-1.0%</span> over five years while Western Australia jumped <span class="num">+75.0%</span>, South Australia <span class="num">+67.2%</span>, and Queensland <span class="num">+59.2%</span>.
@@ -120,24 +120,30 @@
         <div class="section-body">
           <h2>Where people are doing it tough, and where supply stalls</h2>
           <p>
-            Rent affordability has deteriorated well beyond low-income households. Comparing <span class="num">2026</span> local median rent against statutory incomes and full-time award pay shows a steep affordability cliff: solo JobSeeker (<span class="num">$524/wk</span> including max Rent Assistance) sits below local median rent in <span class="num">96</span> of <span class="num">150</span> electorates, hospitality workers (<span class="num">$1,300/wk</span>) exceed the <span class="num">30%</span> line in <span class="num">137</span> seats, and even full-time school teachers (<span class="num">$1,903/wk</span>) pay above <span class="num">30%</span> in <span class="num">76</span> of <span class="num">150</span> divisions. Meanwhile, new rental bond medians between <span class="num">2021</span> and <span class="num">2026</span> climbed <span class="num">+54.6%</span> in Victoria, <span class="num">+66.7%</span> in NSW, and <span class="num">+88.4%</span> in South Australia, far faster than the lagging stock-average ABS CPI Rent series (<span class="num">+21%</span> to <span class="num">+29%</span>).
+            Rent affordability has deteriorated well beyond low-income households. Comparing <span class="num">2026</span> local median rent against statutory incomes and full-time award pay shows a steep affordability cliff: solo JobSeeker (<span class="num">$524/wk</span> including max Rent Assistance) sits below local median rent in <span class="num">96</span> of <span class="num">150</span> electorates, hospitality workers (<span class="num">$1,300/wk</span>) are priced into rental stress (over <span class="num">30%</span> of gross pay) in <span class="num">137</span> seats, and even full-time school teachers (<span class="num">$1,903/wk</span>) pay over <span class="num">30%</span> of gross pay in <span class="num">76</span> of <span class="num">150</span> divisions. Meanwhile, new rental bond medians between <span class="num">2021</span> and <span class="num">2026</span> climbed <span class="num">+54.6%</span> in Victoria, <span class="num">+66.7%</span> in NSW, and <span class="num">+88.4%</span> in South Australia, far faster than the lagging stock-average ABS CPI Rent series (<span class="num">+21%</span> to <span class="num">+29%</span>).
           </p>
 
           <figure class="figure-box rent-ladder-figure" id="figure-rent-ladder" data-map-layer="rungs_affordable_30pct">
             <figcaption>
               <p class="figure-title">Figure 1. Where everyday workers can afford 2026 local median rent</p>
-              <p class="figure-subtitle">Electorates out of <span class="num">150</span> where local <span class="num">2026</span> median rent (<span class="num">$575/wk</span> national median) stays at or below the <span class="num">30%</span> housing-stress threshold.</p>
+              <p class="figure-subtitle">Electorates out of <span class="num">150</span> where local <span class="num">2026</span> median rent (<span class="num">$575/wk</span> national median) is affordable at <span class="num">30%</span> or less of gross weekly pay.</p>
+              <p class="rent-ladder-why">
+                <strong>Why <span class="num">30%</span>?</strong> Under the standard Australian housing-stress benchmark (used by the ABS and AIHW), rent is considered affordable when it takes <span class="num">30%</span> or less of gross weekly income, leaving enough for food, power, transport, and medical bills. Paying more than <span class="num">30%</span> puts a household into rental stress.
+              </p>
             </figcaption>
 
-            <div class="rent-ladder-chart" role="list" aria-label="Electorates out of 150 affordable at 30 percent of weekly income across five worker rungs">
+            <div class="rent-ladder-chart" role="list" aria-label="Electorates out of 150 where local median rent is affordable at 30 percent or less of weekly pay across five income groups">
               <div class="rent-ladder-head" aria-hidden="true">
                 <span>Income group &amp; weekly pay</span>
-                <span class="rent-ladder-scale-head">
-                  <span>0</span>
-                  <span>75 (half)</span>
-                  <span>150 electorates</span>
+                <span class="rent-ladder-scale-wrap">
+                  <span class="rent-ladder-scale-title">Affordable electorates (rent &le; 30% of pay)</span>
+                  <span class="rent-ladder-scale-head">
+                    <span>0</span>
+                    <span>75 (half)</span>
+                    <span>150</span>
+                  </span>
                 </span>
-                <span class="rent-ladder-share-head">Median rent share</span>
+                <span class="rent-ladder-share-head">Typical rent % of pay</span>
               </div>
 
               <div class="rent-row rent-row-critical" role="listitem">
@@ -149,9 +155,9 @@
                   <div class="rent-track" aria-hidden="true">
                     <span class="rent-midline"></span>
                     <div class="rent-fill rent-fill-critical" style="width: 0%"></div>
-                    <span class="rent-count rent-count-zero"><span class="num">0</span> of 150 electorates</span>
+                    <span class="rent-count rent-count-zero"><span class="num">0</span> of 150 affordable</span>
                   </div>
-                  <p class="rent-subnote">Median rent exceeds <span class="num">100%</span> of total income in <span class="num">96</span> of <span class="num">150</span> divisions.</p>
+                  <p class="rent-subnote">Unable to afford rent (over <span class="num">100%</span> of income) in <span class="num">96</span> of <span class="num">150</span>; in rental stress everywhere.</p>
                 </div>
                 <div class="rent-share-col">
                   <span class="rent-pill rent-pill-critical num">109.7%</span>
@@ -168,9 +174,9 @@
                   <div class="rent-track" aria-hidden="true">
                     <span class="rent-midline"></span>
                     <div class="rent-fill rent-fill-critical" style="width: 2.7%"></div>
-                    <span class="rent-count" style="left: calc(2.7% + 8px)"><span class="num">4</span> of 150 (<span class="num">3%</span>)</span>
+                    <span class="rent-count" style="left: calc(2.7% + 8px)"><span class="num">4</span> of 150 affordable (<span class="num">3%</span>)</span>
                   </div>
-                  <p class="rent-subnote">At or below <span class="num">30%</span> in <span class="num">4</span> of <span class="num">150</span> divisions.</p>
+                  <p class="rent-subnote">In rental stress in <span class="num">146</span> of <span class="num">150</span>.</p>
                 </div>
                 <div class="rent-share-col">
                   <span class="rent-pill rent-pill-critical num">57.2%</span>
@@ -187,9 +193,9 @@
                   <div class="rent-track" aria-hidden="true">
                     <span class="rent-midline"></span>
                     <div class="rent-fill rent-fill-strained" style="width: 8.7%"></div>
-                    <span class="rent-count" style="left: calc(8.7% + 8px)"><span class="num">13</span> of 150 (<span class="num">9%</span>)</span>
+                    <span class="rent-count" style="left: calc(8.7% + 8px)"><span class="num">13</span> of 150 affordable (<span class="num">9%</span>)</span>
                   </div>
-                  <p class="rent-subnote">Above the <span class="num">30%</span> line in <span class="num">137</span> of <span class="num">150</span> electorates.</p>
+                  <p class="rent-subnote">In rental stress in <span class="num">137</span> of <span class="num">150</span>.</p>
                 </div>
                 <div class="rent-share-col">
                   <span class="rent-pill rent-pill-strained num">44.2%</span>
@@ -206,9 +212,9 @@
                   <div class="rent-track" aria-hidden="true">
                     <span class="rent-midline"></span>
                     <div class="rent-fill rent-fill-strained" style="width: 32%"></div>
-                    <span class="rent-count" style="left: calc(32% + 8px)"><span class="num">48</span> of 150 (<span class="num">32%</span>)</span>
+                    <span class="rent-count" style="left: calc(32% + 8px)"><span class="num">48</span> of 150 affordable (<span class="num">32%</span>)</span>
                   </div>
-                  <p class="rent-subnote">Above the <span class="num">30%</span> line in <span class="num">102</span> of <span class="num">150</span> electorates.</p>
+                  <p class="rent-subnote">In rental stress in <span class="num">102</span> of <span class="num">150</span>.</p>
                 </div>
                 <div class="rent-share-col">
                   <span class="rent-pill rent-pill-strained num">34.0%</span>
@@ -225,9 +231,9 @@
                   <div class="rent-track" aria-hidden="true">
                     <span class="rent-midline"></span>
                     <div class="rent-fill rent-fill-borderline" style="width: 49.3%"></div>
-                    <span class="rent-count" style="left: calc(49.3% + 8px)"><span class="num">74</span> of 150 (<span class="num">49%</span>)</span>
+                    <span class="rent-count" style="left: calc(49.3% + 8px)"><span class="num">74</span> of 150 affordable (<span class="num">49%</span>)</span>
                   </div>
-                  <p class="rent-subnote">Above the <span class="num">30%</span> line in <span class="num">76</span> of <span class="num">150</span> electorates.</p>
+                  <p class="rent-subnote">In rental stress in <span class="num">76</span> of <span class="num">150</span>.</p>
                 </div>
                 <div class="rent-share-col">
                   <span class="rent-pill rent-pill-borderline num">30.2%</span>
@@ -333,11 +339,11 @@
             ></div>
             <div
               class="static-map-card"
-              data-layer="rungs_affordable_30pct"
+              data-layer="housing_approvals_rate"
               data-division="longman"
               data-subdivision="true"
               data-title="Zoomed view: Longman (67.8 approvals / 1k dwellings)"
-              data-caption="4,487 homes approved in 12 months, yet only 2 of 9 income rungs stay under 30% rent"
+              data-caption="4,487 homes approved in 12 months (10x Wentworth&rsquo;s rate), yet only 2 of 9 income rungs stay under 30% rent"
             ></div>
           </div>
 

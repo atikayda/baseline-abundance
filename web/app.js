@@ -827,8 +827,8 @@ const MAP_LAYERS = [
     sourceLabel: "NSW/VIC/SA Open Bonds, ABS CPI & Fair Work / Services Australia (2026)",
     sourceUrl: "https://data.api.abs.gov.au/",
     description:
-      "How many of 9 everyday income rungs (from solo JobSeeker to Nurse & Teacher) can pay local 2026 median rent for 30% or less of weekly income.",
-    getUnit: () => "rungs of 9 at ≤30% rent",
+      "How many of 9 everyday income rungs (from solo JobSeeker to Nurse and Teacher) can afford local 2026 median rent. Affordable = rent at 30% or less of gross weekly pay (the standard ABS/AIHW housing-stress benchmark); over 30% = rental stress.",
+    getUnit: () => "rungs of 9 affordable (rent ≤30% of pay)",
     getValue(key) {
       const d = state.housingLivingFloor?.by_division_key?.[key];
       return d && d.rungs_affordable_30pct != null ? Number(d.rungs_affordable_30pct) : null;
@@ -5137,15 +5137,18 @@ function renderPhysicalTab(div) {
       <div class="physical-section-card">
         <div class="physical-section-head">
           <span class="physical-section-title">Who Can Afford to Live Here? (9-Rung Ladder)</span>
-          <span class="tag tag-cat">${fmtNum(hlf.rungs_affordable_30pct, 0)} / 9 at ≤30%</span>
+          <span class="tag tag-cat">${fmtNum(hlf.rungs_affordable_30pct, 0)} / 9 affordable (≤30% of pay)</span>
         </div>
-        <div class="muted" style="font-size:11px;margin-bottom:6px">
+        <div class="muted" style="font-size:11px;margin-bottom:4px">
           Local 2026 median rent: <strong style="color:var(--text)">$${fmtNum(hlf.est_weekly_rent_2026, 0)}/wk</strong> ·
           <span class="tag">${escapeHtml(provLabel)}${escapeHtml(bondSub)}</span>${saPriceSub}
         </div>
+        <div class="muted" style="font-size:10.5px;margin-bottom:6px;line-height:1.4">
+          Affordable = rent at 30% or less of gross weekly pay (the standard ABS/AIHW housing-stress benchmark); over 30% = rental stress.
+        </div>
         <div class="ladder-table">${rowsHtml}</div>
         <div class="vote-meta">
-          <span>30% housing stress line · Services Australia Sep 2026, Fair Work &amp; ABS Earnings</span>
+          <span>ABS/AIHW 30% housing-stress benchmark · Services Australia Sep 2026, Fair Work &amp; ABS Earnings</span>
           <a href="https://www.fairwork.gov.au/pay-and-wages/minimum-wages" target="_blank" rel="noopener">Fair Work / ABS ↗</a>
         </div>
       </div>
