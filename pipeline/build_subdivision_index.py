@@ -69,6 +69,7 @@ SA_RENTS_XLSX_PATH = CACHE_DIR / "housing_living_floor" / "sa_rents_2026_06.xlsx
 CER_DIR = CACHE_DIR / "physical_energy"
 AIHW_UNITS_PATH = CACHE_DIR / "health_env" / "aihw_reporting_units.json"
 SCHOOLS_POINTS_PATH = CACHE_DIR / "education" / "schools_points_2025.json"
+FUEL_POINTS_PATH = CACHE_DIR / "fuel" / "fuel_points.json"
 
 MIN_WAGE_WEEKLY_AUD = 1004.90
 JOBSEEKER_SOLO_WEEKLY_AUD = 524.35
@@ -223,6 +224,19 @@ METRIC_GRAIN_MAP: Dict[str, Dict[str, str]] = {
         "field": "bottom_sea_pct",
         "label": "School Bottom SEA Quarter Students (%)",
         "unit": "%",
+    },
+    # --- Fuel station point grain (active when fuel_points.json is merged) ---
+    "ulp_median_cpl": {
+        "grain": "fuel",
+        "field": "ulp_cpl",
+        "label": "Local Service Station ULP Price (c/L)",
+        "unit": "c/L",
+    },
+    "ulp_margin_above_tgp_cpl": {
+        "grain": "fuel",
+        "field": "margin_cpl",
+        "label": "Local Station Gross Retail Margin Above AIP TGP (c/L)",
+        "unit": "c/L",
     },
 }
 
@@ -736,6 +750,48 @@ def load_schools_by_division() -> Tuple[Dict[str, List[Dict[str, Any]]], int]:
     return dict(by_div), total
 
 
+def load_fuel_stations_by_division() -> Tuple[Dict[str, List[Dict[str, Any]]], int]:
+    """Auto-merge service station points whenever `data/cache/fuel/fuel_points.json` exists."""
+    if not FUEL_POINTS_PATH.exists():
+        return {}, 0
+    raw = json.loads(FUEL_POINTS_PATH.read_text(encoding="utf-8"))
+    pts = raw if isinstance(raw, list) else (raw.get("stations") or raw.get("points") or [])
+    by_div: Dict[str, List[Dict[str, Any]]] = defaultdict(list)
+    total = 0
+    for st in pts:
+        if not isinstance(st, dict):
+            continue
+        dkey = str(st.get("div") or st.get("division_key") or "").strip()
+        lat = _parse_num(st.get("lat"))
+        lon = _parse_num(st.get("lon") or st.get("lng"))
+        if not dkey or lat is None or lon is None:
+            continue
+        ulp = _parse_num(st.get("ulp_cpl"))
+        margin = _parse_num(st.get("margin_cpl"))
+        m = _clean_dict(
+            {
+                "ulp_cpl": round(ulp, 1) if ulp is not None else None,
+                "margin_cpl": round(margin, 1) if margin is not None else None,
+            }
+        )
+        if not m:
+            continue
+        by_div[dkey].append(
+            _clean_dict(
+                {
+                    "name": st.get("name"),
+                    "brand": st.get("brand"),
+                    "suburb": st.get("suburb"),
+                    "lat": round(lat, 4),
+                    "lon": round(lon, 4),
+                    "m": m,
+                }
+            )
+        )
+        total += 1
+    return dict(by_div), total
+
+
 # ---------------------------------------------------------------------------
 # Main compiler
 # ---------------------------------------------------------------------------
@@ -746,6 +802,7 @@ def _compute_spreads(
     poa_list: List[Dict[str, Any]],
     sa3_list: List[Dict[str, Any]],
     school_list: List[Dict[str, Any]],
+    fuel_list: List[Dict[str, Any]],
 ) -> Dict[str, Dict[str, Any]]:
     """Precompute min/max/median within-electorate spread for every supported layer_id."""
     grain_lists = {
@@ -753,6 +810,7 @@ def _compute_spreads(
         "poa": poa_list,
         "sa3": sa3_list,
         "school": school_list,
+        "fuel": fuel_list,
     }
     spreads: Dict[str, Dict[str, Any]] = {}
     for layer_id, spec in METRIC_GRAIN_MAP.items():
@@ -986,14 +1044,17 @@ def build_subdivision_index() -> Dict[str, Any]:
                     }
                 )
 
-    # 4. Point-level Hospitals & ACARA 2025 Schools (optional until infra writes schools_points_2025.json)
+    # 4. Point-level Hospitals, ACARA 2025 Schools, & Service Stations
     hospitals_by_div = load_hospitals_by_division()
     schools_by_div, schools_total = load_schools_by_division()
+    fuel_by_div, fuel_total = load_fuel_stations_by_division()
 
-    # Active metric_grain_map (include school layers only if schools are loaded, or keep declared with available flag)
+    # Active metric_grain_map (include school/fuel layers only when loaded)
     metric_grain_map = {}
     for lid, spec in METRIC_GRAIN_MAP.items():
         if spec["grain"] == "school" and schools_total == 0:
+            continue
+        if spec["grain"] == "fuel" and fuel_total == 0:
             continue
         metric_grain_map[lid] = spec
 
@@ -1004,9 +1065,10 @@ def build_subdivision_index() -> Dict[str, Any]:
         poa_list = sorted(poa_by_div.get(dkey, []), key=lambda x: x.get("taxpayers") or 0, reverse=True)
         sa3_list = sorted(sa3_by_div.get(dkey, []), key=lambda x: x.get("w") or 0, reverse=True)
         school_list = sorted(schools_by_div.get(dkey, []), key=lambda x: x.get("enrolments") or 0, reverse=True)
+        fuel_list = sorted(fuel_by_div.get(dkey, []), key=lambda x: (x.get("m") or {}).get("ulp_cpl") or 9999.0)
         hosp_list = hospitals_by_div.get(dkey, [])
 
-        spreads = _compute_spreads(sa2_list, poa_list, sa3_list, school_list)
+        spreads = _compute_spreads(sa2_list, poa_list, sa3_list, school_list, fuel_list)
 
         entry: Dict[str, Any] = {
             "division": divs_meta[dkey]["division"],
@@ -1019,6 +1081,8 @@ def build_subdivision_index() -> Dict[str, Any]:
         }
         if schools_total > 0:
             entry["schools"] = school_list
+        if fuel_total > 0:
+            entry["fuel"] = fuel_list
         by_division_key[dkey] = entry
 
     payload = {
@@ -1031,6 +1095,7 @@ def build_subdivision_index() -> Dict[str, Any]:
             "sa3_units_indexed": len(sa3_records),
             "hospitals_indexed": sum(len(v) for v in hospitals_by_div.values()),
             "schools_indexed": schools_total,
+            "fuel_stations_indexed": fuel_total,
             "supported_layer_count": len(metric_grain_map),
         },
         "metric_grain_map": metric_grain_map,

@@ -488,6 +488,10 @@ a:hover {
   border-top-color: var(--ochre);
 }
 
+.basic-card:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+
 .basic-head {
   display: flex;
   align-items: baseline;
@@ -1427,6 +1431,15 @@ a:hover {
   margin-top: 22px;
 }
 
+.halves-grid.three-tools-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.half-panel.save-panel {
+  border-top: 3px solid var(--ochre);
+}
+
 .half-panel {
   background: var(--surface);
   border: 1px solid var(--border);
@@ -1678,6 +1691,7 @@ a:hover {
   }
 
   .halves-grid,
+  .halves-grid.three-tools-grid,
   .bottleneck-grid {
     grid-template-columns: 1fr;
   }
@@ -1710,13 +1724,15 @@ a:hover {
   .site-nav {
     width: 100%;
     height: auto;
-    gap: 18px;
+    gap: 14px;
     padding-top: 6px;
     border-top: 1px solid var(--panel);
+    flex-wrap: wrap;
   }
 
   .nav-link {
     padding: 8px 0;
+    font-size: 0.86rem;
   }
 
   .essay-header {
@@ -2018,7 +2034,12 @@ a:hover {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
-  gap: 10px;
+  gap: 12px;
+}
+
+.heading-linkable-text {
+  flex: 1 1 auto;
+  min-width: 0;
 }
 
 .guide-share-btn {
@@ -2076,6 +2097,21 @@ a:hover {
 
 .guide-link-flash {
   animation: guideLinkPulse 1.8s ease-out;
+}
+
+.div-mention-link {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: rgba(15, 92, 82, 0.38);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 2px;
+  transition: color 0.12s ease, text-decoration-color 0.12s ease;
+}
+
+.div-mention-link:hover,
+.div-mention-link:focus-visible {
+  color: var(--accent);
+  text-decoration-color: var(--accent);
 }
 
 @media print {

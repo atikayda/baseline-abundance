@@ -1,0 +1,3223 @@
+{
+  "generated_at": "2026-12-03T04:26:27.412826+00:00",
+  "sources": [
+    {
+      "id": "abs_cpi_food",
+      "name": "ABS Consumer Price Index (CPI 1.1.0 & 2.0.0) — Food & Non-Alcoholic Beverages",
+      "url": "https://www.abs.gov.au/statistics/economy/price-indexes-and-inflation/consumer-price-index-australia/latest-release",
+      "api_urls": [
+        "https://data.api.abs.gov.au/rest/data/ABS,CPI,1.1.0/1.10001+20001+30001+30002+30003+30007+114120+114121+114122+131179+131180+97550+40001+40002+40005+40009+40010+40012+40027.10..Q?startPeriod=2021-Q3&endPeriod=2025-Q3",
+        "https://data.api.abs.gov.au/rest/data/ABS,CPI,2.0.0/1.10001+20001+30001+30002+30003+30007+114120+114121+114122+131179+131180+97550+40001+40002+40005+40009+40010+40012+40027.10..M?startPeriod=2025-07&endPeriod=2026-10"
+      ],
+      "license": "CC BY 4.0 (Australian Bureau of Statistics)"
+    },
+    {
+      "id": "abs_wpi",
+      "name": "ABS Wage Price Index (WPI 1.2.0) — State & National Hourly Pay",
+      "url": "https://www.abs.gov.au/statistics/economy/price-indexes-and-inflation/wage-price-index-australia/latest-release",
+      "api_url": "https://data.api.abs.gov.au/rest/data/ABS,WPI,1.2.0/1.THRPEB.7.TOT.10..Q?lastNObservations=22",
+      "license": "CC BY 4.0 (Australian Bureau of Statistics)"
+    },
+    {
+      "id": "abares_agricultural_commodities_2026",
+      "name": "ABARES Agricultural Commodities December 2026 — Statistical Tables (Table 1 & Table 6)",
+      "url": "https://www.agriculture.gov.au/abares/research-topics/agricultural-outlook/data",
+      "download_url": "https://daff.ent.sirsidynix.net.au/client/en_AU/search/asset/1038801/3/.xlsx",
+      "license": "CC BY 4.0 (DAFF / ABARES)"
+    },
+    {
+      "id": "nt_market_basket_survey_2023",
+      "name": "NT Health — 2023 NT Market Basket Survey (Remote Stores vs. Urban Supermarkets)",
+      "url": "https://data.nt.gov.au/dataset/nt-market-basket-survey-2023",
+      "download_url": "https://data.nt.gov.au/dataset/04db1f7b-e1d4-4da4-80bf-f8c87c01511b/resource/d15a796f-6a8d-4fd0-abfd-45674e65c8be/download/attachment-b-2023-nt-market-basket-survey-data-sheet.xlsx",
+      "license": "CC BY 4.0 (Northern Territory Government)"
+    }
+  ],
+  "methodology_note": "ABS CPI 1.1.0 quarterly food sub-indexes (2021-Q3 to 2025-Q3) are spliced seamlessly onto ABS CPI 2.0.0 monthly food sub-indexes averaged into full 3-month quarters (2025-Q4 to 2026-Q3) using the exact 2025-Q3 overlap ratio, then rebased to 2021-Q3 = 100 alongside ABS WPI state wages. Farm-gate unit values come directly from ABARES December 2026 Table 6 (2021-22 to 2025-26) paired against financial-year averages (Q3+Q4+Q1+Q2) of the matching Australian ABS CPI item.",
+  "window": {
+    "start_quarter": "2021-Q3",
+    "end_quarter": "2026-Q3",
+    "splice_bridge_quarter": "2025-Q3",
+    "latest_monthly_period": "2026-10",
+    "quarters": [
+      "2021-Q3",
+      "2021-Q4",
+      "2022-Q1",
+      "2022-Q2",
+      "2022-Q3",
+      "2022-Q4",
+      "2023-Q1",
+      "2023-Q2",
+      "2023-Q3",
+      "2023-Q4",
+      "2024-Q1",
+      "2024-Q2",
+      "2024-Q3",
+      "2024-Q4",
+      "2025-Q1",
+      "2025-Q2",
+      "2025-Q3",
+      "2025-Q4",
+      "2026-Q1",
+      "2026-Q2",
+      "2026-Q3"
+    ]
+  },
+  "national_summary": {
+    "food_5y_pct": 25.5,
+    "food_1y_pct": 3.1,
+    "all_cpi_5y_pct": 24.7,
+    "wpi_5y_pct": 19.0,
+    "food_vs_wage_gap_pp": 6.5,
+    "top_5y_rising_categories": [
+      {
+        "id": "oils_fats",
+        "label": "Oils and fats",
+        "change_5y_pct": 44.3,
+        "change_1y_pct": 2.0
+      },
+      {
+        "id": "eggs",
+        "label": "Eggs",
+        "change_5y_pct": 41.8,
+        "change_1y_pct": -4.1
+      },
+      {
+        "id": "milk",
+        "label": "Milk",
+        "change_5y_pct": 35.0,
+        "change_1y_pct": 7.5
+      },
+      {
+        "id": "fruit",
+        "label": "Fruit",
+        "change_5y_pct": 32.4,
+        "change_1y_pct": 4.9
+      },
+      {
+        "id": "dairy_related",
+        "label": "Dairy and related products",
+        "change_5y_pct": 31.4,
+        "change_1y_pct": 5.2
+      }
+    ],
+    "highest_city_5y": {
+      "state": "SA",
+      "capital_city": "Adelaide",
+      "food_5y_pct": 26.4,
+      "food_vs_wage_gap_pp": 6.9
+    },
+    "lowest_city_5y": {
+      "state": "ACT",
+      "capital_city": "Canberra",
+      "food_5y_pct": 23.5,
+      "food_vs_wage_gap_pp": 4.8
+    },
+    "abares_prices_received_4y_pct": 5.9,
+    "abares_prices_paid_4y_pct": 21.0,
+    "nt_remote_basket_premium_pct": 40.4
+  },
+  "categories_national": [
+    {
+      "code": "20001",
+      "id": "food_overall",
+      "label": "Food and non-alcoholic beverages",
+      "group": "overall",
+      "index_2021q3_100": [
+        100.0,
+        100.7,
+        103.5,
+        105.6,
+        109.02,
+        109.98,
+        111.73,
+        113.57,
+        114.27,
+        114.89,
+        115.94,
+        117.34,
+        118.04,
+        118.3,
+        119.7,
+        120.84,
+        121.72,
+        122.19,
+        123.43,
+        124.67,
+        125.52
+      ],
+      "latest_idx": 125.52,
+      "change_5y_pct": 25.5,
+      "change_1y_pct": 3.1,
+      "vs_wage_gap_5y_pp": 6.5
+    },
+    {
+      "code": "30002",
+      "id": "bread_cereal",
+      "label": "Bread and cereal products",
+      "group": "staples",
+      "index_2021q3_100": [
+        100.0,
+        101.27,
+        103.12,
+        106.34,
+        109.95,
+        113.66,
+        115.32,
+        118.63,
+        120.59,
+        122.93,
+        123.61,
+        123.22,
+        124.0,
+        126.05,
+        126.93,
+        125.95,
+        126.44,
+        127.42,
+        127.95,
+        127.9,
+        128.12
+      ],
+      "latest_idx": 128.12,
+      "change_5y_pct": 28.1,
+      "change_1y_pct": 1.3,
+      "vs_wage_gap_5y_pp": 9.1
+    },
+    {
+      "code": "40005",
+      "id": "bread",
+      "label": "Bread",
+      "group": "staples",
+      "index_2021q3_100": [
+        100.0,
+        100.68,
+        102.84,
+        107.34,
+        110.47,
+        114.19,
+        116.34,
+        122.41,
+        124.36,
+        125.15,
+        126.03,
+        126.22,
+        126.22,
+        128.38,
+        129.55,
+        128.67,
+        128.18,
+        129.21,
+        130.38,
+        131.14,
+        131.2
+      ],
+      "latest_idx": 131.2,
+      "change_5y_pct": 31.2,
+      "change_1y_pct": 2.4,
+      "vs_wage_gap_5y_pp": 12.2
+    },
+    {
+      "code": "30003",
+      "id": "meat_seafood",
+      "label": "Meat and seafoods",
+      "group": "protein",
+      "index_2021q3_100": [
+        100.0,
+        100.16,
+        104.96,
+        105.75,
+        107.33,
+        108.35,
+        109.3,
+        109.46,
+        109.69,
+        108.35,
+        107.57,
+        108.98,
+        110.17,
+        111.11,
+        112.21,
+        112.21,
+        113.4,
+        115.7,
+        117.17,
+        118.17,
+        117.67
+      ],
+      "latest_idx": 117.67,
+      "change_5y_pct": 17.7,
+      "change_1y_pct": 3.8,
+      "vs_wage_gap_5y_pp": -1.3
+    },
+    {
+      "code": "40009",
+      "id": "beef_veal",
+      "label": "Beef and veal",
+      "group": "protein",
+      "index_2021q3_100": [
+        100.0,
+        100.31,
+        107.92,
+        109.1,
+        109.29,
+        108.98,
+        108.73,
+        106.92,
+        105.61,
+        104.05,
+        102.43,
+        103.05,
+        103.87,
+        104.68,
+        106.23,
+        107.79,
+        110.22,
+        116.06,
+        119.19,
+        121.13,
+        120.41
+      ],
+      "latest_idx": 120.41,
+      "change_5y_pct": 20.4,
+      "change_1y_pct": 9.2,
+      "vs_wage_gap_5y_pp": 1.4
+    },
+    {
+      "code": "40010",
+      "id": "lamb_goat",
+      "label": "Lamb and goat",
+      "group": "protein",
+      "index_2021q3_100": [
+        100.0,
+        99.69,
+        106.65,
+        106.96,
+        105.49,
+        102.86,
+        104.1,
+        104.33,
+        99.46,
+        87.39,
+        86.62,
+        92.96,
+        100.15,
+        102.55,
+        103.71,
+        104.18,
+        110.21,
+        116.28,
+        117.12,
+        119.47,
+        119.82
+      ],
+      "latest_idx": 119.82,
+      "change_5y_pct": 19.8,
+      "change_1y_pct": 8.7,
+      "vs_wage_gap_5y_pp": 0.8
+    },
+    {
+      "code": "40012",
+      "id": "poultry",
+      "label": "Poultry",
+      "group": "protein",
+      "index_2021q3_100": [
+        100.0,
+        98.32,
+        103.54,
+        105.21,
+        108.57,
+        109.78,
+        111.08,
+        113.5,
+        114.71,
+        113.13,
+        113.41,
+        114.15,
+        115.92,
+        116.01,
+        116.95,
+        115.36,
+        115.46,
+        115.39,
+        116.36,
+        116.91,
+        116.34
+      ],
+      "latest_idx": 116.34,
+      "change_5y_pct": 16.3,
+      "change_1y_pct": 0.8,
+      "vs_wage_gap_5y_pp": -2.7
+    },
+    {
+      "code": "30001",
+      "id": "dairy_related",
+      "label": "Dairy and related products",
+      "group": "dairy_eggs",
+      "index_2021q3_100": [
+        100.0,
+        101.71,
+        103.62,
+        104.95,
+        112.08,
+        116.84,
+        119.03,
+        120.93,
+        123.5,
+        124.26,
+        123.88,
+        123.69,
+        123.22,
+        122.74,
+        123.6,
+        123.88,
+        124.93,
+        126.48,
+        126.82,
+        129.54,
+        131.38
+      ],
+      "latest_idx": 131.38,
+      "change_5y_pct": 31.4,
+      "change_1y_pct": 5.2,
+      "vs_wage_gap_5y_pp": 12.4
+    },
+    {
+      "code": "40001",
+      "id": "milk",
+      "label": "Milk",
+      "group": "dairy_eggs",
+      "index_2021q3_100": [
+        100.0,
+        101.4,
+        104.11,
+        104.95,
+        116.15,
+        119.51,
+        120.92,
+        121.01,
+        122.5,
+        124.18,
+        124.0,
+        123.72,
+        124.0,
+        123.25,
+        123.25,
+        123.72,
+        125.58,
+        127.93,
+        128.02,
+        132.79,
+        135.02
+      ],
+      "latest_idx": 135.02,
+      "change_5y_pct": 35.0,
+      "change_1y_pct": 7.5,
+      "vs_wage_gap_5y_pp": 16.0
+    },
+    {
+      "code": "40002",
+      "id": "cheese",
+      "label": "Cheese",
+      "group": "dairy_eggs",
+      "index_2021q3_100": [
+        100.0,
+        101.93,
+        103.04,
+        104.69,
+        109.48,
+        116.47,
+        120.33,
+        121.8,
+        126.95,
+        126.31,
+        126.22,
+        125.21,
+        124.1,
+        124.01,
+        125.94,
+        125.85,
+        125.02,
+        125.05,
+        125.39,
+        126.18,
+        127.72
+      ],
+      "latest_idx": 127.72,
+      "change_5y_pct": 27.7,
+      "change_1y_pct": 2.2,
+      "vs_wage_gap_5y_pp": 8.7
+    },
+    {
+      "code": "40027",
+      "id": "eggs",
+      "label": "Eggs",
+      "group": "dairy_eggs",
+      "index_2021q3_100": [
+        100.0,
+        99.64,
+        101.08,
+        104.85,
+        110.41,
+        111.31,
+        114.27,
+        116.61,
+        119.12,
+        123.16,
+        123.43,
+        124.15,
+        129.98,
+        136.98,
+        138.78,
+        147.85,
+        147.85,
+        143.3,
+        142.43,
+        141.37,
+        141.78
+      ],
+      "latest_idx": 141.78,
+      "change_5y_pct": 41.8,
+      "change_1y_pct": -4.1,
+      "vs_wage_gap_5y_pp": 22.8
+    },
+    {
+      "code": "114120",
+      "id": "fruit_veg",
+      "label": "Fruit and vegetables",
+      "group": "produce",
+      "index_2021q3_100": [
+        100.0,
+        99.3,
+        105.1,
+        111.16,
+        116.17,
+        107.73,
+        110.28,
+        112.92,
+        108.79,
+        107.47,
+        110.11,
+        117.05,
+        118.19,
+        114.24,
+        117.4,
+        122.41,
+        120.83,
+        117.47,
+        119.5,
+        123.61,
+        123.06
+      ],
+      "latest_idx": 123.06,
+      "change_5y_pct": 23.1,
+      "change_1y_pct": 1.8,
+      "vs_wage_gap_5y_pp": 4.1
+    },
+    {
+      "code": "114121",
+      "id": "fruit",
+      "label": "Fruit",
+      "group": "produce",
+      "index_2021q3_100": [
+        100.0,
+        98.82,
+        103.65,
+        107.5,
+        114.61,
+        111.25,
+        114.61,
+        115.1,
+        113.92,
+        112.64,
+        108.98,
+        120.53,
+        124.78,
+        120.53,
+        122.31,
+        127.25,
+        126.16,
+        124.41,
+        125.87,
+        131.01,
+        132.39
+      ],
+      "latest_idx": 132.39,
+      "change_5y_pct": 32.4,
+      "change_1y_pct": 4.9,
+      "vs_wage_gap_5y_pp": 13.4
+    },
+    {
+      "code": "114122",
+      "id": "vegetables",
+      "label": "Vegetables",
+      "group": "produce",
+      "index_2021q3_100": [
+        100.0,
+        99.6,
+        106.2,
+        113.9,
+        117.24,
+        105.32,
+        107.31,
+        111.44,
+        105.24,
+        103.97,
+        111.12,
+        114.77,
+        113.58,
+        109.93,
+        114.14,
+        119.22,
+        117.16,
+        112.58,
+        115.03,
+        118.37,
+        116.37
+      ],
+      "latest_idx": 116.37,
+      "change_5y_pct": 16.4,
+      "change_1y_pct": -0.7,
+      "vs_wage_gap_5y_pp": -2.6
+    },
+    {
+      "code": "97550",
+      "id": "oils_fats",
+      "label": "Oils and fats",
+      "group": "staples",
+      "index_2021q3_100": [
+        100.0,
+        100.82,
+        105.52,
+        110.87,
+        119.28,
+        121.83,
+        125.78,
+        127.02,
+        130.4,
+        132.13,
+        135.26,
+        141.68,
+        142.67,
+        142.09,
+        142.5,
+        141.6,
+        141.52,
+        139.37,
+        140.95,
+        142.32,
+        144.34
+      ],
+      "latest_idx": 144.34,
+      "change_5y_pct": 44.3,
+      "change_1y_pct": 2.0,
+      "vs_wage_gap_5y_pp": 25.3
+    },
+    {
+      "code": "131180",
+      "id": "non_alcoholic_beverages",
+      "label": "Non-alcoholic beverages",
+      "group": "staples",
+      "index_2021q3_100": [
+        100.0,
+        99.63,
+        105.46,
+        107.03,
+        109.34,
+        110.08,
+        113.69,
+        116.19,
+        115.36,
+        115.91,
+        119.8,
+        121.09,
+        120.72,
+        120.26,
+        124.14,
+        126.92,
+        127.2,
+        125.69,
+        127.28,
+        129.27,
+        130.85
+      ],
+      "latest_idx": 130.85,
+      "change_5y_pct": 30.8,
+      "change_1y_pct": 2.9,
+      "vs_wage_gap_5y_pp": 11.8
+    },
+    {
+      "code": "131179",
+      "id": "food_nec",
+      "label": "Food products n.e.c.",
+      "group": "staples",
+      "index_2021q3_100": [
+        100.0,
+        101.25,
+        104.12,
+        105.27,
+        109.4,
+        112.37,
+        115.92,
+        117.16,
+        117.45,
+        119.65,
+        121.96,
+        121.86,
+        122.44,
+        123.68,
+        125.7,
+        126.37,
+        127.42,
+        128.07,
+        129.45,
+        128.52,
+        128.45
+      ],
+      "latest_idx": 128.45,
+      "change_5y_pct": 28.4,
+      "change_1y_pct": 0.8,
+      "vs_wage_gap_5y_pp": 9.4
+    },
+    {
+      "code": "30007",
+      "id": "meals_takeaway",
+      "label": "Meals out and takeaway foods",
+      "group": "dining",
+      "index_2021q3_100": [
+        100.0,
+        101.0,
+        101.74,
+        103.16,
+        106.15,
+        108.39,
+        109.22,
+        111.13,
+        113.46,
+        114.45,
+        115.03,
+        115.78,
+        116.69,
+        117.44,
+        118.11,
+        118.94,
+        120.51,
+        121.54,
+        122.67,
+        123.73,
+        125.53
+      ],
+      "latest_idx": 125.53,
+      "change_5y_pct": 25.5,
+      "change_1y_pct": 4.2,
+      "vs_wage_gap_5y_pp": 6.5
+    },
+    {
+      "code": "10001",
+      "id": "all_groups_cpi",
+      "label": "All groups CPI (benchmark)",
+      "group": "benchmark",
+      "index_2021q3_100": [
+        100.0,
+        101.34,
+        103.51,
+        105.35,
+        107.27,
+        109.27,
+        110.78,
+        111.7,
+        113.03,
+        113.7,
+        114.79,
+        115.96,
+        116.21,
+        116.46,
+        117.54,
+        118.38,
+        119.97,
+        120.68,
+        122.33,
+        123.07,
+        124.67
+      ],
+      "latest_idx": 124.67,
+      "change_5y_pct": 24.7,
+      "change_1y_pct": 3.9,
+      "vs_wage_gap_5y_pp": 5.7
+    }
+  ],
+  "by_state": {
+    "AUS": {
+      "state": "AUS",
+      "capital_city": "Australia (8 Capitals)",
+      "food_overall_5y_pct": 25.5,
+      "food_overall_1y_pct": 3.1,
+      "all_cpi_5y_pct": 24.7,
+      "all_cpi_1y_pct": 3.9,
+      "wpi_5y_pct": 19.0,
+      "wpi_1y_pct": 3.5,
+      "food_vs_wage_gap_pp": 6.5,
+      "food_series_idx": [
+        100.0,
+        100.7,
+        103.5,
+        105.6,
+        109.02,
+        109.98,
+        111.73,
+        113.57,
+        114.27,
+        114.89,
+        115.94,
+        117.34,
+        118.04,
+        118.3,
+        119.7,
+        120.84,
+        121.72,
+        122.19,
+        123.43,
+        124.67,
+        125.52
+      ],
+      "all_cpi_series_idx": [
+        100.0,
+        101.34,
+        103.51,
+        105.35,
+        107.27,
+        109.27,
+        110.78,
+        111.7,
+        113.03,
+        113.7,
+        114.79,
+        115.96,
+        116.21,
+        116.46,
+        117.54,
+        118.38,
+        119.97,
+        120.68,
+        122.33,
+        123.07,
+        124.67
+      ],
+      "wpi_series_idx": [
+        100.0,
+        100.58,
+        101.16,
+        101.74,
+        103.2,
+        103.99,
+        104.79,
+        105.45,
+        107.41,
+        108.42,
+        109.08,
+        109.73,
+        111.18,
+        111.91,
+        112.78,
+        113.44,
+        114.96,
+        115.76,
+        116.41,
+        117.07,
+        119.03
+      ],
+      "categories": {
+        "food_overall": {
+          "code": "20001",
+          "label": "Food and non-alcoholic beverages",
+          "group": "overall",
+          "latest_idx": 125.52,
+          "change_5y_pct": 25.5,
+          "change_1y_pct": 3.1
+        },
+        "bread_cereal": {
+          "code": "30002",
+          "label": "Bread and cereal products",
+          "group": "staples",
+          "latest_idx": 128.12,
+          "change_5y_pct": 28.1,
+          "change_1y_pct": 1.3
+        },
+        "bread": {
+          "code": "40005",
+          "label": "Bread",
+          "group": "staples",
+          "latest_idx": 131.2,
+          "change_5y_pct": 31.2,
+          "change_1y_pct": 2.4
+        },
+        "meat_seafood": {
+          "code": "30003",
+          "label": "Meat and seafoods",
+          "group": "protein",
+          "latest_idx": 117.67,
+          "change_5y_pct": 17.7,
+          "change_1y_pct": 3.8
+        },
+        "beef_veal": {
+          "code": "40009",
+          "label": "Beef and veal",
+          "group": "protein",
+          "latest_idx": 120.41,
+          "change_5y_pct": 20.4,
+          "change_1y_pct": 9.2
+        },
+        "lamb_goat": {
+          "code": "40010",
+          "label": "Lamb and goat",
+          "group": "protein",
+          "latest_idx": 119.82,
+          "change_5y_pct": 19.8,
+          "change_1y_pct": 8.7
+        },
+        "poultry": {
+          "code": "40012",
+          "label": "Poultry",
+          "group": "protein",
+          "latest_idx": 116.34,
+          "change_5y_pct": 16.3,
+          "change_1y_pct": 0.8
+        },
+        "dairy_related": {
+          "code": "30001",
+          "label": "Dairy and related products",
+          "group": "dairy_eggs",
+          "latest_idx": 131.38,
+          "change_5y_pct": 31.4,
+          "change_1y_pct": 5.2
+        },
+        "milk": {
+          "code": "40001",
+          "label": "Milk",
+          "group": "dairy_eggs",
+          "latest_idx": 135.02,
+          "change_5y_pct": 35.0,
+          "change_1y_pct": 7.5
+        },
+        "cheese": {
+          "code": "40002",
+          "label": "Cheese",
+          "group": "dairy_eggs",
+          "latest_idx": 127.72,
+          "change_5y_pct": 27.7,
+          "change_1y_pct": 2.2
+        },
+        "eggs": {
+          "code": "40027",
+          "label": "Eggs",
+          "group": "dairy_eggs",
+          "latest_idx": 141.78,
+          "change_5y_pct": 41.8,
+          "change_1y_pct": -4.1
+        },
+        "fruit_veg": {
+          "code": "114120",
+          "label": "Fruit and vegetables",
+          "group": "produce",
+          "latest_idx": 123.06,
+          "change_5y_pct": 23.1,
+          "change_1y_pct": 1.8
+        },
+        "fruit": {
+          "code": "114121",
+          "label": "Fruit",
+          "group": "produce",
+          "latest_idx": 132.39,
+          "change_5y_pct": 32.4,
+          "change_1y_pct": 4.9
+        },
+        "vegetables": {
+          "code": "114122",
+          "label": "Vegetables",
+          "group": "produce",
+          "latest_idx": 116.37,
+          "change_5y_pct": 16.4,
+          "change_1y_pct": -0.7
+        },
+        "oils_fats": {
+          "code": "97550",
+          "label": "Oils and fats",
+          "group": "staples",
+          "latest_idx": 144.34,
+          "change_5y_pct": 44.3,
+          "change_1y_pct": 2.0
+        },
+        "non_alcoholic_beverages": {
+          "code": "131180",
+          "label": "Non-alcoholic beverages",
+          "group": "staples",
+          "latest_idx": 130.85,
+          "change_5y_pct": 30.8,
+          "change_1y_pct": 2.9
+        },
+        "food_nec": {
+          "code": "131179",
+          "label": "Food products n.e.c.",
+          "group": "staples",
+          "latest_idx": 128.45,
+          "change_5y_pct": 28.4,
+          "change_1y_pct": 0.8
+        },
+        "meals_takeaway": {
+          "code": "30007",
+          "label": "Meals out and takeaway foods",
+          "group": "dining",
+          "latest_idx": 125.53,
+          "change_5y_pct": 25.5,
+          "change_1y_pct": 4.2
+        },
+        "all_groups_cpi": {
+          "code": "10001",
+          "label": "All groups CPI (benchmark)",
+          "group": "benchmark",
+          "latest_idx": 124.67,
+          "change_5y_pct": 24.7,
+          "change_1y_pct": 3.9
+        }
+      }
+    },
+    "NSW": {
+      "state": "NSW",
+      "capital_city": "Sydney",
+      "food_overall_5y_pct": 25.3,
+      "food_overall_1y_pct": 3.3,
+      "all_cpi_5y_pct": 24.3,
+      "all_cpi_1y_pct": 3.8,
+      "wpi_5y_pct": 18.6,
+      "wpi_1y_pct": 3.5,
+      "food_vs_wage_gap_pp": 6.7,
+      "food_series_idx": [
+        100.0,
+        100.61,
+        103.13,
+        105.3,
+        108.77,
+        109.64,
+        111.38,
+        113.47,
+        114.42,
+        114.77,
+        115.73,
+        117.03,
+        117.9,
+        117.98,
+        119.2,
+        120.59,
+        121.37,
+        121.87,
+        123.17,
+        124.47,
+        125.35
+      ],
+      "all_cpi_series_idx": [
+        100.0,
+        101.16,
+        102.91,
+        104.58,
+        106.99,
+        108.9,
+        110.4,
+        111.48,
+        112.98,
+        113.48,
+        114.56,
+        115.72,
+        116.31,
+        116.22,
+        117.22,
+        117.97,
+        119.72,
+        120.28,
+        121.99,
+        122.8,
+        124.27
+      ],
+      "wpi_series_idx": [
+        100.0,
+        100.66,
+        101.24,
+        101.75,
+        103.13,
+        104.01,
+        104.74,
+        105.25,
+        107.07,
+        108.45,
+        109.11,
+        109.62,
+        110.93,
+        111.59,
+        112.54,
+        113.12,
+        114.58,
+        115.67,
+        116.11,
+        116.62,
+        118.59
+      ],
+      "categories": {
+        "food_overall": {
+          "code": "20001",
+          "label": "Food and non-alcoholic beverages",
+          "group": "overall",
+          "latest_idx": 125.35,
+          "change_5y_pct": 25.3,
+          "change_1y_pct": 3.3
+        },
+        "bread_cereal": {
+          "code": "30002",
+          "label": "Bread and cereal products",
+          "group": "staples",
+          "latest_idx": 128.04,
+          "change_5y_pct": 28.0,
+          "change_1y_pct": 1.2
+        },
+        "bread": {
+          "code": "40005",
+          "label": "Bread",
+          "group": "staples",
+          "latest_idx": 130.69,
+          "change_5y_pct": 30.7,
+          "change_1y_pct": 2.3
+        },
+        "meat_seafood": {
+          "code": "30003",
+          "label": "Meat and seafoods",
+          "group": "protein",
+          "latest_idx": 117.93,
+          "change_5y_pct": 17.9,
+          "change_1y_pct": 3.7
+        },
+        "beef_veal": {
+          "code": "40009",
+          "label": "Beef and veal",
+          "group": "protein",
+          "latest_idx": 122.33,
+          "change_5y_pct": 22.3,
+          "change_1y_pct": 9.3
+        },
+        "lamb_goat": {
+          "code": "40010",
+          "label": "Lamb and goat",
+          "group": "protein",
+          "latest_idx": 120.85,
+          "change_5y_pct": 20.8,
+          "change_1y_pct": 9.5
+        },
+        "poultry": {
+          "code": "40012",
+          "label": "Poultry",
+          "group": "protein",
+          "latest_idx": 115.96,
+          "change_5y_pct": 16.0,
+          "change_1y_pct": 0.5
+        },
+        "dairy_related": {
+          "code": "30001",
+          "label": "Dairy and related products",
+          "group": "dairy_eggs",
+          "latest_idx": 131.37,
+          "change_5y_pct": 31.4,
+          "change_1y_pct": 5.3
+        },
+        "milk": {
+          "code": "40001",
+          "label": "Milk",
+          "group": "dairy_eggs",
+          "latest_idx": 136.01,
+          "change_5y_pct": 36.0,
+          "change_1y_pct": 8.0
+        },
+        "cheese": {
+          "code": "40002",
+          "label": "Cheese",
+          "group": "dairy_eggs",
+          "latest_idx": 127.14,
+          "change_5y_pct": 27.1,
+          "change_1y_pct": 2.3
+        },
+        "eggs": {
+          "code": "40027",
+          "label": "Eggs",
+          "group": "dairy_eggs",
+          "latest_idx": 142.65,
+          "change_5y_pct": 42.7,
+          "change_1y_pct": -4.3
+        },
+        "fruit_veg": {
+          "code": "114120",
+          "label": "Fruit and vegetables",
+          "group": "produce",
+          "latest_idx": 121.61,
+          "change_5y_pct": 21.6,
+          "change_1y_pct": 1.7
+        },
+        "fruit": {
+          "code": "114121",
+          "label": "Fruit",
+          "group": "produce",
+          "latest_idx": 130.26,
+          "change_5y_pct": 30.3,
+          "change_1y_pct": 4.9
+        },
+        "vegetables": {
+          "code": "114122",
+          "label": "Vegetables",
+          "group": "produce",
+          "latest_idx": 114.97,
+          "change_5y_pct": 15.0,
+          "change_1y_pct": -1.1
+        },
+        "oils_fats": {
+          "code": "97550",
+          "label": "Oils and fats",
+          "group": "staples",
+          "latest_idx": 143.37,
+          "change_5y_pct": 43.4,
+          "change_1y_pct": 1.1
+        },
+        "non_alcoholic_beverages": {
+          "code": "131180",
+          "label": "Non-alcoholic beverages",
+          "group": "staples",
+          "latest_idx": 127.1,
+          "change_5y_pct": 27.1,
+          "change_1y_pct": 2.8
+        },
+        "food_nec": {
+          "code": "131179",
+          "label": "Food products n.e.c.",
+          "group": "staples",
+          "latest_idx": 127.79,
+          "change_5y_pct": 27.8,
+          "change_1y_pct": 0.6
+        },
+        "meals_takeaway": {
+          "code": "30007",
+          "label": "Meals out and takeaway foods",
+          "group": "dining",
+          "latest_idx": 126.31,
+          "change_5y_pct": 26.3,
+          "change_1y_pct": 4.5
+        },
+        "all_groups_cpi": {
+          "code": "10001",
+          "label": "All groups CPI (benchmark)",
+          "group": "benchmark",
+          "latest_idx": 124.27,
+          "change_5y_pct": 24.3,
+          "change_1y_pct": 3.8
+        }
+      }
+    },
+    "VIC": {
+      "state": "VIC",
+      "capital_city": "Melbourne",
+      "food_overall_5y_pct": 25.5,
+      "food_overall_1y_pct": 2.9,
+      "all_cpi_5y_pct": 23.2,
+      "all_cpi_1y_pct": 3.6,
+      "wpi_5y_pct": 17.7,
+      "wpi_1y_pct": 3.3,
+      "food_vs_wage_gap_pp": 7.8,
+      "food_series_idx": [
+        100.0,
+        100.52,
+        103.3,
+        105.39,
+        109.04,
+        110.08,
+        111.47,
+        113.21,
+        113.99,
+        115.12,
+        116.25,
+        117.64,
+        118.42,
+        118.51,
+        119.9,
+        120.85,
+        122.07,
+        122.58,
+        123.79,
+        124.9,
+        125.55
+      ],
+      "all_cpi_series_idx": [
+        100.0,
+        101.08,
+        103.41,
+        105.25,
+        107.41,
+        109.16,
+        110.49,
+        111.16,
+        112.66,
+        113.32,
+        114.49,
+        115.24,
+        115.99,
+        116.15,
+        117.15,
+        117.57,
+        118.98,
+        119.81,
+        121.53,
+        121.72,
+        123.25
+      ],
+      "wpi_series_idx": [
+        100.0,
+        100.5,
+        101.08,
+        101.65,
+        103.09,
+        103.88,
+        104.6,
+        105.32,
+        106.9,
+        107.69,
+        108.33,
+        108.84,
+        110.34,
+        111.14,
+        111.93,
+        112.57,
+        114.01,
+        114.73,
+        115.45,
+        116.02,
+        117.74
+      ],
+      "categories": {
+        "food_overall": {
+          "code": "20001",
+          "label": "Food and non-alcoholic beverages",
+          "group": "overall",
+          "latest_idx": 125.55,
+          "change_5y_pct": 25.5,
+          "change_1y_pct": 2.9
+        },
+        "bread_cereal": {
+          "code": "30002",
+          "label": "Bread and cereal products",
+          "group": "staples",
+          "latest_idx": 128.04,
+          "change_5y_pct": 28.0,
+          "change_1y_pct": 1.3
+        },
+        "bread": {
+          "code": "40005",
+          "label": "Bread",
+          "group": "staples",
+          "latest_idx": 131.41,
+          "change_5y_pct": 31.4,
+          "change_1y_pct": 2.4
+        },
+        "meat_seafood": {
+          "code": "30003",
+          "label": "Meat and seafoods",
+          "group": "protein",
+          "latest_idx": 117.16,
+          "change_5y_pct": 17.2,
+          "change_1y_pct": 3.6
+        },
+        "beef_veal": {
+          "code": "40009",
+          "label": "Beef and veal",
+          "group": "protein",
+          "latest_idx": 119.29,
+          "change_5y_pct": 19.3,
+          "change_1y_pct": 9.0
+        },
+        "lamb_goat": {
+          "code": "40010",
+          "label": "Lamb and goat",
+          "group": "protein",
+          "latest_idx": 118.37,
+          "change_5y_pct": 18.4,
+          "change_1y_pct": 8.1
+        },
+        "poultry": {
+          "code": "40012",
+          "label": "Poultry",
+          "group": "protein",
+          "latest_idx": 115.83,
+          "change_5y_pct": 15.8,
+          "change_1y_pct": 0.6
+        },
+        "dairy_related": {
+          "code": "30001",
+          "label": "Dairy and related products",
+          "group": "dairy_eggs",
+          "latest_idx": 131.31,
+          "change_5y_pct": 31.3,
+          "change_1y_pct": 5.1
+        },
+        "milk": {
+          "code": "40001",
+          "label": "Milk",
+          "group": "dairy_eggs",
+          "latest_idx": 135.21,
+          "change_5y_pct": 35.2,
+          "change_1y_pct": 7.5
+        },
+        "cheese": {
+          "code": "40002",
+          "label": "Cheese",
+          "group": "dairy_eggs",
+          "latest_idx": 127.56,
+          "change_5y_pct": 27.6,
+          "change_1y_pct": 2.3
+        },
+        "eggs": {
+          "code": "40027",
+          "label": "Eggs",
+          "group": "dairy_eggs",
+          "latest_idx": 140.87,
+          "change_5y_pct": 40.9,
+          "change_1y_pct": -4.9
+        },
+        "fruit_veg": {
+          "code": "114120",
+          "label": "Fruit and vegetables",
+          "group": "produce",
+          "latest_idx": 121.41,
+          "change_5y_pct": 21.4,
+          "change_1y_pct": 1.7
+        },
+        "fruit": {
+          "code": "114121",
+          "label": "Fruit",
+          "group": "produce",
+          "latest_idx": 130.95,
+          "change_5y_pct": 30.9,
+          "change_1y_pct": 5.1
+        },
+        "vegetables": {
+          "code": "114122",
+          "label": "Vegetables",
+          "group": "produce",
+          "latest_idx": 115.38,
+          "change_5y_pct": 15.4,
+          "change_1y_pct": -0.7
+        },
+        "oils_fats": {
+          "code": "97550",
+          "label": "Oils and fats",
+          "group": "staples",
+          "latest_idx": 144.64,
+          "change_5y_pct": 44.6,
+          "change_1y_pct": 1.7
+        },
+        "non_alcoholic_beverages": {
+          "code": "131180",
+          "label": "Non-alcoholic beverages",
+          "group": "staples",
+          "latest_idx": 138.25,
+          "change_5y_pct": 38.2,
+          "change_1y_pct": 2.7
+        },
+        "food_nec": {
+          "code": "131179",
+          "label": "Food products n.e.c.",
+          "group": "staples",
+          "latest_idx": 128.74,
+          "change_5y_pct": 28.7,
+          "change_1y_pct": 0.7
+        },
+        "meals_takeaway": {
+          "code": "30007",
+          "label": "Meals out and takeaway foods",
+          "group": "dining",
+          "latest_idx": 125.41,
+          "change_5y_pct": 25.4,
+          "change_1y_pct": 3.6
+        },
+        "all_groups_cpi": {
+          "code": "10001",
+          "label": "All groups CPI (benchmark)",
+          "group": "benchmark",
+          "latest_idx": 123.25,
+          "change_5y_pct": 23.2,
+          "change_1y_pct": 3.6
+        }
+      }
+    },
+    "QLD": {
+      "state": "QLD",
+      "capital_city": "Brisbane",
+      "food_overall_5y_pct": 25.8,
+      "food_overall_1y_pct": 3.5,
+      "all_cpi_5y_pct": 25.9,
+      "all_cpi_1y_pct": 4.1,
+      "wpi_5y_pct": 20.5,
+      "wpi_1y_pct": 3.6,
+      "food_vs_wage_gap_pp": 5.3,
+      "food_series_idx": [
+        100.0,
+        100.79,
+        104.04,
+        106.05,
+        108.95,
+        110.18,
+        112.37,
+        113.86,
+        113.95,
+        114.91,
+        115.96,
+        117.02,
+        117.72,
+        118.16,
+        120.35,
+        121.14,
+        121.58,
+        122.28,
+        123.48,
+        124.76,
+        125.79
+      ],
+      "all_cpi_series_idx": [
+        100.0,
+        101.57,
+        103.81,
+        105.97,
+        107.87,
+        109.44,
+        111.52,
+        112.68,
+        113.5,
+        114.08,
+        115.33,
+        116.49,
+        115.49,
+        116.16,
+        118.39,
+        119.39,
+        120.96,
+        122.06,
+        123.32,
+        124.23,
+        125.92
+      ],
+      "wpi_series_idx": [
+        100.0,
+        100.8,
+        101.31,
+        102.04,
+        103.42,
+        104.22,
+        105.1,
+        105.83,
+        108.3,
+        109.25,
+        109.98,
+        110.71,
+        112.53,
+        113.26,
+        113.98,
+        114.71,
+        116.31,
+        116.97,
+        117.84,
+        118.57,
+        120.54
+      ],
+      "categories": {
+        "food_overall": {
+          "code": "20001",
+          "label": "Food and non-alcoholic beverages",
+          "group": "overall",
+          "latest_idx": 125.79,
+          "change_5y_pct": 25.8,
+          "change_1y_pct": 3.5
+        },
+        "bread_cereal": {
+          "code": "30002",
+          "label": "Bread and cereal products",
+          "group": "staples",
+          "latest_idx": 128.91,
+          "change_5y_pct": 28.9,
+          "change_1y_pct": 1.3
+        },
+        "bread": {
+          "code": "40005",
+          "label": "Bread",
+          "group": "staples",
+          "latest_idx": 132.01,
+          "change_5y_pct": 32.0,
+          "change_1y_pct": 2.2
+        },
+        "meat_seafood": {
+          "code": "30003",
+          "label": "Meat and seafoods",
+          "group": "protein",
+          "latest_idx": 117.86,
+          "change_5y_pct": 17.9,
+          "change_1y_pct": 3.8
+        },
+        "beef_veal": {
+          "code": "40009",
+          "label": "Beef and veal",
+          "group": "protein",
+          "latest_idx": 120.42,
+          "change_5y_pct": 20.4,
+          "change_1y_pct": 9.4
+        },
+        "lamb_goat": {
+          "code": "40010",
+          "label": "Lamb and goat",
+          "group": "protein",
+          "latest_idx": 119.05,
+          "change_5y_pct": 19.0,
+          "change_1y_pct": 9.3
+        },
+        "poultry": {
+          "code": "40012",
+          "label": "Poultry",
+          "group": "protein",
+          "latest_idx": 116.57,
+          "change_5y_pct": 16.6,
+          "change_1y_pct": 0.6
+        },
+        "dairy_related": {
+          "code": "30001",
+          "label": "Dairy and related products",
+          "group": "dairy_eggs",
+          "latest_idx": 131.08,
+          "change_5y_pct": 31.1,
+          "change_1y_pct": 5.2
+        },
+        "milk": {
+          "code": "40001",
+          "label": "Milk",
+          "group": "dairy_eggs",
+          "latest_idx": 134.06,
+          "change_5y_pct": 34.1,
+          "change_1y_pct": 7.6
+        },
+        "cheese": {
+          "code": "40002",
+          "label": "Cheese",
+          "group": "dairy_eggs",
+          "latest_idx": 127.72,
+          "change_5y_pct": 27.7,
+          "change_1y_pct": 1.9
+        },
+        "eggs": {
+          "code": "40027",
+          "label": "Eggs",
+          "group": "dairy_eggs",
+          "latest_idx": 143.88,
+          "change_5y_pct": 43.9,
+          "change_1y_pct": -2.5
+        },
+        "fruit_veg": {
+          "code": "114120",
+          "label": "Fruit and vegetables",
+          "group": "produce",
+          "latest_idx": 123.95,
+          "change_5y_pct": 24.0,
+          "change_1y_pct": 2.4
+        },
+        "fruit": {
+          "code": "114121",
+          "label": "Fruit",
+          "group": "produce",
+          "latest_idx": 134.41,
+          "change_5y_pct": 34.4,
+          "change_1y_pct": 5.6
+        },
+        "vegetables": {
+          "code": "114122",
+          "label": "Vegetables",
+          "group": "produce",
+          "latest_idx": 116.69,
+          "change_5y_pct": 16.7,
+          "change_1y_pct": -0.2
+        },
+        "oils_fats": {
+          "code": "97550",
+          "label": "Oils and fats",
+          "group": "staples",
+          "latest_idx": 145.04,
+          "change_5y_pct": 45.0,
+          "change_1y_pct": 2.8
+        },
+        "non_alcoholic_beverages": {
+          "code": "131180",
+          "label": "Non-alcoholic beverages",
+          "group": "staples",
+          "latest_idx": 127.19,
+          "change_5y_pct": 27.2,
+          "change_1y_pct": 3.1
+        },
+        "food_nec": {
+          "code": "131179",
+          "label": "Food products n.e.c.",
+          "group": "staples",
+          "latest_idx": 128.1,
+          "change_5y_pct": 28.1,
+          "change_1y_pct": 0.9
+        },
+        "meals_takeaway": {
+          "code": "30007",
+          "label": "Meals out and takeaway foods",
+          "group": "dining",
+          "latest_idx": 126.26,
+          "change_5y_pct": 26.3,
+          "change_1y_pct": 4.9
+        },
+        "all_groups_cpi": {
+          "code": "10001",
+          "label": "All groups CPI (benchmark)",
+          "group": "benchmark",
+          "latest_idx": 125.92,
+          "change_5y_pct": 25.9,
+          "change_1y_pct": 4.1
+        }
+      }
+    },
+    "SA": {
+      "state": "SA",
+      "capital_city": "Adelaide",
+      "food_overall_5y_pct": 26.4,
+      "food_overall_1y_pct": 2.7,
+      "all_cpi_5y_pct": 27.1,
+      "all_cpi_1y_pct": 4.7,
+      "wpi_5y_pct": 19.5,
+      "wpi_1y_pct": 4.3,
+      "food_vs_wage_gap_pp": 6.9,
+      "food_series_idx": [
+        100.0,
+        100.7,
+        103.42,
+        106.14,
+        109.47,
+        110.53,
+        112.72,
+        114.65,
+        115.35,
+        115.79,
+        116.75,
+        118.51,
+        119.39,
+        119.47,
+        120.96,
+        122.19,
+        122.98,
+        123.22,
+        124.23,
+        125.51,
+        126.36
+      ],
+      "all_cpi_series_idx": [
+        100.0,
+        101.52,
+        103.46,
+        105.65,
+        108.43,
+        110.29,
+        111.64,
+        112.9,
+        114.84,
+        115.6,
+        116.44,
+        117.96,
+        118.55,
+        118.47,
+        119.06,
+        120.07,
+        121.42,
+        122.38,
+        124.04,
+        125.31,
+        127.14
+      ],
+      "wpi_series_idx": [
+        100.0,
+        100.51,
+        101.09,
+        101.52,
+        103.33,
+        104.05,
+        104.7,
+        105.28,
+        107.38,
+        108.25,
+        108.68,
+        109.41,
+        110.85,
+        111.58,
+        112.52,
+        113.1,
+        114.54,
+        115.48,
+        115.99,
+        117.22,
+        119.46
+      ],
+      "categories": {
+        "food_overall": {
+          "code": "20001",
+          "label": "Food and non-alcoholic beverages",
+          "group": "overall",
+          "latest_idx": 126.36,
+          "change_5y_pct": 26.4,
+          "change_1y_pct": 2.7
+        },
+        "bread_cereal": {
+          "code": "30002",
+          "label": "Bread and cereal products",
+          "group": "staples",
+          "latest_idx": 128.26,
+          "change_5y_pct": 28.3,
+          "change_1y_pct": 1.5
+        },
+        "bread": {
+          "code": "40005",
+          "label": "Bread",
+          "group": "staples",
+          "latest_idx": 131.27,
+          "change_5y_pct": 31.3,
+          "change_1y_pct": 2.4
+        },
+        "meat_seafood": {
+          "code": "30003",
+          "label": "Meat and seafoods",
+          "group": "protein",
+          "latest_idx": 117.24,
+          "change_5y_pct": 17.2,
+          "change_1y_pct": 3.4
+        },
+        "beef_veal": {
+          "code": "40009",
+          "label": "Beef and veal",
+          "group": "protein",
+          "latest_idx": 118.47,
+          "change_5y_pct": 18.5,
+          "change_1y_pct": 8.6
+        },
+        "lamb_goat": {
+          "code": "40010",
+          "label": "Lamb and goat",
+          "group": "protein",
+          "latest_idx": 120.16,
+          "change_5y_pct": 20.2,
+          "change_1y_pct": 8.0
+        },
+        "poultry": {
+          "code": "40012",
+          "label": "Poultry",
+          "group": "protein",
+          "latest_idx": 116.72,
+          "change_5y_pct": 16.7,
+          "change_1y_pct": 1.2
+        },
+        "dairy_related": {
+          "code": "30001",
+          "label": "Dairy and related products",
+          "group": "dairy_eggs",
+          "latest_idx": 131.59,
+          "change_5y_pct": 31.6,
+          "change_1y_pct": 4.9
+        },
+        "milk": {
+          "code": "40001",
+          "label": "Milk",
+          "group": "dairy_eggs",
+          "latest_idx": 135.21,
+          "change_5y_pct": 35.2,
+          "change_1y_pct": 7.1
+        },
+        "cheese": {
+          "code": "40002",
+          "label": "Cheese",
+          "group": "dairy_eggs",
+          "latest_idx": 127.64,
+          "change_5y_pct": 27.6,
+          "change_1y_pct": 1.7
+        },
+        "eggs": {
+          "code": "40027",
+          "label": "Eggs",
+          "group": "dairy_eggs",
+          "latest_idx": 146.22,
+          "change_5y_pct": 46.2,
+          "change_1y_pct": -2.7
+        },
+        "fruit_veg": {
+          "code": "114120",
+          "label": "Fruit and vegetables",
+          "group": "produce",
+          "latest_idx": 126.34,
+          "change_5y_pct": 26.3,
+          "change_1y_pct": 1.6
+        },
+        "fruit": {
+          "code": "114121",
+          "label": "Fruit",
+          "group": "produce",
+          "latest_idx": 136.56,
+          "change_5y_pct": 36.6,
+          "change_1y_pct": 4.1
+        },
+        "vegetables": {
+          "code": "114122",
+          "label": "Vegetables",
+          "group": "produce",
+          "latest_idx": 119.33,
+          "change_5y_pct": 19.3,
+          "change_1y_pct": -0.5
+        },
+        "oils_fats": {
+          "code": "97550",
+          "label": "Oils and fats",
+          "group": "staples",
+          "latest_idx": 145.23,
+          "change_5y_pct": 45.2,
+          "change_1y_pct": 2.7
+        },
+        "non_alcoholic_beverages": {
+          "code": "131180",
+          "label": "Non-alcoholic beverages",
+          "group": "staples",
+          "latest_idx": 130.93,
+          "change_5y_pct": 30.9,
+          "change_1y_pct": 3.0
+        },
+        "food_nec": {
+          "code": "131179",
+          "label": "Food products n.e.c.",
+          "group": "staples",
+          "latest_idx": 128.81,
+          "change_5y_pct": 28.8,
+          "change_1y_pct": 1.0
+        },
+        "meals_takeaway": {
+          "code": "30007",
+          "label": "Meals out and takeaway foods",
+          "group": "dining",
+          "latest_idx": 126.55,
+          "change_5y_pct": 26.5,
+          "change_1y_pct": 3.4
+        },
+        "all_groups_cpi": {
+          "code": "10001",
+          "label": "All groups CPI (benchmark)",
+          "group": "benchmark",
+          "latest_idx": 127.14,
+          "change_5y_pct": 27.1,
+          "change_1y_pct": 4.7
+        }
+      }
+    },
+    "WA": {
+      "state": "WA",
+      "capital_city": "Perth",
+      "food_overall_5y_pct": 25.1,
+      "food_overall_1y_pct": 3.3,
+      "all_cpi_5y_pct": 26.7,
+      "all_cpi_1y_pct": 4.2,
+      "wpi_5y_pct": 20.6,
+      "wpi_1y_pct": 3.7,
+      "food_vs_wage_gap_pp": 4.5,
+      "food_series_idx": [
+        100.0,
+        100.54,
+        103.78,
+        105.5,
+        109.1,
+        109.82,
+        111.53,
+        113.24,
+        113.96,
+        114.05,
+        115.05,
+        116.85,
+        117.3,
+        117.66,
+        119.19,
+        120.36,
+        121.08,
+        121.24,
+        122.69,
+        124.11,
+        125.12
+      ],
+      "all_cpi_series_idx": [
+        100.0,
+        101.44,
+        104.76,
+        106.54,
+        106.03,
+        109.86,
+        110.79,
+        111.72,
+        112.15,
+        113.85,
+        114.53,
+        116.91,
+        116.4,
+        117.16,
+        117.76,
+        120.05,
+        121.58,
+        121.78,
+        123.64,
+        124.92,
+        126.68
+      ],
+      "wpi_series_idx": [
+        100.0,
+        100.51,
+        101.03,
+        101.84,
+        103.3,
+        104.11,
+        105.21,
+        106.09,
+        108.08,
+        108.96,
+        109.62,
+        110.5,
+        111.82,
+        112.56,
+        113.66,
+        114.54,
+        116.3,
+        117.18,
+        117.69,
+        118.28,
+        120.63
+      ],
+      "categories": {
+        "food_overall": {
+          "code": "20001",
+          "label": "Food and non-alcoholic beverages",
+          "group": "overall",
+          "latest_idx": 125.12,
+          "change_5y_pct": 25.1,
+          "change_1y_pct": 3.3
+        },
+        "bread_cereal": {
+          "code": "30002",
+          "label": "Bread and cereal products",
+          "group": "staples",
+          "latest_idx": 128.36,
+          "change_5y_pct": 28.4,
+          "change_1y_pct": 1.6
+        },
+        "bread": {
+          "code": "40005",
+          "label": "Bread",
+          "group": "staples",
+          "latest_idx": 132.39,
+          "change_5y_pct": 32.4,
+          "change_1y_pct": 2.6
+        },
+        "meat_seafood": {
+          "code": "30003",
+          "label": "Meat and seafoods",
+          "group": "protein",
+          "latest_idx": 118.4,
+          "change_5y_pct": 18.4,
+          "change_1y_pct": 4.4
+        },
+        "beef_veal": {
+          "code": "40009",
+          "label": "Beef and veal",
+          "group": "protein",
+          "latest_idx": 120.88,
+          "change_5y_pct": 20.9,
+          "change_1y_pct": 9.7
+        },
+        "lamb_goat": {
+          "code": "40010",
+          "label": "Lamb and goat",
+          "group": "protein",
+          "latest_idx": 121.57,
+          "change_5y_pct": 21.6,
+          "change_1y_pct": 8.1
+        },
+        "poultry": {
+          "code": "40012",
+          "label": "Poultry",
+          "group": "protein",
+          "latest_idx": 117.09,
+          "change_5y_pct": 17.1,
+          "change_1y_pct": 1.2
+        },
+        "dairy_related": {
+          "code": "30001",
+          "label": "Dairy and related products",
+          "group": "dairy_eggs",
+          "latest_idx": 131.38,
+          "change_5y_pct": 31.4,
+          "change_1y_pct": 5.0
+        },
+        "milk": {
+          "code": "40001",
+          "label": "Milk",
+          "group": "dairy_eggs",
+          "latest_idx": 134.46,
+          "change_5y_pct": 34.5,
+          "change_1y_pct": 6.9
+        },
+        "cheese": {
+          "code": "40002",
+          "label": "Cheese",
+          "group": "dairy_eggs",
+          "latest_idx": 128.89,
+          "change_5y_pct": 28.9,
+          "change_1y_pct": 2.2
+        },
+        "eggs": {
+          "code": "40027",
+          "label": "Eggs",
+          "group": "dairy_eggs",
+          "latest_idx": 137.21,
+          "change_5y_pct": 37.2,
+          "change_1y_pct": -4.6
+        },
+        "fruit_veg": {
+          "code": "114120",
+          "label": "Fruit and vegetables",
+          "group": "produce",
+          "latest_idx": 127.87,
+          "change_5y_pct": 27.9,
+          "change_1y_pct": 2.0
+        },
+        "fruit": {
+          "code": "114121",
+          "label": "Fruit",
+          "group": "produce",
+          "latest_idx": 136.7,
+          "change_5y_pct": 36.7,
+          "change_1y_pct": 4.4
+        },
+        "vegetables": {
+          "code": "114122",
+          "label": "Vegetables",
+          "group": "produce",
+          "latest_idx": 120.84,
+          "change_5y_pct": 20.8,
+          "change_1y_pct": -0.1
+        },
+        "oils_fats": {
+          "code": "97550",
+          "label": "Oils and fats",
+          "group": "staples",
+          "latest_idx": 144.59,
+          "change_5y_pct": 44.6,
+          "change_1y_pct": 2.5
+        },
+        "non_alcoholic_beverages": {
+          "code": "131180",
+          "label": "Non-alcoholic beverages",
+          "group": "staples",
+          "latest_idx": 128.87,
+          "change_5y_pct": 28.9,
+          "change_1y_pct": 3.2
+        },
+        "food_nec": {
+          "code": "131179",
+          "label": "Food products n.e.c.",
+          "group": "staples",
+          "latest_idx": 128.82,
+          "change_5y_pct": 28.8,
+          "change_1y_pct": 1.0
+        },
+        "meals_takeaway": {
+          "code": "30007",
+          "label": "Meals out and takeaway foods",
+          "group": "dining",
+          "latest_idx": 122.71,
+          "change_5y_pct": 22.7,
+          "change_1y_pct": 4.5
+        },
+        "all_groups_cpi": {
+          "code": "10001",
+          "label": "All groups CPI (benchmark)",
+          "group": "benchmark",
+          "latest_idx": 126.68,
+          "change_5y_pct": 26.7,
+          "change_1y_pct": 4.2
+        }
+      }
+    },
+    "TAS": {
+      "state": "TAS",
+      "capital_city": "Hobart",
+      "food_overall_5y_pct": 26.0,
+      "food_overall_1y_pct": 3.5,
+      "all_cpi_5y_pct": 24.5,
+      "all_cpi_1y_pct": 4.8,
+      "wpi_5y_pct": 20.2,
+      "wpi_1y_pct": 3.6,
+      "food_vs_wage_gap_pp": 5.8,
+      "food_series_idx": [
+        100.0,
+        101.17,
+        103.88,
+        105.5,
+        108.75,
+        109.47,
+        111.72,
+        113.17,
+        113.62,
+        114.16,
+        115.15,
+        116.05,
+        116.77,
+        117.4,
+        119.12,
+        120.38,
+        121.73,
+        122.61,
+        123.9,
+        124.96,
+        126.0
+      ],
+      "all_cpi_series_idx": [
+        100.0,
+        102.25,
+        104.33,
+        106.16,
+        108.57,
+        110.15,
+        111.48,
+        111.98,
+        112.98,
+        113.81,
+        114.89,
+        115.06,
+        113.81,
+        115.56,
+        116.47,
+        117.05,
+        118.72,
+        120.03,
+        121.47,
+        122.5,
+        124.46
+      ],
+      "wpi_series_idx": [
+        100.0,
+        100.64,
+        101.22,
+        101.86,
+        103.58,
+        104.22,
+        105.36,
+        105.79,
+        108.15,
+        108.73,
+        110.52,
+        111.23,
+        112.45,
+        113.02,
+        114.02,
+        114.66,
+        115.95,
+        116.81,
+        117.38,
+        118.03,
+        120.17
+      ],
+      "categories": {
+        "food_overall": {
+          "code": "20001",
+          "label": "Food and non-alcoholic beverages",
+          "group": "overall",
+          "latest_idx": 126.0,
+          "change_5y_pct": 26.0,
+          "change_1y_pct": 3.5
+        },
+        "bread_cereal": {
+          "code": "30002",
+          "label": "Bread and cereal products",
+          "group": "staples",
+          "latest_idx": 125.96,
+          "change_5y_pct": 26.0,
+          "change_1y_pct": 1.2
+        },
+        "bread": {
+          "code": "40005",
+          "label": "Bread",
+          "group": "staples",
+          "latest_idx": 126.0,
+          "change_5y_pct": 26.0,
+          "change_1y_pct": 1.6
+        },
+        "meat_seafood": {
+          "code": "30003",
+          "label": "Meat and seafoods",
+          "group": "protein",
+          "latest_idx": 116.19,
+          "change_5y_pct": 16.2,
+          "change_1y_pct": 3.6
+        },
+        "beef_veal": {
+          "code": "40009",
+          "label": "Beef and veal",
+          "group": "protein",
+          "latest_idx": 115.8,
+          "change_5y_pct": 15.8,
+          "change_1y_pct": 8.6
+        },
+        "lamb_goat": {
+          "code": "40010",
+          "label": "Lamb and goat",
+          "group": "protein",
+          "latest_idx": 117.45,
+          "change_5y_pct": 17.5,
+          "change_1y_pct": 8.4
+        },
+        "poultry": {
+          "code": "40012",
+          "label": "Poultry",
+          "group": "protein",
+          "latest_idx": 116.03,
+          "change_5y_pct": 16.0,
+          "change_1y_pct": 0.6
+        },
+        "dairy_related": {
+          "code": "30001",
+          "label": "Dairy and related products",
+          "group": "dairy_eggs",
+          "latest_idx": 131.85,
+          "change_5y_pct": 31.8,
+          "change_1y_pct": 4.9
+        },
+        "milk": {
+          "code": "40001",
+          "label": "Milk",
+          "group": "dairy_eggs",
+          "latest_idx": 133.03,
+          "change_5y_pct": 33.0,
+          "change_1y_pct": 6.4
+        },
+        "cheese": {
+          "code": "40002",
+          "label": "Cheese",
+          "group": "dairy_eggs",
+          "latest_idx": 129.88,
+          "change_5y_pct": 29.9,
+          "change_1y_pct": 2.0
+        },
+        "eggs": {
+          "code": "40027",
+          "label": "Eggs",
+          "group": "dairy_eggs",
+          "latest_idx": 136.39,
+          "change_5y_pct": 36.4,
+          "change_1y_pct": -1.9
+        },
+        "fruit_veg": {
+          "code": "114120",
+          "label": "Fruit and vegetables",
+          "group": "produce",
+          "latest_idx": 121.18,
+          "change_5y_pct": 21.2,
+          "change_1y_pct": 1.3
+        },
+        "fruit": {
+          "code": "114121",
+          "label": "Fruit",
+          "group": "produce",
+          "latest_idx": 130.91,
+          "change_5y_pct": 30.9,
+          "change_1y_pct": 4.7
+        },
+        "vegetables": {
+          "code": "114122",
+          "label": "Vegetables",
+          "group": "produce",
+          "latest_idx": 116.15,
+          "change_5y_pct": 16.2,
+          "change_1y_pct": -0.6
+        },
+        "oils_fats": {
+          "code": "97550",
+          "label": "Oils and fats",
+          "group": "staples",
+          "latest_idx": 146.79,
+          "change_5y_pct": 46.8,
+          "change_1y_pct": 6.6
+        },
+        "non_alcoholic_beverages": {
+          "code": "131180",
+          "label": "Non-alcoholic beverages",
+          "group": "staples",
+          "latest_idx": 139.65,
+          "change_5y_pct": 39.7,
+          "change_1y_pct": 2.3
+        },
+        "food_nec": {
+          "code": "131179",
+          "label": "Food products n.e.c.",
+          "group": "staples",
+          "latest_idx": 129.26,
+          "change_5y_pct": 29.3,
+          "change_1y_pct": 1.9
+        },
+        "meals_takeaway": {
+          "code": "30007",
+          "label": "Meals out and takeaway foods",
+          "group": "dining",
+          "latest_idx": 126.1,
+          "change_5y_pct": 26.1,
+          "change_1y_pct": 5.4
+        },
+        "all_groups_cpi": {
+          "code": "10001",
+          "label": "All groups CPI (benchmark)",
+          "group": "benchmark",
+          "latest_idx": 124.46,
+          "change_5y_pct": 24.5,
+          "change_1y_pct": 4.8
+        }
+      }
+    },
+    "NT": {
+      "state": "NT",
+      "capital_city": "Darwin",
+      "food_overall_5y_pct": 25.0,
+      "food_overall_1y_pct": 3.0,
+      "all_cpi_5y_pct": 22.2,
+      "all_cpi_1y_pct": 4.5,
+      "wpi_5y_pct": 17.0,
+      "wpi_1y_pct": 3.3,
+      "food_vs_wage_gap_pp": 8.0,
+      "food_series_idx": [
+        100.0,
+        100.62,
+        103.37,
+        106.04,
+        109.59,
+        109.5,
+        111.81,
+        113.14,
+        113.85,
+        113.77,
+        115.01,
+        116.43,
+        117.41,
+        117.41,
+        119.09,
+        120.16,
+        121.4,
+        121.43,
+        122.76,
+        124.12,
+        125.0
+      ],
+      "all_cpi_series_idx": [
+        100.0,
+        100.77,
+        102.9,
+        105.03,
+        106.99,
+        107.93,
+        109.29,
+        110.57,
+        111.59,
+        112.11,
+        112.87,
+        113.9,
+        114.07,
+        113.98,
+        114.75,
+        115.69,
+        116.97,
+        117.75,
+        118.85,
+        120.12,
+        122.21
+      ],
+      "wpi_series_idx": [
+        100.0,
+        100.51,
+        100.79,
+        101.08,
+        102.46,
+        103.11,
+        103.76,
+        104.41,
+        106.72,
+        107.59,
+        108.02,
+        108.38,
+        109.97,
+        111.2,
+        111.63,
+        111.92,
+        113.22,
+        113.66,
+        114.23,
+        115.1,
+        116.98
+      ],
+      "categories": {
+        "food_overall": {
+          "code": "20001",
+          "label": "Food and non-alcoholic beverages",
+          "group": "overall",
+          "latest_idx": 125.0,
+          "change_5y_pct": 25.0,
+          "change_1y_pct": 3.0
+        },
+        "bread_cereal": {
+          "code": "30002",
+          "label": "Bread and cereal products",
+          "group": "staples",
+          "latest_idx": 127.54,
+          "change_5y_pct": 27.5,
+          "change_1y_pct": 1.2
+        },
+        "bread": {
+          "code": "40005",
+          "label": "Bread",
+          "group": "staples",
+          "latest_idx": 133.1,
+          "change_5y_pct": 33.1,
+          "change_1y_pct": 2.6
+        },
+        "meat_seafood": {
+          "code": "30003",
+          "label": "Meat and seafoods",
+          "group": "protein",
+          "latest_idx": 117.0,
+          "change_5y_pct": 17.0,
+          "change_1y_pct": 4.2
+        },
+        "beef_veal": {
+          "code": "40009",
+          "label": "Beef and veal",
+          "group": "protein",
+          "latest_idx": 117.89,
+          "change_5y_pct": 17.9,
+          "change_1y_pct": 9.2
+        },
+        "lamb_goat": {
+          "code": "40010",
+          "label": "Lamb and goat",
+          "group": "protein",
+          "latest_idx": 121.04,
+          "change_5y_pct": 21.0,
+          "change_1y_pct": 8.5
+        },
+        "poultry": {
+          "code": "40012",
+          "label": "Poultry",
+          "group": "protein",
+          "latest_idx": 118.86,
+          "change_5y_pct": 18.9,
+          "change_1y_pct": 1.2
+        },
+        "dairy_related": {
+          "code": "30001",
+          "label": "Dairy and related products",
+          "group": "dairy_eggs",
+          "latest_idx": 131.62,
+          "change_5y_pct": 31.6,
+          "change_1y_pct": 5.4
+        },
+        "milk": {
+          "code": "40001",
+          "label": "Milk",
+          "group": "dairy_eggs",
+          "latest_idx": 134.62,
+          "change_5y_pct": 34.6,
+          "change_1y_pct": 7.7
+        },
+        "cheese": {
+          "code": "40002",
+          "label": "Cheese",
+          "group": "dairy_eggs",
+          "latest_idx": 128.46,
+          "change_5y_pct": 28.5,
+          "change_1y_pct": 2.2
+        },
+        "eggs": {
+          "code": "40027",
+          "label": "Eggs",
+          "group": "dairy_eggs",
+          "latest_idx": 145.57,
+          "change_5y_pct": 45.6,
+          "change_1y_pct": -4.0
+        },
+        "fruit_veg": {
+          "code": "114120",
+          "label": "Fruit and vegetables",
+          "group": "produce",
+          "latest_idx": 126.1,
+          "change_5y_pct": 26.1,
+          "change_1y_pct": 3.0
+        },
+        "fruit": {
+          "code": "114121",
+          "label": "Fruit",
+          "group": "produce",
+          "latest_idx": 140.76,
+          "change_5y_pct": 40.8,
+          "change_1y_pct": 6.5
+        },
+        "vegetables": {
+          "code": "114122",
+          "label": "Vegetables",
+          "group": "produce",
+          "latest_idx": 116.42,
+          "change_5y_pct": 16.4,
+          "change_1y_pct": 0.2
+        },
+        "oils_fats": {
+          "code": "97550",
+          "label": "Oils and fats",
+          "group": "staples",
+          "latest_idx": 143.42,
+          "change_5y_pct": 43.4,
+          "change_1y_pct": 2.2
+        },
+        "non_alcoholic_beverages": {
+          "code": "131180",
+          "label": "Non-alcoholic beverages",
+          "group": "staples",
+          "latest_idx": 127.67,
+          "change_5y_pct": 27.7,
+          "change_1y_pct": 3.5
+        },
+        "food_nec": {
+          "code": "131179",
+          "label": "Food products n.e.c.",
+          "group": "staples",
+          "latest_idx": 127.25,
+          "change_5y_pct": 27.2,
+          "change_1y_pct": 0.9
+        },
+        "meals_takeaway": {
+          "code": "30007",
+          "label": "Meals out and takeaway foods",
+          "group": "dining",
+          "latest_idx": 124.81,
+          "change_5y_pct": 24.8,
+          "change_1y_pct": 3.0
+        },
+        "all_groups_cpi": {
+          "code": "10001",
+          "label": "All groups CPI (benchmark)",
+          "group": "benchmark",
+          "latest_idx": 122.21,
+          "change_5y_pct": 22.2,
+          "change_1y_pct": 4.5
+        }
+      }
+    },
+    "ACT": {
+      "state": "ACT",
+      "capital_city": "Canberra",
+      "food_overall_5y_pct": 23.5,
+      "food_overall_1y_pct": 2.5,
+      "all_cpi_5y_pct": 22.6,
+      "all_cpi_1y_pct": 4.0,
+      "wpi_5y_pct": 18.7,
+      "wpi_1y_pct": 2.9,
+      "food_vs_wage_gap_pp": 4.8,
+      "food_series_idx": [
+        100.0,
+        100.88,
+        103.69,
+        105.89,
+        108.71,
+        109.59,
+        111.17,
+        113.37,
+        113.46,
+        113.72,
+        115.13,
+        116.36,
+        116.8,
+        117.41,
+        118.56,
+        119.53,
+        120.4,
+        120.98,
+        121.85,
+        122.73,
+        123.46
+      ],
+      "all_cpi_series_idx": [
+        100.0,
+        101.0,
+        103.26,
+        104.93,
+        106.93,
+        108.19,
+        109.69,
+        110.86,
+        111.7,
+        112.2,
+        113.28,
+        114.29,
+        114.62,
+        114.7,
+        115.79,
+        116.12,
+        117.88,
+        118.53,
+        120.07,
+        120.75,
+        122.56
+      ],
+      "wpi_series_idx": [
+        100.0,
+        100.66,
+        101.18,
+        101.54,
+        102.72,
+        103.6,
+        104.92,
+        105.58,
+        107.13,
+        107.64,
+        108.23,
+        109.92,
+        111.02,
+        111.61,
+        112.49,
+        113.89,
+        115.36,
+        115.72,
+        116.61,
+        117.63,
+        118.74
+      ],
+      "categories": {
+        "food_overall": {
+          "code": "20001",
+          "label": "Food and non-alcoholic beverages",
+          "group": "overall",
+          "latest_idx": 123.46,
+          "change_5y_pct": 23.5,
+          "change_1y_pct": 2.5
+        },
+        "bread_cereal": {
+          "code": "30002",
+          "label": "Bread and cereal products",
+          "group": "staples",
+          "latest_idx": 126.72,
+          "change_5y_pct": 26.7,
+          "change_1y_pct": 1.1
+        },
+        "bread": {
+          "code": "40005",
+          "label": "Bread",
+          "group": "staples",
+          "latest_idx": 129.62,
+          "change_5y_pct": 29.6,
+          "change_1y_pct": 2.1
+        },
+        "meat_seafood": {
+          "code": "30003",
+          "label": "Meat and seafoods",
+          "group": "protein",
+          "latest_idx": 117.36,
+          "change_5y_pct": 17.4,
+          "change_1y_pct": 4.0
+        },
+        "beef_veal": {
+          "code": "40009",
+          "label": "Beef and veal",
+          "group": "protein",
+          "latest_idx": 118.4,
+          "change_5y_pct": 18.4,
+          "change_1y_pct": 9.5
+        },
+        "lamb_goat": {
+          "code": "40010",
+          "label": "Lamb and goat",
+          "group": "protein",
+          "latest_idx": 120.66,
+          "change_5y_pct": 20.7,
+          "change_1y_pct": 9.6
+        },
+        "poultry": {
+          "code": "40012",
+          "label": "Poultry",
+          "group": "protein",
+          "latest_idx": 116.79,
+          "change_5y_pct": 16.8,
+          "change_1y_pct": 1.4
+        },
+        "dairy_related": {
+          "code": "30001",
+          "label": "Dairy and related products",
+          "group": "dairy_eggs",
+          "latest_idx": 130.91,
+          "change_5y_pct": 30.9,
+          "change_1y_pct": 5.2
+        },
+        "milk": {
+          "code": "40001",
+          "label": "Milk",
+          "group": "dairy_eggs",
+          "latest_idx": 134.02,
+          "change_5y_pct": 34.0,
+          "change_1y_pct": 7.8
+        },
+        "cheese": {
+          "code": "40002",
+          "label": "Cheese",
+          "group": "dairy_eggs",
+          "latest_idx": 127.61,
+          "change_5y_pct": 27.6,
+          "change_1y_pct": 2.1
+        },
+        "eggs": {
+          "code": "40027",
+          "label": "Eggs",
+          "group": "dairy_eggs",
+          "latest_idx": 140.43,
+          "change_5y_pct": 40.4,
+          "change_1y_pct": -4.2
+        },
+        "fruit_veg": {
+          "code": "114120",
+          "label": "Fruit and vegetables",
+          "group": "produce",
+          "latest_idx": 121.03,
+          "change_5y_pct": 21.0,
+          "change_1y_pct": 1.5
+        },
+        "fruit": {
+          "code": "114121",
+          "label": "Fruit",
+          "group": "produce",
+          "latest_idx": 129.78,
+          "change_5y_pct": 29.8,
+          "change_1y_pct": 4.3
+        },
+        "vegetables": {
+          "code": "114122",
+          "label": "Vegetables",
+          "group": "produce",
+          "latest_idx": 114.83,
+          "change_5y_pct": 14.8,
+          "change_1y_pct": -0.8
+        },
+        "oils_fats": {
+          "code": "97550",
+          "label": "Oils and fats",
+          "group": "staples",
+          "latest_idx": 143.42,
+          "change_5y_pct": 43.4,
+          "change_1y_pct": 2.3
+        },
+        "non_alcoholic_beverages": {
+          "code": "131180",
+          "label": "Non-alcoholic beverages",
+          "group": "staples",
+          "latest_idx": 127.09,
+          "change_5y_pct": 27.1,
+          "change_1y_pct": 2.5
+        },
+        "food_nec": {
+          "code": "131179",
+          "label": "Food products n.e.c.",
+          "group": "staples",
+          "latest_idx": 127.74,
+          "change_5y_pct": 27.7,
+          "change_1y_pct": 0.7
+        },
+        "meals_takeaway": {
+          "code": "30007",
+          "label": "Meals out and takeaway foods",
+          "group": "dining",
+          "latest_idx": 122.75,
+          "change_5y_pct": 22.8,
+          "change_1y_pct": 2.9
+        },
+        "all_groups_cpi": {
+          "code": "10001",
+          "label": "All groups CPI (benchmark)",
+          "group": "benchmark",
+          "latest_idx": 122.56,
+          "change_5y_pct": 22.6,
+          "change_1y_pct": 4.0
+        }
+      }
+    }
+  },
+  "farm_gate_vs_retail": {
+    "source": "ABARES Agricultural Commodities December 2026 (Table 1 & Table 6) vs. ABS CPI (FY annual averages)",
+    "source_url": "https://www.agriculture.gov.au/abares/research-topics/agricultural-outlook/data",
+    "download_url": "https://daff.ent.sirsidynix.net.au/client/en_AU/search/asset/1038801/3/.xlsx",
+    "license": "CC BY 4.0 (DAFF / ABARES & ABS)",
+    "financial_years": [
+      "2021-22",
+      "2022-23",
+      "2023-24",
+      "2024-25",
+      "2025-26"
+    ],
+    "farm_terms_of_trade": {
+      "prices_received_idx_2122_100": [
+        100.0,
+        102.7,
+        95.0,
+        99.6,
+        105.9
+      ],
+      "prices_paid_idx_2122_100": [
+        100.0,
+        112.2,
+        108.1,
+        108.2,
+        121.0
+      ],
+      "terms_of_trade_idx_2122_100": [
+        100.0,
+        91.5,
+        87.9,
+        92.1,
+        87.5
+      ],
+      "prices_received_4y_pct": 5.9,
+      "prices_paid_4y_pct": 21.0,
+      "terms_of_trade_4y_pct": -12.5,
+      "input_cost_4y_pct": {
+        "insurance": 41.5,
+        "electricity": 27.4,
+        "labour": 19.0,
+        "water": 16.8,
+        "fuel": 13.4,
+        "fertiliser": -8.3
+      }
+    },
+    "commodities": [
+      {
+        "id": "wheat_vs_bread",
+        "farm_commodity": "Wheat (farm-gate)",
+        "farm_unit": "$/t",
+        "retail_cpi_code": "40005",
+        "retail_cpi_label": "Bread (ABS CPI)",
+        "farm_prices_by_fy": {
+          "2021-22": 362.72,
+          "2022-23": 407.69,
+          "2023-24": 349.99,
+          "2024-25": 327.88,
+          "2025-26": 320.0
+        },
+        "farm_idx_2122_100": [
+          100.0,
+          112.4,
+          96.5,
+          90.4,
+          88.2
+        ],
+        "farm_4y_pct": -11.8,
+        "farm_trough_fy": "2025-26",
+        "farm_trough_vs_2122_pct": -11.8,
+        "retail_at_farm_trough_vs_2122_pct": 26.3,
+        "retail_cpi_idx_2122_100": [
+          100.0,
+          112.8,
+          122.1,
+          124.8,
+          126.3
+        ],
+        "retail_4y_pct": 26.3,
+        "retail_minus_farm_4y_pp": 38.1
+      },
+      {
+        "id": "cattle_vs_beef",
+        "farm_commodity": "Cattle & calves (saleyard/carcase)",
+        "farm_unit": "c/kg",
+        "retail_cpi_code": "40009",
+        "retail_cpi_label": "Beef & veal (ABS CPI)",
+        "farm_prices_by_fy": {
+          "2021-22": 771.13,
+          "2022-23": 708.89,
+          "2023-24": 541.29,
+          "2024-25": 640.64,
+          "2025-26": 787.15
+        },
+        "farm_idx_2122_100": [
+          100.0,
+          91.9,
+          70.2,
+          83.1,
+          102.1
+        ],
+        "farm_4y_pct": 2.1,
+        "farm_trough_fy": "2023-24",
+        "farm_trough_vs_2122_pct": -29.8,
+        "retail_at_farm_trough_vs_2122_pct": -0.5,
+        "retail_cpi_idx_2122_100": [
+          100.0,
+          104.0,
+          99.5,
+          101.3,
+          111.8
+        ],
+        "retail_4y_pct": 11.8,
+        "retail_minus_farm_4y_pp": 9.7
+      },
+      {
+        "id": "lambs_vs_lamb",
+        "farm_commodity": "Lambs (saleyard/carcase)",
+        "farm_unit": "c/kg",
+        "retail_cpi_code": "40010",
+        "retail_cpi_label": "Lamb & goat (ABS CPI)",
+        "farm_prices_by_fy": {
+          "2021-22": 778.63,
+          "2022-23": 654.84,
+          "2023-24": 540.23,
+          "2024-25": 727.62,
+          "2025-26": 1016.35
+        },
+        "farm_idx_2122_100": [
+          100.0,
+          84.1,
+          69.4,
+          93.4,
+          130.5
+        ],
+        "farm_4y_pct": 30.5,
+        "farm_trough_fy": "2023-24",
+        "farm_trough_vs_2122_pct": -30.6,
+        "retail_at_farm_trough_vs_2122_pct": -11.3,
+        "retail_cpi_idx_2122_100": [
+          100.0,
+          100.8,
+          88.7,
+          99.3,
+          112.0
+        ],
+        "retail_4y_pct": 12.0,
+        "retail_minus_farm_4y_pp": -18.5
+      },
+      {
+        "id": "poultry_vs_poultry",
+        "farm_commodity": "Poultry (farm-gate)",
+        "farm_unit": "c/kg",
+        "retail_cpi_code": "40012",
+        "retail_cpi_label": "Poultry (ABS CPI)",
+        "farm_prices_by_fy": {
+          "2021-22": 225.49,
+          "2022-23": 258.38,
+          "2023-24": 271.27,
+          "2024-25": 263.25,
+          "2025-26": 256.34
+        },
+        "farm_idx_2122_100": [
+          100.0,
+          114.6,
+          120.3,
+          116.7,
+          113.7
+        ],
+        "farm_4y_pct": 13.7,
+        "farm_trough_fy": "2021-22",
+        "farm_trough_vs_2122_pct": 0.0,
+        "retail_at_farm_trough_vs_2122_pct": 0.0,
+        "retail_cpi_idx_2122_100": [
+          100.0,
+          108.8,
+          111.9,
+          114.0,
+          114.0
+        ],
+        "retail_4y_pct": 14.0,
+        "retail_minus_farm_4y_pp": 0.3
+      },
+      {
+        "id": "milk_vs_milk",
+        "farm_commodity": "Milk (farm-gate)",
+        "farm_unit": "c/L",
+        "retail_cpi_code": "40001",
+        "retail_cpi_label": "Milk (ABS CPI)",
+        "farm_prices_by_fy": {
+          "2021-22": 56.9,
+          "2022-23": 74.8,
+          "2023-24": 74.43,
+          "2024-25": 71.67,
+          "2025-26": 73.5
+        },
+        "farm_idx_2122_100": [
+          100.0,
+          131.5,
+          130.8,
+          126.0,
+          129.2
+        ],
+        "farm_4y_pct": 29.2,
+        "farm_trough_fy": "2021-22",
+        "farm_trough_vs_2122_pct": 0.0,
+        "retail_at_farm_trough_vs_2122_pct": 0.0,
+        "retail_cpi_idx_2122_100": [
+          100.0,
+          116.4,
+          120.5,
+          120.4,
+          125.3
+        ],
+        "retail_4y_pct": 25.3,
+        "retail_minus_farm_4y_pp": -3.9
+      },
+      {
+        "id": "eggs_vs_eggs",
+        "farm_commodity": "Eggs (farm-gate)",
+        "farm_unit": "c/dozen",
+        "retail_cpi_code": "40027",
+        "retail_cpi_label": "Eggs (ABS CPI)",
+        "farm_prices_by_fy": {
+          "2021-22": 287.65,
+          "2022-23": 329.76,
+          "2023-24": 359.98,
+          "2024-25": 391.99,
+          "2025-26": 382.77
+        },
+        "farm_idx_2122_100": [
+          100.0,
+          114.6,
+          125.1,
+          136.3,
+          133.1
+        ],
+        "farm_4y_pct": 33.1,
+        "farm_trough_fy": "2021-22",
+        "farm_trough_vs_2122_pct": 0.0,
+        "retail_at_farm_trough_vs_2122_pct": 0.0,
+        "retail_cpi_idx_2122_100": [
+          100.0,
+          111.6,
+          120.8,
+          136.5,
+          141.8
+        ],
+        "retail_4y_pct": 41.8,
+        "retail_minus_farm_4y_pp": 8.7
+      }
+    ]
+  },
+  "regional_remote_basket": {
+    "source": "NT Health — 2023 NT Market Basket Survey (data.nt.gov.au)",
+    "source_url": "https://data.nt.gov.au/dataset/nt-market-basket-survey-2023",
+    "download_url": "https://data.nt.gov.au/dataset/04db1f7b-e1d4-4da4-80bf-f8c87c01511b/resource/d15a796f-6a8d-4fd0-abfd-45674e65c8be/download/attachment-b-2023-nt-market-basket-survey-data-sheet.xlsx",
+    "license": "CC BY 4.0 (Northern Territory Government)",
+    "survey_year": 2023,
+    "basket_basis": "Fortnightly food basket for a reference family of 6 (Healthy Food Basket vs. Current Diet Basket)",
+    "nt_average": {
+      "supermarket_hfb_aud": 724.0,
+      "corner_store_hfb_aud": 1020.0,
+      "remote_store_hfb_aud": 1017.0,
+      "remote_vs_supermarket_hfb_pct": 40.4,
+      "supermarket_cdb_aud": 880.0,
+      "remote_store_cdb_aud": 1108.0,
+      "remote_vs_supermarket_cdb_pct": 25.9
+    },
+    "by_district": [
+      {
+        "district": "Barkly",
+        "supermarket_hfb_aud": 865.0,
+        "remote_store_hfb_aud": 909.0,
+        "remote_vs_supermarket_hfb_pct": 5.1,
+        "supermarket_cdb_aud": 880.0,
+        "remote_store_cdb_aud": 1083.0,
+        "remote_vs_supermarket_cdb_pct": 23.1
+      },
+      {
+        "district": "Big Rivers",
+        "supermarket_hfb_aud": 656.0,
+        "remote_store_hfb_aud": 1034.0,
+        "remote_vs_supermarket_hfb_pct": 57.5,
+        "supermarket_cdb_aud": 882.0,
+        "remote_store_cdb_aud": 1114.0,
+        "remote_vs_supermarket_cdb_pct": 26.3
+      },
+      {
+        "district": "Central Australia",
+        "supermarket_hfb_aud": 698.0,
+        "remote_store_hfb_aud": 978.0,
+        "remote_vs_supermarket_hfb_pct": 40.2,
+        "supermarket_cdb_aud": 890.0,
+        "remote_store_cdb_aud": 1072.0,
+        "remote_vs_supermarket_cdb_pct": 20.5
+      },
+      {
+        "district": "East Arnhem",
+        "supermarket_hfb_aud": 682.0,
+        "remote_store_hfb_aud": 1105.0,
+        "remote_vs_supermarket_hfb_pct": 62.0,
+        "supermarket_cdb_aud": 861.0,
+        "remote_store_cdb_aud": 1167.0,
+        "remote_vs_supermarket_cdb_pct": 35.6
+      },
+      {
+        "district": "Top End",
+        "supermarket_hfb_aud": 721.0,
+        "remote_store_hfb_aud": 1023.0,
+        "remote_vs_supermarket_hfb_pct": 41.9,
+        "supermarket_cdb_aud": 887.0,
+        "remote_store_cdb_aud": 1120.0,
+        "remote_vs_supermarket_cdb_pct": 26.3
+      }
+    ],
+    "by_food_group": [
+      {
+        "food_group": "Bread & cereals",
+        "supermarket_hfb_aud": 101.0,
+        "remote_store_hfb_aud": 117.0,
+        "remote_premium_pct": 15.7
+      },
+      {
+        "food_group": "Fruit",
+        "supermarket_hfb_aud": 112.0,
+        "remote_store_hfb_aud": 158.0,
+        "remote_premium_pct": 41.8
+      },
+      {
+        "food_group": "Vegetables",
+        "supermarket_hfb_aud": 142.0,
+        "remote_store_hfb_aud": 180.0,
+        "remote_premium_pct": 27.0
+      },
+      {
+        "food_group": "Meat & alternative",
+        "supermarket_hfb_aud": 224.0,
+        "remote_store_hfb_aud": 328.0,
+        "remote_premium_pct": 46.6
+      },
+      {
+        "food_group": "Dairy",
+        "supermarket_hfb_aud": 127.0,
+        "remote_store_hfb_aud": 211.0,
+        "remote_premium_pct": 66.2
+      },
+      {
+        "food_group": "Takeaway",
+        "supermarket_hfb_aud": 5.0,
+        "remote_store_hfb_aud": 3.0,
+        "remote_premium_pct": -38.5
+      },
+      {
+        "food_group": "Other foods",
+        "supermarket_hfb_aud": 14.0,
+        "remote_store_hfb_aud": 21.0,
+        "remote_premium_pct": 55.1
+      }
+    ]
+  },
+  "transparency_gap": {
+    "headline": "No mandatory open supermarket unit-pricing API in Australia",
+    "summary": "Unlike retail fuel (mandated live state APIs in NSW, QLD, WA, SA, TAS, NT) and electricity or banking (mandated Consumer Data Right open product APIs), Australia has no mandatory open supermarket shelf-price or unit-pricing API. Major chains publish prices behind anti-bot defences, preventing independent postcode-level grocery basket comparisons outside periodic surveys such as the NT Market Basket Survey. The ACCC Supermarkets Inquiry recommended stronger price transparency and dynamic online unit-price visibility.",
+    "reference_url": "https://www.accc.gov.au/inquiries-and-consultations/supermarkets-inquiry-2024-25"
+  }
+}

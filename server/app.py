@@ -230,6 +230,8 @@ class BaselineAbundanceHandler(SimpleHTTPRequestHandler):
             return self._serve_html_file(WEB_DIR / "guide.html")
         if path in ("/map", "/map/", "/map.html", "/index.html"):
             return self._serve_html_file(WEB_DIR / "index.html")
+        if path in ("/save", "/save/", "/save.html"):
+            return self._serve_html_file(WEB_DIR / "save.html")
         if path == "/data/divisions_dataset.json":
             return self._serve_data_file(DATA_DIR / "divisions_dataset.json")
         if path == "/data/electorates.geojson":
@@ -374,6 +376,55 @@ class BaselineAbundanceHandler(SimpleHTTPRequestHandler):
                     "by_division_key": {},
                 },
             )
+        if path in ("/api/bill-savers", "/data/bill_savers.json"):
+            return self._serve_optional_json(
+                DATA_DIR / "bill_savers.json",
+                fallback={
+                    "available": False,
+                    "headline_summary": {},
+                    "electricity_tariffs": {},
+                    "aemo_wholesale_24h": {},
+                    "banking_rates": {},
+                    "broadband_mba": {},
+                    "state_rebates": {},
+                },
+            )
+        if path in ("/api/fuel-excise", "/data/fuel_and_excise.json"):
+            return self._serve_optional_json(
+                DATA_DIR / "fuel_and_excise.json",
+                fallback={
+                    "available": False,
+                    "coverage_summary": {},
+                    "wholesale_tgp": {},
+                    "bowser_breakdown_national": {},
+                    "excise_and_roads": {},
+                    "by_division_key": {},
+                },
+            )
+        if path in ("/api/food-prices", "/data/food_prices.json"):
+            return self._serve_optional_json(
+                DATA_DIR / "food_prices.json",
+                fallback={
+                    "available": False,
+                    "national_summary": {},
+                    "categories_national": [],
+                    "by_state": {},
+                    "farm_gate_vs_retail": {},
+                    "regional_remote_basket": {},
+                },
+            )
+        if path in ("/api/insurance", "/data/insurance.json"):
+            return self._serve_optional_json(
+                DATA_DIR / "insurance.json",
+                fallback={
+                    "available": False,
+                    "national_summary": {},
+                    "cpi_insurance": {},
+                    "private_health_insurance": {},
+                    "general_insurance": {},
+                    "life_insurance": {},
+                },
+            )
         if path.startswith("/api/subdivision/"):
             div_key = urllib.parse.unquote(path[len("/api/subdivision/"):]).strip().lower().strip("/")
             return self._handle_subdivision(div_key)
@@ -405,6 +456,10 @@ class BaselineAbundanceHandler(SimpleHTTPRequestHandler):
                 "medicare_health": (DATA_DIR / "medicare_health.json").exists(),
                 "education": (DATA_DIR / "education.json").exists(),
                 "subdivision_index": (DATA_DIR / "subdivision_index.json").exists(),
+                "bill_savers": (DATA_DIR / "bill_savers.json").exists(),
+                "fuel_and_excise": (DATA_DIR / "fuel_and_excise.json").exists(),
+                "food_prices": (DATA_DIR / "food_prices.json").exists(),
+                "insurance": (DATA_DIR / "insurance.json").exists(),
             }
             return self.send_json({
                 "ok": True,
@@ -475,6 +530,7 @@ class BaselineAbundanceHandler(SimpleHTTPRequestHandler):
             "sa3": entry.get("sa3") or [],
             "hospitals": entry.get("hospitals") or [],
             "schools": entry.get("schools") or [],
+            "fuel": entry.get("fuel") or [],
             "spreads": entry.get("spreads") or {},
         }
         return self.send_json(payload, 200)

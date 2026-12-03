@@ -1,0 +1,298 @@
+{
+  "generated_at": "2026-12-03T04:22:00Z",
+  "wave": "wave5_household_bills",
+  "description": "Live-verified keyless official Australian APIs and open datasets for Time-of-Use electricity tariffs, wholesale solar-sponge prices, live mortgage/savings rates, NBN ISP performance, and state rebates.",
+  "sources": [
+    {
+      "id": "cdr_energy_register",
+      "category": "electricity_tariffs",
+      "name": "ACCC CDR Register — Energy Data Holder Brands",
+      "url": "https://api.cdr.gov.au/cdr-register/v1/energy/data-holders/brands/summary",
+      "method": "GET",
+      "headers": {
+        "x-v": "1",
+        "Accept": "application/json"
+      },
+      "verified_status": 200,
+      "verified_at": "2026-12-03",
+      "keyless": true,
+      "granularity": "national",
+      "license": "Open Government / CDR Public Register",
+      "observed_summary": {
+        "brands_count": 84,
+        "format": "json"
+      }
+    },
+    {
+      "id": "aer_cdr_energy_plans",
+      "category": "electricity_tariffs",
+      "name": "AER Energy Made Easy — CDR Open Energy Product Reference Data (PRD)",
+      "url_template_list": "https://cdr.energymadeeasy.gov.au/{brand}/cds-au/v1/energy/plans?type=MARKET&fuelType=ELECTRICITY&page-size=100",
+      "url_template_detail": "https://cdr.energymadeeasy.gov.au/{brand}/cds-au/v1/energy/plans/{planId}",
+      "method": "GET",
+      "headers_list": {
+        "x-v": "1",
+        "Accept": "application/json"
+      },
+      "headers_detail": {
+        "x-v": "3",
+        "Accept": "application/json"
+      },
+      "verified_status": 200,
+      "verified_at": "2026-12-03",
+      "keyless": true,
+      "granularity": "postcode_and_distributor",
+      "coverage": [
+        "NSW",
+        "VIC",
+        "QLD",
+        "SA",
+        "TAS",
+        "ACT"
+      ],
+      "license": "CDR Public Product Reference Data (AER)",
+      "verified_sample_brands": {
+        "agl": {
+          "total_electricity_plans": 936,
+          "market_plans": 801
+        },
+        "origin": {
+          "total_electricity_plans": 3048,
+          "market_plans": 2808
+        },
+        "red-energy": {
+          "total_electricity_plans": 1517
+        },
+        "energyaustralia": {
+          "market_plans": 777
+        },
+        "alinta": {
+          "market_plans": 354
+        },
+        "amber": {
+          "total_electricity_plans": 255
+        },
+        "ovo-energy": {
+          "market_plans": 129
+        }
+      },
+      "key_fields": [
+        "planId",
+        "displayName",
+        "customerType",
+        "geography.distributors",
+        "geography.includedPostcodes",
+        "electricityContract.pricingModel",
+        "electricityContract.tariffPeriod[].dailySupplyCharges",
+        "electricityContract.tariffPeriod[].timeOfUseRates[].type",
+        "electricityContract.tariffPeriod[].timeOfUseRates[].rates[].unitPrice",
+        "electricityContract.tariffPeriod[].timeOfUseRates[].timeOfUse[]",
+        "electricityContract.solarFeedInTariff[]"
+      ],
+      "notes": "Includes Victorian distributors (CitiPower, Powercor, Jemena, United Energy, AusNet Services) alongside NSW, QLD, SA, TAS, and ACT. WA and NT are outside the NEM/CDR Energy scheme."
+    },
+    {
+      "id": "aemo_nemweb_dispatch_prices",
+      "category": "wholesale_electricity",
+      "name": "AEMO NEMWeb — Live 5-Min DispatchIS & Next-Day Wholesale Prices",
+      "urls": {
+        "dispatch_is_index": "https://nemweb.com.au/Reports/Current/DispatchIS_Reports/",
+        "trading_is_index": "https://nemweb.com.au/Reports/Current/TradingIS_Reports/",
+        "next_day_dispatch_index": "https://nemweb.com.au/Reports/Current/Next_Day_Dispatch/"
+      },
+      "method": "GET",
+      "headers": {},
+      "verified_status": 200,
+      "verified_at": "2026-12-03",
+      "keyless": true,
+      "granularity": "nem_region",
+      "coverage": [
+        "NSW1",
+        "QLD1",
+        "VIC1",
+        "SA1",
+        "TAS1"
+      ],
+      "format": "zip_csv",
+      "license": "AEMO Public Market Data",
+      "key_tables": [
+        "DISPATCH,PRICE (SETTLEMENTDATE, REGIONID, RRP)",
+        "DISPATCH,REGIONSUM (SETTLEMENTDATE, REGIONID, TOTALDEMAND, AVAILABLEGENERATION)"
+      ],
+      "notes": "Shows live 5-minute negative midday solar-sponge prices vs evening peak prices across all five NEM regions."
+    },
+    {
+      "id": "disr_aer_consumption_benchmarks",
+      "category": "electricity_consumption_benchmarks",
+      "name": "DISR / AER — Electricity Consumption Benchmarks Survey Dataset",
+      "ckan_search_url": "https://data.gov.au/data/api/3/action/package_search?q=%22Electricity+consumption+benchmarks%22",
+      "csv_url": "https://data.gov.au/data/dataset/0f3d60db-bd63-419e-9cd9-0a663f3abbc9/resource/9267e15e-1292-40fa-b6ef-3b41c9b95bd8/download/electricityconsumptionbenchmarkssurveydataaergovhack.csv",
+      "xlsx_url": "https://data.gov.au/data/dataset/0f3d60db-bd63-419e-9cd9-0a663f3abbc9/resource/13beddcd-d1eb-4acc-8666-0a604470e566/download/electricityconsumptionbenchmarkssurveydataaergovhack.xlsx",
+      "verified_status": 200,
+      "verified_at": "2026-12-03",
+      "keyless": true,
+      "granularity": "postcode_and_household_size",
+      "license": "CC BY 3.0 AU",
+      "notes": "AER formally discontinued ongoing residential consumption benchmark updates in Aug 2023; use alongside AER DMO / VDO annual reference usage and user-entered bill kWh."
+    },
+    {
+      "id": "cdr_banking_register",
+      "category": "banking_mortgages_savings",
+      "name": "ACCC CDR Register — Banking Data Holder Brands",
+      "url": "https://api.cdr.gov.au/cdr-register/v1/banking/data-holders/brands/summary",
+      "method": "GET",
+      "headers": {
+        "x-v": "1",
+        "Accept": "application/json"
+      },
+      "verified_status": 200,
+      "verified_at": "2026-12-03",
+      "keyless": true,
+      "granularity": "national",
+      "license": "Open Government / CDR Public Register",
+      "observed_summary": {
+        "brands_count": 115,
+        "format": "json"
+      }
+    },
+    {
+      "id": "cdr_banking_prd_products",
+      "category": "banking_mortgages_savings",
+      "name": "CDR Open Banking Product Reference Data (Home Loans & Savings Accounts)",
+      "url_template_list": "{publicBaseUri}/cds-au/v1/banking/products?product-category={category}&page-size=50",
+      "url_template_detail": "{publicBaseUri}/cds-au/v1/banking/products/{productId}",
+      "categories": [
+        "RESIDENTIAL_MORTGAGES",
+        "TRANS_AND_SAVINGS_ACCOUNTS"
+      ],
+      "headers": {
+        "x-v": "5",
+        "x-min-v": "3",
+        "Accept": "application/json"
+      },
+      "verified_status": 200,
+      "verified_at": "2026-12-03",
+      "keyless": true,
+      "granularity": "national_by_lender_and_lvr",
+      "license": "CDR Public Product Reference Data",
+      "verified_lenders": [
+        {
+          "brand": "CommBank",
+          "public_base_uri": "https://api.commbank.com.au/public",
+          "x_v": 5,
+          "mortgage_products": 16
+        },
+        {
+          "brand": "Westpac",
+          "public_base_uri": "https://digital-api.westpac.com.au",
+          "x_v": 5,
+          "mortgage_products": 11
+        },
+        {
+          "brand": "ANZ",
+          "public_base_uri": "https://api.anz",
+          "x_v": 5,
+          "mortgage_products": 3
+        },
+        {
+          "brand": "NAB",
+          "public_base_uri": "https://openbank.api.nab.com.au",
+          "x_v": 4,
+          "mortgage_products": 4
+        },
+        {
+          "brand": "ING",
+          "public_base_uri": "https://id.ob.ing.com.au",
+          "x_v": 5,
+          "mortgage_products": 3
+        },
+        {
+          "brand": "Bendigo Bank",
+          "public_base_uri": "https://api.cdr.bendigobank.com.au",
+          "x_v": 5,
+          "mortgage_products": 9
+        },
+        {
+          "brand": "Macquarie Bank Limited",
+          "public_base_uri": "https://api.macquariebank.io",
+          "x_v": 3,
+          "mortgage_products": 2,
+          "savings_products": 7
+        },
+        {
+          "brand": "Up",
+          "public_base_uri": "https://api.up.com.au",
+          "x_v": 3,
+          "mortgage_products": 1,
+          "savings_products": 3
+        }
+      ],
+      "notes": "Sending x-v: 5 with x-min-v: 3 negotiates cleanly across Big 4 (v5) and challenger banks (v3/v4). Compare front-book variable rates against RBA F6 existing borrower rates to quantify mortgage loyalty tax."
+    },
+    {
+      "id": "accc_measuring_broadband_australia",
+      "category": "broadband_nbn",
+      "name": "ACCC Measuring Broadband Australia — Report 33 Dataset Release (Jun 2026)",
+      "ckan_search_url": "https://data.gov.au/data/api/3/action/package_search?q=%22Measuring+Broadband+Australia%22&rows=10&sort=metadata_modified+desc",
+      "latest_csv_url": "https://data.gov.au/data/dataset/e77ecbd5-c02e-475b-81a7-da98418790c4/resource/7cf4c94a-c7c4-4756-87de-95cf104623a7/download/mba-report-33-data-release.csv",
+      "verified_status": 200,
+      "verified_at": "2026-12-03",
+      "keyless": true,
+      "granularity": "state_geography_isp_tier",
+      "license": "CC BY 2.5 AU (ACCC)",
+      "key_columns": [
+        "connection_type",
+        "technology",
+        "tier",
+        "rsp",
+        "state_or_territory",
+        "geography",
+        "is_this_service_impaired",
+        "is_this_service_underperforming",
+        "All hour trimmed mean download speed",
+        "Busy hour trimmed mean download speed",
+        "Busy hour trimmed mean upload speed"
+      ]
+    },
+    {
+      "id": "state_concessions_directories",
+      "category": "rebates_and_concessions",
+      "name": "State Government Concessions & Energy Rebates Portals",
+      "verified_portals": {
+        "NSW": {
+          "name": "Service NSW Savings Finder",
+          "url": "https://www.service.nsw.gov.au/campaign/savings-finder",
+          "verified_status": 200
+        },
+        "QLD": {
+          "name": "Queensland Government Concessions",
+          "url": "https://www.qld.gov.au/community/cost-of-living-support/concessions",
+          "verified_status": 200
+        },
+        "VIC": {
+          "name": "Victorian Energy Compare",
+          "url": "https://compare.energy.vic.gov.au/",
+          "verified_status": 200
+        },
+        "SA": {
+          "name": "SA.GOV.AU Concessions",
+          "url": "https://www.sa.gov.au/topics/care-and-support/concessions",
+          "verified_status": 200
+        }
+      },
+      "notes": "Official HTML directories for curated per-state linking. energy.gov.au/rebates timed out during automated GET probe."
+    }
+  ],
+  "excluded_or_blocked_endpoints": [
+    {
+      "name": "DNSP Zone Substation 30-Min Load Pages (Energex, Essential Energy, SAPN, Powercor, Ausgrid)",
+      "status": "Energex 403, Essential 403, SAPN 404, Powercor 308, Ausgrid JS-loaded HTML",
+      "reason": "WAF/client-side gating across multiple distributors; CDR Energy PRD + AEMO NEMWeb provide complete keyless HTTP 200 NEM coverage instead."
+    },
+    {
+      "name": "AER Website Direct Determination Pages (aer.gov.au)",
+      "status": "Timed out (Errno 60)",
+      "reason": "Slow/rate-limited web front-end; use cdr.energymadeeasy.gov.au and data.gov.au instead."
+    }
+  ]
+}

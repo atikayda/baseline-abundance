@@ -12,6 +12,10 @@
       full: "Australian Bureau of Statistics",
       desc: "Australia's national statistical agency, publishing the Census, monthly building approvals, and socio-economic indexes.",
     },
+    ACARA: {
+      full: "Australian Curriculum, Assessment and Reporting Authority",
+      desc: "Independent statutory authority publishing national school data, including ICSEA, enrolments, and teaching staff across Australian schools.",
+    },
     AEC: {
       full: "Australian Electoral Commission",
       desc: "Independent statutory agency that runs federal elections and publishes annual political donation disclosures.",
@@ -43,6 +47,14 @@
     AWE: {
       full: "Average Weekly Earnings",
       desc: "ABS survey measuring average gross weekly earnings for full-time and all Australian employees.",
+    },
+    BOM: {
+      full: "Bureau of Meteorology",
+      desc: "Australia's national weather, climate, and water agency, publishing basin-level catchment storage and river flow data.",
+    },
+    CBD: {
+      full: "Central Business District",
+      desc: "Main commercial centre of an Australian city.",
     },
     CBS: {
       full: "Consumer and Business Services (SA)",
@@ -84,6 +96,10 @@
       full: "Department of Families, Fairness and Housing (VIC)",
       desc: "Victorian government department publishing the quarterly Victorian Rental Report from residential bond lodgements.",
     },
+    DoHDA: {
+      full: "Department of Health, Disability and Ageing",
+      desc: "Australian Government health department publishing national health workforce (NHWDS) and Medicare datasets.",
+    },
     DPLH: {
       full: "Department of Planning, Lands and Heritage (WA)",
       desc: "Western Australian state planning department publishing Region Scheme applications and planning areas via SLIP.",
@@ -124,13 +140,29 @@
       full: "Gross Domestic Product",
       desc: "Total value of goods and services produced in Australia. Aggregate GDP can grow from population growth even while GDP per person stalls or falls.",
     },
+    GP: {
+      full: "General Practitioner",
+      desc: "Community primary-care medical doctor providing general medical consultations, preventative care, and referrals.",
+    },
     HCC: {
       full: "Health Care Card",
       desc: "Centrelink concession card providing cheaper medicines and healthcare concessions for eligible low-income households.",
     },
+    "HECS-HELP": {
+      full: "Higher Education Contribution Scheme and Higher Education Loan Program",
+      desc: "Australian income-contingent student loan scheme covering university tuition fees, repaid through the tax system above the income threshold.",
+    },
     HECS: {
       full: "Higher Education Contribution Scheme",
       desc: "Australian government student loan scheme for university tuition fees, repaid through the tax system above the income threshold.",
+    },
+    HELP: {
+      full: "Higher Education Loan Program",
+      desc: "Umbrella scheme covering Australian income-contingent student loans, including HECS-HELP, FEE-HELP, and SA-HELP.",
+    },
+    ICSEA: {
+      full: "Index of Community Socio-Educational Advantage",
+      desc: "ACARA scale measuring the socio-educational background of a school's student body, where 1,000 is the national average.",
     },
     IEO: {
       full: "Index of Education and Occupation",
@@ -159,6 +191,10 @@
     KPI: {
       full: "Key Performance Indicator",
       desc: "A measurable indicator used to track whether public services and infrastructure are keeping up.",
+    },
+    LBOTE: {
+      full: "Language Background Other Than English",
+      desc: "Students who speak, or whose parents speak, a language other than English at home, as reported by ACARA.",
     },
     LCI: {
       full: "Living Cost Indexes",
@@ -220,9 +256,25 @@
       full: "Potentially Avoidable Deaths",
       desc: "Deaths under age 75 from conditions considered preventable or treatable through timely primary care, screening, or hospital treatment.",
     },
+    PC: {
+      full: "Productivity Commission",
+      desc: "Australian Government independent research and advisory body publishing the annual Report on Government Services (RoGS).",
+    },
     PCC: {
       full: "Pensioner Concession Card",
       desc: "Centrelink concession card providing eligible pensioners discounts on medicines, healthcare, and household bills.",
+    },
+    PHC: {
+      full: "Primary Health Care",
+      desc: "AIHW reporting series covering Medicare-subsidised GP, specialist, and allied health services across local areas.",
+    },
+    POA: {
+      full: "Postal Area",
+      desc: "ABS statistical geography approximating Australia Post postcodes for mapping Census, ATO, and energy datasets.",
+    },
+    PPS: {
+      full: "Parenting Payment Single",
+      desc: "Services Australia income support payment for single principal carers of young children.",
     },
     PV: {
       full: "Photovoltaic",
@@ -236,6 +288,10 @@
       full: "Reserve Bank of Australia",
       desc: "Australia's central bank; sets the official cash rate and publishes average owner-occupier and investor housing loan rates.",
     },
+    RoGS: {
+      full: "Report on Government Services",
+      desc: "Annual Productivity Commission benchmark comparing state, territory, and federal public services including schools, childcare, and health.",
+    },
     SA2: {
       full: "Statistical Area Level 2",
       desc: "Medium-sized ABS neighbourhood unit (typically 3,000 to 25,000 residents) used for building approvals, SALM unemployment, and Census stats.",
@@ -247,6 +303,10 @@
     SALM: {
       full: "Small Area Labour Markets",
       desc: "Quarterly Jobs and Skills Australia dataset estimating local unemployment rates and labour force counts across Australian SA2s and LGAs.",
+    },
+    SEA: {
+      full: "Socio-Educational Advantage",
+      desc: "The four student background quarters (bottom to top) reported by ACARA for every Australian school.",
     },
     SEIFA: {
       full: "Socio-Economic Indexes for Areas",
@@ -272,6 +332,10 @@
       full: "Small-scale Renewable Energy Scheme",
       desc: "Federal scheme that records rooftop solar and home battery installations by postcode.",
     },
+    TAFE: {
+      full: "Technical and Further Education",
+      desc: "Public vocational education and training institutes across Australian states and territories.",
+    },
     WFH: {
       full: "Work From Home",
       desc: "Share of employed residents who worked from home on Census day.",
@@ -289,19 +353,26 @@
   // Plural aliases map back to their canonical glossary key.
   const ALIASES = {
     ABNs: "ABN",
+    CBDs: "CBD",
     CEDs: "CED",
     DAs: "DA",
     FOIs: "FOI",
+    GPs: "GP",
     KPIs: "KPI",
     LGAs: "LGA",
+    POAs: "POA",
     SA2s: "SA2",
     SA3s: "SA3",
   };
 
+  function escapeRegex(s) {
+    return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  }
+
   const TOKENS = [...Object.keys(GLOSSARY), ...Object.keys(ALIASES)].sort(
     (a, b) => b.length - a.length
   );
-  const TOKEN_RE = new RegExp(`\\b(${TOKENS.join("|")})\\b`, "g");
+  const TOKEN_RE = new RegExp(`\\b(${TOKENS.map(escapeRegex).join("|")})\\b`, "g");
 
   const SKIP_TAGS = new Set([
     "SCRIPT",

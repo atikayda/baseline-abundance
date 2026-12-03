@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Save on Bills | openabundance.au</title>
+  <meta
+    name="description"
+    content="Free, ad-free Australian bill-saving calculators powered by live CDR Open Energy, CDR Open Banking, ACCC Broadband, APRA Insurance, and official fuel price feeds."
+  />
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%23faf9f5' stroke='%230f5c52' stroke-width='2.5'/%3E%3Ccircle cx='16' cy='16' r='7' fill='none' stroke='%230f5c52' stroke-width='3'/%3E%3Ccircle cx='16' cy='16' r='2.5' fill='%23b45309'/%3E%3C/svg%3E"
+  />
+  <link rel="stylesheet" href="/save.css" />
+  <link rel="stylesheet" href="/glossary.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="site-brand" href="/">openabundance.au</a>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a class="site-nav-link" href="/">The Guide</a>
+        <a class="site-nav-link" href="/map">Live Map</a>
+        <a class="site-nav-link active" href="/save" aria-current="page">Save on Bills</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero & Personalisation Bar -->
+    <section class="save-hero">
+      <div class="container">
+        <p class="hero-kicker">Free public utility · Official Australian open data</p>
+        <h1>Save on everyday household bills</h1>
+        <p class="hero-lead">
+          Six practical calculators built directly from live Consumer Data Right (CDR) electricity and banking feeds, official state fuel registers, ACCC broadband speed tests, and APRA insurance reports. No ads, no affiliate commissions, and no tracking.
+        </p>
+
+        <!-- Personalisation Controls -->
+        <div class="personalise-card" id="personalise-bar">
+          <div class="personalise-controls">
+            <div class="control-group">
+              <label for="save-division-select">Your Federal Electorate (150 divisions)</label>
+              <select id="save-division-select" aria-label="Choose your federal electorate"></select>
+            </div>
+            <div class="control-group">
+              <label for="save-distributor-select">Electricity Distribution Network</label>
+              <select id="save-distributor-select" aria-label="Choose your electricity distribution network"></select>
+            </div>
+            <div class="control-actions">
+              <a id="save-open-map-link" class="btn-secondary" href="/map">Inspect on Live Map &rarr;</a>
+            </div>
+          </div>
+
+          <!-- Live Estimated Annual Savings Summary -->
+          <div class="savings-summary" id="savings-summary" aria-live="polite">
+            <div class="savings-item">
+              <span class="savings-lbl">Electricity (ToU / Solar Sponge)</span>
+              <strong class="savings-val" id="sum-elec">$0/yr</strong>
+            </div>
+            <div class="savings-item">
+              <span class="savings-lbl">Mortgage Loyalty Tax</span>
+              <strong class="savings-val" id="sum-mortgage">$0/yr</strong>
+            </div>
+            <div class="savings-item">
+              <span class="savings-lbl">Savings Interest Boost</span>
+              <strong class="savings-val" id="sum-savings">$0/yr</strong>
+            </div>
+            <div class="savings-item">
+              <span class="savings-lbl">Local Cheapest Fuel</span>
+              <strong class="savings-val" id="sum-fuel">$0/yr</strong>
+            </div>
+            <div class="savings-item savings-total">
+              <span class="savings-lbl">Estimated Combined Saving</span>
+              <strong class="savings-val" id="sum-total">$0/yr</strong>
+            </div>
+          </div>
+
+          <!-- Section Quick Jumps -->
+          <nav class="jump-pills" aria-label="Calculator sections">
+            <a href="#electricity">1. Electricity</a>
+            <a href="#mortgage">2. Mortgage &amp; Savings</a>
+            <a href="#fuel">3. Fuel &amp; Excise</a>
+            <a href="#broadband">4. NBN Speed</a>
+            <a href="#insurance">5. Insurance</a>
+            <a href="#rebates">6. Food &amp; Rebates</a>
+          </nav>
+        </div>
+      </div>
+    </section>
+
+    <!-- 1. Electricity Time-of-Use & Solar-Sponge Calculator -->
+    <section class="calc-section" id="electricity">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-num">01 · Electricity</span>
+            <h2>Time-of-use &amp; free midday solar-sponge calculator</h2>
+          </div>
+          <span class="source-pill">AER CDR Energy PRD + AEMO NEMWeb</span>
+        </div>
+        <p class="section-intro">
+          Midday rooftop solar regularly pushes wholesale electricity prices below zero across eastern and southern Australia. Several retail plans now offer $0/kWh midday windows alongside higher evening peak rates. Test how much shifting everyday loads could save on your network.
+        </p>
+
+        <div class="calc-grid">
+          <div class="calc-panel">
+            <h3>Your daily usage &amp; shiftable loads</h3>
+            <div class="preset-row" id="elec-presets" role="group" aria-label="Household size presets">
+              <button type="button" class="chip" data-kwh="10">1 person (10 kWh/d)</button>
+              <button type="button" class="chip" data-kwh="14">2 people (14 kWh/d)</button>
+              <button type="button" class="chip active" data-kwh="19">3 to 4 people (19 kWh/d)</button>
+              <button type="button" class="chip" data-kwh="26">5+ / All-electric (26 kWh/d)</button>
+            </div>
+
+            <div class="input-row">
+              <label for="elec-daily-kwh">Total daily electricity use (kWh/day)</label>
+              <div class="range-pair">
+                <input id="elec-daily-kwh" type="range" min="5" max="45" step="0.5" value="19" />
+                <strong id="elec-daily-kwh-val" class="num">19.0 kWh/d</strong>
+              </div>
+            </div>
+
+            <div class="shift-list" id="elec-shift-loads">
+              <label class="shift-item">
+                <input type="checkbox" data-shift-kwh="4" checked />
+                <span>Hot water timer shifted to midday</span>
+                <strong class="num">4.0 kWh/d</strong>
+              </label>
+              <label class="shift-item">
+                <input type="checkbox" data-shift-kwh="2.5" checked />
+                <span>Dishwasher &amp; laundry on midday delay</span>
+                <strong class="num">2.5 kWh/d</strong>
+              </label>
+              <label class="shift-item">
+                <input type="checkbox" data-shift-kwh="4" />
+                <span>Pool pump timer shifted to midday</span>
+                <strong class="num">4.0 kWh/d</strong>
+              </label>
+              <label class="shift-item">
+                <input type="checkbox" data-shift-kwh="10" />
+                <span>EV home charging during midday/off-peak</span>
+                <strong class="num">10.0 kWh/d</strong>
+              </label>
+              <label class="shift-item">
+                <input type="checkbox" data-shift-kwh="8" />
+                <span>Home battery charged midday to cover peak</span>
+                <strong class="num">8.0 kWh/d</strong>
+              </label>
+            </div>
+            <p class="calc-note" id="elec-shift-summary"></p>
+          </div>
+
+          <div class="calc-panel" id="elec-results-panel">
+            <h3>Estimated annual bill on your network</h3>
+            <div id="elec-kpi-strip" class="kpi-row-3"></div>
+            <div id="elec-plans-table"></div>
+          </div>
+        </div>
+
+        <div class="calc-panel full-width" id="aemo-panel">
+          <div class="panel-head-inline">
+            <h3 id="aemo-chart-title">24-hour AEMO wholesale spot price curve</h3>
+            <span class="muted" id="aemo-chart-meta"></span>
+          </div>
+          <div id="aemo-bar-chart" class="aemo-chart"></div>
+          <p class="calc-note" id="aemo-chart-note"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Mortgage & Savings Loyalty Tax Calculator -->
+    <section class="calc-section" id="mortgage">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-num">02 · Banking</span>
+            <h2>Mortgage &amp; savings loyalty tax calculator</h2>
+          </div>
+          <span class="source-pill">CDR Open Banking PRD + RBA Tables F5/F6</span>
+        </div>
+        <p class="section-intro">
+          Existing borrowers frequently sit on older variable rates well above what major and challenger lenders advertise to new owner-occupiers. Compare your current mortgage and savings rates directly against live Consumer Data Right open banking product feeds.
+        </p>
+
+        <div class="calc-grid">
+          <div class="calc-panel">
+            <h3>Your loan &amp; cash savings</h3>
+            <div class="form-grid-2">
+              <div class="input-row">
+                <label for="mort-balance">Home loan balance ($)</label>
+                <input id="mort-balance" type="number" min="0" max="5000000" step="10000" value="550000" />
+              </div>
+              <div class="input-row">
+                <label for="mort-rate">Current interest rate (%)</label>
+                <input id="mort-rate" type="number" min="1" max="15" step="0.05" value="7.05" />
+              </div>
+              <div class="input-row">
+                <label for="mort-years">Remaining loan term (years)</label>
+                <input id="mort-years" type="number" min="1" max="30" step="1" value="25" />
+              </div>
+              <div class="input-row">
+                <label for="sav-balance">Cash savings balance ($)</label>
+                <input id="sav-balance" type="number" min="0" max="2000000" step="1000" value="25000" />
+              </div>
+            </div>
+            <div class="input-row">
+              <label for="sav-rate">Current savings interest rate (%)</label>
+              <div class="range-pair">
+                <input id="sav-rate" type="range" min="0" max="6" step="0.1" value="2.0" />
+                <strong id="sav-rate-val" class="num">2.00%</strong>
+              </div>
+            </div>
+            <div id="mort-headline-kpis" class="kpi-row-2"></div>
+            <p class="calc-note">
+              Rates shown are live standard variable owner-occupier P&amp;I (&le;80% LVR) and personal savings rates from official CDR Open Banking APIs. Specialty green/defence loans and youth-only accounts are excluded.
+            </p>
+          </div>
+
+          <div class="calc-panel">
+            <h3>Live CDR lender comparison (8 banks)</h3>
+            <div id="mort-lender-table"></div>
+            <h3 style="margin-top:16px">Live personal savings rates</h3>
+            <div id="sav-lender-table"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Cheapest Local Fuel, Wholesale Margin & Excise Truth Finder -->
+    <section class="calc-section" id="fuel">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-num">03 · Fuel &amp; Excise</span>
+            <h2>Cheapest local petrol, retail margins &amp; where fuel excise goes</h2>
+          </div>
+          <span class="source-pill">WA FuelWatch · QLD FPP · NSW FuelCheck · AIP · ATO · BITRE</span>
+        </div>
+        <p class="section-intro">
+          Within the same federal electorate, retail petrol prices often spread by 20 to 30 cents per litre between stations buying from the exact same wholesale terminal. Below are the cheapest local stations in your electorate, how every bowser dollar breaks down, and how federal fuel excise compares with Fuel Tax Credits and public road spending.
+        </p>
+
+        <div class="calc-grid">
+          <div class="calc-panel">
+            <h3 id="fuel-div-heading">Cheapest local stations</h3>
+            <div class="input-row">
+              <label for="fuel-litres">Weekly fuel purchased (litres/week)</label>
+              <div class="range-pair">
+                <input id="fuel-litres" type="range" min="10" max="150" step="5" value="50" />
+                <strong id="fuel-litres-val" class="num">50 L/wk</strong>
+              </div>
+            </div>
+            <div id="fuel-div-kpis" class="kpi-row-3"></div>
+            <div id="fuel-stations-table"></div>
+          </div>
+
+          <div class="calc-panel">
+            <h3>Where every bowser dollar goes (National ULP)</h3>
+            <div id="fuel-bowser-breakdown"></div>
+            <h3 style="margin-top:16px">Fuel excise vs. Fuel Tax Credits &amp; road spending</h3>
+            <div id="fuel-excise-table"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. NBN Speed-for-Dollar ISP Checker -->
+    <section class="calc-section" id="broadband">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-num">04 · Broadband</span>
+            <h2>NBN speed-for-dollar ISP checker</h2>
+          </div>
+          <span class="source-pill">ACCC Measuring Broadband Australia Report 33</span>
+        </div>
+        <p class="section-intro">
+          Independent hardware speed tests run by the ACCC across 1,727 Australian homes show which internet providers actually deliver their advertised evening peak speeds, and when older copper (FTTN) or Fixed Wireless lines bottleneck higher-priced plans.
+        </p>
+
+        <div class="calc-panel full-width">
+          <div class="filter-bar">
+            <div class="control-group">
+              <label for="nbn-tier-select">Plan Speed Tier</label>
+              <select id="nbn-tier-select">
+                <option value="overall">All Fixed-Line Tiers Combined</option>
+                <option value="25_mbps">NBN 25 Mbps</option>
+                <option value="50_mbps">NBN 50 Mbps</option>
+                <option value="100_mbps" selected>NBN 100 Mbps</option>
+                <option value="250_mbps">NBN 250 Mbps</option>
+                <option value="500_mbps">NBN 500 Mbps</option>
+                <option value="750_mbps">NBN 750 Mbps</option>
+                <option value="1000_mbps">NBN 1000 Mbps</option>
+              </select>
+            </div>
+            <div class="control-group">
+              <label for="nbn-tech-select">Your Connection Technology</label>
+              <select id="nbn-tech-select">
+                <option value="Fibre to the Premises">FTTP (Fibre to the Premises)</option>
+                <option value="Hybrid Fibre Coaxial">HFC (Cable)</option>
+                <option value="Fibre to the Curb">FTTC (Fibre to the Curb)</option>
+                <option value="Fibre to the Node">FTTN (Fibre to the Node / Copper)</option>
+                <option value="Fixed Wireless">Fixed Wireless</option>
+              </select>
+            </div>
+          </div>
+          <div id="nbn-tech-warning"></div>
+          <div id="nbn-isp-table"></div>
+          <div id="nbn-tech-strip" class="tech-strip"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Insurance Payout Ratio & Inflation Reality Check -->
+    <section class="calc-section" id="insurance">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-num">05 · Insurance</span>
+            <h2>Insurance payout ratios &amp; 5-year premium inflation</h2>
+          </div>
+          <span class="source-pill">APRA Sep 2026 Statistics + ABS CPI</span>
+        </div>
+        <p class="section-intro">
+          Australian insurance prices rose 46.9% over five years, far faster than wages. APRA statutory returns show how many cents of every premium dollar each insurance class actually pays back in claims, from CTP and hospital cover down to direct retail funeral cover and Lenders Mortgage Insurance.
+        </p>
+
+        <div class="calc-grid">
+          <div class="calc-panel">
+            <h3 id="ins-state-heading">Your state insurance inflation vs. wages</h3>
+            <div id="ins-state-kpis" class="kpi-row-3"></div>
+            <div id="ins-state-table"></div>
+            <div class="official-callout">
+              <strong>Compare private health cover without broker commissions:</strong>
+              <a href="https://www.privatehealth.gov.au/" target="_blank" rel="noopener">PrivateHealth.gov.au (Commonwealth Ombudsman) &nearr;</a>
+              lists every registered Australian hospital and extras policy side by side.
+            </div>
+          </div>
+
+          <div class="calc-panel">
+            <h3>Cents paid back in claims per $1 of premium (APRA)</h3>
+            <div id="ins-payout-bars" class="payout-bars"></div>
+            <p class="calc-note">
+              Data from APRA General Insurance, Private Health Insurance, and Life Insurance performance statistics (4 quarters to Sep 2026 / Jun 2026). Note: Australia has no open postcode-level home or car insurance quote register.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Grocery Inflation, State Rebates & 60-Day PBS Script Checklist -->
+    <section class="calc-section" id="rebates">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-num">06 · Food &amp; Concessions</span>
+            <h2>Grocery inflation, official state rebates &amp; 60-day PBS scripts</h2>
+          </div>
+          <span class="source-pill">ABS CPI · ABARES · NT Health · Official .gov.au Portals</span>
+        </div>
+
+        <div class="calc-grid">
+          <div class="calc-panel">
+            <h3 id="food-state-heading">Grocery inflation &amp; farm-gate vs. shelf gap</h3>
+            <div id="food-kpis" class="kpi-row-3"></div>
+            <div id="food-farm-table"></div>
+            <p class="calc-note" id="food-remote-note"></p>
+          </div>
+
+          <div class="calc-panel">
+            <h3 id="rebates-state-heading">Official government rebates &amp; free comparison portals</h3>
+            <div id="rebates-list" class="rebates-list"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>openabundance.au</strong> · Free, open-source Australian civic data viewer (MIT licence). No ads, no affiliate links, no tracking.
+      </div>
+      <div class="footer-links">
+        <a href="/">The Guide</a>
+        <a href="/map">Live Map</a>
+        <a href="/map?modal=licenses">Sources &amp; Licences</a>
+        <a href="https://github.com/atikayda/baseline-abundance" target="_blank" rel="noopener">Source on GitHub &nearr;</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/save.js"></script>
+  <script src="/glossary.js"></script>
+</body>
+</html>

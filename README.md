@@ -2,7 +2,7 @@
 
 An open-source Australian civic explainer and interactive public-record map covering all **150 federal electorates** ([openabundance.au](https://openabundance.au)).
 
-The project pairs an Australian guide to universal baseline abundance (`/`) with a **51-layer** interactive electorate map (`/map`) built directly from **21 official Australian public datasets**, with every figure, vote, speech, contract, school, and council planning application linked back to its primary source.
+The project pairs an impartial Australian guide to universal baseline abundance (`/`), a **57-layer** interactive electorate map (`/map`), and a free, ad-free **Save on Bills** household calculator (`/save`), built directly from **25 official Australian public datasets** with every figure, vote, speech, contract, school, fuel station, tariff, and planning application linked back to its primary source.
 
 **Open-Data Policy:** Every pipeline script downloads directly from public Australian government and statutory data releases (no commercial real-estate scraping, no private paywalls, reproducible on the Python 3 standard library).
 
@@ -10,15 +10,17 @@ The project pairs an Australian guide to universal baseline abundance (`/`) with
 
 ## Features
 
-- **Explainer Homepage (`/`):** Overview of universal baseline abundance, five physical essentials (housing, food, clean power & water, healthcare, open tools), practical bottlenecks, short-term cycles vs. multi-decade building horizons, global benchmarks with trade-offs, live Australian worker rent affordability, headline vs. primary measures, GP/Medicare & Education/Schools gradients, and non-partisan FAQs — every figure linked directly to `/map`.
-- **51-Layer Live Australia Map (`/map`):**
+- **Explainer Homepage (`/`):** Impartial overview of universal baseline abundance, 11-area Everyday Basics directory (housing, medical, education, electrical/energy, employment, safety net, transport, fuel, food, insurance, and water data gaps), observed bottlenecks, short-term cycles vs. multi-decade horizons, international reference baselines, live Australian charts (rent ladder, headline vs. primary measures, GP/Medicare & Education/Schools gradients), and non-partisan FAQs — with automatic deep-linking on all 150 federal electorate mentions and every figure linked directly to `/map` and `/save`.
+- **57-Layer Live Australia Map (`/map`):**
   - Opens to an overall **"How Are We Doing?" Physical Baseline Index (0–100)** across all 150 electorates (combining Housing, Clean Energy, Health, Economic/Social Floor, and Mobility/Environment with live user-adjustable weights).
-  - Backed by **21 official Australian datasets** (ABS, ACARA, Productivity Commission RoGS, DoHDA NHWDS, AIHW, RBA, ATO, CER, DSS, DEWR/JSA SALM, Fair Work Commission, Services Australia, DCCEEW, WGEA, OAIC, AEC, AusTender, APH, OpenAustralia, and open state/council rental-bond & DA portals) covering housing approvals, 9-group worker rent affordability, 2021–2026 state housing inflation vs. wages, 9,755 schools (ICSEA, public vs. private gaps, student-teacher ratios), GP supply & gap fees, avoidable deaths, taxable incomes & landlord negative gearing, unemployment vs. JobSeeker, concession cards, solar/batteries, hospitals, commute modes, emissions, and parliamentary records.
-  - **Clipped Sub-Division Local Heat-Map:** Selecting any electorate overlays a smooth Inverse-Distance-Weighted (IDW) local gradient clipped strictly inside the electorate border across **2,454 SA2s, 2,635 postcodes, 331 SA3s, and 9,755 schools**, paired with a **Local Spread** card in the drawer so internal pockets of disadvantage are not masked by a seat average.
+  - Backed by **25 official Australian datasets** (ABS, ACARA, Productivity Commission RoGS, DoHDA NHWDS, AIHW, RBA, ATO, CER, DSS, DEWR/JSA SALM, Fair Work Commission, Services Australia, DCCEEW, WGEA, OAIC, AEC, AusTender, APH, OpenAustralia, WA FuelWatch / QLD FPP / NSW FuelCheck, AIP TGP, BITRE, ABARES, APRA, AER CDR Energy, AEMO NEMWeb, CDR Open Banking, ACCC MBA, and open state/council rental-bond & DA portals).
+  - **Clipped Sub-Division Local Heat-Map:** Selecting any electorate overlays a smooth Inverse-Distance-Weighted (IDW) local gradient clipped strictly inside the electorate border across **2,454 SA2s, 2,635 postcodes, 331 SA3s, 9,755 schools, and 4,739 fuel stations**, paired with a **Local Spread** card in the drawer so internal pockets of disadvantage are not masked by a seat average.
   - **Pure Vector SVG default** (ABS ASGS 2025 boundaries with inter-state borders and capital/major city labels) plus an optional **OpenStreetMap (ODbL)** toggle — no proprietary map vendors.
   - **Responsive Desktop & Mobile Slide-Over UX:** Full-screen map on mobile with slide-over layer controls and bottom-peek electorate drawer.
-  - **5-Tab Electorate Drawer:** Physical Reality (5-pillar scorecard, Local Spread, 9-group rent affordability, state housing inflation, Education & Schools, Health/GP access, population vs. approvals & DA wait times), 2026 House Votes (with speech-vs-bills attention audit), local SQLite FTS5 Hansard search, Money & Integrity (AEC, AusTender, ATO personal & corporate tax, negative gearing, WGEA, NGER, OAIC), and Council DAs.
-- **Accessible & Shareable:** Interactive hover/tap `i` glossary icons for civic/agency abbreviations, plus `# Link` / `Copy Link` deep links across every section, benchmark, FAQ, map layer, electorate, drawer tab, and card.
+  - **5-Tab Electorate Drawer:** Physical Reality (5-pillar scorecard, Local Spread, 9-group rent affordability, state housing inflation, Education & Schools, Health/GP access, Fuel/Food/Insurance pressure, population vs. approvals & DA wait times), 2026 House Votes (`Aye / No / Sat out* / Absent / Speaker` + speech-vs-bills attention audit), local SQLite FTS5 Hansard search, Money & Integrity (AEC, AusTender, ATO personal & corporate tax, negative gearing, WGEA, NGER, OAIC), and Council DAs.
+- **Free, Ad-Free Bill Calculators (`/save`):**
+  - Electorate/postcode-aware calculators with no commissions, ads, or sign-ups: **Electricity Time-of-Use & Solar-Sponge Planner** (AER CDR Energy + AEMO 24h wholesale curve), **Mortgage Loyalty Tax & Savings Checker** (CDR Open Banking), **Cheapest Local Fuel, Wholesale Margin & Excise Reconciliation** (4,739 WA/QLD/NSW/ACT stations + AIP TGP + ATO/BITRE), **NBN Speed-for-Dollar ISP Checker** (ACCC Measuring Broadband Australia Report 33), **Insurance Payout Ratio & CPI Check** (APRA + ABS), and **Grocery Inflation, State Rebates & PBS 60-Day Checklist**.
+- **Accessible & Shareable:** Interactive hover/tap `i` glossary icons for civic/agency abbreviations, automatic electorate linking across `/` and `/map`, plus `# Link` / `Copy Link` deep links across every section, benchmark, FAQ, map layer, electorate, drawer tab, and card.
 - **Zero Python Dependencies:** Both the web server (`server/app.py`) and all ingestion pipelines (`pipeline/*.py`) run strictly on the Python 3 standard library.
 
 ---
@@ -33,7 +35,7 @@ Prebuilt processed JSON datasets are included in `data/processed/`, so the site 
 python3 server/app.py
 ```
 
-Then open [http://127.0.0.1:8770](http://127.0.0.1:8770) (`/` is the explainer; `/map` is the live map). Override host/port with `HOST=0.0.0.0 PORT=8770`.
+Then open [http://127.0.0.1:8770](http://127.0.0.1:8770) (`/` is the explainer; `/map` is the 57-layer live map; `/save` is the free bill-saving utility). Override host/port with `HOST=0.0.0.0 PORT=8770`.
 
 ### Run with Docker Compose
 
@@ -73,7 +75,11 @@ python3 pipeline/fetch_housing_living_floor.py     # -> data/processed/housing_l
 python3 pipeline/fetch_income_labour.py            # -> data/processed/income_and_labour.json (ATO FY 2023-24 incomes & negative gearing, JSA SALM Jun-26 unemployment, DSS JobSeeker & concession ratios)
 python3 pipeline/build_headline_vs_reality.py      # -> data/processed/headline_vs_reality.json (ABS LF_UNDER, BUILDING_ACTIVITY, ANA_AGG, LCI vs WPI, bond vs CPI rent gap)
 python3 pipeline/fetch_education.py                # -> data/processed/education.json (ACARA 2025 9,755 schools, ABS Census G15/G16/G49, PC RoGS 2026 Part B)
-python3 pipeline/build_subdivision_index.py        # -> data/processed/subdivision_index.json (2,454 SA2s, 2,635 postcodes, 331 SA3s, 9,755 schools for clipped local heat-maps)
+python3 pipeline/fetch_fuel_and_excise.py          # -> data/processed/fuel_and_excise.json (4,739 WA/QLD/NSW/ACT stations, AIP TGP, ATO Excise/FTC, BITRE road spend)
+python3 pipeline/fetch_food_prices.py              # -> data/processed/food_prices.json (ABS Food CPI sub-groups, ABARES farm-gate vs retail, NT remote healthy basket)
+python3 pipeline/fetch_insurance.py                # -> data/processed/insurance.json (ABS Insurance CPI vs WPI, APRA Private Health / General / Life payout ratios)
+python3 pipeline/fetch_bill_savers.py              # -> data/processed/bill_savers.json (AER CDR Energy ToU plans, AEMO 24h wholesale curve, CDR Open Banking, ACCC MBA NBN)
+python3 pipeline/build_subdivision_index.py        # -> data/processed/subdivision_index.json (2,454 SA2s, 2,635 postcodes, 331 SA3s, 9,755 schools, 4,739 fuel stations)
 
 # Local Hansard XML -> SQLite FTS5 index (data/processed/hansard_fts.sqlite, git-ignored) + 2026 votes & attention audit
 python3 pipeline/ingest_openaustralia_xml.py
@@ -91,14 +97,15 @@ baseline-abundance/
 ├── config/                         # Benchmark definitions & open-data source registries
 ├── data/
 │   ├── cache/                      # Git-ignored raw upstream caches
-│   └── processed/                  # 20 processed JSON/GeoJSON datasets (+ local hansard_fts.sqlite = 21 health-checked datasets)
+│   └── processed/                  # 24 processed JSON/GeoJSON datasets (+ local hansard_fts.sqlite = 25 health-checked datasets)
 ├── docs/                           # Source discovery notes & benchmark references
 ├── pipeline/                       # Pure-stdlib ingestion & aggregation scripts
 ├── server/
 │   └── app.py                      # Threading HTTP server, static routes & local FTS5 / API proxy
 └── web/
     ├── guide.html, guide.css, guide-links.js  # Explainer homepage (/)
-    ├── index.html, style.css, app.js          # 51-layer Live Australia Map & local heat-map (/map)
+    ├── index.html, style.css, app.js          # 57-layer Live Australia Map & local heat-map (/map)
+    ├── save.html, save.css, save.js           # Free, ad-free Save on Bills household calculators (/save)
     └── glossary.js, glossary.css              # Interactive hover/tap abbreviation glossary
 ```
 
@@ -132,4 +139,8 @@ Third-party public datasets remain governed by their respective upstream licence
 | **Parliament of Australia (APH)** | Parliamentary Handbook profiles, portfolios, and Register of Interests links | Commonwealth of Australia / CC BY 4.0 |
 | **OpenAustralia / ParlParse XML** | Verbatim House Hansard speeches & 2026 floor divisions | CC BY-NC-ND 3.0 AU / CC BY-SA 2.5 AU |
 | **Direct State & Council DA Portals** | NSW OnlineDA (128 councils), VIC SPEAR (82 councils) & City of Melbourne, QLD Brisbane / Moreton Bay / Logan / Sunshine Coast / Townsville, SA PlanSA, WA DPLH SLIP, ACT ACTmapi, NT NTLIS, TAS Launceston & Clarence — queried directly (zero PlanningAlerts API calls). Scrapers for VIC SPEAR, Logan, Sunshine Coast, NT NTLIS, Launceston & Clarence are ported from OpenAustralia Foundation's open-source [`planningalerts-scrapers`](https://github.com/planningalerts-scrapers). | CC BY 4.0 / Direct Public Registers |
+| **WA FuelWatch, QLD FPP, NSW FuelCheck, AIP TGP & BITRE Yearbook** | Live & monthly retail fuel prices across 4,739 stations (WA, QLD, NSW, ACT), wholesale Terminal Gate Prices, and public road expenditure vs. road taxes | CC BY 4.0 / Direct Public Registers |
+| **ABARES & NT Health Market Basket Survey** | Agricultural farm-gate commodity price indexes (wheat, cattle, milk, fruit/veg) and remote vs. urban healthy food basket cost benchmarks | CC BY 4.0 |
+| **APRA (Private Health, General & Life Insurance Statistics)** | Quarterly industry revenue, claims payout ratios, in-hospital medical gaps, and life insurance claims-paid ratios by product group | CC BY 4.0 / APRA Public Statistics |
+| **AER CDR Energy, AEMO NEMWeb, CDR Open Banking & ACCC MBA Report 33** | Live residential Time-of-Use / solar-sponge electricity plans, 24-hour wholesale price curves, live bank mortgage & savings rates, and measured NBN ISP speed/underperformance tables | Statutory CDR Open Data / CC BY 4.0 |
 | **OpenStreetMap & Leaflet** | Optional street-context map tiles & vector rendering library | ODbL / BSD-2-Clause |

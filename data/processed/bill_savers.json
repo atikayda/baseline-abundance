@@ -1,0 +1,2686 @@
+{
+  "generated_at": "2026-12-03T04:43:02.245442+00:00",
+  "sources": [
+    {
+      "id": "aer_cdr_energy_prd",
+      "name": "AER Energy Made Easy — CDR Open Energy Product Reference Data (PRD)",
+      "url": "https://www.energymadeeasy.gov.au/",
+      "api_pattern": "https://cdr.energymadeeasy.gov.au/{brand}/cds-au/v1/energy/plans",
+      "license": "CDR Public Product Reference Data (AER)"
+    },
+    {
+      "id": "aemo_nemweb_daily",
+      "name": "AEMO NEMWeb — Daily Wholesale Dispatch & Regional Spot Prices",
+      "url": "https://nemweb.com.au/Reports/Current/Daily_Reports/",
+      "license": "AEMO Public Market Data"
+    },
+    {
+      "id": "cdr_open_banking_prd",
+      "name": "CDR Open Banking Product Reference Data (CommBank, Westpac, ANZ, NAB, Macquarie, Up, ING, Bendigo)",
+      "url": "https://api.cdr.gov.au/cdr-register/v1/banking/data-holders/brands/summary",
+      "license": "CDR Public Product Reference Data"
+    },
+    {
+      "id": "accc_mba_report33",
+      "name": "ACCC Measuring Broadband Australia — Report 33 Dataset Release (Jun 2026)",
+      "url": "https://data.gov.au/data/dataset/e77ecbd5-c02e-475b-81a7-da98418790c4/resource/7cf4c94a-c7c4-4756-87de-95cf104623a7/download/mba-report-33-data-release.csv",
+      "license": "CC BY 2.5 AU — Australian Competition and Consumer Commission"
+    }
+  ],
+  "methodology_note": "- **Retail electricity plans (`AER CDR Energy PRD`):** Live residential electricity plans fetched via `cdr.energymadeeasy.gov.au` (`x-v: 1` list, `x-v: 3` detail) across 8 major and challenger retailers covering all 13 NEM distribution zones. CDR usage and daily supply prices are published ex-GST and converted to GST-inclusive retail `c/kWh` and `c/day` (`×1.10`); solar feed-in tariffs are GST-free. WA and NT are outside the NEM/CDR Energy scheme.\n- **Wholesale 24-hour price curve (`AEMO NEMWeb`):** Hourly mean Regional Reference Price (`$/MWh`) across the latest 3 complete days of `PUBLIC_DAILY` dispatch reports for `NSW1`, `QLD1`, `VIC1`, `SA1`, and `TAS1`.\n- **Home loans & savings (`CDR Open Banking PRD`):** Live variable owner-occupier P&I (`<=80%` LVR where tiered), investor variable, and personal savings rates from 8 Australian lenders (`x-v: 5` list / `x-v: 7` detail with `x-min-v: 3`), compared against RBA F6/F5 benchmarks.\n- **Broadband performance (`ACCC MBA Report 33`, Jun 2026):** Volunteer whitebox measurements aggregated by NBN speed tier × ISP (minimum 5 tested services per cell) and by access technology (`busy_hour_dl_pct` = busy-hour trimmed mean download ÷ advertised plan speed).",
+  "headline_summary": {
+    "nem_distributors_with_live_plans": 12,
+    "largest_tou_spread_c_kwh": 63.72,
+    "largest_tou_spread_example": "OVO Energy — Basic Standing Offer (Solar Sharer) (NSW)",
+    "lowest_live_oo_variable_pct": 6.39,
+    "highest_live_savings_pct": 5.9,
+    "mortgage_loyalty_tax_pp": 0.66,
+    "mortgage_saving_600k_yr_aud": 2997,
+    "mba_services_tested": 1727
+  },
+  "electricity_tariffs": {
+    "gst_note": "CDR Energy PRD rates are published ex-GST and converted here to GST-inclusive retail c/kWh and c/day (×1.10); solar feed-in tariffs are GST-free.",
+    "brands_queried": {
+      "AGL": 801,
+      "Origin Energy": 2808,
+      "Red Energy": 1125,
+      "EnergyAustralia": 777,
+      "Alinta Energy": 354,
+      "OVO Energy": 244,
+      "Aurora Energy": 20,
+      "ActewAGL": 192
+    },
+    "detail_plans_fetched": 135,
+    "by_distributor": {
+      "energex": {
+        "distributor": "energex",
+        "label": "Energex (SE QLD)",
+        "state": "QLD",
+        "nem_region": "QLD1",
+        "market_type": "cdr_competitive",
+        "sample_postcodes": [
+          "4000",
+          "4005",
+          "4006",
+          "4007",
+          "4008",
+          "4009",
+          "4010",
+          "4011",
+          "4012",
+          "4013"
+        ],
+        "flat_median_c_kwh": 27.58,
+        "flat_supply_c_day": 177.8,
+        "plans_sampled": 12,
+        "tou_plans": [
+          {
+            "brand": "OVO Energy",
+            "plan_id": "OVO1110155SRE3@EME",
+            "plan_name": "Basic Standing Offer (Solar Sharer)",
+            "tariff_type": "TIME_OF_USE_CONT_LOAD",
+            "supply_c_day": 177.9,
+            "peak_c_kwh": 48.9,
+            "shoulder_c_kwh": 26.41,
+            "offpeak_c_kwh": 0.0,
+            "solar_sponge_c_kwh": 0.0,
+            "peak_window": "Daily 16:00–20:59",
+            "offpeak_window": "Daily 11:00–13:59",
+            "fit_c_kwh": null,
+            "spread_c_kwh": 48.9
+          },
+          {
+            "brand": "Red Energy",
+            "plan_id": "RED1216712MRE1@EME",
+            "plan_name": "Red Power5 (TOU Interval V2)",
+            "tariff_type": "TIME_OF_USE_CONT_LOAD",
+            "supply_c_day": 165.0,
+            "peak_c_kwh": 47.79,
+            "shoulder_c_kwh": 25.3,
+            "offpeak_c_kwh": 0.0,
+            "solar_sponge_c_kwh": 0.0,
+            "peak_window": "Daily 16:00–20:59",
+            "offpeak_window": "Daily 11:00–15:59",
+            "fit_c_kwh": 1.0,
+            "spread_c_kwh": 47.79
+          },
+          {
+            "brand": "Origin Energy",
+            "plan_id": "ORI1202128MRE2@EME",
+            "plan_name": "Origin Battery Charge",
+            "tariff_type": "TIME_OF_USE_CONT_LOAD",
+            "supply_c_day": 177.9,
+            "peak_c_kwh": 43.61,
+            "shoulder_c_kwh": 28.26,
+            "offpeak_c_kwh": 31.2,
+            "solar_sponge_c_kwh": 0.0,
+            "peak_window": "Daily 16:00–21:59, Daily 06:00–08:59",
+            "offpeak_window": "Daily 22:00–05:59",
+            "fit_c_kwh": 11.0,
+            "spread_c_kwh": 43.61
+          },
+          {
+            "brand": "OVO Energy",
+            "plan_id": "OVO723768MRE23@EME",
+            "plan_name": "The EV Plan",
+            "tariff_type": "TIME_OF_USE",
+            "supply_c_day": 177.8,
+            "peak_c_kwh": 47.78,
+            "shoulder_c_kwh": null,
+            "offpeak_c_kwh": 6.97,
+            "solar_sponge_c_kwh": 6.97,
+            "peak_window": "Daily 16:00–20:59",
+            "offpeak_window": "Daily 11:00–15:59",
+            "fit_c_kwh": 1.0,
+            "spread_c_kwh": 43.28
+          },
+          {
+            "brand": "Red Energy",
+            "plan_id": "RED889594MRE7@EME",
+            "plan_name": "Red BCNA (TOU Interval V2)",
+            "tariff_type": "TIME_OF_USE_CONT_LOAD",
+            "supply_c_day": 177.8,
+            "peak_c_kwh": 47.79,
+            "shoulder_c_kwh": 25.3,
+            "offpeak_c_kwh": 6.98,
+            "solar_sponge_c_kwh": 6.98,
+            "peak_window": "Daily 16:00–20:59",
+            "offpeak_window": "Daily 11:00–15:59",
+            "fit_c_kwh": 5.0,
+            "spread_c_kwh": 40.81
+          }
+        ],
+        "flat_plans": [
+          {
+            "brand": "Alinta Energy",
+            "plan_id": "ALI1151049MRE5@EME",
+            "plan_name": "SolarBalance Ready - Demand Single Rate",
+            "tariff_type": "SINGLE_RATE",
+            "supply_c_day": 140.6,
+            "usage_c_kwh": 27.58,
+            "fit_c_kwh": 10.0
+          },
+          {
+            "brand": "Alinta Energy",
+            "plan_id": "ALI1151048MRE5@EME",
+            "plan_name": "SolarBalance Ready - Demand Single Rate + CL",
+            "tariff_type": "SINGLE_RATE_CONT_LOAD",
+            "supply_c_day": 140.6,
+            "usage_c_kwh": 27.58,
+            "fit_c_kwh": 10.0
+          },
+          {
+            "brand": "AGL",
+            "plan_id": "AGL1055621MRE5@EME",
+            "plan_name": "Residential Smart Saver - 3rd Party",
+            "tariff_type": "SINGLE_RATE_CONT_LOAD",
+            "supply_c_day": 182.4,
+            "usage_c_kwh": 26.56,
+            "fit_c_kwh": 3.0
+          }
+        ]
+      },
+      "ergon": {
+        "distributor": "ergon",
+        "label": "Ergon Energy (Regional QLD)",
+        "state": "QLD",
+        "nem_region": "QLD1",
+        "market_type": "regulated",
+        "sample_postcodes": [],
+        "flat_median_c_kwh": null,
+        "flat_supply_c_day": null,
+        "plans_sampled": 0,
+        "tou_plans": [],
+        "flat_plans": [],
+        "regulated_note": "Regional Queensland (Ergon Energy distribution area) operates under notified regulated retail tariffs determined annually by the Queensland Competition Authority (QCA), with very limited CDR market offers."
+      },
+      "ausgrid": {
+        "distributor": "ausgrid",
+        "label": "Ausgrid (Sydney, Hunter & Central Coast)",
+        "state": "NSW",
+        "nem_region": "NSW1",
+        "market_type": "cdr_competitive",
+        "sample_postcodes": [
+          "2000",
+          "2007",
+          "2008",
+          "2009",
+          "2010",
+          "2011",
+          "2015",
+          "2016",
+          "2017",
+          "2018"
+        ],
+        "flat_median_c_kwh": 27.54,
+        "flat_supply_c_day": 163.7,
+        "plans_sampled": 12,
+        "tou_plans": [
+          {
+            "brand": "OVO Energy",
+            "plan_id": "OVO1110160SRE3@EME",
+            "plan_name": "Basic Standing Offer (Solar Sharer)",
+            "tariff_type": "TIME_OF_USE_CONT_LOAD",
+            "supply_c_day": 179.8,
+            "peak_c_kwh": 63.72,
+            "shoulder_c_kwh": 27.56,
+            "offpeak_c_kwh": 0.0,
+            "solar_sponge_c_kwh": 0.0,
+            "peak_window": "Daily 15:00–20:59",
+            "offpeak_window": "Daily 11:00–13:59",
+            "fit_c_kwh": null,
+            "spread_c_kwh": 63.72
+          },
+          {
+            "brand": "OVO Energy",
+            "plan_id": "OVO723790MRE23@EME",
+            "plan_name": "The EV Plan",
+            "tariff_type": "TIME_OF_USE_CONT_LOAD",
+            "supply_c_day": 185.3,
+            "peak_c_kwh": 60.19,
+            "shoulder_c_kwh": 4.5,
+            "offpeak_c_kwh": 24.04,
+            "solar_sponge_c_kwh": null,
+            "peak_window": "Daily 15:00–20:59",
+            "offpeak_window": "Daily 06:00–14:59, Daily 21:00–23:59",
+            "fit_c_kwh": 1.0,
+            "spread_c_kwh": 55.69
+          },
+          {
+            "brand": "Origin Energy",
+            "plan_id": "ORI1202122MRE2@EME",
+            "plan_name": "Origin Battery Charge",
+            "tariff_type": "TIME_OF_USE_CONT_LOAD",
+            "supply_c_day": 176.4,
+            "peak_c_kwh": 49.4,
+            "shoulder_c_kwh": 33.21,
+            "offpeak_c_kwh": 36.3,
+            "solar_sponge_c_kwh": 0.0,
+            "peak_window": "Daily 16:00–21:59, Daily 06:00–08:59",
+            "offpeak_window": "Daily 22:00–05:59",
+            "fit_c_kwh": 11.0,
+            "spread_c_kwh": 49.4
+          },
+          {
+            "brand": "EnergyAustralia",
+            "plan_id": "ENE379622MRE53@EME",
+            "plan_name": "Flexi Plan",
+            "tariff_type": "TIME_OF_USE",
+            "supply_c_day": 176.4,
+            "peak_c_kwh": 59.1,
+            "shoulder_c_kwh": 29.3,
+            "offpeak_c_kwh": 25.03,
+            "solar_sponge_c_kwh": null,
+            "peak_window": "Mon–Fri 14:00–19:59",
+            "offpeak_window": "Daily 22:00–06:59",
+            "fit_c_kwh": 3.0,
+            "spread_c_kwh": 34.07
+          },
+          {
+            "brand": "AGL",
+            "plan_id": "AGL1189572MRE1@EME",
+            "plan_name": "Residential Smart Saver",
+            "tariff_type": "TIME_OF_USE",
+            "supply_c_day": 158.6,
+            "peak_c_kwh": 54.18,
+            "shoulder_c_kwh": null,
+            "offpeak_c_kwh": 21.63,
+            "solar_sponge_c_kwh": null,
+            "peak_window": "Daily 15:00–20:59",
+            "offpeak_window": "Daily 21:00–14:59",
+            "fit_c_kwh": 3.0,
+            "spread_c_kwh": 32.55
+          }
+        ],
+        "flat_plans": [
+          {
+            "brand": "Alinta Energy",
+            "plan_id": "ALI1215504MRE3@EME",
+            "plan_name": "SolarBalance Smart - Demand Single Rate",
+            "tariff_type": "SINGLE_RATE",
+            "supply_c_day": 163.7,
+            "usage_c_kwh": 27.54,
+            "fit_c_kwh": 8.0
+          },
+          {
+            "brand": "Alinta Energy",
+            "plan_id": "ALI1215506MRE3@EME",
+            "plan_name": "SolarBalance Smart - Demand Single Rate + CL",
+            "tariff_type": "SINGLE_RATE_CONT_LOAD",
+            "supply_c_day": 163.7,
+            "usage_c_kwh": 27.54,
+            "fit_c_kwh": 8.0
+          },
+          {
+            "brand": "EnergyAustralia",
+            "plan_id": "ENE360355MRE28@EME",
+            "plan_name": "Solar Max",
+            "tariff_type": "SINGLE_RATE_CONT_LOAD",
+            "supply_c_day": 179.7,
+            "usage_c_kwh": 33.13,
+            "fit_c_kwh": 8.0
+          }
+        ]
+      },
+      "endeavour": {
+        "distributor": "endeavour",
+        "label": "Endeavour Energy (W Sydney & Illawarra)",
+        "state": "NSW",
+        "nem_region": "NSW1",
+        "market_type": "cdr_competitive",
+        "sample_postcodes": [
+          "2113",
+          "2114",
+          "2115",
+          "2116",
+          "2117",
+          "2118",
+          "2119",
+          "2120",
+          "2121",
+          "2122"
+        ],
+        "flat_median_c_kwh": 32.35,
+        "flat_supply_c_day": 175.8,
+        "plans_sampled": 12,
+        "tou_plans": [
+          {
+            "brand": "Origin Energy",
+            "plan_id": "ORI1202124MRE2@EME",
+            "plan_name": "Origin Battery Charge",
+            "tariff_type": "TIME_OF_USE_CONT_LOAD",
+            "supply_c_day": 185.1,
+            "peak_c_kwh": 52.25,
+            "shoulder_c_kwh": 33.93,
+            "offpeak_c_kwh": 36.9,
+            "solar_sponge_c_kwh": 0.0,
+            "peak_window": "Daily 16:00–21:59, Daily 06:00–08:59",
+            "offpeak_window": "Daily 22:00–05:59",
+            "fit_c_kwh": 11.0,
+            "spread_c_kwh": 52.25
+          },
+          {
+            "brand": "OVO Energy",
+            "plan_id": "OVO1110164SRE3@EME",
+            "plan_name": "Basic Standing Offer (Solar Sharer)",
+            "tariff_type": "TIME_OF_USE_CONT_LOAD",
+            "supply_c_day": 194.5,
+            "peak_c_kwh": 48.75,
+            "shoulder_c_kwh": 14.19,
+            "offpeak_c_kwh": 0.0,
+            "solar_sponge_c_kwh": 0.0,
+            "peak_window": "Mon–Fri 16:00–19:59",
+            "offpeak_window": "Daily 11:00–13:59",
+            "fit_c_kwh": null,
+            "spread_c_kwh": 48.75
+          },
+          {
+            "brand": "EnergyAustralia",
+            "plan_id": "ENE745432MRE24@EME",
+            "plan_name": "Flexi Plan",
+            "tariff_type": "TIME_OF_USE_CONT_LOAD",
+            "supply_c_day": 199.0,
+            "peak_c_kwh": 46.57,
+            "shoulder_c_kwh": 12.35,
+            "offpeak_c_kwh": 35.69,
+            "solar_sponge_c_kwh": 12.35,
+            "peak_window": "Mon–Fri 16:00–19:59",
+            "offpeak_window": "Mon–Fri 14:00–15:59, Mon–Fri 20:00–09:59",
+            "fit_c_kwh": 3.0,
+            "spread_c_kwh": 34.22
+          },
+          {
+            "brand": "AGL",
+            "plan_id": "AGL1189594MRE1@EME",
+            "plan_name": "Residential Smart Saver - BP Fuel",
+            "tariff_type": "TIME_OF_USE",
+            "supply_c_day": 166.6,
+            "peak_c_kwh": 41.91,
+            "shoulder_c_kwh": 11.11,
+            "offpeak_c_kwh": 32.12,
+            "solar_sponge_c_kwh": 11.11,
+            "peak_window": "Mon–Fri 16:00–19:59",
+            "offpeak_window": "Mon–Fri 20:00–09:59, Mon–Fri 14:00–15:59",
+            "fit_c_kwh": 3.0,
+            "spread_c_kwh": 30.8
+          },
+          {
+            "brand": "Origin Energy",
+            "plan_id": "ORI1206298MRE1@EME",
+            "plan_name": "Origin Battery Earner",
+            "tariff_type": "TIME_OF_USE_CONT_LOAD",
+            "supply_c_day": 147.0,
+            "peak_c_kwh": 55.44,
+            "shoulder_c_kwh": null,
+            "offpeak_c_kwh": 30.36,
+            "solar_sponge_c_kwh": null,
+            "peak_window": "Daily 17:00–20:59",
+            "offpeak_window": "Daily 21:00–16:59",
+            "fit_c_kwh": 29.0,
+            "spread_c_kwh": 25.08
+          }
+        ],
+        "flat_plans": [
+          {
+            "brand": "Red Energy",
+            "plan_id": "RED552246MRE23@EME",
+            "plan_name": "Living Energy Saver (Demand)",
+            "tariff_type": "TIME_OF_USE_CONT_LOAD",
+            "supply_c_day": 145.8,
+            "usage_c_kwh": 28.26,
+            "fit_c_kwh": 15.4
+          },
+          {
+            "brand": "AGL",
+            "plan_id": "AGL1056007MRE3@EME",
+            "plan_name": "Residential Smart Saver - 3rd Party",
+            "tariff_type": "SINGLE_RATE_CONT_LOAD",
+            "supply_c_day": 166.5,
+            "usage_c_kwh": 30.35,
+            "fit_c_kwh": 3.0
+          },
+          {
+            "brand": "Alinta Energy",
+            "plan_id": "ALI1215511MRE3@EME",
+            "plan_name": "SolarBalance Smart - Demand Single Rate",
+            "tariff_type": "SINGLE_RATE",
+            "supply_c_day": 143.4,
+            "usage_c_kwh": 32.35,
+            "fit_c_kwh": 8.0
+          }
+        ]
+      },
+      "essential": {
+        "distributor": "essential",
+        "label": "Essential Energy (Regional NSW)",
+        "state": "NSW",
+        "nem_region": "NSW1",
+        "market_type": "cdr_competitive",
+        "sample_postcodes": [
+          "2311",
+          "2312",
+          "2320",
+          "2321",
+          "2324",
+          "2329",
+          "2337",
+          "2338",
+          "2339",
+          "2340"
+        ],
+        "flat_median_c_kwh": 35.01,
+        "flat_supply_c_day": 264.1,
+        "plans_sampled": 12,
+        "tou_plans": [
+          {
+            "brand": "Origin Energy",
+            "plan_id": "ORI1202134MRE2@EME",
+            "plan_name": "Origin Battery Charge",
+            "tariff_type": "TIME_OF_USE_CONT_LOAD",
+            "supply_c_day": 272.2,
+            "peak_c_kwh": 52.73,
+            "shoulder_c_kwh": 31.77,
+            "offpeak_c_kwh": 37.6,
+            "solar_sponge_c_kwh": 0.0,
+            "peak_window": "Daily 16:00–21:59, Daily 06:00–08:59",
+            "offpeak_window": "Daily 22:00–05:59",
+            "fit_c_kwh": 11.0,
+            "spread_c_kwh": 52.73
+          },
+          {
+            "brand": "OVO Energy",
+            "plan_id": "OVO1110161SRE3@EME",
+            "plan_name": "Basic Standing Offer (Solar Sharer)",
+            "tariff_type": "TIME_OF_USE_CONT_LOAD",
+            "supply_c_day": 275.8,
+            "peak_c_kwh": 45.57,
+            "shoulder_c_kwh": 27.6,
+            "offpeak_c_kwh": 0.0,
+            "solar_sponge_c_kwh": 0.0,
+            "peak_window": "Daily 07:00–09:59, Daily 15:00–21:59",
+            "offpeak_window": "Daily 11:00–13:59",
+            "fit_c_kwh": null,
+            "spread_c_kwh": 45.57
+          },
+          {
+            "brand": "Origin Energy",
+            "plan_id": "ORI1206306MRE1@EME",
+            "plan_name": "Origin Battery Earner",
+            "tariff_type": "TIME_OF_USE_CONT_LOAD",
+            "supply_c_day": 235.0,
+            "peak_c_kwh": 56.76,
+            "shoulder_c_kwh": null,
+            "offpeak_c_kwh": 29.92,
+            "solar_sponge_c_kwh": null,
+            "peak_window": "Daily 17:00–20:59",
+            "offpeak_window": "Daily 21:00–16:59",
+            "fit_c_kwh": 29.0,
+            "spread_c_kwh": 26.84
+          },
+          {
+            "brand": "Red Energy",
+            "plan_id": "RED552428MRE21@EME",
+            "plan_name": "Qantas Red Saver (Bundled)(Demand)",
+            "tariff_type": "TIME_OF_USE_CONT_LOAD",
+            "supply_c_day": 214.5,
+            "peak_c_kwh": 40.08,
+            "shoulder_c_kwh": 15.05,
+            "offpeak_c_kwh": 15.33,
+            "solar_sponge_c_kwh": null,
+            "peak_window": "Mon–Fri 17:00–19:59",
+            "offpeak_window": "Mon–Fri 22:00–06:59, Sat–Sun 07:00–06:59",
+            "fit_c_kwh": 15.4,
+            "spread_c_kwh": 25.03
+          },
+          {
+            "brand": "EnergyAustralia",
+            "plan_id": "ENE360351MRE28@EME",
+            "plan_name": "Solar Max (5 day TOU Interval)",
+            "tariff_type": "TIME_OF_USE",
+            "supply_c_day": 272.2,
+            "peak_c_kwh": 50.43,
+            "shoulder_c_kwh": 35.86,
+            "offpeak_c_kwh": 26.75,
+            "solar_sponge_c_kwh": null,
+            "peak_window": "Mon–Fri 17:00–19:59",
+            "offpeak_window": "Mon–Fri 22:00–06:59, Sat–Sun 00:00–23:59",
+            "fit_c_kwh": 8.0,
+            "spread_c_kwh": 23.68
+          }
+        ],
+        "flat_plans": [
+          {
+            "brand": "Alinta Energy",
+            "plan_id": "ALI1215502MRE3@EME",
+            "plan_name": "SolarBalance Smart - Single Rate",
+            "tariff_type": "SINGLE_RATE",
+            "supply_c_day": 250.4,
+            "usage_c_kwh": 32.21,
+            "fit_c_kwh": 8.0
+          },
+          {
+            "brand": "Alinta Energy",
+            "plan_id": "ALI1215516MRE3@EME",
+            "plan_name": "SolarBalance Smart - Single Rate + CL",
+            "tariff_type": "SINGLE_RATE_CONT_LOAD",
+            "supply_c_day": 250.4,
+            "usage_c_kwh": 32.21,
+            "fit_c_kwh": 8.0
+          },
+          {
+            "brand": "ActewAGL",
+            "plan_id": "ACT345513MRE12@EME",
+            "plan_name": "Battery Saver",
+            "tariff_type": "SINGLE_RATE",
+            "supply_c_day": 272.2,
+            "usage_c_kwh": 35.01,
+            "fit_c_kwh": 6.0
+          }
+        ]
+      },
+      "citipower": {
+        "distributor": "citipower",
+        "label": "CitiPower (Inner Melbourne)",
+        "state": "VIC",
+        "nem_region": "VIC1",
+        "market_type": "cdr_competitive",
+        "sample_postcodes": [
+          "3000",
+          "3002",
+          "3003",
+          "3004",
+          "3005",
+          "3006",
+          "3008",
+          "3010",
+          "3011",
+          "3031"
+        ],
+        "flat_median_c_kwh": 23.36,
+        "flat_supply_c_day": 115.4,
+        "plans_sampled": 12,
+        "tou_plans": [
+          {
+            "brand": "OVO Energy",
+            "plan_id": "OVO803518SR@VEC",
+            "plan_name": "Midday Power Saver Standing Offer",
+            "tariff_type": "TIME_OF_USE",
+            "supply_c_day": 121.1,
+            "peak_c_kwh": 40.36,
+            "shoulder_c_kwh": 0.0,
+            "offpeak_c_kwh": 0.0,
+            "solar_sponge_c_kwh": 0.0,
+            "peak_window": "",
+            "offpeak_window": "Daily 11:00–14:00",
+            "fit_c_kwh": 0.0,
+            "spread_c_kwh": 40.36
+          },
+          {
+            "brand": "Origin Energy",
+            "plan_id": "OR2803126MR@VEC",
+            "plan_name": "Origin Battery Charge - Oct'26 (Time of Use + Dedicated Circuit)",
+            "tariff_type": "TIME_OF_USE_CONT_LOAD",
+            "supply_c_day": 121.1,
+            "peak_c_kwh": 37.34,
+            "shoulder_c_kwh": 0.0,
+            "offpeak_c_kwh": 0.0,
+            "solar_sponge_c_kwh": 0.0,
+            "peak_window": "",
+            "offpeak_window": "Daily 11:00–15:00",
+            "fit_c_kwh": 11.0,
+            "spread_c_kwh": 37.34
+          },
+          {
+            "brand": "Origin Energy",
+            "plan_id": "OR2803127MR@VEC",
+            "plan_name": "Origin Battery Charge - Oct'26 (Time of Use)",
+            "tariff_type": "TIME_OF_USE",
+            "supply_c_day": 121.1,
+            "peak_c_kwh": 37.34,
+            "shoulder_c_kwh": 0.0,
+            "offpeak_c_kwh": 0.0,
+            "solar_sponge_c_kwh": 0.0,
+            "peak_window": "",
+            "offpeak_window": "Daily 11:00–15:00",
+            "fit_c_kwh": 11.0,
+            "spread_c_kwh": 37.34
+          },
+          {
+            "brand": "OVO Energy",
+            "plan_id": "OVO803491MR@VEC",
+            "plan_name": "The EV Plan - OCT2026",
+            "tariff_type": "TIME_OF_USE",
+            "supply_c_day": 137.0,
+            "peak_c_kwh": 39.07,
+            "shoulder_c_kwh": 4.5,
+            "offpeak_c_kwh": 4.5,
+            "solar_sponge_c_kwh": 16.92,
+            "peak_window": "",
+            "offpeak_window": "Daily 11:00–16:00",
+            "fit_c_kwh": 0.5,
+            "spread_c_kwh": 34.57
+          },
+          {
+            "brand": "EnergyAustralia",
+            "plan_id": "TRU810523MR@VEC",
+            "plan_name": "Home 365 - Time of Use - $200 Credit",
+            "tariff_type": "TIME_OF_USE",
+            "supply_c_day": 121.1,
+            "peak_c_kwh": 38.31,
+            "shoulder_c_kwh": 16.59,
+            "offpeak_c_kwh": 16.59,
+            "solar_sponge_c_kwh": 16.59,
+            "peak_window": "",
+            "offpeak_window": "Daily 11:00–16:00",
+            "fit_c_kwh": 1.5,
+            "spread_c_kwh": 21.72
+          }
+        ],
+        "flat_plans": [
+          {
+            "brand": "AGL",
+            "plan_id": "AGD814387MR@VEC",
+            "plan_name": "AGL Residential Smart Saver - New to AGL",
+            "tariff_type": "SINGLE_RATE_CONT_LOAD",
+            "supply_c_day": 104.2,
+            "usage_c_kwh": 22.32,
+            "fit_c_kwh": 0.5
+          },
+          {
+            "brand": "Alinta Energy",
+            "plan_id": "ALI815319MR@VEC",
+            "plan_name": "SolarBalance Ready - Single Rate + CL",
+            "tariff_type": "SINGLE_RATE_CONT_LOAD",
+            "supply_c_day": 109.0,
+            "usage_c_kwh": 23.36,
+            "fit_c_kwh": null
+          },
+          {
+            "brand": "Alinta Energy",
+            "plan_id": "ALI815318MR@VEC",
+            "plan_name": "SolarBalance Ready - Single Rate",
+            "tariff_type": "SINGLE_RATE",
+            "supply_c_day": 109.0,
+            "usage_c_kwh": 23.36,
+            "fit_c_kwh": null
+          }
+        ]
+      },
+      "powercor": {
+        "distributor": "powercor",
+        "label": "Powercor (Western Victoria)",
+        "state": "VIC",
+        "nem_region": "VIC1",
+        "market_type": "cdr_competitive",
+        "sample_postcodes": [
+          "3008",
+          "3012",
+          "3013",
+          "3015",
+          "3016",
+          "3018",
+          "3019",
+          "3020",
+          "3021",
+          "3022"
+        ],
+        "flat_median_c_kwh": 25.4,
+        "flat_supply_c_day": 133.2,
+        "plans_sampled": 12,
+        "tou_plans": [
+          {
+            "brand": "OVO Energy",
+            "plan_id": "OVO803521SR@VEC",
+            "plan_name": "Midday Power Saver Standing Offer",
+            "tariff_type": "TIME_OF_USE_CONT_LOAD",
+            "supply_c_day": 138.0,
+            "peak_c_kwh": 43.81,
+            "shoulder_c_kwh": 0.0,
+            "offpeak_c_kwh": 0.0,
+            "solar_sponge_c_kwh": 0.0,
+            "peak_window": "",
+            "offpeak_window": "Daily 11:00–14:00",
+            "fit_c_kwh": 0.0,
+            "spread_c_kwh": 43.81
+          },
+          {
+            "brand": "Origin Energy",
+            "plan_id": "OR2803132MR@VEC",
+            "plan_name": "Origin Battery Charge - Oct'26 (Time of Use + Dedicated Circuit)",
+            "tariff_type": "TIME_OF_USE_CONT_LOAD",
+            "supply_c_day": 138.0,
+            "peak_c_kwh": 39.04,
+            "shoulder_c_kwh": 0.0,
+            "offpeak_c_kwh": 0.0,
+            "solar_sponge_c_kwh": 0.0,
+            "peak_window": "",
+            "offpeak_window": "Daily 11:00–15:00",
+            "fit_c_kwh": 11.0,
+            "spread_c_kwh": 39.04
+          },
+          {
+            "brand": "Origin Energy",
+            "plan_id": "OR2803131MR@VEC",
+            "plan_name": "Origin Battery Charge - Oct'26 (Time of Use)",
+            "tariff_type": "TIME_OF_USE",
+            "supply_c_day": 138.0,
+            "peak_c_kwh": 39.04,
+            "shoulder_c_kwh": 0.0,
+            "offpeak_c_kwh": 0.0,
+            "solar_sponge_c_kwh": 0.0,
+            "peak_window": "",
+            "offpeak_window": "Daily 11:00–15:00",
+            "fit_c_kwh": 11.0,
+            "spread_c_kwh": 39.04
+          },
+          {
+            "brand": "OVO Energy",
+            "plan_id": "OVO803494MR@VEC",
+            "plan_name": "The EV Plan - OCT2026",
+            "tariff_type": "TIME_OF_USE_CONT_LOAD",
+            "supply_c_day": 154.6,
+            "peak_c_kwh": 43.33,
+            "shoulder_c_kwh": 4.5,
+            "offpeak_c_kwh": 4.5,
+            "solar_sponge_c_kwh": 17.94,
+            "peak_window": "",
+            "offpeak_window": "Daily 11:00–16:00",
+            "fit_c_kwh": 0.5,
+            "spread_c_kwh": 38.83
+          },
+          {
+            "brand": "EnergyAustralia",
+            "plan_id": "TRU810527MR@VEC",
+            "plan_name": "Home 365 - Time of Use - $200 Credit",
+            "tariff_type": "TIME_OF_USE",
+            "supply_c_day": 138.0,
+            "peak_c_kwh": 41.67,
+            "shoulder_c_kwh": 17.26,
+            "offpeak_c_kwh": 17.26,
+            "solar_sponge_c_kwh": 17.26,
+            "peak_window": "",
+            "offpeak_window": "Daily 11:00–16:00",
+            "fit_c_kwh": 1.5,
+            "spread_c_kwh": 24.41
+          }
+        ],
+        "flat_plans": [
+          {
+            "brand": "AGL",
+            "plan_id": "AGD814390MR@VEC",
+            "plan_name": "AGL Residential Smart Saver - New to AGL",
+            "tariff_type": "SINGLE_RATE",
+            "supply_c_day": 118.7,
+            "usage_c_kwh": 24.27,
+            "fit_c_kwh": 0.5
+          },
+          {
+            "brand": "Alinta Energy",
+            "plan_id": "ALI815322MR@VEC",
+            "plan_name": "SolarBalance Ready - Single Rate",
+            "tariff_type": "SINGLE_RATE",
+            "supply_c_day": 124.2,
+            "usage_c_kwh": 25.4,
+            "fit_c_kwh": null
+          },
+          {
+            "brand": "Alinta Energy",
+            "plan_id": "ALI815323MR@VEC",
+            "plan_name": "SolarBalance Ready - Single Rate + CL",
+            "tariff_type": "SINGLE_RATE_CONT_LOAD",
+            "supply_c_day": 124.2,
+            "usage_c_kwh": 25.4,
+            "fit_c_kwh": null
+          }
+        ]
+      },
+      "united": {
+        "distributor": "united",
+        "label": "United Energy (SE Melbourne & Mornington)",
+        "state": "VIC",
+        "nem_region": "VIC1",
+        "market_type": "cdr_competitive",
+        "sample_postcodes": [
+          "3104",
+          "3105",
+          "3106",
+          "3107",
+          "3108",
+          "3109",
+          "3111",
+          "3114",
+          "3122",
+          "3123"
+        ],
+        "flat_median_c_kwh": 24.09,
+        "flat_supply_c_day": 113.2,
+        "plans_sampled": 12,
+        "tou_plans": [
+          {
+            "brand": "OVO Energy",
+            "plan_id": "OVO803524SR@VEC",
+            "plan_name": "Midday Power Saver Standing Offer",
+            "tariff_type": "TIME_OF_USE",
+            "supply_c_day": 119.1,
+            "peak_c_kwh": 42.45,
+            "shoulder_c_kwh": 0.0,
+            "offpeak_c_kwh": 0.0,
+            "solar_sponge_c_kwh": 0.0,
+            "peak_window": "",
+            "offpeak_window": "Daily 11:00–14:00",
+            "fit_c_kwh": 0.0,
+            "spread_c_kwh": 42.45
+          },
+          {
+            "brand": "Origin Energy",
+            "plan_id": "OR2803134MR@VEC",
+            "plan_name": "Origin Battery Charge - Oct'26 (Time of Use + Dedicated Circuit)",
+            "tariff_type": "TIME_OF_USE_CONT_LOAD",
+            "supply_c_day": 119.1,
+            "peak_c_kwh": 38.47,
+            "shoulder_c_kwh": 0.0,
+            "offpeak_c_kwh": 0.0,
+            "solar_sponge_c_kwh": 0.0,
+            "peak_window": "",
+            "offpeak_window": "Daily 11:00–15:00",
+            "fit_c_kwh": 11.0,
+            "spread_c_kwh": 38.47
+          },
+          {
+            "brand": "Origin Energy",
+            "plan_id": "OR2803133MR@VEC",
+            "plan_name": "Origin Battery Charge - Oct'26 (Time of Use)",
+            "tariff_type": "TIME_OF_USE",
+            "supply_c_day": 119.1,
+            "peak_c_kwh": 38.47,
+            "shoulder_c_kwh": 0.0,
+            "offpeak_c_kwh": 0.0,
+            "solar_sponge_c_kwh": 0.0,
+            "peak_window": "",
+            "offpeak_window": "Daily 11:00–15:00",
+            "fit_c_kwh": 11.0,
+            "spread_c_kwh": 38.47
+          },
+          {
+            "brand": "OVO Energy",
+            "plan_id": "OVO803495MR@VEC",
+            "plan_name": "The EV Plan - OCT2026",
+            "tariff_type": "TIME_OF_USE",
+            "supply_c_day": 131.3,
+            "peak_c_kwh": 41.12,
+            "shoulder_c_kwh": 4.5,
+            "offpeak_c_kwh": 4.5,
+            "solar_sponge_c_kwh": 17.6,
+            "peak_window": "",
+            "offpeak_window": "Daily 11:00–16:00",
+            "fit_c_kwh": 0.5,
+            "spread_c_kwh": 36.62
+          },
+          {
+            "brand": "EnergyAustralia",
+            "plan_id": "TRU810530MR@VEC",
+            "plan_name": "Home 365 - Time of Use - $200 Credit",
+            "tariff_type": "TIME_OF_USE",
+            "supply_c_day": 119.1,
+            "peak_c_kwh": 40.32,
+            "shoulder_c_kwh": 17.26,
+            "offpeak_c_kwh": 17.26,
+            "solar_sponge_c_kwh": 17.26,
+            "peak_window": "",
+            "offpeak_window": "Daily 11:00–16:00",
+            "fit_c_kwh": 1.5,
+            "spread_c_kwh": 23.06
+          }
+        ],
+        "flat_plans": [
+          {
+            "brand": "AGL",
+            "plan_id": "AGD814394MR@VEC",
+            "plan_name": "AGL Residential Smart Saver - New to AGL",
+            "tariff_type": "SINGLE_RATE_CONT_LOAD",
+            "supply_c_day": 102.4,
+            "usage_c_kwh": 23.52,
+            "fit_c_kwh": 0.5
+          },
+          {
+            "brand": "Red Energy",
+            "plan_id": "RED811197MR@VEC",
+            "plan_name": "Red BCNA",
+            "tariff_type": "SINGLE_RATE_CONT_LOAD",
+            "supply_c_day": 104.3,
+            "usage_c_kwh": 23.57,
+            "fit_c_kwh": 1.0
+          },
+          {
+            "brand": "Alinta Energy",
+            "plan_id": "ALI815324MR@VEC",
+            "plan_name": "SolarBalance Ready - Single Rate",
+            "tariff_type": "SINGLE_RATE",
+            "supply_c_day": 107.2,
+            "usage_c_kwh": 24.62,
+            "fit_c_kwh": null
+          }
+        ]
+      },
+      "jemena": {
+        "distributor": "jemena",
+        "label": "Jemena (NW Melbourne)",
+        "state": "VIC",
+        "nem_region": "VIC1",
+        "market_type": "cdr_competitive",
+        "sample_postcodes": [
+          "3011",
+          "3012",
+          "3013",
+          "3015",
+          "3016",
+          "3019",
+          "3020",
+          "3023",
+          "3025",
+          "3031"
+        ],
+        "flat_median_c_kwh": 24.73,
+        "flat_supply_c_day": 120.8,
+        "plans_sampled": 12,
+        "tou_plans": [
+          {
+            "brand": "OVO Energy",
+            "plan_id": "OVO803523SR@VEC",
+            "plan_name": "Midday Power Saver Standing Offer",
+            "tariff_type": "TIME_OF_USE_CONT_LOAD",
+            "supply_c_day": 127.1,
+            "peak_c_kwh": 39.75,
+            "shoulder_c_kwh": 0.0,
+            "offpeak_c_kwh": 0.0,
+            "solar_sponge_c_kwh": 0.0,
+            "peak_window": "",
+            "offpeak_window": "Daily 11:00–14:00",
+            "fit_c_kwh": 0.0,
+            "spread_c_kwh": 39.75
+          },
+          {
+            "brand": "Origin Energy",
+            "plan_id": "OR2803130MR@VEC",
+            "plan_name": "Origin Battery Charge - Oct'26 (Time of Use + Dedicated Circuit)",
+            "tariff_type": "TIME_OF_USE_CONT_LOAD",
+            "supply_c_day": 127.1,
+            "peak_c_kwh": 37.34,
+            "shoulder_c_kwh": 0.0,
+            "offpeak_c_kwh": 0.0,
+            "solar_sponge_c_kwh": 0.0,
+            "peak_window": "",
+            "offpeak_window": "Daily 11:00–15:00",
+            "fit_c_kwh": 11.0,
+            "spread_c_kwh": 37.34
+          },
+          {
+            "brand": "Origin Energy",
+            "plan_id": "OR2803129MR@VEC",
+            "plan_name": "Origin Battery Charge - Oct'26 (Time of Use)",
+            "tariff_type": "TIME_OF_USE",
+            "supply_c_day": 127.1,
+            "peak_c_kwh": 37.34,
+            "shoulder_c_kwh": 0.0,
+            "offpeak_c_kwh": 0.0,
+            "solar_sponge_c_kwh": 0.0,
+            "peak_window": "",
+            "offpeak_window": "Daily 11:00–15:00",
+            "fit_c_kwh": 11.0,
+            "spread_c_kwh": 37.34
+          },
+          {
+            "brand": "OVO Energy",
+            "plan_id": "OVO803489MR@VEC",
+            "plan_name": "The EV Plan - OCT2026",
+            "tariff_type": "TIME_OF_USE",
+            "supply_c_day": 140.7,
+            "peak_c_kwh": 38.69,
+            "shoulder_c_kwh": 4.5,
+            "offpeak_c_kwh": 4.5,
+            "solar_sponge_c_kwh": 18.17,
+            "peak_window": "",
+            "offpeak_window": "Daily 11:00–16:00",
+            "fit_c_kwh": 0.5,
+            "spread_c_kwh": 34.19
+          },
+          {
+            "brand": "EnergyAustralia",
+            "plan_id": "TRU810529MR@VEC",
+            "plan_name": "Home 365 - Time of Use - $200 Credit",
+            "tariff_type": "TIME_OF_USE",
+            "supply_c_day": 127.1,
+            "peak_c_kwh": 37.57,
+            "shoulder_c_kwh": 17.65,
+            "offpeak_c_kwh": 17.65,
+            "solar_sponge_c_kwh": 17.65,
+            "peak_window": "",
+            "offpeak_window": "Daily 11:00–16:00",
+            "fit_c_kwh": 1.5,
+            "spread_c_kwh": 19.92
+          }
+        ],
+        "flat_plans": [
+          {
+            "brand": "Red Energy",
+            "plan_id": "RED811193MR@VEC",
+            "plan_name": "Red BCNA",
+            "tariff_type": "SINGLE_RATE_CONT_LOAD",
+            "supply_c_day": 109.8,
+            "usage_c_kwh": 23.59,
+            "fit_c_kwh": 1.0
+          },
+          {
+            "brand": "AGL",
+            "plan_id": "AGD814392MR@VEC",
+            "plan_name": "AGL Residential Smart Saver - New to AGL",
+            "tariff_type": "SINGLE_RATE_CONT_LOAD",
+            "supply_c_day": 114.4,
+            "usage_c_kwh": 24.72,
+            "fit_c_kwh": 0.5
+          },
+          {
+            "brand": "Alinta Energy",
+            "plan_id": "ALI815320MR@VEC",
+            "plan_name": "SolarBalance Ready - Single Rate",
+            "tariff_type": "SINGLE_RATE",
+            "supply_c_day": 114.4,
+            "usage_c_kwh": 24.73,
+            "fit_c_kwh": null
+          }
+        ]
+      },
+      "ausnet": {
+        "distributor": "ausnet",
+        "label": "AusNet Services (Eastern Victoria)",
+        "state": "VIC",
+        "nem_region": "VIC1",
+        "market_type": "cdr_competitive",
+        "sample_postcodes": [
+          "3061",
+          "3062",
+          "3064",
+          "3074",
+          "3075",
+          "3076",
+          "3082",
+          "3083",
+          "3084",
+          "3085"
+        ],
+        "flat_median_c_kwh": 28.79,
+        "flat_supply_c_day": 123.8,
+        "plans_sampled": 12,
+        "tou_plans": [
+          {
+            "brand": "OVO Energy",
+            "plan_id": "OVO803526SR@VEC",
+            "plan_name": "Midday Power Saver Standing Offer",
+            "tariff_type": "TIME_OF_USE",
+            "supply_c_day": 128.2,
+            "peak_c_kwh": 49.82,
+            "shoulder_c_kwh": 0.0,
+            "offpeak_c_kwh": 0.0,
+            "solar_sponge_c_kwh": 0.0,
+            "peak_window": "",
+            "offpeak_window": "Daily 11:00–14:00",
+            "fit_c_kwh": 0.0,
+            "spread_c_kwh": 49.82
+          },
+          {
+            "brand": "OVO Energy",
+            "plan_id": "OVO803497MR@VEC",
+            "plan_name": "The EV Plan - OCT2026",
+            "tariff_type": "TIME_OF_USE_CONT_LOAD",
+            "supply_c_day": 143.1,
+            "peak_c_kwh": 49.06,
+            "shoulder_c_kwh": 4.5,
+            "offpeak_c_kwh": 4.5,
+            "solar_sponge_c_kwh": 18.12,
+            "peak_window": "",
+            "offpeak_window": "Daily 11:00–16:00",
+            "fit_c_kwh": 0.5,
+            "spread_c_kwh": 44.56
+          },
+          {
+            "brand": "Origin Energy",
+            "plan_id": "OR2803110MR@VEC",
+            "plan_name": "Origin Battery Charge - Oct'26 (Time of Use + Dedicated Circuit)",
+            "tariff_type": "TIME_OF_USE_CONT_LOAD",
+            "supply_c_day": 128.2,
+            "peak_c_kwh": 41.42,
+            "shoulder_c_kwh": 0.0,
+            "offpeak_c_kwh": 0.0,
+            "solar_sponge_c_kwh": 0.0,
+            "peak_window": "",
+            "offpeak_window": "Daily 11:00–15:00",
+            "fit_c_kwh": 11.0,
+            "spread_c_kwh": 41.42
+          },
+          {
+            "brand": "Origin Energy",
+            "plan_id": "OR2799062MR@VEC",
+            "plan_name": "Origin Battery Charge - Oct'26 (Time of Use)",
+            "tariff_type": "TIME_OF_USE",
+            "supply_c_day": 128.2,
+            "peak_c_kwh": 41.42,
+            "shoulder_c_kwh": 0.0,
+            "offpeak_c_kwh": 0.0,
+            "solar_sponge_c_kwh": 0.0,
+            "peak_window": "",
+            "offpeak_window": "Daily 11:00–15:00",
+            "fit_c_kwh": 11.0,
+            "spread_c_kwh": 41.42
+          },
+          {
+            "brand": "EnergyAustralia",
+            "plan_id": "TRU810524MR@VEC",
+            "plan_name": "Home 365 - Time of Use - $200 Credit",
+            "tariff_type": "TIME_OF_USE",
+            "supply_c_day": 128.2,
+            "peak_c_kwh": 47.64,
+            "shoulder_c_kwh": 17.59,
+            "offpeak_c_kwh": 17.59,
+            "solar_sponge_c_kwh": 17.59,
+            "peak_window": "",
+            "offpeak_window": "Daily 11:00–16:00",
+            "fit_c_kwh": 1.5,
+            "spread_c_kwh": 30.05
+          }
+        ],
+        "flat_plans": [
+          {
+            "brand": "AGL",
+            "plan_id": "AGD814388MR@VEC",
+            "plan_name": "AGL Residential Smart Saver - New to AGL",
+            "tariff_type": "SINGLE_RATE",
+            "supply_c_day": 115.4,
+            "usage_c_kwh": 28.78,
+            "fit_c_kwh": 0.5
+          },
+          {
+            "brand": "Alinta Energy",
+            "plan_id": "ALI815316MR@VEC",
+            "plan_name": "SolarBalance Ready - Single Rate",
+            "tariff_type": "SINGLE_RATE",
+            "supply_c_day": 115.4,
+            "usage_c_kwh": 28.79,
+            "fit_c_kwh": null
+          },
+          {
+            "brand": "Alinta Energy",
+            "plan_id": "ALI815317MR@VEC",
+            "plan_name": "SolarBalance Ready - Single Rate + CL",
+            "tariff_type": "SINGLE_RATE_CONT_LOAD",
+            "supply_c_day": 115.4,
+            "usage_c_kwh": 28.79,
+            "fit_c_kwh": null
+          }
+        ]
+      },
+      "sapn": {
+        "distributor": "sapn",
+        "label": "SA Power Networks (South Australia)",
+        "state": "SA",
+        "nem_region": "SA1",
+        "market_type": "cdr_competitive",
+        "sample_postcodes": [
+          "5000",
+          "5006",
+          "5007",
+          "5008",
+          "5009",
+          "5010",
+          "5011",
+          "5012",
+          "5013",
+          "5014"
+        ],
+        "flat_median_c_kwh": 49.24,
+        "flat_supply_c_day": 175.6,
+        "plans_sampled": 12,
+        "tou_plans": [
+          {
+            "brand": "Origin Energy",
+            "plan_id": "ORI1202137MRE2@EME",
+            "plan_name": "Origin Battery Charge",
+            "tariff_type": "TIME_OF_USE_CONT_LOAD",
+            "supply_c_day": 180.1,
+            "peak_c_kwh": 60.7,
+            "shoulder_c_kwh": 44.0,
+            "offpeak_c_kwh": 50.9,
+            "solar_sponge_c_kwh": 0.0,
+            "peak_window": "Daily 16:00–21:59, Daily 06:00–08:59",
+            "offpeak_window": "Daily 22:00–05:59",
+            "fit_c_kwh": 11.0,
+            "spread_c_kwh": 60.7
+          },
+          {
+            "brand": "OVO Energy",
+            "plan_id": "OVO1110158SRE3@EME",
+            "plan_name": "Basic Standing Offer (Solar Sharer)",
+            "tariff_type": "TIME_OF_USE",
+            "supply_c_day": 180.1,
+            "peak_c_kwh": 58.84,
+            "shoulder_c_kwh": 19.66,
+            "offpeak_c_kwh": 0.0,
+            "solar_sponge_c_kwh": 0.0,
+            "peak_window": "Daily 06:00–09:59, Daily 16:00–23:59",
+            "offpeak_window": "Daily 12:00–14:59",
+            "fit_c_kwh": null,
+            "spread_c_kwh": 58.84
+          },
+          {
+            "brand": "OVO Energy",
+            "plan_id": "OVO723814MRE23@EME",
+            "plan_name": "The EV Plan",
+            "tariff_type": "TIME_OF_USE_CONT_LOAD",
+            "supply_c_day": 194.4,
+            "peak_c_kwh": 60.71,
+            "shoulder_c_kwh": 18.4,
+            "offpeak_c_kwh": 4.5,
+            "solar_sponge_c_kwh": 18.4,
+            "peak_window": "Daily 06:00–09:59, Daily 16:00–23:59",
+            "offpeak_window": "Daily 00:00–05:59",
+            "fit_c_kwh": 1.0,
+            "spread_c_kwh": 56.21
+          },
+          {
+            "brand": "EnergyAustralia",
+            "plan_id": "ENE379811MRE26@EME",
+            "plan_name": "Flexi Plan",
+            "tariff_type": "TIME_OF_USE_CONT_LOAD",
+            "supply_c_day": 180.1,
+            "peak_c_kwh": 56.22,
+            "shoulder_c_kwh": 17.04,
+            "offpeak_c_kwh": 32.55,
+            "solar_sponge_c_kwh": 17.04,
+            "peak_window": "Daily 06:00–09:59, Daily 16:00–23:59",
+            "offpeak_window": "Daily 00:00–05:59",
+            "fit_c_kwh": 3.0,
+            "spread_c_kwh": 39.18
+          },
+          {
+            "brand": "AGL",
+            "plan_id": "AGL1067269MRE2@EME",
+            "plan_name": "Residential Smart Saver - 3rd Party",
+            "tariff_type": "TIME_OF_USE_CONT_LOAD",
+            "supply_c_day": 171.0,
+            "peak_c_kwh": 53.41,
+            "shoulder_c_kwh": 16.18,
+            "offpeak_c_kwh": 30.92,
+            "solar_sponge_c_kwh": 16.18,
+            "peak_window": "Daily 06:00–09:59, Daily 16:00–23:59",
+            "offpeak_window": "Daily 00:00–05:59",
+            "fit_c_kwh": 1.0,
+            "spread_c_kwh": 37.23
+          }
+        ],
+        "flat_plans": [
+          {
+            "brand": "Alinta Energy",
+            "plan_id": "ALI1115536MRE8@EME",
+            "plan_name": "SolarBalance Choice - Demand Single Rate",
+            "tariff_type": "SINGLE_RATE",
+            "supply_c_day": 81.9,
+            "usage_c_kwh": 49.24,
+            "fit_c_kwh": 5.0
+          },
+          {
+            "brand": "Alinta Energy",
+            "plan_id": "ALI1115540MRE8@EME",
+            "plan_name": "SolarBalance Choice - Demand Single Rate + CL",
+            "tariff_type": "SINGLE_RATE_CONT_LOAD",
+            "supply_c_day": 81.9,
+            "usage_c_kwh": 49.24,
+            "fit_c_kwh": 5.0
+          },
+          {
+            "brand": "EnergyAustralia",
+            "plan_id": "ENE360418MRE29@EME",
+            "plan_name": "Solar Max",
+            "tariff_type": "SINGLE_RATE",
+            "supply_c_day": 180.1,
+            "usage_c_kwh": 41.91,
+            "fit_c_kwh": 8.0
+          }
+        ]
+      },
+      "tasnetworks": {
+        "distributor": "tasnetworks",
+        "label": "TasNetworks (Tasmania)",
+        "state": "TAS",
+        "nem_region": "TAS1",
+        "market_type": "cdr_competitive",
+        "sample_postcodes": [
+          "7000",
+          "7004",
+          "7005",
+          "7007",
+          "7008",
+          "7009",
+          "7010",
+          "7011",
+          "7012",
+          "7015"
+        ],
+        "flat_median_c_kwh": 26.35,
+        "flat_supply_c_day": 172.3,
+        "plans_sampled": 3,
+        "tou_plans": [
+          {
+            "brand": "Aurora Energy",
+            "plan_id": "AUR1119268RRE2@EME",
+            "plan_name": "aurora+ on Time of Use",
+            "tariff_type": "TIME_OF_USE",
+            "supply_c_day": 172.3,
+            "peak_c_kwh": 36.19,
+            "shoulder_c_kwh": null,
+            "offpeak_c_kwh": 17.02,
+            "solar_sponge_c_kwh": 17.02,
+            "peak_window": "Mon–Fri 07:00–09:59, Mon–Fri 16:00–20:59",
+            "offpeak_window": "Mon–Fri 10:00–15:59, Mon–Fri 21:00–06:59",
+            "fit_c_kwh": 9.28,
+            "spread_c_kwh": 19.17
+          }
+        ],
+        "flat_plans": [
+          {
+            "brand": "Aurora Energy",
+            "plan_id": "AUR1119318RRE2@EME",
+            "plan_name": "Residential Single Rate",
+            "tariff_type": "SINGLE_RATE",
+            "supply_c_day": 182.0,
+            "usage_c_kwh": 24.75,
+            "fit_c_kwh": 9.28
+          },
+          {
+            "brand": "Aurora Energy",
+            "plan_id": "AUR1119267RRE2@EME",
+            "plan_name": "aurora+ on Flat Rate",
+            "tariff_type": "SINGLE_RATE_CONT_LOAD",
+            "supply_c_day": 167.7,
+            "usage_c_kwh": 27.95,
+            "fit_c_kwh": 9.28
+          }
+        ]
+      },
+      "evoenergy": {
+        "distributor": "evoenergy",
+        "label": "Evoenergy (ACT)",
+        "state": "ACT",
+        "nem_region": "NSW1",
+        "market_type": "cdr_competitive",
+        "sample_postcodes": [
+          "2600",
+          "2601",
+          "2602",
+          "2603",
+          "2604",
+          "2605",
+          "2606",
+          "2607",
+          "2609",
+          "2611"
+        ],
+        "flat_median_c_kwh": 36.89,
+        "flat_supply_c_day": 124.8,
+        "plans_sampled": 12,
+        "tou_plans": [
+          {
+            "brand": "Origin Energy",
+            "plan_id": "ORI1222110MRE1@EME",
+            "plan_name": "Origin Battery Charge",
+            "tariff_type": "TIME_OF_USE_CONT_LOAD",
+            "supply_c_day": 126.5,
+            "peak_c_kwh": 43.5,
+            "shoulder_c_kwh": 35.94,
+            "offpeak_c_kwh": 39.71,
+            "solar_sponge_c_kwh": 0.0,
+            "peak_window": "Daily 16:00–21:59, Daily 06:00–08:59",
+            "offpeak_window": "Daily 22:00–05:59",
+            "fit_c_kwh": 11.0,
+            "spread_c_kwh": 43.5
+          },
+          {
+            "brand": "EnergyAustralia",
+            "plan_id": "ENE996129MRE6@EME",
+            "plan_name": "Balance Plan - My Connect (7 day TOU Interval)",
+            "tariff_type": "TIME_OF_USE_CONT_LOAD",
+            "supply_c_day": 136.4,
+            "peak_c_kwh": 50.02,
+            "shoulder_c_kwh": 19.73,
+            "offpeak_c_kwh": 32.16,
+            "solar_sponge_c_kwh": 19.73,
+            "peak_window": "Daily 07:00–08:59, Daily 17:00–20:59",
+            "offpeak_window": "Daily 09:00–10:59, Daily 15:00–16:59",
+            "fit_c_kwh": 3.0,
+            "spread_c_kwh": 30.29
+          },
+          {
+            "brand": "Origin Energy",
+            "plan_id": "ORI1222109MRE1@EME",
+            "plan_name": "Origin Battery Earner",
+            "tariff_type": "TIME_OF_USE",
+            "supply_c_day": 112.0,
+            "peak_c_kwh": 47.96,
+            "shoulder_c_kwh": null,
+            "offpeak_c_kwh": 24.97,
+            "solar_sponge_c_kwh": null,
+            "peak_window": "Daily 17:00–20:59",
+            "offpeak_window": "Daily 21:00–16:59",
+            "fit_c_kwh": 15.0,
+            "spread_c_kwh": 22.99
+          },
+          {
+            "brand": "EnergyAustralia",
+            "plan_id": "ENE996135MRE6@EME",
+            "plan_name": "Balance Plan - Residential Connections",
+            "tariff_type": "TIME_OF_USE",
+            "supply_c_day": 136.4,
+            "peak_c_kwh": 49.04,
+            "shoulder_c_kwh": 35.31,
+            "offpeak_c_kwh": 28.04,
+            "solar_sponge_c_kwh": null,
+            "peak_window": "Daily 07:00–08:59, Daily 17:00–19:59",
+            "offpeak_window": "Daily 22:00–06:59",
+            "fit_c_kwh": 3.0,
+            "spread_c_kwh": 21.0
+          },
+          {
+            "brand": "Red Energy",
+            "plan_id": "RED758395MRE10@EME",
+            "plan_name": "Living Energy Saver (SunSoak)",
+            "tariff_type": "TIME_OF_USE",
+            "supply_c_day": 122.5,
+            "peak_c_kwh": 41.79,
+            "shoulder_c_kwh": null,
+            "offpeak_c_kwh": 27.91,
+            "solar_sponge_c_kwh": 23.38,
+            "peak_window": "Daily 07:00–08:59, Daily 17:00–20:59",
+            "offpeak_window": "Daily 09:00–10:59, Daily 15:00–16:59",
+            "fit_c_kwh": 2.5,
+            "spread_c_kwh": 18.41
+          }
+        ],
+        "flat_plans": [
+          {
+            "brand": "ActewAGL",
+            "plan_id": "ACT985305MRE9@EME",
+            "plan_name": "Power On plan with controlled load",
+            "tariff_type": "SINGLE_RATE_CONT_LOAD",
+            "supply_c_day": 123.0,
+            "usage_c_kwh": 34.05,
+            "fit_c_kwh": 2.5
+          },
+          {
+            "brand": "ActewAGL",
+            "plan_id": "ACT345475MRE12@EME",
+            "plan_name": "Battery Saver",
+            "tariff_type": "SINGLE_RATE",
+            "supply_c_day": 134.2,
+            "usage_c_kwh": 36.95,
+            "fit_c_kwh": 6.0
+          },
+          {
+            "brand": "ActewAGL",
+            "plan_id": "ACT345476MRE13@EME",
+            "plan_name": "Battery Saver with controlled load",
+            "tariff_type": "SINGLE_RATE_CONT_LOAD",
+            "supply_c_day": 134.2,
+            "usage_c_kwh": 36.95,
+            "fit_c_kwh": 6.0
+          }
+        ]
+      },
+      "wa_regulated": {
+        "distributor": "wa_regulated",
+        "label": "Synergy / Horizon Power (WA — Regulated)",
+        "state": "WA",
+        "nem_region": null,
+        "market_type": "regulated",
+        "sample_postcodes": [],
+        "flat_median_c_kwh": null,
+        "flat_supply_c_day": null,
+        "plans_sampled": 0,
+        "tou_plans": [],
+        "flat_plans": [],
+        "regulated_note": "Western Australia (SWIS/Synergy & regional Horizon Power) is outside the NEM and CDR Energy scheme. Residential tariffs (A1 Home Plan and Midday Saver ToU) are set annually by the WA Government."
+      },
+      "nt_regulated": {
+        "distributor": "nt_regulated",
+        "label": "Jacana Energy (NT — Regulated)",
+        "state": "NT",
+        "nem_region": null,
+        "market_type": "regulated",
+        "sample_postcodes": [],
+        "flat_median_c_kwh": null,
+        "flat_supply_c_day": null,
+        "plans_sampled": 0,
+        "tou_plans": [],
+        "flat_plans": [],
+        "regulated_note": "Northern Territory (Jacana Energy) is outside the NEM and CDR Energy scheme. Residential electricity tariffs are set by NT Government Pricing Order."
+      }
+    }
+  },
+  "aemo_wholesale_24h": {
+    "source_url": "https://nemweb.com.au/Reports/Current/Daily_Reports/",
+    "dates_averaged": [
+      "2026-11-30",
+      "2026-12-01",
+      "2026-12-02"
+    ],
+    "days_averaged": 3,
+    "by_region": {
+      "NSW1": {
+        "region": "NSW1",
+        "hourly_avg_mwh": [
+          118.0,
+          108.56,
+          102.38,
+          97.96,
+          107.86,
+          88.99,
+          35.82,
+          27.62,
+          20.43,
+          16.19,
+          15.41,
+          9.33,
+          15.55,
+          20.22,
+          24.33,
+          29.34,
+          66.72,
+          110.87,
+          126.96,
+          130.94,
+          122.97,
+          118.61,
+          125.28,
+          121.79
+        ],
+        "negative_price_hours_count": 0,
+        "negative_intervals_pct": 10.4,
+        "midday_avg_mwh": 16.97,
+        "evening_peak_avg_mwh": 122.93,
+        "evening_minus_midday_mwh": 105.96,
+        "intervals_sampled": 1728
+      },
+      "QLD1": {
+        "region": "QLD1",
+        "hourly_avg_mwh": [
+          102.45,
+          97.55,
+          92.68,
+          89.22,
+          100.58,
+          81.81,
+          10.17,
+          4.86,
+          1.03,
+          -0.7,
+          -1.66,
+          -1.02,
+          -0.44,
+          -2.8,
+          -5.28,
+          17.48,
+          63.35,
+          110.96,
+          125.81,
+          127.01,
+          118.11,
+          112.53,
+          115.81,
+          109.41
+        ],
+        "negative_price_hours_count": 6,
+        "negative_intervals_pct": 23.1,
+        "midday_avg_mwh": -2.24,
+        "evening_peak_avg_mwh": 120.47,
+        "evening_minus_midday_mwh": 122.71,
+        "intervals_sampled": 1728
+      },
+      "VIC1": {
+        "region": "VIC1",
+        "hourly_avg_mwh": [
+          202.1,
+          194.21,
+          240.08,
+          126.86,
+          53.29,
+          39.31,
+          13.89,
+          4.61,
+          -6.41,
+          -11.62,
+          -9.76,
+          -9.65,
+          -11.46,
+          -14.8,
+          -14.32,
+          -10.98,
+          0.85,
+          27.07,
+          109.45,
+          133.41,
+          141.03,
+          120.04,
+          125.8,
+          148.56
+        ],
+        "negative_price_hours_count": 8,
+        "negative_intervals_pct": 38.2,
+        "midday_avg_mwh": -12.0,
+        "evening_peak_avg_mwh": 102.74,
+        "evening_minus_midday_mwh": 114.74,
+        "intervals_sampled": 1728
+      },
+      "SA1": {
+        "region": "SA1",
+        "hourly_avg_mwh": [
+          198.17,
+          159.87,
+          150.79,
+          161.36,
+          85.58,
+          76.71,
+          69.86,
+          74.26,
+          1.51,
+          13.52,
+          6.47,
+          15.92,
+          8.44,
+          -3.91,
+          -4.24,
+          1.99,
+          26.28,
+          92.22,
+          152.86,
+          173.06,
+          179.01,
+          162.77,
+          151.88,
+          174.25
+        ],
+        "negative_price_hours_count": 2,
+        "negative_intervals_pct": 29.3,
+        "midday_avg_mwh": 4.54,
+        "evening_peak_avg_mwh": 149.29,
+        "evening_minus_midday_mwh": 144.75,
+        "intervals_sampled": 1728
+      },
+      "TAS1": {
+        "region": "TAS1",
+        "hourly_avg_mwh": [
+          180.57,
+          174.25,
+          213.81,
+          113.28,
+          47.18,
+          49.62,
+          19.82,
+          24.63,
+          -2.81,
+          -9.28,
+          -10.47,
+          -9.52,
+          -10.41,
+          -13.57,
+          -14.22,
+          -11.0,
+          1.54,
+          26.25,
+          102.34,
+          119.78,
+          128.66,
+          107.3,
+          112.62,
+          124.87
+        ],
+        "negative_price_hours_count": 8,
+        "negative_intervals_pct": 36.1,
+        "midday_avg_mwh": -11.64,
+        "evening_peak_avg_mwh": 94.26,
+        "evening_minus_midday_mwh": 105.9,
+        "intervals_sampled": 1728
+      }
+    }
+  },
+  "banking_rates": {
+    "rba_benchmarks": {
+      "rba_f6_new_owner_occ_variable_pct": 6.2,
+      "rba_f6_existing_owner_occ_variable_pct": null,
+      "rba_f5_discounted_owner_occ_variable_pct": 7.05,
+      "rba_f5_standard_owner_occ_variable_pct": null
+    },
+    "summary": {
+      "lenders_checked": 8,
+      "lowest_live_oo_variable_pct": 6.39,
+      "median_live_oo_variable_pct": 6.59,
+      "highest_live_savings_pct": 5.9,
+      "loyalty_tax_vs_rba_discounted_pp": 0.66
+    },
+    "loyalty_tax_examples": {
+      "compared_rates": "RBA F5 discounted variable (7.05%) vs lowest live CDR variable (6.39%)",
+      "rate_gap_pp": 0.66,
+      "annual_saving_500k_25yr_aud": 2497,
+      "annual_saving_600k_25yr_aud": 2997,
+      "annual_saving_750k_25yr_aud": 3746
+    },
+    "lenders": [
+      {
+        "lender": "Bendigo Bank",
+        "mortgage_products_count": 9,
+        "best_oo_variable_pct": 6.39,
+        "best_oo_comparison_pct": 6.54,
+        "best_oo_product": "Bendigo Express Home Loan",
+        "best_oo_lowest_any_lvr_pct": 6.39,
+        "best_inv_variable_pct": 6.59,
+        "best_inv_product": "Bendigo Express Home Loan",
+        "best_savings_max_pct": 5.25,
+        "best_savings_base_pct": 0.1,
+        "best_savings_product": "Bendigo Reward Saver",
+        "best_savings_rate_type": "bonus_total"
+      },
+      {
+        "lender": "Up",
+        "mortgage_products_count": 1,
+        "best_oo_variable_pct": 6.45,
+        "best_oo_comparison_pct": 6.45,
+        "best_oo_product": "Up Home Loan",
+        "best_oo_lowest_any_lvr_pct": 6.45,
+        "best_inv_variable_pct": 6.6,
+        "best_inv_product": "Up Home Loan",
+        "best_savings_max_pct": 3.85,
+        "best_savings_base_pct": 0.0,
+        "best_savings_product": "Up Saver",
+        "best_savings_rate_type": "bonus_total"
+      },
+      {
+        "lender": "ING",
+        "mortgage_products_count": 3,
+        "best_oo_variable_pct": 6.54,
+        "best_oo_comparison_pct": 6.57,
+        "best_oo_product": "Mortgage Simplifier",
+        "best_oo_lowest_any_lvr_pct": 6.54,
+        "best_inv_variable_pct": 6.64,
+        "best_inv_product": "Mortgage Simplifier",
+        "best_savings_max_pct": 5.9,
+        "best_savings_base_pct": 2.75,
+        "best_savings_product": "Savings Booster",
+        "best_savings_rate_type": "bonus_total"
+      },
+      {
+        "lender": "Westpac",
+        "mortgage_products_count": 11,
+        "best_oo_variable_pct": 6.59,
+        "best_oo_comparison_pct": 6.6,
+        "best_oo_product": "Flexi First: Our lowest online variable home loan rate (Owner Occupied)",
+        "best_oo_lowest_any_lvr_pct": 6.49,
+        "best_inv_variable_pct": 6.64,
+        "best_inv_product": "Flexi First: Our lowest online variable home loan rate (Investor)",
+        "best_savings_max_pct": 5.5,
+        "best_savings_base_pct": 0.1,
+        "best_savings_product": "Westpac Life",
+        "best_savings_rate_type": "bonus_total"
+      },
+      {
+        "lender": "Macquarie",
+        "mortgage_products_count": 2,
+        "best_oo_variable_pct": 6.59,
+        "best_oo_comparison_pct": 6.62,
+        "best_oo_product": "Macquarie Basic Home Loan",
+        "best_oo_lowest_any_lvr_pct": 6.54,
+        "best_inv_variable_pct": 6.64,
+        "best_inv_product": "Macquarie Basic Home Loan",
+        "best_savings_max_pct": 5.5,
+        "best_savings_base_pct": 5.5,
+        "best_savings_product": "Macquarie Savings Account",
+        "best_savings_rate_type": "ongoing_base"
+      },
+      {
+        "lender": "CommBank",
+        "mortgage_products_count": 16,
+        "best_oo_variable_pct": 6.64,
+        "best_oo_comparison_pct": 6.66,
+        "best_oo_product": "Digi Home Loan (Owner Occupied)",
+        "best_oo_lowest_any_lvr_pct": 6.59,
+        "best_inv_variable_pct": 6.69,
+        "best_inv_product": "Digi Home Loan (Investment)",
+        "best_savings_max_pct": 5.75,
+        "best_savings_base_pct": 2.5,
+        "best_savings_product": "NetBank Saver",
+        "best_savings_rate_type": "introductory"
+      },
+      {
+        "lender": "NAB",
+        "mortgage_products_count": 4,
+        "best_oo_variable_pct": 6.69,
+        "best_oo_comparison_pct": 6.82,
+        "best_oo_product": "NAB Tailored Home Loan",
+        "best_oo_lowest_any_lvr_pct": 6.54,
+        "best_inv_variable_pct": 6.7,
+        "best_inv_product": "NAB Tailored Home Loan",
+        "best_savings_max_pct": 5.75,
+        "best_savings_base_pct": 1.85,
+        "best_savings_product": "NAB iSaver",
+        "best_savings_rate_type": "bonus_total"
+      },
+      {
+        "lender": "ANZ",
+        "mortgage_products_count": 3,
+        "best_oo_variable_pct": 7.04,
+        "best_oo_comparison_pct": 7.04,
+        "best_oo_product": "ANZ Simplicity PLUS",
+        "best_oo_lowest_any_lvr_pct": 6.89,
+        "best_inv_variable_pct": 7.14,
+        "best_inv_product": "ANZ Simplicity PLUS",
+        "best_savings_max_pct": 4.25,
+        "best_savings_base_pct": 0.01,
+        "best_savings_product": "ANZ Progress Saver",
+        "best_savings_rate_type": "bonus_total"
+      }
+    ]
+  },
+  "broadband_mba": {
+    "report": "ACCC Measuring Broadband Australia — Report 33 (Jun 2026)",
+    "source_url": "https://data.gov.au/data/dataset/e77ecbd5-c02e-475b-81a7-da98418790c4/resource/7cf4c94a-c7c4-4756-87de-95cf104623a7/download/mba-report-33-data-release.csv",
+    "license": "CC BY 2.5 AU (ACCC)",
+    "total_services_tested": 1727,
+    "by_rsp_fixed_line_overall": [
+      {
+        "rsp": "Leaptel",
+        "sample_count": 67,
+        "busy_hour_dl_pct": 102.3,
+        "all_hour_dl_pct": 102.5,
+        "busy_hour_ul_pct": 92.1,
+        "latency_ms": 7.5,
+        "avg_daily_outages": 0.09,
+        "underperforming_pct": 4.5
+      },
+      {
+        "rsp": "Dodo & iPrimus",
+        "sample_count": 112,
+        "busy_hour_dl_pct": 102.3,
+        "all_hour_dl_pct": 102.8,
+        "busy_hour_ul_pct": 91.6,
+        "latency_ms": 10.1,
+        "avg_daily_outages": 0.32,
+        "underperforming_pct": 4.5
+      },
+      {
+        "rsp": "TPG",
+        "sample_count": 103,
+        "busy_hour_dl_pct": 101.9,
+        "all_hour_dl_pct": 102.6,
+        "busy_hour_ul_pct": 87.9,
+        "latency_ms": 10.4,
+        "avg_daily_outages": 0.19,
+        "underperforming_pct": 1.0
+      },
+      {
+        "rsp": "Exetel",
+        "sample_count": 125,
+        "busy_hour_dl_pct": 101.6,
+        "all_hour_dl_pct": 102.0,
+        "busy_hour_ul_pct": 91.9,
+        "latency_ms": 7.1,
+        "avg_daily_outages": 0.08,
+        "underperforming_pct": 5.6
+      },
+      {
+        "rsp": "Optus",
+        "sample_count": 85,
+        "busy_hour_dl_pct": 101.0,
+        "all_hour_dl_pct": 101.6,
+        "busy_hour_ul_pct": 89.5,
+        "latency_ms": 9.5,
+        "avg_daily_outages": 0.08,
+        "underperforming_pct": 4.7
+      },
+      {
+        "rsp": "Superloop",
+        "sample_count": 96,
+        "busy_hour_dl_pct": 101.0,
+        "all_hour_dl_pct": 101.5,
+        "busy_hour_ul_pct": 91.0,
+        "latency_ms": 8.5,
+        "avg_daily_outages": 0.2,
+        "underperforming_pct": 4.2
+      },
+      {
+        "rsp": "iiNet",
+        "sample_count": 77,
+        "busy_hour_dl_pct": 99.5,
+        "all_hour_dl_pct": 100.1,
+        "busy_hour_ul_pct": 88.3,
+        "latency_ms": 11.6,
+        "avg_daily_outages": 0.08,
+        "underperforming_pct": 3.9
+      },
+      {
+        "rsp": "Telstra",
+        "sample_count": 133,
+        "busy_hour_dl_pct": 99.5,
+        "all_hour_dl_pct": 100.1,
+        "busy_hour_ul_pct": 92.0,
+        "latency_ms": 9.9,
+        "avg_daily_outages": 0.18,
+        "underperforming_pct": 7.5
+      },
+      {
+        "rsp": "Aussie Broadband",
+        "sample_count": 131,
+        "busy_hour_dl_pct": 95.2,
+        "all_hour_dl_pct": 95.7,
+        "busy_hour_ul_pct": 89.7,
+        "latency_ms": 10.1,
+        "avg_daily_outages": 0.21,
+        "underperforming_pct": 7.6
+      },
+      {
+        "rsp": "Other RSPs",
+        "sample_count": 547,
+        "busy_hour_dl_pct": 91.2,
+        "all_hour_dl_pct": 91.8,
+        "busy_hour_ul_pct": 90.2,
+        "latency_ms": 8.0,
+        "avg_daily_outages": 0.51,
+        "underperforming_pct": 7.3
+      }
+    ],
+    "by_tier": {
+      "25_mbps": [
+        {
+          "rsp": "Telstra",
+          "sample_count": 14,
+          "busy_hour_dl_pct": 107.4,
+          "all_hour_dl_pct": 108.2,
+          "busy_hour_ul_pct": 94.4,
+          "latency_ms": 12.4,
+          "avg_daily_outages": 0.04,
+          "underperforming_pct": 0.0
+        },
+        {
+          "rsp": "Aussie Broadband",
+          "sample_count": 9,
+          "busy_hour_dl_pct": 106.0,
+          "all_hour_dl_pct": 106.7,
+          "busy_hour_ul_pct": 84.4,
+          "latency_ms": 10.0,
+          "avg_daily_outages": 0.19,
+          "underperforming_pct": 0.0
+        },
+        {
+          "rsp": "Other RSPs",
+          "sample_count": 29,
+          "busy_hour_dl_pct": 102.7,
+          "all_hour_dl_pct": 104.4,
+          "busy_hour_ul_pct": 86.4,
+          "latency_ms": 24.7,
+          "avg_daily_outages": 0.26,
+          "underperforming_pct": 0.0
+        },
+        {
+          "rsp": "Dodo & iPrimus",
+          "sample_count": 14,
+          "busy_hour_dl_pct": 102.7,
+          "all_hour_dl_pct": 103.6,
+          "busy_hour_ul_pct": 93.8,
+          "latency_ms": 14.5,
+          "avg_daily_outages": 0.12,
+          "underperforming_pct": 0.0
+        },
+        {
+          "rsp": "iiNet",
+          "sample_count": 7,
+          "busy_hour_dl_pct": 101.6,
+          "all_hour_dl_pct": 102.9,
+          "busy_hour_ul_pct": 92.7,
+          "latency_ms": 12.3,
+          "avg_daily_outages": 0.08,
+          "underperforming_pct": 0.0
+        },
+        {
+          "rsp": "TPG",
+          "sample_count": 12,
+          "busy_hour_dl_pct": 100.5,
+          "all_hour_dl_pct": 101.6,
+          "busy_hour_ul_pct": 84.5,
+          "latency_ms": 16.3,
+          "avg_daily_outages": 0.85,
+          "underperforming_pct": 0.0
+        }
+      ],
+      "50_mbps": [
+        {
+          "rsp": "Leaptel",
+          "sample_count": 6,
+          "busy_hour_dl_pct": 103.7,
+          "all_hour_dl_pct": 104.0,
+          "busy_hour_ul_pct": 83.7,
+          "latency_ms": 7.9,
+          "avg_daily_outages": 0.03,
+          "underperforming_pct": 0.0
+        },
+        {
+          "rsp": "Superloop",
+          "sample_count": 10,
+          "busy_hour_dl_pct": 103.5,
+          "all_hour_dl_pct": 104.3,
+          "busy_hour_ul_pct": 87.0,
+          "latency_ms": 12.3,
+          "avg_daily_outages": 0.16,
+          "underperforming_pct": 0.0
+        },
+        {
+          "rsp": "TPG",
+          "sample_count": 32,
+          "busy_hour_dl_pct": 102.0,
+          "all_hour_dl_pct": 103.1,
+          "busy_hour_ul_pct": 84.6,
+          "latency_ms": 12.3,
+          "avg_daily_outages": 0.11,
+          "underperforming_pct": 0.0
+        },
+        {
+          "rsp": "Dodo & iPrimus",
+          "sample_count": 23,
+          "busy_hour_dl_pct": 101.8,
+          "all_hour_dl_pct": 102.6,
+          "busy_hour_ul_pct": 85.0,
+          "latency_ms": 11.8,
+          "avg_daily_outages": 0.34,
+          "underperforming_pct": 4.3
+        },
+        {
+          "rsp": "Exetel",
+          "sample_count": 15,
+          "busy_hour_dl_pct": 101.2,
+          "all_hour_dl_pct": 102.5,
+          "busy_hour_ul_pct": 86.4,
+          "latency_ms": 10.0,
+          "avg_daily_outages": 0.07,
+          "underperforming_pct": 6.7
+        },
+        {
+          "rsp": "iiNet",
+          "sample_count": 26,
+          "busy_hour_dl_pct": 100.9,
+          "all_hour_dl_pct": 101.9,
+          "busy_hour_ul_pct": 83.8,
+          "latency_ms": 12.9,
+          "avg_daily_outages": 0.1,
+          "underperforming_pct": 0.0
+        },
+        {
+          "rsp": "Aussie Broadband",
+          "sample_count": 14,
+          "busy_hour_dl_pct": 100.8,
+          "all_hour_dl_pct": 101.5,
+          "busy_hour_ul_pct": 82.9,
+          "latency_ms": 11.8,
+          "avg_daily_outages": 0.2,
+          "underperforming_pct": 7.1
+        },
+        {
+          "rsp": "Optus",
+          "sample_count": 27,
+          "busy_hour_dl_pct": 100.3,
+          "all_hour_dl_pct": 101.2,
+          "busy_hour_ul_pct": 82.5,
+          "latency_ms": 11.1,
+          "avg_daily_outages": 0.13,
+          "underperforming_pct": 3.7
+        },
+        {
+          "rsp": "Telstra",
+          "sample_count": 21,
+          "busy_hour_dl_pct": 98.4,
+          "all_hour_dl_pct": 99.4,
+          "busy_hour_ul_pct": 82.4,
+          "latency_ms": 13.5,
+          "avg_daily_outages": 0.36,
+          "underperforming_pct": 9.5
+        },
+        {
+          "rsp": "Other RSPs",
+          "sample_count": 34,
+          "busy_hour_dl_pct": 98.2,
+          "all_hour_dl_pct": 99.2,
+          "busy_hour_ul_pct": 86.7,
+          "latency_ms": 10.4,
+          "avg_daily_outages": 0.11,
+          "underperforming_pct": 11.8
+        }
+      ],
+      "100_mbps": [
+        {
+          "rsp": "TPG",
+          "sample_count": 7,
+          "busy_hour_dl_pct": 103.1,
+          "all_hour_dl_pct": 103.7,
+          "busy_hour_ul_pct": 93.8,
+          "latency_ms": 11.2,
+          "avg_daily_outages": 0.13,
+          "underperforming_pct": 0.0
+        },
+        {
+          "rsp": "Other RSPs",
+          "sample_count": 92,
+          "busy_hour_dl_pct": 98.1,
+          "all_hour_dl_pct": 102.4,
+          "busy_hour_ul_pct": 70.5,
+          "latency_ms": 35.5,
+          "avg_daily_outages": 0.15,
+          "underperforming_pct": 12.0
+        },
+        {
+          "rsp": "iiNet",
+          "sample_count": 8,
+          "busy_hour_dl_pct": 97.5,
+          "all_hour_dl_pct": 97.9,
+          "busy_hour_ul_pct": 91.3,
+          "latency_ms": 13.0,
+          "avg_daily_outages": 0.07,
+          "underperforming_pct": 12.5
+        },
+        {
+          "rsp": "Leaptel",
+          "sample_count": 5,
+          "busy_hour_dl_pct": 96.5,
+          "all_hour_dl_pct": 97.6,
+          "busy_hour_ul_pct": 91.8,
+          "latency_ms": 11.1,
+          "avg_daily_outages": 0.49,
+          "underperforming_pct": 0.0
+        },
+        {
+          "rsp": "Telstra",
+          "sample_count": 7,
+          "busy_hour_dl_pct": 93.0,
+          "all_hour_dl_pct": 94.0,
+          "busy_hour_ul_pct": 91.3,
+          "latency_ms": 13.3,
+          "avg_daily_outages": 0.01,
+          "underperforming_pct": 14.3
+        },
+        {
+          "rsp": "Optus",
+          "sample_count": 10,
+          "busy_hour_dl_pct": 91.9,
+          "all_hour_dl_pct": 92.7,
+          "busy_hour_ul_pct": 90.4,
+          "latency_ms": 12.0,
+          "avg_daily_outages": 0.03,
+          "underperforming_pct": 10.0
+        },
+        {
+          "rsp": "Superloop",
+          "sample_count": 9,
+          "busy_hour_dl_pct": 91.0,
+          "all_hour_dl_pct": 92.0,
+          "busy_hour_ul_pct": 90.1,
+          "latency_ms": 14.3,
+          "avg_daily_outages": 0.58,
+          "underperforming_pct": 11.1
+        },
+        {
+          "rsp": "Dodo & iPrimus",
+          "sample_count": 9,
+          "busy_hour_dl_pct": 90.2,
+          "all_hour_dl_pct": 90.8,
+          "busy_hour_ul_pct": 90.1,
+          "latency_ms": 13.4,
+          "avg_daily_outages": 0.07,
+          "underperforming_pct": 22.2
+        },
+        {
+          "rsp": "Aussie Broadband",
+          "sample_count": 18,
+          "busy_hour_dl_pct": 87.0,
+          "all_hour_dl_pct": 88.0,
+          "busy_hour_ul_pct": 89.1,
+          "latency_ms": 16.0,
+          "avg_daily_outages": 0.29,
+          "underperforming_pct": 16.7
+        }
+      ],
+      "250_mbps": [
+        {
+          "rsp": "Optus",
+          "sample_count": 5,
+          "busy_hour_dl_pct": 106.9,
+          "all_hour_dl_pct": 107.7,
+          "busy_hour_ul_pct": 94.0,
+          "latency_ms": 8.0,
+          "avg_daily_outages": 0.03,
+          "underperforming_pct": 0.0
+        },
+        {
+          "rsp": "Aussie Broadband",
+          "sample_count": 12,
+          "busy_hour_dl_pct": 100.3,
+          "all_hour_dl_pct": 100.9,
+          "busy_hour_ul_pct": 90.0,
+          "latency_ms": 9.1,
+          "avg_daily_outages": 0.04,
+          "underperforming_pct": 8.3
+        },
+        {
+          "rsp": "Superloop",
+          "sample_count": 11,
+          "busy_hour_dl_pct": 97.0,
+          "all_hour_dl_pct": 97.3,
+          "busy_hour_ul_pct": 85.9,
+          "latency_ms": 7.4,
+          "avg_daily_outages": 0.09,
+          "underperforming_pct": 9.1
+        },
+        {
+          "rsp": "Other RSPs",
+          "sample_count": 63,
+          "busy_hour_dl_pct": 68.6,
+          "all_hour_dl_pct": 74.3,
+          "busy_hour_ul_pct": 66.5,
+          "latency_ms": 38.5,
+          "avg_daily_outages": 0.11,
+          "underperforming_pct": 22.2
+        }
+      ],
+      "500_mbps": [
+        {
+          "rsp": "Dodo & iPrimus",
+          "sample_count": 53,
+          "busy_hour_dl_pct": 105.9,
+          "all_hour_dl_pct": 106.3,
+          "busy_hour_ul_pct": 93.5,
+          "latency_ms": 8.1,
+          "avg_daily_outages": 0.45,
+          "underperforming_pct": 0.0
+        },
+        {
+          "rsp": "Leaptel",
+          "sample_count": 49,
+          "busy_hour_dl_pct": 103.7,
+          "all_hour_dl_pct": 103.8,
+          "busy_hour_ul_pct": 92.8,
+          "latency_ms": 7.1,
+          "avg_daily_outages": 0.04,
+          "underperforming_pct": 4.1
+        },
+        {
+          "rsp": "TPG",
+          "sample_count": 37,
+          "busy_hour_dl_pct": 103.5,
+          "all_hour_dl_pct": 103.8,
+          "busy_hour_ul_pct": 92.0,
+          "latency_ms": 7.7,
+          "avg_daily_outages": 0.06,
+          "underperforming_pct": 2.7
+        },
+        {
+          "rsp": "Optus",
+          "sample_count": 39,
+          "busy_hour_dl_pct": 103.0,
+          "all_hour_dl_pct": 103.2,
+          "busy_hour_ul_pct": 93.1,
+          "latency_ms": 8.3,
+          "avg_daily_outages": 0.08,
+          "underperforming_pct": 5.1
+        },
+        {
+          "rsp": "Superloop",
+          "sample_count": 53,
+          "busy_hour_dl_pct": 102.4,
+          "all_hour_dl_pct": 102.9,
+          "busy_hour_ul_pct": 94.0,
+          "latency_ms": 7.2,
+          "avg_daily_outages": 0.14,
+          "underperforming_pct": 3.8
+        },
+        {
+          "rsp": "Exetel",
+          "sample_count": 93,
+          "busy_hour_dl_pct": 102.1,
+          "all_hour_dl_pct": 102.4,
+          "busy_hour_ul_pct": 92.4,
+          "latency_ms": 7.0,
+          "avg_daily_outages": 0.09,
+          "underperforming_pct": 5.4
+        },
+        {
+          "rsp": "iiNet",
+          "sample_count": 26,
+          "busy_hour_dl_pct": 100.0,
+          "all_hour_dl_pct": 100.3,
+          "busy_hour_ul_pct": 88.5,
+          "latency_ms": 10.8,
+          "avg_daily_outages": 0.08,
+          "underperforming_pct": 3.8
+        },
+        {
+          "rsp": "Telstra",
+          "sample_count": 73,
+          "busy_hour_dl_pct": 98.7,
+          "all_hour_dl_pct": 99.3,
+          "busy_hour_ul_pct": 93.7,
+          "latency_ms": 8.7,
+          "avg_daily_outages": 0.21,
+          "underperforming_pct": 8.2
+        },
+        {
+          "rsp": "Other RSPs",
+          "sample_count": 158,
+          "busy_hour_dl_pct": 95.8,
+          "all_hour_dl_pct": 96.6,
+          "busy_hour_ul_pct": 92.0,
+          "latency_ms": 7.9,
+          "avg_daily_outages": 0.26,
+          "underperforming_pct": 6.3
+        },
+        {
+          "rsp": "Aussie Broadband",
+          "sample_count": 72,
+          "busy_hour_dl_pct": 95.0,
+          "all_hour_dl_pct": 95.4,
+          "busy_hour_ul_pct": 92.2,
+          "latency_ms": 9.0,
+          "avg_daily_outages": 0.24,
+          "underperforming_pct": 5.6
+        }
+      ],
+      "750_mbps": [
+        {
+          "rsp": "Superloop",
+          "sample_count": 9,
+          "busy_hour_dl_pct": 103.1,
+          "all_hour_dl_pct": 103.1,
+          "busy_hour_ul_pct": 88.2,
+          "latency_ms": 6.9,
+          "avg_daily_outages": 0.19,
+          "underperforming_pct": 0.0
+        },
+        {
+          "rsp": "Telstra",
+          "sample_count": 17,
+          "busy_hour_dl_pct": 99.9,
+          "all_hour_dl_pct": 100.0,
+          "busy_hour_ul_pct": 94.4,
+          "latency_ms": 7.3,
+          "avg_daily_outages": 0.02,
+          "underperforming_pct": 5.9
+        },
+        {
+          "rsp": "TPG",
+          "sample_count": 14,
+          "busy_hour_dl_pct": 98.1,
+          "all_hour_dl_pct": 98.4,
+          "busy_hour_ul_pct": 87.0,
+          "latency_ms": 8.4,
+          "avg_daily_outages": 0.22,
+          "underperforming_pct": 0.0
+        },
+        {
+          "rsp": "Exetel",
+          "sample_count": 12,
+          "busy_hour_dl_pct": 97.2,
+          "all_hour_dl_pct": 97.5,
+          "busy_hour_ul_pct": 93.5,
+          "latency_ms": 4.9,
+          "avg_daily_outages": 0.03,
+          "underperforming_pct": 8.3
+        },
+        {
+          "rsp": "Dodo & iPrimus",
+          "sample_count": 13,
+          "busy_hour_dl_pct": 95.9,
+          "all_hour_dl_pct": 96.2,
+          "busy_hour_ul_pct": 94.1,
+          "latency_ms": 7.8,
+          "avg_daily_outages": 0.09,
+          "underperforming_pct": 15.4
+        },
+        {
+          "rsp": "iiNet",
+          "sample_count": 10,
+          "busy_hour_dl_pct": 94.8,
+          "all_hour_dl_pct": 94.6,
+          "busy_hour_ul_pct": 93.8,
+          "latency_ms": 9.0,
+          "avg_daily_outages": 0.03,
+          "underperforming_pct": 10.0
+        },
+        {
+          "rsp": "Leaptel",
+          "sample_count": 6,
+          "busy_hour_dl_pct": 94.4,
+          "all_hour_dl_pct": 94.5,
+          "busy_hour_ul_pct": 94.4,
+          "latency_ms": 6.5,
+          "avg_daily_outages": 0.19,
+          "underperforming_pct": 16.7
+        },
+        {
+          "rsp": "Other RSPs",
+          "sample_count": 24,
+          "busy_hour_dl_pct": 90.4,
+          "all_hour_dl_pct": 90.7,
+          "busy_hour_ul_pct": 91.4,
+          "latency_ms": 9.4,
+          "avg_daily_outages": 7.16,
+          "underperforming_pct": 12.5
+        },
+        {
+          "rsp": "Aussie Broadband",
+          "sample_count": 6,
+          "busy_hour_dl_pct": 82.2,
+          "all_hour_dl_pct": 83.1,
+          "busy_hour_ul_pct": 84.7,
+          "latency_ms": 5.4,
+          "avg_daily_outages": 0.07,
+          "underperforming_pct": 16.7
+        }
+      ],
+      "1000_mbps": [
+        {
+          "rsp": "Other RSPs",
+          "sample_count": 280,
+          "busy_hour_dl_pct": 86.5,
+          "all_hour_dl_pct": 86.9,
+          "busy_hour_ul_pct": 89.8,
+          "latency_ms": 7.2,
+          "avg_daily_outages": 0.18,
+          "underperforming_pct": 7.1
+        }
+      ]
+    },
+    "by_technology": [
+      {
+        "technology": "Fibre to the Curb",
+        "sample_count": 34,
+        "busy_hour_dl_pct": 103.7,
+        "all_hour_dl_pct": 104.7,
+        "busy_hour_ul_pct": 92.4,
+        "latency_ms": 6.8,
+        "avg_daily_outages": 0.21,
+        "underperforming_pct": 0.0
+      },
+      {
+        "technology": "Fibre to the Premises",
+        "sample_count": 861,
+        "busy_hour_dl_pct": 97.4,
+        "all_hour_dl_pct": 97.9,
+        "busy_hour_ul_pct": 92.1,
+        "latency_ms": 6.6,
+        "avg_daily_outages": 0.33,
+        "underperforming_pct": 5.1
+      },
+      {
+        "technology": "Hybrid Fibre Coaxial",
+        "sample_count": 385,
+        "busy_hour_dl_pct": 96.3,
+        "all_hour_dl_pct": 96.9,
+        "busy_hour_ul_pct": 90.6,
+        "latency_ms": 11.0,
+        "avg_daily_outages": 0.25,
+        "underperforming_pct": 5.7
+      },
+      {
+        "technology": "Fibre to the Node",
+        "sample_count": 197,
+        "busy_hour_dl_pct": 94.6,
+        "all_hour_dl_pct": 95.6,
+        "busy_hour_ul_pct": 82.2,
+        "latency_ms": 15.3,
+        "avg_daily_outages": 0.22,
+        "underperforming_pct": 10.7
+      },
+      {
+        "technology": "Fixed Wireless",
+        "sample_count": 153,
+        "busy_hour_dl_pct": 83.8,
+        "all_hour_dl_pct": 89.7,
+        "busy_hour_ul_pct": 63.7,
+        "latency_ms": 43.5,
+        "avg_daily_outages": 0.12,
+        "underperforming_pct": 17.0
+      },
+      {
+        "technology": "Satellite",
+        "sample_count": 97,
+        "busy_hour_dl_pct": 79.2,
+        "all_hour_dl_pct": 89.5,
+        "busy_hour_ul_pct": 111.7,
+        "latency_ms": 328.3,
+        "avg_daily_outages": 1.39,
+        "underperforming_pct": 0.0
+      }
+    ]
+  },
+  "state_rebates": {
+    "national": {
+      "energy_comparison": [
+        {
+          "name": "Energy Made Easy (AER — NSW, QLD, SA, TAS, ACT)",
+          "url": "https://www.energymadeeasy.gov.au/",
+          "note": "Official government electricity and gas plan comparison tool (no commercial commissions)."
+        },
+        {
+          "name": "Victorian Energy Compare (VIC Government)",
+          "url": "https://compare.energy.vic.gov.au/",
+          "note": "Official Victorian Government energy comparison tool covering all 5 VIC distribution zones."
+        }
+      ],
+      "private_health": {
+        "name": "PrivateHealth.gov.au (Commonwealth Ombudsman)",
+        "url": "https://www.privatehealth.gov.au/",
+        "note": "Independent government register of every registered Australian private health insurance policy (PHIS)."
+      },
+      "pbs_medicines": {
+        "name": "PBS 60-Day Prescriptions & Safety Net",
+        "url": "https://www.health.gov.au/cheaper-medicines",
+        "note": "Eligible stable chronic conditions can be prescribed 60 days of medicine on one script (up to 50% off co-payments). Track family scripts at your pharmacy for the PBS Safety Net threshold."
+      }
+    },
+    "NSW": {
+      "concessions_finder": {
+        "name": "Service NSW Savings Finder",
+        "url": "https://www.service.nsw.gov.au/campaign/savings-finder"
+      },
+      "energy_rebates": "NSW Low Income Household Rebate, Family Energy Rebate, Life Support & Medical Energy Rebates via Service NSW.",
+      "public_transport_cap": "Opal weekly cap ($50/wk adult, $25/wk concession; daily cap $18.70 Mon–Thu, $9.35 Fri–Sun; half-price after 8 journeys/wk).",
+      "fuel_checker": {
+        "name": "NSW FuelCheck",
+        "url": "https://www.fuelcheck.nsw.gov.au/"
+      }
+    },
+    "VIC": {
+      "concessions_finder": {
+        "name": "Victorian Concessions & Benefits (DFFH)",
+        "url": "https://services.dffh.vic.gov.au/concessions-and-benefits"
+      },
+      "energy_rebates": "Annual Electricity Concession (17.5% off usage/supply), Winter Gas Concession, Utility Relief Grant Scheme, and Solar Victoria rebates.",
+      "public_transport_cap": "Myki regional & metro fare cap (daily cap $11.00 full fare / $5.50 concession across trains, trams, buses, and V/Line).",
+      "energy_checker": {
+        "name": "Victorian Energy Compare",
+        "url": "https://compare.energy.vic.gov.au/"
+      }
+    },
+    "QLD": {
+      "concessions_finder": {
+        "name": "Queensland Government Concessions",
+        "url": "https://www.qld.gov.au/community/cost-of-living-support/concessions"
+      },
+      "energy_rebates": "Queensland Electricity Rebate for pensioners/seniors/concession holders, Medical Cooling & Heating Electricity Concession, and Home Energy Emergency Assistance.",
+      "public_transport_cap": "Translink 50c flat fare across all South East Queensland trains, buses, ferries, and trams (plus regional qconnect buses).",
+      "fuel_checker": {
+        "name": "QLD Fuel Price Reporting",
+        "url": "https://www.qld.gov.au/transport/projects/fuel-prices"
+      }
+    },
+    "SA": {
+      "concessions_finder": {
+        "name": "SA.GOV.AU Concessions",
+        "url": "https://www.sa.gov.au/topics/care-and-support/concessions"
+      },
+      "energy_rebates": "SA Energy Bill Concession, Cost of Living Concession (owner-occupiers and renters), Water & Sewerage Concession, and Medical Heating & Cooling Concession.",
+      "public_transport_cap": "Adelaide Metro 28-day pass & off-peak interpeak discounts; Seniors Card free travel on Adelaide Metro.",
+      "fuel_checker": {
+        "name": "SA Fuel Pricing Information",
+        "url": "https://www.cbs.sa.gov.au/campaigns/fuel-pricing"
+      }
+    },
+    "WA": {
+      "concessions_finder": {
+        "name": "WA Concessions",
+        "url": "https://www.wa.gov.au/organisation/department-of-communities/concessions-wa"
+      },
+      "energy_rebates": "WA Energy Assistance Payment, Air Conditioning Rebate (northern/remote WA), Dependent Child Rebate, and Seniors/Pensioner council & water rebates.",
+      "public_transport_cap": "Transperth 2-zone fare cap across Perth trains, buses, and ferries; SmartRider 10–20% discount and free Sundays.",
+      "fuel_checker": {
+        "name": "WA FuelWatch (2:30 PM tomorrow's prices)",
+        "url": "https://www.fuelwatch.wa.gov.au/"
+      }
+    },
+    "TAS": {
+      "concessions_finder": {
+        "name": "Tasmanian Government Concessions",
+        "url": "https://www.concessions.tas.gov.au/"
+      },
+      "energy_rebates": "Annual Electricity Concession, Heating Allowance, Life Support Concession, and Energy Saver Loan Scheme.",
+      "public_transport_cap": "Metro Tasmania daily fare caps and Greencard 20% discount.",
+      "fuel_checker": {
+        "name": "FuelCheck TAS",
+        "url": "https://www.fuelcheck.tas.gov.au/"
+      }
+    },
+    "ACT": {
+      "concessions_finder": {
+        "name": "ACT Assistance & Concessions",
+        "url": "https://www.assistance.act.gov.au/"
+      },
+      "energy_rebates": "ACT Utilities Concession (electricity, gas, water, sewerage combined) and Sustainable Household Scheme zero-interest loans.",
+      "public_transport_cap": "Transport Canberra MyWay+ daily & monthly fare caps across buses and light rail.",
+      "fuel_checker": {
+        "name": "NSW/ACT FuelCheck",
+        "url": "https://www.fuelcheck.nsw.gov.au/"
+      }
+    },
+    "NT": {
+      "concessions_finder": {
+        "name": "NT Concession Scheme",
+        "url": "https://nt.gov.au/community/concessions-and-payments"
+      },
+      "energy_rebates": "NT Concession Scheme electricity, water, sewerage, and council rates concessions; Home & Business Battery Scheme.",
+      "public_transport_cap": "Darwin & Alice Springs public bus daily cap ($7.00 adult / free for NT Concession & Seniors Card holders).",
+      "fuel_checker": {
+        "name": "MyFuel NT",
+        "url": "https://myfuelnt.nt.gov.au/"
+      }
+    }
+  }
+}

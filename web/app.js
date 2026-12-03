@@ -119,6 +119,7 @@ const LAYER_GROUPS = [
   "Housing Affordability & Living Floor",
   "Housing Supply, Population & Crowding",
   "Income, Tax & Labour",
+  "Fuel, Food & Insurance (Cost of Living)",
   "Education & Schools (ACARA 2025 + ABS)",
   "Clean Energy & Environment",
   "Mobility, Health & Parliament",
@@ -152,6 +153,9 @@ const state = {
   headlineVsReality: null,
   medicareHealth: null,
   education: null,
+  fuelExcise: null,
+  foodPrices: null,
+  insurance: null,
   localHeatmapOn: true,
   subdivisionCache: {},
   localHeatmapCanvas: null,
@@ -607,7 +611,7 @@ const MAP_LAYERS = [
   {
     id: "unemployment_payment_rate_pct",
     group: "Headline vs. Reality",
-    name: "Unemployment-Payment Rate (JobSeeker + YA-Other % of LF)",
+    name: "Unemployment-Payment Rate (JobSeeker + YA-Other % of Labour Force)",
     shortName: "Unemp. Payments %",
     scale: "pressure",
     swatch: "#be123c",
@@ -1568,6 +1572,131 @@ const MAP_LAYERS = [
       return `${fmtNum(val, 1)}%`;
     },
   },
+  // ---- Group: Fuel, Food & Insurance (Cost of Living) ----
+  {
+    id: "ulp_median_cpl",
+    group: "Fuel, Food & Insurance (Cost of Living)",
+    name: "Unleaded Petrol Median Price (c/L)",
+    shortName: "Unleaded Petrol (c/L)",
+    scale: "pressure",
+    swatch: "#b45309",
+    sourceLabel: "WA FuelWatch, QLD FPP & NSW FuelCheck (CC BY 4.0 / Public Data)",
+    sourceUrl: "https://www.aip.com.au/pricing/terminal-gate-prices",
+    description:
+      "Median station retail unleaded petrol (ULP/U91) price in cents per litre across 95 WA, QLD, NSW, and ACT electorates (4,739 stations mapped; VIC, SA, TAS, and NT left blank where no open station feed is published).",
+    getUnit: () => "c/L",
+    getValue(key) {
+      const f = state.fuelExcise?.by_division_key?.[key];
+      return f && f.station_data_available && f.ulp_median_cpl != null ? Number(f.ulp_median_cpl) : null;
+    },
+    formatValue(val) {
+      return val === null || val === undefined ? "—" : `${fmtNum(val, 1)} c/L`;
+    },
+    formatTick(val) {
+      return `${fmtNum(val, 0)}c`;
+    },
+  },
+  {
+    id: "ulp_margin_above_tgp_cpl",
+    group: "Fuel, Food & Insurance (Cost of Living)",
+    name: "Fuel Retail Margin Over Wholesale TGP (c/L)",
+    shortName: "Fuel Retail Margin",
+    scale: "pressure",
+    swatch: "#b91c1c",
+    sourceLabel: "State Fuel Registers vs. AIP Terminal Gate Price",
+    sourceUrl: "https://www.aip.com.au/pricing/terminal-gate-prices",
+    description:
+      "Electorate median retail ULP price minus the state capital AIP Terminal Gate Price (which already includes 53.7 c/L federal excise and 10% GST). Shows local retail mark-up above wholesale across 95 WA, QLD, NSW, and ACT divisions.",
+    getUnit: () => "c/L over TGP",
+    getValue(key) {
+      const f = state.fuelExcise?.by_division_key?.[key];
+      return f && f.station_data_available && f.ulp_margin_above_tgp_cpl != null ? Number(f.ulp_margin_above_tgp_cpl) : null;
+    },
+    formatValue(val) {
+      if (val === null || val === undefined) return "—";
+      return `${val >= 0 ? "+" : ""}${fmtNum(val, 1)} c/L`;
+    },
+    formatTick(val) {
+      return `${val >= 0 ? "+" : ""}${fmtNum(val, 0)}c`;
+    },
+  },
+  {
+    id: "food_vs_wage_gap_pp",
+    group: "Fuel, Food & Insurance (Cost of Living)",
+    name: "State Grocery Inflation Above Wages (5-Yr pp)",
+    shortName: "Food vs. Wage Gap",
+    scale: "pressure",
+    swatch: "#b45309",
+    sourceLabel: "ABS CPI Food & WPI (2021–2026 Q3, CC BY 4.0)",
+    sourceUrl: "https://data.api.abs.gov.au/",
+    description:
+      "Percentage-point gap by which 5-year state capital Food CPI outpaced state Wage Price Index growth (2021–2026 Q3). Mapped across all 150 divisions by state because no open postcode supermarket price register exists.",
+    getUnit: () => "pp above wages (5y)",
+    getValue(key) {
+      const div = state.dataset?.divisions?.[key];
+      const stAbbr = Object.entries(STATE_FULL_NAMES).find(([, full]) => full === (div?.state || "").toLowerCase())?.[0];
+      const row = stAbbr ? state.foodPrices?.by_state?.[stAbbr] : null;
+      return row && row.food_vs_wage_gap_pp != null ? Number(row.food_vs_wage_gap_pp) : null;
+    },
+    formatValue(val) {
+      if (val === null || val === undefined) return "—";
+      return `${val >= 0 ? "+" : ""}${fmtNum(val, 1)} pp`;
+    },
+    formatTick(val) {
+      return `${val >= 0 ? "+" : ""}${fmtNum(val, 1)}pp`;
+    },
+  },
+  {
+    id: "insurance_cpi_5y_pct",
+    group: "Fuel, Food & Insurance (Cost of Living)",
+    name: "State Insurance CPI 5-Year Surge (%)",
+    shortName: "Insurance CPI (5y)",
+    scale: "pressure",
+    swatch: "#b91c1c",
+    sourceLabel: "ABS CPI Insurance Sub-Group (2021–2026 Q3, CC BY 4.0)",
+    sourceUrl: "https://data.api.abs.gov.au/",
+    description:
+      "Five-year state capital Consumer Price Index rise for insurance (home, car, and health combined, 2021–2026 Q3). Mapped by state across all 150 divisions.",
+    getUnit: () => "% 5-yr CPI rise",
+    getValue(key) {
+      const div = state.dataset?.divisions?.[key];
+      const stAbbr = Object.entries(STATE_FULL_NAMES).find(([, full]) => full === (div?.state || "").toLowerCase())?.[0];
+      const row = stAbbr ? state.insurance?.cpi_insurance?.by_state?.[stAbbr] : null;
+      return row && row.insurance_5y_pct != null ? Number(row.insurance_5y_pct) : null;
+    },
+    formatValue(val) {
+      if (val === null || val === undefined) return "—";
+      return `+${fmtNum(val, 1)}%`;
+    },
+    formatTick(val) {
+      return `+${fmtNum(val, 0)}%`;
+    },
+  },
+  {
+    id: "home_insurance_claims_ratio_pct",
+    group: "Fuel, Food & Insurance (Cost of Living)",
+    name: "State Home Insurance Claims Payout Ratio (%)",
+    shortName: "Home Claims Payout %",
+    scale: "abundance",
+    swatch: "#0f5c52",
+    sourceLabel: "APRA General Insurance Performance Statistics (Sep 2026)",
+    sourceUrl: "https://www.apra.gov.au/statistics",
+    description:
+      "Incurred home and contents claims as a percentage of insurance revenue by state over the 4 quarters to September 2026 (APRA Householders class). Higher ratios reflect catastrophe claims years such as QLD and NT; lower ratios indicate wider insurer margins.",
+    getUnit: () => "% paid in claims",
+    getValue(key) {
+      const div = state.dataset?.divisions?.[key];
+      const stAbbr = Object.entries(STATE_FULL_NAMES).find(([, full]) => full === (div?.state || "").toLowerCase())?.[0];
+      const row = stAbbr ? state.insurance?.general_insurance?.by_class?.home_and_contents?.by_state?.[stAbbr] : null;
+      return row && row.claims_payout_ratio_pct != null ? Number(row.claims_payout_ratio_pct) : null;
+    },
+    formatValue(val) {
+      return val === null || val === undefined ? "—" : `${fmtNum(val, 1)}%`;
+    },
+    formatTick(val) {
+      return `${fmtNum(val, 0)}%`;
+    },
+  },
   // ---- Group: Education & Schools (ACARA 2025 + ABS Census + ATO HELP) ----
   {
     id: "weighted_mean_icsea",
@@ -2176,6 +2305,20 @@ function renderLayerInfoCard() {
     methodNote = layer.id === "help_debt_holders_pct"
       ? (state.incomeLabour?.methodology_note || "")
       : (state.education?.methodology_note || "");
+  } else if (
+    layer.id === "ulp_median_cpl" ||
+    layer.id === "ulp_margin_above_tgp_cpl"
+  ) {
+    const bw = state.fuelExcise?.bowser_breakdown_national || {};
+    extraNote = `Across **4,739** stations in WA, QLD, NSW, and ACT, median ULP is **${fmtNum(bw.observed_median_retail_ulp_cpl || 199.9, 1)} c/L** (wholesale ex-tax **${fmtNum(bw.wholesale_ex_tax_cpl || 113.4, 1)}c** + federal excise **${fmtNum(bw.federal_excise_cpl || 53.7, 1)}c** + GST **${fmtNum(bw.gst_cpl || 18.2, 1)}c** + retail margin **${fmtNum(bw.gross_retail_margin_ex_gst_cpl || 14.6, 1)}c**). VIC, SA, TAS, and NT are left blank where open station CSVs are not published.`;
+    methodNote = state.fuelExcise?.methodology_note || "";
+  } else if (layer.id === "food_vs_wage_gap_pp") {
+    extraNote = `ABS Food CPI rose **+25.5%** over 5 years vs. **+19.0%** WPI wages (**+6.5 pp** gap nationally). ABARES farm-gate wheat fell **-11.8%** while retail bread rose **+26.3%**, and NT remote baskets cost **+40.4%** more than urban supermarkets.`;
+    methodNote = state.foodPrices?.methodology_note || "";
+  } else if (layer.id === "insurance_cpi_5y_pct" || layer.id === "home_insurance_claims_ratio_pct") {
+    const insNat = state.insurance?.national_summary || {};
+    extraNote = `ABS Insurance CPI rose **+${fmtNum(insNat.cpi_insurance_5y_pct || 46.9, 1)}%** over 5 years (**+${fmtNum(insNat.insurance_vs_wage_gap_pp || 27.9, 1)} pp** above wages). APRA Home & Contents claims ratio averages **${fmtNum(insNat.home_contents_payout_ratio_pct || 67.2, 1)}%** nationally (QLD **133.2%** vs. NSW **42.1%**).`;
+    methodNote = state.insurance?.methodology_note || "";
   }
 
   let weightsHtml = "";
@@ -2284,6 +2427,125 @@ function renderLayerInfoCard() {
       syncUrlState();
     });
   }
+
+  linkDivisionMentionsInEl(card);
+}
+
+/* ==================== AUTO-LINK ELECTORATE MENTIONS IN-PLACE ==================== */
+const DIV_SKIP_TAGS = new Set([
+  "A", "BUTTON", "SELECT", "OPTION", "INPUT", "TEXTAREA",
+  "CODE", "PRE", "SCRIPT", "STYLE", "SVG", "H1", "H2",
+]);
+
+const DIV_PREFIX_GUARD_RE = /(?:Greater|City of|Shire of|Town of|Municipality of|Rest of|University of|Royal|Port|Mount|Mt\.?|St\.?|Saint|East|West|North|South|Inner|Outer|Central|Upper|Lower|Lake|Cape|Bay|Point|Hon\.?|Mr\.?|Mrs\.?|Ms\.?|Dr\.?|Senator|MP)\s+$/;
+const DIV_SUFFIX_GUARD_RE = /^\s+(?:Grammar|State School|Primary School|High School|Secondary|College|School|Campus|Hospital|Clinic|Health|Council|City Council|Regional Council|Shire|Metro|Metropolitan|Airport|CBD|Harbour|River|Valley|Bay|Beach|Road|Street|Ave|Avenue|Highway|Station|Line|University|Institute|Bank|Court|Park|Gardens|Zoo|Museum|Theatre|Opera|Bridge|Water|Energy|Power|Police|Rail|Train|Tram|Bus|Ferry|Plains|Ranges|Peninsula|Island|Basin|determined|DAs|region|area|suburbs|suburb|city|branch|party|Labor|Liberal|Greens)\b/i;
+
+let _divMentionIndex = null;
+
+function getDivisionMentionIndex() {
+  if (_divMentionIndex) return _divMentionIndex;
+  const divs = state.dataset?.divisions;
+  if (!divs) return null;
+  const nameToKey = new Map();
+  const names = [];
+  const mpNamePairs = new Set();
+  for (const [key, d] of Object.entries(divs)) {
+    const nm = String(d?.division || "").trim();
+    if (nm && nm.length >= 3) {
+      nameToKey.set(nm, key);
+      names.push(nm);
+    }
+    const repName = String(d?.representative?.name || "").trim();
+    if (repName) {
+      mpNamePairs.add(repName);
+      const parts = repName.split(/\s+/);
+      if (parts.length >= 2) {
+        mpNamePairs.add(`${parts[0]} ${parts[parts.length - 1]}`);
+      }
+    }
+  }
+  names.sort((a, b) => b.length - a.length);
+  const escaped = names.map((n) => n.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
+  const re = new RegExp(`(?<![A-Za-z0-9'’\\-])(${escaped.join("|")})(?![A-Za-z0-9'’\\-])`, "g");
+  _divMentionIndex = { re, nameToKey, mpNamePairs };
+  return _divMentionIndex;
+}
+
+function isFalsePositiveDivisionMention(text, matchIdx, matchText) {
+  const before = text.slice(Math.max(0, matchIdx - 32), matchIdx);
+  const after = text.slice(matchIdx + matchText.length, matchIdx + matchText.length + 32);
+  if (DIV_PREFIX_GUARD_RE.test(before)) return true;
+  if (DIV_SUFFIX_GUARD_RE.test(after)) return true;
+  // Never link when the match is part of a sitting MP's full name (e.g. "Tim Wilson", "Alex Hawke", "Monique Ryan")
+  const idx = getDivisionMentionIndex();
+  if (idx?.mpNamePairs?.size) {
+    const windowStr = text.slice(Math.max(0, matchIdx - 24), matchIdx + matchText.length + 24);
+    for (const full of idx.mpNamePairs) {
+      if (full.includes(matchText) && windowStr.includes(full)) {
+        return true;
+      }
+    }
+  }
+  return false;
+}
+
+function linkDivisionMentionsInEl(rootEl, opts = {}) {
+  if (!rootEl || typeof document === "undefined" || typeof document.createTreeWalker !== "function") return;
+  const idx = getDivisionMentionIndex();
+  if (!idx) return;
+  const excludeKey = opts.excludeKey || null;
+  const excludeSelector =
+    ".abbr-term, .abbr-wrap, .abbr-popover, .map-div-link, .drawer-header, .physical-section-head, .vote-card-title, .vote-abstain-title, .role-chip, #card-local-spread .spread-row";
+
+  const walker = document.createTreeWalker(rootEl, 4 /* NodeFilter.SHOW_TEXT */);
+  const textNodes = [];
+  let node;
+  while ((node = walker.nextNode())) {
+    const val = node.nodeValue;
+    if (!val || val.length < 3) continue;
+    const parent = node.parentElement;
+    if (!parent || DIV_SKIP_TAGS.has(parent.tagName)) continue;
+    if (parent.closest && parent.closest("a, button, select, option, input, textarea, code, pre, " + excludeSelector)) {
+      continue;
+    }
+    textNodes.push(node);
+  }
+
+  for (const tn of textNodes) {
+    const text = tn.nodeValue;
+    idx.re.lastIndex = 0;
+    let m;
+    let last = 0;
+    let frag = null;
+
+    while ((m = idx.re.exec(text)) !== null) {
+      const matched = m[1];
+      const divKey = idx.nameToKey.get(matched);
+      if (!divKey) continue;
+      if (excludeKey && divKey === excludeKey) continue;
+      if (isFalsePositiveDivisionMention(text, m.index, matched)) continue;
+
+      if (!frag) frag = document.createDocumentFragment();
+      if (m.index > last) {
+        frag.appendChild(document.createTextNode(text.slice(last, m.index)));
+      }
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "map-div-link";
+      btn.dataset.divLink = divKey;
+      btn.title = `Inspect ${matched} on the Live Map`;
+      btn.textContent = matched;
+      frag.appendChild(btn);
+      last = m.index + matched.length;
+    }
+
+    if (frag) {
+      if (last < text.length) {
+        frag.appendChild(document.createTextNode(text.slice(last)));
+      }
+      tn.parentNode?.replaceChild(frag, tn);
+    }
+  }
 }
 
 function renderNationalPhysicalSummary() {
@@ -2341,6 +2603,7 @@ function renderNationalPhysicalSummary() {
     ${directDas ? `<div class="physical-mini-row"><span class="muted">Direct State/Council DAs</span><strong>${fmtNum(directDas, 0)}</strong></div>` : ""}
     ${attnBadge ? `<div class="physical-mini-row" style="flex-direction:column;gap:2px"><span class="muted">2026 House Attention Audit</span><span style="font-size:10.5px;color:var(--accent)">${escapeHtml(String(attnBadge).slice(0, 120))}</span></div>` : ""}
   `;
+  linkDivisionMentionsInEl(el);
 }
 
 function updateLegendAndStats() {
@@ -2995,6 +3258,7 @@ function grainBadgeLabel(grain) {
   if (grain === "poa") return "Postcode";
   if (grain === "sa3") return "SA3";
   if (grain === "school") return "Schools";
+  if (grain === "fuel") return "Fuel Stations";
   return String(grain || "").toUpperCase();
 }
 
@@ -3014,6 +3278,9 @@ function extractSubdivisionPoints(subData, spec) {
     if (spec.grain === "school") {
       subtitle = item.sector || "School";
       weight = Number(item.enrolments || 100);
+    } else if (spec.grain === "fuel") {
+      subtitle = [item.brand, item.suburb].filter(Boolean).join(" · ") || "Service Station";
+      weight = 500;
     } else if (spec.grain === "sa2") {
       weight = Number(item.pop || 1000);
     } else if (spec.grain === "poa") {
@@ -3753,6 +4020,24 @@ function buildMarkdownCitations(div) {
     }
   }
 
+  const fuelDiv = state.fuelExcise?.by_division_key?.[div.key];
+  const stCodeCit = Object.entries(STATE_FULL_NAMES).find(([, full]) => full === (div.state || "").toLowerCase())?.[0];
+  const foodStCit = stCodeCit ? state.foodPrices?.by_state?.[stCodeCit] : null;
+  const insStCit = stCodeCit ? state.insurance?.cpi_insurance?.by_state?.[stCodeCit] : null;
+  if (fuelDiv || foodStCit || insStCit) {
+    lines.push("");
+    lines.push("### Fuel, Grocery & Insurance Pressure (WA/QLD/NSW Fuel, AIP TGP, ABS CPI, ABARES & APRA)");
+    const parts = [];
+    if (fuelDiv?.station_data_available && fuelDiv.ulp_median_cpl != null) {
+      parts.push(`**ULP Petrol:** ${fmtNum(fuelDiv.ulp_median_cpl, 1)} c/L median (cheapest ${fmtNum(fuelDiv.ulp_min_cpl, 1)} c/L; +${fmtNum(fuelDiv.ulp_margin_above_tgp_cpl, 1)} c/L over TGP)`);
+    } else if (fuelDiv?.state_tgp_ulp_cpl != null) {
+      parts.push(`**State ULP Wholesale TGP:** ${fmtNum(fuelDiv.state_tgp_ulp_cpl, 1)} c/L (no open state station feed)`);
+    }
+    if (foodStCit) parts.push(`**${stCodeCit} Food CPI (5y):** +${fmtNum(foodStCit.food_overall_5y_pct, 1)}% (+${fmtNum(foodStCit.food_vs_wage_gap_pp, 1)} pp above wages)`);
+    if (insStCit) parts.push(`**${stCodeCit} Insurance CPI (5y):** +${fmtNum(insStCit.insurance_5y_pct, 1)}%`);
+    if (parts.length) lines.push(`- ${parts.join(" | ")}`);
+  }
+
   if (v) {
     lines.push("");
     lines.push("### Direct 2026 House Roll-Call Votes (OpenAustralia / APH ParlParse XML)");
@@ -3772,7 +4057,7 @@ function buildMarkdownCitations(div) {
   }
 
   lines.push("");
-  lines.push("_Sources & Licences: ABS Building Approvals BA_SA2, Census 2021 (Housing, Education G15/G16/G49, Commute G62, Disability G18), SEIFA 2021 & ASGS 2025 (CC BY 4.0); ACARA 2025 School Profile & Location (CC BY 4.0); Productivity Commission RoGS 2026 Part B (CC BY 4.0); Clean Energy Regulator SRES & NGER (CC BY 4.0); DSS Payment Demographics (CC BY 2.5 AU); WGEA Corporate Gender Pay Gaps (CC BY 3.0 AU); AIHW MyHospitals, Medicare & MORT (CC BY 4.0); DoHDA NHWDS (CC BY 4.0); DCCEEW EPBC Act & NPI (CC BY 4.0); ATO Taxation Statistics & Corporate Tax Transparency (CC BY 2.5 / 3.0 AU); OAIC FOI (CC BY 3.0 AU); Parliament of Australia (APH Handbook & Register of Interests); OpenAustralia XML (CC BY-NC-ND 3.0 AU / CC BY-SA 2.5 AU); AEC (CC BY 4.0); AusTender OCDS (CC BY 4.0); Direct State & Council DA Portals (with council scrapers ported from github.com/planningalerts-scrapers — OpenAustralia Foundation); Right To Know; OpenStreetMap (ODbL)._");
+  lines.push("_Sources & Licences: ABS Building Approvals BA_SA2, Census 2021 (Housing, Education G15/G16/G49, Commute G62, Disability G18), SEIFA 2021, CPI (Food, Insurance, Rent), WPI & ASGS 2025 (CC BY 4.0); ACARA 2025 School Profile & Location (CC BY 4.0); Productivity Commission RoGS 2026 Part B (CC BY 4.0); WA FuelWatch, QLD FPP, NSW FuelCheck, AIP Terminal Gate Prices, BITRE Yearbook 2025 & ABARES (CC BY 4.0 / Public Official Data); APRA Insurance Statistics; AER CDR Energy, AEMO NEMWeb, CDR Open Banking & ACCC Measuring Broadband Australia Report 33; Clean Energy Regulator SRES & NGER (CC BY 4.0); DSS Payment Demographics (CC BY 2.5 AU); WGEA Corporate Gender Pay Gaps (CC BY 3.0 AU); AIHW MyHospitals, Medicare & MORT (CC BY 4.0); DoHDA NHWDS (CC BY 4.0); DCCEEW EPBC Act & NPI (CC BY 4.0); ATO Taxation Statistics, Fuel Excise/FTC & Corporate Tax Transparency (CC BY 2.5 / 3.0 AU); OAIC FOI (CC BY 3.0 AU); Parliament of Australia (APH Handbook & Register of Interests); OpenAustralia XML (CC BY-NC-ND 3.0 AU / CC BY-SA 2.5 AU); AEC (CC BY 4.0); AusTender OCDS (CC BY 4.0); Direct State & Council DA Portals (with council scrapers ported from github.com/planningalerts-scrapers — OpenAustralia Foundation); Right To Know; OpenStreetMap (ODbL)._");
   return lines.join("\n");
 }
 
@@ -3856,6 +4141,9 @@ function openDrawer(div) {
   renderMoneyTab(div);
   renderPlanningTab(div);
   decorateDrawerShareLinks();
+  linkDivisionMentionsInEl(document.getElementById("tab-physical"), { excludeKey: div.key });
+  linkDivisionMentionsInEl(document.getElementById("tab-votes"), { excludeKey: div.key });
+  linkDivisionMentionsInEl(document.getElementById("tab-money"), { excludeKey: div.key });
 }
 
 /* ==================== TAB 1: PHYSICAL REALITY (DEFAULT) ==================== */
@@ -4809,12 +5097,66 @@ function renderPhysicalTab(div) {
     `;
   }
 
+  // 3D) Fuel, Food & Insurance Pressure + Free Bill-Saving Tools CTA
+  let costPressureHtml = "";
+  const fDiv = state.fuelExcise?.by_division_key?.[div.key];
+  const stAbbrCost =
+    fDiv?.state_abbr ||
+    Object.entries(STATE_FULL_NAMES).find(([, full]) => full === (div.state || "").toLowerCase())?.[0] ||
+    "AUS";
+  const foodSt = state.foodPrices?.by_state?.[stAbbrCost] || state.foodPrices?.by_state?.AUS;
+  const insSt = state.insurance?.cpi_insurance?.by_state?.[stAbbrCost] || state.insurance?.cpi_insurance?.by_state?.AUS;
+  const homeSt = state.insurance?.general_insurance?.by_class?.home_and_contents?.by_state?.[stAbbrCost];
+  if (fDiv || foodSt || insSt) {
+    const hasFuelStations = Boolean(fDiv?.station_data_available && fDiv.ulp_median_cpl != null);
+    const cheapestSt = hasFuelStations && Array.isArray(fDiv.cheapest_stations) && fDiv.cheapest_stations[0] ? fDiv.cheapest_stations[0] : null;
+    costPressureHtml = `
+      <div class="physical-section-card" id="card-fuel-food-insurance">
+        <div class="physical-section-head">
+          <span class="physical-section-title">Fuel, Food &amp; Insurance Pressure</span>
+          <span class="tag tag-cat">Fuel · ABS CPI · APRA</span>
+        </div>
+        <div class="physical-kpi-grid">
+          <div class="physical-kpi">
+            <div class="physical-kpi-val ${hasFuelStations && fDiv.ulp_margin_above_tgp_cpl > 18 ? "warn" : ""}">${hasFuelStations ? `${fmtNum(fDiv.ulp_median_cpl, 1)} c/L` : (fDiv?.state_tgp_ulp_cpl ? `${fmtNum(fDiv.state_tgp_ulp_cpl, 1)} c/L` : "—")}</div>
+            <div class="physical-kpi-lbl">${hasFuelStations ? `Local ULP Median (${fDiv.station_count} servos)` : `${escapeHtml(stAbbrCost)} Wholesale TGP (ULP)`}</div>
+            <div class="physical-kpi-sub">${
+              hasFuelStations
+                ? `+${fmtNum(fDiv.ulp_margin_above_tgp_cpl, 1)}c over TGP${cheapestSt ? ` · Low ${fmtNum(cheapestSt.price_cpl, 1)}c (${escapeHtml(cheapestSt.name)})` : ""}`
+                : "No open state station feed yet"
+            }</div>
+          </div>
+          <div class="physical-kpi">
+            <div class="physical-kpi-val warn">${foodSt ? `+${fmtNum(foodSt.food_overall_5y_pct, 1)}%` : "—"}</div>
+            <div class="physical-kpi-lbl">${escapeHtml(stAbbrCost)} Food CPI (5y)</div>
+            <div class="physical-kpi-sub">${foodSt ? `+${fmtNum(foodSt.food_vs_wage_gap_pp, 1)} pp above wages (WPI +${fmtNum(foodSt.wpi_5y_pct, 1)}%)` : "ABS Food CPI"}</div>
+          </div>
+          <div class="physical-kpi">
+            <div class="physical-kpi-val warn">${insSt ? `+${fmtNum(insSt.insurance_5y_pct, 1)}%` : "—"}</div>
+            <div class="physical-kpi-lbl">${escapeHtml(stAbbrCost)} Insurance CPI (5y)</div>
+            <div class="physical-kpi-sub">${insSt ? `+${fmtNum(insSt.insurance_vs_wage_gap_pp, 1)} pp above wages` : "ABS Insurance CPI"}</div>
+          </div>
+          <div class="physical-kpi">
+            <div class="physical-kpi-val accent">${homeSt ? `${fmtNum(homeSt.claims_payout_ratio_pct, 1)}%` : "67.2%"}</div>
+            <div class="physical-kpi-lbl">${escapeHtml(stAbbrCost)} Home Claims Payout</div>
+            <div class="physical-kpi-sub">APRA 4q to Sep 2026 (AUS avg 67.2%)</div>
+          </div>
+        </div>
+        <a class="drawer-save-cta" href="/save?div=${encodeURIComponent(div.key)}">
+          <span>Open Free Bill-Saving Tools for ${escapeHtml(div.division)}</span>
+          <span>&rarr;</span>
+        </a>
+      </div>
+    `;
+  }
+
   // 0B) Inside <Division> (Local Sub-Division Spread Card — populated synchronously if cached, else updated async)
   const localSpreadHtml = buildLocalSpreadCardHtml(div);
 
   el.innerHTML =
     scorecardHtml +
     localSpreadHtml +
+    costPressureHtml +
     ladderHtml +
     incomeNegHtml +
     hvrHtml +
@@ -4969,6 +5311,15 @@ function buildLocalSpreadCardHtml(div) {
       sub: `Postcode · ${rentSpread.count}`,
       low: `$${fmtNum(rentSpread.min.val, 0)}/wk (${rentSpread.min.name})`,
       high: `$${fmtNum(rentSpread.max.val, 0)}/wk (${rentSpread.max.name})`,
+    });
+  }
+  if (spreads.ulp_median_cpl) {
+    const s = spreads.ulp_median_cpl;
+    summaryRows.push({
+      label: "Local Petrol (ULP)",
+      sub: `Servos · ${s.count}`,
+      low: `${fmtNum(s.min.val, 1)}c (${s.min.name})`,
+      high: `${fmtNum(s.max.val, 1)}c (${s.max.name})`,
     });
   }
 
@@ -6257,6 +6608,13 @@ async function boot() {
     fetchJsonWithRetry("/data/parliament_attention.json"),
   ]);
 
+  // Wave 4: Wave 5 fuel/excise, food prices & insurance (3 compact requests)
+  const [fuelData, foodData, insData] = await Promise.all([
+    fetchJsonWithRetry("/api/fuel-excise"),
+    fetchJsonWithRetry("/api/food-prices"),
+    fetchJsonWithRetry("/api/insurance"),
+  ]);
+
   state.dataset = dsData;
   state.geojson = gjData;
   state.physicalEnergy = energyData;
@@ -6267,6 +6625,9 @@ async function boot() {
   state.headlineVsReality = hvrData;
   state.medicareHealth = mhData;
   state.education = edData;
+  state.fuelExcise = fuelData;
+  state.foodPrices = foodData;
+  state.insurance = insData;
   state.parliamentDirect = pdData;
   state.moneyData = moneyData;
   state.directVotes = votesData;
@@ -6398,6 +6759,19 @@ async function boot() {
 
   document.querySelectorAll("#drawer-tabs button").forEach((btn) => {
     btn.addEventListener("click", () => switchDrawerTab(btn.dataset.tab));
+  });
+
+  // Delegated click handler for auto-linked electorate mentions inside /map
+  document.addEventListener("click", (e) => {
+    const linkBtn = e.target.closest?.(".map-div-link[data-div-link]");
+    if (!linkBtn) return;
+    const targetKey = linkBtn.dataset.divLink;
+    if (targetKey && state.dataset?.divisions?.[targetKey]) {
+      e.preventDefault();
+      e.stopPropagation();
+      if (isMobileViewport()) closeMobileSidebar();
+      selectDivision(targetKey, true);
+    }
   });
 
   // Escape key closes modal or active mobile slide-over panel
