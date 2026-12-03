@@ -85,11 +85,19 @@
     ];
   }
 
-  function rgbForScaleValue(val, scale, domain) {
+  function rgbForScaleValue(val, scale, domain, logScale) {
     if (val === null || val === undefined || !Number.isFinite(Number(val))) return [203, 213, 225];
     const v = Number(val);
-    const span = (domain.max - domain.min) || 1;
-    const t = Math.max(0, Math.min(1, (v - domain.min) / span));
+    let t;
+    if (logScale || domain?.logScale) {
+      const lMin = Math.log1p(Math.max(0, domain.min));
+      const lMax = Math.log1p(Math.max(0, domain.max));
+      const lVal = Math.log1p(Math.max(0, v));
+      t = Math.max(0, Math.min(1, (lVal - lMin) / Math.max(lMax - lMin, 1e-6)));
+    } else {
+      const span = (domain.max - domain.min) || 1;
+      t = Math.max(0, Math.min(1, (v - domain.min) / span));
+    }
     if (scale === "index") {
       const s = Math.max(0, Math.min(100, t * 100));
       if (s <= 33) return lerpRgbTuple([185, 28, 28], [217, 119, 6], s / 33);
@@ -118,13 +126,13 @@
       : lerpRgbTuple([91, 163, 149], [15, 92, 82], (t - 0.5) / 0.5);
   }
 
-  function colorForScaleValue(val, scale, domain) {
+  function colorForScaleValue(val, scale, domain, logScale) {
     if (val === null || val === undefined || !Number.isFinite(Number(val))) return "#cbd5e1";
-    const [r, g, b] = rgbForScaleValue(val, scale, domain);
+    const [r, g, b] = rgbForScaleValue(val, scale, domain, logScale);
     return `rgb(${r},${g},${b})`;
   }
 
-  function renderIdwDataUrl(pts, proj, imgX, imgY, imgW, imgH, scaleType, heatDomain) {
+  function renderIdwDataUrl(pts, proj, imgX, imgY, imgW, imgH, scaleType, heatDomain, logScale) {
     if (!pts || pts.length < 2 || imgW < 4 || imgH < 4) return null;
     if (typeof document === "undefined" || typeof document.createElement !== "function") return null;
     try {
@@ -165,7 +173,7 @@
             den += w;
           }
           const interp = den > 0 ? num / den : gPts[0].val;
-          const [r, g, b] = rgbForScaleValue(interp, scaleType, heatDomain);
+          const [r, g, b] = rgbForScaleValue(interp, scaleType, heatDomain, logScale);
           const idx = rowOff + x * 4;
           data[idx] = r;
           data[idx + 1] = g;
@@ -637,10 +645,11 @@
     npi_per_100sqkm: {
       name: "Industrial Pollutant Density (NPI / 100 km²)",
       scale: "pressure",
+      logScale: true,
       needs: ["health_env"],
       getValue: (k, f, d, areaMap) => computeNpiPer100SqKm(k, d, areaMap),
       fmt: (v) => (v >= 10 ? `${fmtNum(v, 1)} / 100 km²` : `${fmtNum(v, 2)} / 100 km²`),
-      tick: (v) => `${fmtNum(v, 1)}`,
+      tick: (v) => (v < 0.1 ? fmtNum(v, 2) : fmtNum(v, 1)),
     },
     spotlight_bills_aye_pct: {
       name: "2026 Spotlight Bills: Aye Vote Share (%)",
@@ -777,6 +786,12 @@
       const mAbs = Math.max(Math.abs(min), Math.abs(max), 1);
       return { min: -mAbs, mid: 0, max: mAbs, median: p50, count: vals.length };
     }
+    if (spec.logScale) {
+      const lMin = Math.log1p(Math.max(0, min));
+      const lMax = Math.log1p(Math.max(0, max));
+      const mid = Math.expm1((lMin + lMax) / 2);
+      return { min, mid, max, median: p50, count: vals.length, logScale: true };
+    }
     return { min, mid: (min + max) / 2, max, median: p50, count: vals.length };
   }
 
@@ -805,12 +820,13 @@
       return `<div class="static-map-cat-legend">${items}</div>`;
     }
     const fmtT = spec.tick || ((v) => fmtNum(v, 1));
+    const midLabel = spec.logScale ? `${fmtT(domain.mid)} (log scale)` : fmtT(domain.mid);
     return `
       <div class="static-map-legend">
         <div class="static-map-legend-bar scale-${escapeHtml(spec.scale)}"></div>
         <div class="static-map-legend-ticks">
           <span>${escapeHtml(fmtT(domain.min))}</span>
-          <span>${escapeHtml(fmtT(domain.mid))}</span>
+          <span>${escapeHtml(midLabel)}</span>
           <span>${escapeHtml(fmtT(domain.max))}</span>
         </div>
       </div>
@@ -929,7 +945,7 @@
       }
     }
 
-    const fill = colorForScaleValue(res.valuesByKey[divKey], spec.scale, res.domain);
+    const fill = colorForScaleValue(res.valuesByKey[divKey], spec.scale, res.domain, spec.logScale);
     let defs = "";
     let targetMarkup = targetDStr
       ? `<path d="${targetDStr}" fill="${fill}" fill-rule="evenodd" fill-opacity="0.9" stroke="#181a1b" stroke-width="1.7" stroke-linejoin="round" />`
@@ -951,7 +967,7 @@
           const imgY = Math.max(0, offY - 2);
           const imgW = Math.min(W - imgX, drawW + 4);
           const imgH = Math.min(H - imgY, drawH + 4);
-          const idwUrl = renderIdwDataUrl(pts, proj, imgX, imgY, imgW, imgH, spec.scale, heatDomain);
+          const idwUrl = renderIdwDataUrl(pts, proj, imgX, imgY, imgW, imgH, spec.scale, heatDomain, spec.logScale);
           if (idwUrl) {
             idwImgMarkup = `<image href="${idwUrl}" x="${imgX.toFixed(1)}" y="${imgY.toFixed(1)}" width="${imgW.toFixed(1)}" height="${imgH.toFixed(1)}" preserveAspectRatio="none" />`;
             hasIdw = true;
@@ -962,7 +978,7 @@
         const dotSw = hasIdw ? 0.9 : 1.05;
         const circles = pts.map((pt) => {
           const [cx, cy] = proj(pt.lon, pt.lat);
-          const c = colorForScaleValue(pt.val, spec.scale, heatDomain);
+          const c = colorForScaleValue(pt.val, spec.scale, heatDomain, spec.logScale);
           return `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${dotR}" fill="${c}" stroke="#ffffff" stroke-width="${dotSw}" />`;
         });
         const subDotsMarkup = `<g class="static-map-subdots">${circles.join("")}</g>`;
@@ -1401,8 +1417,8 @@
           const dStr = ringsToPath(polys, proj);
           if (!dStr) continue;
           if (k === divKeyA) {
-            const fillA = colorForScaleValue(resA.valuesByKey[k], specA.scale, resA.domain);
-            const fillB = colorForScaleValue(resB.valuesByKey[k], specB.scale, resB.domain);
+            const fillA = colorForScaleValue(resA.valuesByKey[k], specA.scale, resA.domain, specA.logScale);
+            const fillB = colorForScaleValue(resB.valuesByKey[k], specB.scale, resB.domain, specB.logScale);
             targetPathA = `<path d="${dStr}" fill="${fillA}" fill-rule="evenodd" fill-opacity="0.9" stroke="#181a1b" stroke-width="2" stroke-linejoin="round" />`;
             targetPathB = `<path d="${dStr}" fill="${fillB}" fill-rule="evenodd" fill-opacity="0.9" stroke="#181a1b" stroke-width="2" stroke-linejoin="round" />`;
           } else {
@@ -1413,8 +1429,8 @@
         } else {
           const dStr = ringsToPath(polys, proj);
           if (!dStr) continue;
-          const fillA = colorForScaleValue(resA.valuesByKey[k], specA.scale, resA.domain);
-          const fillB = colorForScaleValue(resB.valuesByKey[k], specB.scale, resB.domain);
+          const fillA = colorForScaleValue(resA.valuesByKey[k], specA.scale, resA.domain, specA.logScale);
+          const fillB = colorForScaleValue(resB.valuesByKey[k], specB.scale, resB.domain, specB.logScale);
           pathsA.push(`<path d="${dStr}" fill="${fillA}" fill-rule="evenodd" stroke="#ffffff" stroke-width="0.55" stroke-linejoin="round" vector-effect="non-scaling-stroke" />`);
           pathsB.push(`<path d="${dStr}" fill="${fillB}" fill-rule="evenodd" stroke="#ffffff" stroke-width="0.55" stroke-linejoin="round" vector-effect="non-scaling-stroke" />`);
         }
@@ -1740,7 +1756,7 @@
         const vote = rec?.votes?.[billObj.id];
         return SPOTLIGHT_VOTE_META[vote]?.color || "#cbd5e1";
       }
-      return colorForScaleValue(valuesByKey[k], spec.scale, domain);
+      return colorForScaleValue(valuesByKey[k], spec.scale, domain, spec.logScale);
     }
 
     // Projection framing: Whole Australia OR Zoomed Division
@@ -1846,7 +1862,7 @@
             const imgY = Math.max(0, svgMinY - 2);
             const imgW = Math.min(W - imgX, (svgMaxX - svgMinX) + 4);
             const imgH = Math.min(H - imgY, (svgMaxY - svgMinY) + 4);
-            const idwUrl = renderIdwDataUrl(pts, proj, imgX, imgY, imgW, imgH, spec.scale, heatDomain);
+            const idwUrl = renderIdwDataUrl(pts, proj, imgX, imgY, imgW, imgH, spec.scale, heatDomain, spec.logScale);
             if (idwUrl) {
               idwImgMarkup = `<image href="${idwUrl}" x="${imgX.toFixed(1)}" y="${imgY.toFixed(1)}" width="${imgW.toFixed(1)}" height="${imgH.toFixed(1)}" preserveAspectRatio="none" />`;
               hasIdwGradient = true;
@@ -1857,7 +1873,7 @@
           const dotStrokeW = hasIdwGradient ? 1.0 : 1.15;
           const circles = pts.map((pt) => {
             const [cx, cy] = proj(pt.lon, pt.lat);
-            const c = colorForScaleValue(pt.val, spec.scale, heatDomain);
+            const c = colorForScaleValue(pt.val, spec.scale, heatDomain, spec.logScale);
             return `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${dotR}" fill="${c}" stroke="#ffffff" stroke-width="${dotStrokeW}" />`;
           });
           const clippedDots = `<g class="static-map-subdots">${circles.join("")}</g>`;

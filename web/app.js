@@ -1511,6 +1511,7 @@ const MAP_LAYERS = [
     name: "Industrial Pollutant Density (NPI / 100 km²)",
     shortName: "NPI Density",
     scale: "pressure",
+    logScale: true,
     swatch: "#7c2d12",
     sourceLabel: "DCCEEW National Pollutant Inventory & ABS Area (CC BY 4.0)",
     sourceUrl: "https://www.dcceew.gov.au/environment/protection/npi",
@@ -2381,6 +2382,12 @@ function computeLayerDomain(layer) {
     const maxAbs = Math.max(Math.abs(min), Math.abs(max), 1);
     return { min: -maxAbs, mid: 0, max: maxAbs, median: p50, count: vals.length };
   }
+  if (layer.logScale) {
+    const lMin = Math.log1p(Math.max(0, min));
+    const lMax = Math.log1p(Math.max(0, max));
+    const mid = Math.expm1((lMin + lMax) / 2);
+    return { min, mid, max, median: p50, count: vals.length, logScale: true };
+  }
   return { min, mid: (min + max) / 2, max, median: p50, count: vals.length };
 }
 
@@ -2395,8 +2402,16 @@ function lerpRgbTuple(a, b, t) {
 
 function rgbForLayerValue(val, layer = getActiveLayer(), domain = state.activeDomain) {
   if (val === null || val === undefined || !Number.isFinite(val)) return [203, 213, 225];
-  const span = domain.max - domain.min || 1;
-  const t = Math.max(0, Math.min(1, (val - domain.min) / span));
+  let t;
+  if (layer?.logScale || domain?.logScale) {
+    const lMin = Math.log1p(Math.max(0, domain.min));
+    const lMax = Math.log1p(Math.max(0, domain.max));
+    const lVal = Math.log1p(Math.max(0, Number(val)));
+    t = Math.max(0, Math.min(1, (lVal - lMin) / Math.max(lMax - lMin, 1e-6)));
+  } else {
+    const span = domain.max - domain.min || 1;
+    t = Math.max(0, Math.min(1, (val - domain.min) / span));
+  }
 
   if (layer.scale === "index") {
     const s = Math.max(0, Math.min(100, t * 100));
@@ -3517,7 +3532,9 @@ function updateLegendAndStats() {
   barEl.classList.toggle("legend-diverging", layer.scale === "diverging");
 
   document.getElementById("legend-low").textContent = domain.count ? layer.formatTick(domain.min) : "—";
-  document.getElementById("legend-mid").textContent = domain.count ? layer.formatTick(domain.mid) : "—";
+  document.getElementById("legend-mid").textContent = domain.count
+    ? (layer.logScale ? `${layer.formatTick(domain.mid)} (log scale)` : layer.formatTick(domain.mid))
+    : "—";
   document.getElementById("legend-high").textContent = domain.count ? layer.formatTick(domain.max) : "—";
 
   const totalDivs = Object.keys(state.dataset.divisions).length;
