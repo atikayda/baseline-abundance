@@ -66,7 +66,8 @@
     });
   }
 
-  const PROXY_HEATMAP_LAYERS = new Set(["solar_per_dwelling", "battery_per_dwelling", "housing_approvals_rate"]);
+  const PROXY_HEATMAP_LAYERS = new Set(["housing_approvals_rate"]);
+  const MAX_STATIC_ZOOM = 80;
   let clipIdCounter = 0;
 
   function formatTitleUnits(str) {
@@ -993,7 +994,7 @@
     }
 
     function applyTransform(nextK, nextTx, nextTy) {
-      const clampedK = Math.max(1, Math.min(10, nextK));
+      const clampedK = Math.max(1, Math.min(MAX_STATIC_ZOOM, nextK));
       if (clampedK <= 1.001) {
         k = 1;
         tx = 0;
@@ -1013,7 +1014,7 @@
       }
 
       stage.classList.toggle("is-zoomed", k > 1);
-      if (btnIn) btnIn.disabled = k >= 9.99;
+      if (btnIn) btnIn.disabled = k >= MAX_STATIC_ZOOM - 0.01;
       if (btnOut) btnOut.disabled = k <= 1.001;
       if (btnReset) {
         btnReset.disabled = k <= 1.001;
@@ -1022,7 +1023,7 @@
     }
 
     function zoomAt(factor, fx, fy) {
-      const newK = Math.max(1, Math.min(10, k * factor));
+      const newK = Math.max(1, Math.min(MAX_STATIC_ZOOM, k * factor));
       const ratio = newK / k;
       const newTx = fx - (fx - tx) * ratio;
       const newTy = fy - (fy - ty) * ratio;
@@ -1156,7 +1157,7 @@
           const factor = ps.dist / pinchPrevDist;
           const dx = ps.mid.x - pinchPrevMid.x;
           const dy = ps.mid.y - pinchPrevMid.y;
-          const newK = Math.max(1, Math.min(10, k * factor));
+          const newK = Math.max(1, Math.min(MAX_STATIC_ZOOM, k * factor));
           const ratio = newK / k;
           const newTx = ps.mid.x - (ps.mid.x - tx) * ratio + dx;
           const newTy = ps.mid.y - (ps.mid.y - ty) * ratio + dy;

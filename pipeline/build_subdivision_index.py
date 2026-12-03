@@ -44,6 +44,7 @@ from common import (  # noqa: E402
     CACHE_DIR,
     PROCESSED_DIR,
     atomic_write_text,
+    fetch_cached_bytes,
     utc_now_iso,
 )
 import fetch_housing_living_floor as hlf  # noqa: E402
@@ -67,6 +68,8 @@ NSW_BONDS_XLSX_PATH = CACHE_DIR / "housing_living_floor" / "nsw_bonds_2026_10.xl
 SA_RENTS_XLSX_PATH = CACHE_DIR / "housing_living_floor" / "sa_rents_2026_06.xlsx"
 
 CER_DIR = CACHE_DIR / "physical_energy"
+POA_DWELLINGS_CSV_PATH = CER_DIR / "abs_poa_dwellings_2021.csv"
+ABS_POA_DWELLINGS_URL = "https://data.api.abs.gov.au/rest/data/ABS,C21_G37_POA,1.0.0/_T._T..POA."
 AIHW_UNITS_PATH = CACHE_DIR / "health_env" / "aihw_reporting_units.json"
 SCHOOLS_POINTS_PATH = CACHE_DIR / "education" / "schools_points_2025.json"
 FUEL_POINTS_PATH = CACHE_DIR / "fuel" / "fuel_points.json"
@@ -159,15 +162,15 @@ METRIC_GRAIN_MAP: Dict[str, Dict[str, str]] = {
     },
     "solar_per_dwelling": {
         "grain": "poa",
-        "field": "solar_kw_per_taxpayer",
-        "label": "Postcode Rooftop Solar Intensity (kW / taxpayer)",
-        "unit": "kW/taxpayer",
+        "field": "solar_kw_per_dwelling",
+        "label": "Postcode Rooftop Solar (kW / dwelling)",
+        "unit": "kW/dw",
     },
     "battery_per_dwelling": {
         "grain": "poa",
-        "field": "battery_to_solar_pct",
-        "label": "Postcode Home Battery Attachment (% of solar)",
-        "unit": "%",
+        "field": "battery_wh_per_dwelling",
+        "label": "Postcode Home Battery (Wh / dwelling)",
+        "unit": "Wh/dw",
     },
     # --- SA3 grain ---
     "gp_fte_per_100k": {
@@ -457,6 +460,46 @@ def load_poa_centroids() -> Dict[str, Dict[str, Any]]:
         cent = _geom_centroid(feat.get("geometry"))
         if cent:
             out[code] = {"code": code, "name": f"POA {code}", "lat": cent[0], "lon": cent[1]}
+    return out
+
+
+def load_poa_dwellings(force: bool = False) -> Dict[str, int]:
+    """Load official ABS Census 2021 occupied private dwellings per Postcode (C21_G37_POA)."""
+    raw = fetch_cached_bytes(
+        ABS_POA_DWELLINGS_URL,
+        POA_DWELLINGS_CSV_PATH,
+        force=force,
+        timeout=90,
+        retries=3,
+        headers={"Accept": "application/vnd.sdmx.data+csv;labels=both"},
+    )
+    text = raw.decode("utf-8", errors="replace")
+    reader = csv.DictReader(io.StringIO(text))
+    fields = list(reader.fieldnames or [])
+    col_ten = next((c for c in fields if c.startswith("TENLLD")), "TENLLD: Tenure and landlord type")
+    col_strd = next((c for c in fields if c.startswith("STRD")), "STRD: Dwelling structure")
+    col_reg = next((c for c in fields if c.startswith("REGION:") or c == "REGION"), "REGION: Region")
+    col_val = next((c for c in fields if c.startswith("OBS_VALUE")), "OBS_VALUE")
+
+    out: Dict[str, int] = {}
+    for row in reader:
+        ten_code = (row.get(col_ten) or "").split(":", 1)[0].strip()
+        strd_code = (row.get(col_strd) or "").split(":", 1)[0].strip()
+        if ten_code != "_T" or strd_code != "_T":
+            continue
+        raw_reg = (row.get(col_reg) or "").split(":", 1)[0].strip()
+        if raw_reg.upper().startswith("POA"):
+            raw_reg = raw_reg[3:]
+        if not raw_reg.isdigit():
+            continue
+        pc = raw_reg.zfill(4)
+        val_str = (row.get(col_val) or "").strip()
+        if not val_str:
+            continue
+        try:
+            out[pc] = int(round(float(val_str)))
+        except ValueError:
+            continue
     return out
 
 
@@ -925,6 +968,7 @@ def build_subdivision_index() -> Dict[str, Any]:
 
     # 2. Postcode (POA) layer
     poa_centroids = load_poa_centroids()
+    poa_dwellings = load_poa_dwellings()
     t25_by_pc, t6_by_pc = il.parse_ato_by_postcode(force=False)
     cer_by_pc = parse_cer_by_postcode()
     bonds_by_pc = parse_open_bonds_by_postcode()
@@ -940,6 +984,7 @@ def build_subdivision_index() -> Dict[str, Any]:
         r6 = t6_by_pc.get(pc) or {}
         cer = cer_by_pc.get(pc) or {}
         rent26 = bonds_by_pc.get(pc)
+        dwellings = poa_dwellings.get(pc)
 
         taxpayers = int(round(r25["individuals"])) if r25.get("individuals") else None
         med_tax = round(r25["med_taxable"]) if r25.get("med_taxable") is not None else None
@@ -967,6 +1012,22 @@ def build_subdivision_index() -> Dict[str, Any]:
             if (solar_kw is not None and taxpayers and taxpayers >= 50)
             else None
         )
+        solar_per_dw = (
+            round(solar_kw / dwellings, 2)
+            if (solar_kw is not None and dwellings is not None and dwellings >= 25)
+            else None
+        )
+        battery_kwh = cer.get("battery_kwh_total")
+        battery_kwh_per_dw = (
+            round(battery_kwh / dwellings, 2)
+            if (battery_kwh is not None and dwellings is not None and dwellings >= 25)
+            else None
+        )
+        battery_wh_per_dw = (
+            round((battery_kwh * 1000.0) / dwellings, 1)
+            if (battery_kwh is not None and dwellings is not None and dwellings >= 25)
+            else None
+        )
 
         local_rent_to_wage = (
             round((rent26 / med_wk_wage) * 100.0, 1)
@@ -989,7 +1050,10 @@ def build_subdivision_index() -> Dict[str, Any]:
                 "solar_kw_total": solar_kw,
                 "solar_installs": cer.get("solar_installs"),
                 "solar_kw_per_taxpayer": solar_per_tp,
-                "battery_kwh_total": cer.get("battery_kwh_total"),
+                "solar_kw_per_dwelling": solar_per_dw,
+                "battery_kwh_total": battery_kwh,
+                "battery_kwh_per_dwelling": battery_kwh_per_dw,
+                "battery_wh_per_dwelling": battery_wh_per_dw,
                 "battery_to_solar_pct": cer.get("battery_to_solar_pct"),
                 "median_weekly_rent_2026": rent26,
                 "local_rent_to_local_wage_pct": local_rent_to_wage,
