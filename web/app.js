@@ -119,6 +119,7 @@ const LAYER_GROUPS = [
   "Housing Affordability & Living Floor",
   "Housing Supply, Population & Crowding",
   "Income, Tax & Labour",
+  "Education & Schools (ACARA 2025 + ABS)",
   "Clean Energy & Environment",
   "Mobility, Health & Parliament",
 ];
@@ -150,6 +151,12 @@ const state = {
   incomeLabour: null,
   headlineVsReality: null,
   medicareHealth: null,
+  education: null,
+  localHeatmapOn: true,
+  subdivisionCache: {},
+  localHeatmapCanvas: null,
+  localHeatmapPoints: [],
+  localHeatmapMeta: null,
   indexWeights: { ...DEFAULT_INDEX_WEIGHTS },
   indexPillarsByKey: {},
   weightsExpanded: false,
@@ -173,6 +180,8 @@ const state = {
   suppressUrlSync: false,
   hansardQuery: null,
   licensesOpen: false,
+  mobileSidebarOpen: false,
+  mobileDrawerOpen: false,
 };
 
 function escapeHtml(str) {
@@ -1559,6 +1568,216 @@ const MAP_LAYERS = [
       return `${fmtNum(val, 1)}%`;
     },
   },
+  // ---- Group: Education & Schools (ACARA 2025 + ABS Census + ATO HELP) ----
+  {
+    id: "weighted_mean_icsea",
+    group: "Education & Schools (ACARA 2025 + ABS)",
+    name: "School Advantage (Weighted Mean ICSEA)",
+    shortName: "School ICSEA",
+    scale: "abundance",
+    swatch: "#0f5c52",
+    sourceLabel: "ACARA 2025 School Profile & Location (CC BY 4.0)",
+    sourceUrl: "https://www.acara.edu.au/contact-us/acara-data-access",
+    description:
+      "Enrolment-weighted mean Index of Community Socio-Educational Advantage (ICSEA, national average = 1,000) across all schools located inside each electorate (9,755 schools mapped).",
+    getUnit: () => "ICSEA score",
+    getValue(key) {
+      const ed = state.education?.by_division_key?.[key];
+      return ed && ed.weighted_mean_icsea != null ? Number(ed.weighted_mean_icsea) : null;
+    },
+    formatValue(val) {
+      return val === null || val === undefined ? "—" : fmtNum(val, 1);
+    },
+    formatTick(val) {
+      return fmtNum(val, 0);
+    },
+  },
+  {
+    id: "icsea_sector_gap",
+    group: "Education & Schools (ACARA 2025 + ABS)",
+    name: "Public vs. Private School Gap (ICSEA pts)",
+    shortName: "School Sector Gap",
+    scale: "pressure",
+    swatch: "#b91c1c",
+    sourceLabel: "ACARA 2025 School Profile & Location (CC BY 4.0)",
+    sourceUrl: "https://www.acara.edu.au/contact-us/acara-data-access",
+    description:
+      "Difference between enrolment-weighted non-government school mean ICSEA and government school mean ICSEA inside each electorate. Positive values indicate non-government schools draw from more advantaged backgrounds than local public schools.",
+    getUnit: () => "ICSEA pts",
+    getValue(key) {
+      const ed = state.education?.by_division_key?.[key];
+      return ed && ed.icsea_sector_gap != null ? Number(ed.icsea_sector_gap) : null;
+    },
+    formatValue(val) {
+      if (val === null || val === undefined) return "—";
+      return `${val >= 0 ? "+" : ""}${fmtNum(val, 1)} pts`;
+    },
+    formatTick(val) {
+      return `${val >= 0 ? "+" : ""}${fmtNum(val, 0)}`;
+    },
+  },
+  {
+    id: "govt_enrolment_share_pct",
+    group: "Education & Schools (ACARA 2025 + ABS)",
+    name: "Public School Share (% of Enrolments)",
+    shortName: "Public School Share",
+    scale: "abundance",
+    swatch: "#0f766e",
+    sourceLabel: "ACARA 2025 School Profile & Location (CC BY 4.0)",
+    sourceUrl: "https://www.acara.edu.au/contact-us/acara-data-access",
+    description:
+      "Share of full-time equivalent (FTE) school enrolments in government schools inside each electorate (balance is Catholic and Independent schools).",
+    getUnit: () => "% of FTE students",
+    getValue(key) {
+      const ed = state.education?.by_division_key?.[key];
+      return ed && ed.govt_enrolment_share_pct != null ? Number(ed.govt_enrolment_share_pct) : null;
+    },
+    formatValue(val) {
+      return val === null || val === undefined ? "—" : `${fmtNum(val, 1)}%`;
+    },
+    formatTick(val) {
+      return `${fmtNum(val, 0)}%`;
+    },
+  },
+  {
+    id: "student_teacher_ratio_all",
+    group: "Education & Schools (ACARA 2025 + ABS)",
+    name: "Students per Teacher (All Schools)",
+    shortName: "Students / Teacher",
+    scale: "pressure",
+    swatch: "#b45309",
+    sourceLabel: "ACARA 2025 School Profile (CC BY 4.0)",
+    sourceUrl: "https://www.acara.edu.au/contact-us/acara-data-access",
+    description:
+      "Total FTE student enrolments divided by total FTE teaching staff across all schools inside each electorate.",
+    getUnit: () => "students / FTE",
+    getValue(key) {
+      const ed = state.education?.by_division_key?.[key];
+      return ed && ed.student_teacher_ratio_all != null ? Number(ed.student_teacher_ratio_all) : null;
+    },
+    formatValue(val) {
+      return val === null || val === undefined ? "—" : `${fmtNum(val, 2)} : 1`;
+    },
+    formatTick(val) {
+      return fmtNum(val, 1);
+    },
+  },
+  {
+    id: "student_teacher_ratio_govt",
+    group: "Education & Schools (ACARA 2025 + ABS)",
+    name: "Students per Teacher (Public Schools)",
+    shortName: "Public Students / Teacher",
+    scale: "pressure",
+    swatch: "#b45309",
+    sourceLabel: "ACARA 2025 School Profile (CC BY 4.0)",
+    sourceUrl: "https://www.acara.edu.au/contact-us/acara-data-access",
+    description:
+      "Total government school FTE student enrolments divided by government school FTE teaching staff inside each electorate.",
+    getUnit: () => "students / FTE",
+    getValue(key) {
+      const ed = state.education?.by_division_key?.[key];
+      return ed && ed.student_teacher_ratio_govt != null ? Number(ed.student_teacher_ratio_govt) : null;
+    },
+    formatValue(val) {
+      return val === null || val === undefined ? "—" : `${fmtNum(val, 2)} : 1`;
+    },
+    formatTick(val) {
+      return fmtNum(val, 1);
+    },
+  },
+  {
+    id: "bottom_sea_quarter_pct",
+    group: "Education & Schools (ACARA 2025 + ABS)",
+    name: "Bottom-Quarter Disadvantage Share (%)",
+    shortName: "Bottom SEA Quarter",
+    scale: "pressure",
+    swatch: "#b91c1c",
+    sourceLabel: "ACARA 2025 School Profile (CC BY 4.0)",
+    sourceUrl: "https://www.acara.edu.au/contact-us/acara-data-access",
+    description:
+      "Enrolment-weighted share of students in the national bottom quarter of socio-educational advantage (SEA) across all schools inside each electorate (national benchmark = 25%).",
+    getUnit: () => "% of students",
+    getValue(key) {
+      const ed = state.education?.by_division_key?.[key];
+      return ed && ed.bottom_sea_quarter_pct != null ? Number(ed.bottom_sea_quarter_pct) : null;
+    },
+    formatValue(val) {
+      return val === null || val === undefined ? "—" : `${fmtNum(val, 1)}%`;
+    },
+    formatTick(val) {
+      return `${fmtNum(val, 0)}%`;
+    },
+  },
+  {
+    id: "year12_completion_pct",
+    group: "Education & Schools (ACARA 2025 + ABS)",
+    name: "Year 12 Completion (% of Adults)",
+    shortName: "Year 12 Completion",
+    scale: "abundance",
+    swatch: "#0f5c52",
+    sourceLabel: "ABS Census 2021 CED C21_G16_CED (CC BY 4.0)",
+    sourceUrl: "https://data.api.abs.gov.au/",
+    description:
+      "Share of residents aged 15 and over (not currently at school) who have completed Year 12 or equivalent (149 Census CEDs; Bullwinkel WA left blank).",
+    getUnit: () => "% of adults 15+",
+    getValue(key) {
+      const ed = state.education?.by_division_key?.[key];
+      return ed && ed.year12_completion_pct != null ? Number(ed.year12_completion_pct) : null;
+    },
+    formatValue(val) {
+      return val === null || val === undefined ? "—" : `${fmtNum(val, 1)}%`;
+    },
+    formatTick(val) {
+      return `${fmtNum(val, 0)}%`;
+    },
+  },
+  {
+    id: "bachelor_plus_pct",
+    group: "Education & Schools (ACARA 2025 + ABS)",
+    name: "University Degree Share (Bachelor+ %)",
+    shortName: "University Degree %",
+    scale: "abundance",
+    swatch: "#0284c7",
+    sourceLabel: "ABS Census 2021 CED C21_G49_CED (CC BY 4.0)",
+    sourceUrl: "https://data.api.abs.gov.au/",
+    description:
+      "Share of residents aged 15 and over holding a Bachelor degree, Graduate Diploma/Certificate, or Postgraduate degree (149 Census CEDs; Bullwinkel WA left blank).",
+    getUnit: () => "% of adults 15+",
+    getValue(key) {
+      const ed = state.education?.by_division_key?.[key];
+      return ed && ed.bachelor_plus_pct != null ? Number(ed.bachelor_plus_pct) : null;
+    },
+    formatValue(val) {
+      return val === null || val === undefined ? "—" : `${fmtNum(val, 1)}%`;
+    },
+    formatTick(val) {
+      return `${fmtNum(val, 0)}%`;
+    },
+  },
+  {
+    id: "help_debt_holders_pct",
+    group: "Education & Schools (ACARA 2025 + ABS)",
+    name: "HECS-HELP Debt Share (% of Taxpayers)",
+    shortName: "HECS-HELP Debt %",
+    scale: "pressure",
+    swatch: "#7e22ce",
+    sourceLabel: "ATO Taxation Statistics FY 2023–24 (CC BY 2.5 AU)",
+    sourceUrl: "https://data.gov.au/",
+    description:
+      "Share of individual taxpayers holding a Higher Education Loan Program (HECS-HELP) debt balance in ATO FY 2023–24 postcode statistics across all 150 divisions.",
+    getUnit: () => "% of taxpayers",
+    getValue(key) {
+      const il = state.incomeLabour?.by_division_key?.[key];
+      if (!il || !il.taxpayers_count || il.help_debt_holders_count == null) return null;
+      return (Number(il.help_debt_holders_count) / Number(il.taxpayers_count)) * 100;
+    },
+    formatValue(val) {
+      return val === null || val === undefined ? "—" : `${fmtNum(val, 1)}%`;
+    },
+    formatTick(val) {
+      return `${fmtNum(val, 0)}%`;
+    },
+  },
   {
     id: "vote_participation_pct",
     group: "Mobility, Health & Parliament",
@@ -1584,11 +1803,37 @@ const MAP_LAYERS = [
       return `${fmtNum(val, 0)}%`;
     },
   },
+  {
+    id: "same_day_non_votes",
+    group: "Mobility, Health & Parliament",
+    name: "MP Sat Out (Same-Day Non-Votes, 2026)",
+    shortName: "MP Sat Out",
+    scale: "pressure",
+    swatch: "#d97706",
+    sourceLabel: "Raw APH / OpenAustralia ParlParse XML (CC BY-NC-ND 3.0 AU)",
+    sourceUrl: "https://data.openaustralia.org/scrapedxml/representatives_debates/",
+    description:
+      "Count of 2026 House divisions where the sitting MP recorded at least one vote on that sitting day but was not recorded on that division (Speaker left blank because the Speaker does not vote in ordinary divisions).",
+    getUnit: () => "divisions (same day)",
+    getValue(key) {
+      const v = state.directVotes?.by_division_key?.[key];
+      if (!v || v.is_speaker || v.same_day_non_votes === null || v.same_day_non_votes === undefined) return null;
+      return Number(v.same_day_non_votes);
+    },
+    formatValue(val) {
+      return val === null || val === undefined ? "—" : `${fmtNum(val, 0)} divisions`;
+    },
+    formatTick(val) {
+      return fmtNum(val, 0);
+    },
+  },
 ];
 
 function resolveLayerId(id) {
   const norm = String(id || "").trim().toLowerCase();
   if (norm === "npi_facilities_count") return "npi_per_100sqkm";
+  if (norm === "battery_kwh_per_dwelling") return "battery_per_dwelling";
+  if (norm === "active_public_commute_pct") return "commute_active_public";
   return norm;
 }
 
@@ -1641,24 +1886,38 @@ function computeLayerDomain(layer) {
   return { min, mid: (min + max) / 2, max, median: p50, count: vals.length };
 }
 
-function colorForLayerValue(val, layer = getActiveLayer(), domain = state.activeDomain) {
-  if (val === null || val === undefined || !Number.isFinite(val)) return "#cbd5e1";
+function lerpRgbTuple(a, b, t) {
+  const f = Math.max(0, Math.min(1, t));
+  return [
+    Math.round(a[0] + (b[0] - a[0]) * f),
+    Math.round(a[1] + (b[1] - a[1]) * f),
+    Math.round(a[2] + (b[2] - a[2]) * f),
+  ];
+}
+
+function rgbForLayerValue(val, layer = getActiveLayer(), domain = state.activeDomain) {
+  if (val === null || val === undefined || !Number.isFinite(val)) return [203, 213, 225];
   const span = domain.max - domain.min || 1;
   const t = Math.max(0, Math.min(1, (val - domain.min) / span));
 
   if (layer.scale === "index") {
-    return quadColorForScore(t * 100);
+    const s = Math.max(0, Math.min(100, t * 100));
+    if (s <= 33) return lerpRgbTuple([185, 28, 28], [217, 119, 6], s / 33);
+    if (s <= 67) return lerpRgbTuple([217, 119, 6], [2, 132, 199], (s - 33) / 34);
+    return lerpRgbTuple([2, 132, 199], [21, 128, 61], (s - 67) / 33);
   }
   if (layer.scale === "pressure") {
-    if (t < 0.55) {
-      return lerpRgb([230, 242, 240], [217, 119, 6], t / 0.55);
-    }
-    return lerpRgb([217, 119, 6], [185, 28, 28], (t - 0.55) / 0.45);
+    if (t < 0.55) return lerpRgbTuple([230, 242, 240], [217, 119, 6], t / 0.55);
+    return lerpRgbTuple([217, 119, 6], [185, 28, 28], (t - 0.55) / 0.45);
   }
-  if (t < 0.5) {
-    return lerpRgb([232, 223, 201], [91, 163, 149], t / 0.5);
-  }
-  return lerpRgb([91, 163, 149], [15, 92, 82], (t - 0.5) / 0.5);
+  if (t < 0.5) return lerpRgbTuple([232, 223, 201], [91, 163, 149], t / 0.5);
+  return lerpRgbTuple([91, 163, 149], [15, 92, 82], (t - 0.5) / 0.5);
+}
+
+function colorForLayerValue(val, layer = getActiveLayer(), domain = state.activeDomain) {
+  if (val === null || val === undefined || !Number.isFinite(val)) return "#cbd5e1";
+  const [r, g, b] = rgbForLayerValue(val, layer, domain);
+  return `rgb(${r}, ${g}, ${b})`;
 }
 
 function getParliamentDirect(div) {
@@ -1729,6 +1988,7 @@ function renderLayerSelector() {
         state.activeLayerId = resolveLayerId(e.target.value);
         refreshAll();
         syncUrlState();
+        if (isMobileViewport()) closeMobileSidebar();
       });
     }
   }
@@ -1745,6 +2005,7 @@ function renderLayerSelector() {
         state.activeLayerId = resolveLayerId(btn.dataset.layer);
         refreshAll();
         syncUrlState();
+        if (isMobileViewport()) closeMobileSidebar();
       });
     });
   }
@@ -1773,13 +2034,18 @@ function renderLayerInfoCard() {
     const pns = state.physicalHousing?.national_summary || {};
     extraNote = `Native ABS 2021 Census CED tables (\`C21_G37\`, \`C21_G38\`, \`C21_G40\`) across 149 divisions; thresholds **${pns.high_rent_threshold || "$550+/week"}** rent and **${pns.high_mortgage_threshold || "$3,000+/month"}** mortgage. Bullwinkel WA is marked \`null\` (created after 2021 Census).`;
     methodNote = state.physicalHousing?.methodology_note || "";
-  } else if (layer.id === "vote_participation_pct" && state.directVotes?.window) {
+  } else if ((layer.id === "vote_participation_pct" || layer.id === "same_day_non_votes") && state.directVotes?.window) {
     const w = state.directVotes.window;
-    const paWin = state.parliamentAttention?.window;
-    const attnPart = paWin?.total_speeches
-      ? ` Indexed alongside **${fmtNum(paWin.total_speeches)}** floor speeches across **${paWin.sitting_days || 40}** sitting days (click any electorate → **Votes** tab for the 2026 House Attention vs. Bills chart).`
-      : "";
-    extraNote = `Direct roll-call window: ${w.earliest_date || "2026"} to ${w.latest_date || "2026"} (**${state.directVotes.total_divisions || 199}** House divisions).${attnPart}`;
+    const sum = state.directVotes.national_vote_breakdown_summary || {};
+    if (layer.id === "same_day_non_votes") {
+      extraNote = `Across **${state.directVotes.total_divisions || 199}** divisions (${w.sitting_days_with_divisions || 34} sitting days), non-Speaker MPs sat out **${fmtNum(sum.total_same_day_non_votes || 4397)}** divisions on sitting days they otherwise voted (median **${fmtNum(sum.median_same_day_non_votes ?? 23, 0)}** per MP). House Standing Orders have no formal abstain vote and do not publish whip pairs in Hansard XML.`;
+    } else {
+      const paWin = state.parliamentAttention?.window;
+      const attnPart = paWin?.total_speeches
+        ? ` Indexed alongside **${fmtNum(paWin.total_speeches)}** floor speeches across **${paWin.sitting_days || 40}** sitting days (click any electorate → **2026 Votes** tab for the 4-bucket breakdown and Attention chart).`
+        : "";
+      extraNote = `Direct roll-call window: ${w.earliest_date || "2026"} to ${w.latest_date || "2026"} (**${state.directVotes.total_divisions || 199}** House divisions).${attnPart}`;
+    }
   } else if (layer.id === "epbc_referrals_count" || layer.id === "npi_per_100sqkm") {
     const ns = state.healthEnvIntegrity?.national_summary || {};
     const epTot = ns.epbc_referrals_mapped ?? ns.epbc_referrals_total;
@@ -1879,6 +2145,37 @@ function renderLayerInfoCard() {
       extraNote = `ABS 2021 Census (\`C21_G62_CED\`) travel-to-work shares calculated over workers who physically travelled, so August 2021 work-from-home lockdowns do not skew transport mode shares.`;
     }
     methodNote = state.mobilityWaits?.methodology_note || "";
+  } else if (
+    layer.id === "weighted_mean_icsea" ||
+    layer.id === "icsea_sector_gap" ||
+    layer.id === "govt_enrolment_share_pct" ||
+    layer.id === "student_teacher_ratio_all" ||
+    layer.id === "student_teacher_ratio_govt" ||
+    layer.id === "bottom_sea_quarter_pct" ||
+    layer.id === "year12_completion_pct" ||
+    layer.id === "bachelor_plus_pct" ||
+    layer.id === "help_debt_holders_pct"
+  ) {
+    const edNat = state.education?.national_summary || {};
+    const ins = state.incomeLabour?.national_summary || {};
+    if (layer.id === "weighted_mean_icsea") {
+      extraNote = `ACARA 2025 (**${fmtNum(edNat.schools_mapped || 9755)}** schools, **${fmtNum(Number(edNat.total_enrolments_fte || 4173085) / 1e6, 2)}M** FTE students): national enrolment-weighted mean ICSEA is **${fmtNum(edNat.weighted_mean_icsea || 1035.1, 1)}** (**${fmtNum(edNat.govt_mean_icsea || 1011.4, 1)}** public vs. **${fmtNum(edNat.non_govt_mean_icsea || 1075.2, 1)}** non-government).`;
+    } else if (layer.id === "icsea_sector_gap") {
+      extraNote = `Nationally, non-government schools average **+${fmtNum(edNat.icsea_sector_gap || 63.8, 1)}** ICSEA points above public schools, widening past +110 points in regional and remote electorates.`;
+    } else if (layer.id === "govt_enrolment_share_pct") {
+      extraNote = `Across Australia, **${fmtNum(edNat.govt_enrolment_share_pct || 62.9, 1)}%** of FTE students attend government schools and **${fmtNum(edNat.non_govt_enrolment_share_pct || 37.1, 1)}%** attend Catholic or Independent schools.`;
+    } else if (layer.id === "student_teacher_ratio_all" || layer.id === "student_teacher_ratio_govt") {
+      extraNote = `ACARA 2025 FTE enrolments divided by FTE teaching staff across **${fmtNum(edNat.schools_mapped || 9755)}** mapped schools (public mean **${fmtNum(edNat.student_teacher_ratio_govt || 12.87, 2)}** vs. non-government **${fmtNum(edNat.student_teacher_ratio_non_govt || 12.49, 2)}**).`;
+    } else if (layer.id === "bottom_sea_quarter_pct") {
+      extraNote = `Share of students in the national bottom socio-educational quarter (**${fmtNum(edNat.govt_bottom_sea_quarter_pct || 30.8, 1)}%** in public schools vs. **${fmtNum(edNat.non_govt_bottom_sea_quarter_pct || 14.5, 1)}%** in non-government schools).`;
+    } else if (layer.id === "year12_completion_pct" || layer.id === "bachelor_plus_pct") {
+      extraNote = `ABS 2021 Census Education (\`C21_G16_CED\`, \`C21_G49_CED\`) across 149 Census CEDs (Bullwinkel WA left blank until 2026 Census CED release).`;
+    } else {
+      extraNote = `ATO FY ${ins.ato_income_year || "2023–24"}: **${fmtNum(ins.help_debt_holders_total || 2349464)}** Australians hold **$${fmtNum(Number(ins.help_debt_total_aud || 66.89e9) / 1e9, 2)}B** in HECS-HELP debt.`;
+    }
+    methodNote = layer.id === "help_debt_holders_pct"
+      ? (state.incomeLabour?.methodology_note || "")
+      : (state.education?.methodology_note || "");
   }
 
   let weightsHtml = "";
@@ -2039,6 +2336,7 @@ function renderNationalPhysicalSummary() {
       <strong>${solarGw} · ${battVal}</strong>
     </div>
     ${craTot ? `<div class="physical-mini-row"><span class="muted">Rent Assistance (DSS ${escapeHtml(state.equitySurvival?.dss_by_division?.quarter || "2026-09")})</span><strong>${fmtNum(craTot, 0)}</strong></div>` : ""}
+    ${state.education?.national_summary?.schools_mapped ? `<div class="physical-mini-row"><span class="muted">Schools Mapped (ACARA 2025)</span><strong>${fmtNum(state.education.national_summary.schools_mapped, 0)} (${fmtNum(state.education.national_summary.govt_enrolment_share_pct, 1)}% public)</strong></div>` : ""}
     ${hospitals ? `<div class="physical-mini-row"><span class="muted">Public Hospitals (AIHW)</span><strong>${fmtNum(hospitals, 0)}</strong></div>` : ""}
     ${directDas ? `<div class="physical-mini-row"><span class="muted">Direct State/Council DAs</span><strong>${fmtNum(directDas, 0)}</strong></div>` : ""}
     ${attnBadge ? `<div class="physical-mini-row" style="flex-direction:column;gap:2px"><span class="muted">2026 House Attention Audit</span><span style="font-size:10.5px;color:var(--accent)">${escapeHtml(String(attnBadge).slice(0, 120))}</span></div>` : ""}
@@ -2217,6 +2515,10 @@ function initVectorOverlays() {
   const activeDivPane = state.map.createPane("activeDivision");
   activeDivPane.style.zIndex = "420";
   activeDivPane.style.pointerEvents = "none";
+
+  const localHeatmapPane = state.map.createPane("localHeatmap");
+  localHeatmapPane.style.zIndex = "424";
+  localHeatmapPane.style.pointerEvents = "none";
 
   const cityPane = state.map.createPane("cityLabels");
   cityPane.style.zIndex = "430";
@@ -2670,6 +2972,398 @@ function setHoveredDivisionOverlay(feature) {
   }).addTo(state.map);
 }
 
+/* ==================== CLIPPED SUB-DIVISION HEAT-MAP OVERLAY ==================== */
+const PROXY_HEATMAP_LAYERS = new Set(["solar_per_dwelling", "battery_per_dwelling", "housing_approvals_rate"]);
+
+function getSubdivisionMetricSpec(layerId, subData) {
+  if (!layerId) return null;
+  const fromIdx = subData?.metric_grain_map?.[layerId];
+  if (fromIdx) return fromIdx;
+  if (layerId === "help_debt_holders_pct") {
+    return {
+      grain: "poa",
+      field: "help_debt_holders_pct",
+      label: "Postcode HECS-HELP Debt Share (% of Taxpayers)",
+      unit: "%",
+    };
+  }
+  return null;
+}
+
+function grainBadgeLabel(grain) {
+  if (grain === "sa2") return "SA2";
+  if (grain === "poa") return "Postcode";
+  if (grain === "sa3") return "SA3";
+  if (grain === "school") return "Schools";
+  return String(grain || "").toUpperCase();
+}
+
+function extractSubdivisionPoints(subData, spec) {
+  if (!subData || !spec) return [];
+  const arrKey = spec.grain === "school" ? "schools" : spec.grain;
+  const rows = Array.isArray(subData[arrKey]) ? subData[arrKey] : [];
+  const out = [];
+  for (const item of rows) {
+    const val = item?.m?.[spec.field];
+    const lat = Number(item?.lat);
+    const lon = Number(item?.lon);
+    if (val === null || val === undefined || !Number.isFinite(Number(val))) continue;
+    if (!Number.isFinite(lat) || !Number.isFinite(lon)) continue;
+    let subtitle = grainBadgeLabel(spec.grain);
+    let weight = 1000;
+    if (spec.grain === "school") {
+      subtitle = item.sector || "School";
+      weight = Number(item.enrolments || 100);
+    } else if (spec.grain === "sa2") {
+      weight = Number(item.pop || 1000);
+    } else if (spec.grain === "poa") {
+      weight = Number(item.taxpayers || 1000);
+    }
+    out.push({
+      name: item.name || item.code || "Local area",
+      subtitle,
+      lat,
+      lon,
+      val: Number(val),
+      weight,
+    });
+  }
+  return out;
+}
+
+function formatSubUnitVal(val, layer, spec) {
+  if (val === null || val === undefined || !Number.isFinite(Number(val))) return "—";
+  const v = Number(val);
+  if (spec?.field === "solar_kw_per_taxpayer") return `${fmtNum(v, 2)} kW/taxpayer`;
+  if (spec?.field === "battery_to_solar_pct") return `${fmtNum(v, 1)}% solar attach`;
+  if (layer?.id === "housing_approvals_rate" && spec?.field === "approvals_per_1k_residents") {
+    return `${fmtNum(v, 1)} / 1k res`;
+  }
+  if (layer?.id === "weighted_mean_icsea") return `ICSEA ${fmtNum(v, 0)}`;
+  if (layer?.formatValue) return layer.formatValue(v);
+  return `${fmtNum(v, 1)} ${spec?.unit || ""}`.trim();
+}
+
+function clearLocalHeatmapCanvas() {
+  if (state.localHeatmapCanvas && state.localHeatmapCanvas.parentNode) {
+    state.localHeatmapCanvas.parentNode.removeChild(state.localHeatmapCanvas);
+  }
+  state.localHeatmapCanvas = null;
+  state.localHeatmapPoints = [];
+  state.localHeatmapMeta = null;
+}
+
+function hideLocalSuburbTip() {
+  const tip = document.getElementById("local-suburb-tip");
+  if (tip) tip.classList.add("hidden");
+}
+
+function updateLocalHeatmapBar(spec, pointCount) {
+  const bar = document.getElementById("local-heatmap-bar");
+  if (!bar) return;
+  if (!state.selectedKey) {
+    bar.classList.add("hidden");
+    bar.innerHTML = "";
+    return;
+  }
+  bar.classList.remove("hidden");
+  if (!spec || !pointCount) {
+    bar.innerHTML = `<span class="heatmap-static-note">Electorate-level data only</span>`;
+    return;
+  }
+  const on = Boolean(state.localHeatmapOn);
+  const grainLbl = grainBadgeLabel(spec.grain);
+  bar.innerHTML = `
+    <button type="button" id="local-heatmap-toggle-btn" class="heatmap-toggle-btn ${on ? "active" : ""}" aria-pressed="${on ? "true" : "false"}">
+      <span>Local heat-map: ${on ? "On" : "Off"}</span>
+      <span class="heatmap-grain-tag">${escapeHtml(grainLbl)} · ${pointCount}</span>
+    </button>
+  `;
+  document.getElementById("local-heatmap-toggle-btn")?.addEventListener("click", () => {
+    state.localHeatmapOn = !state.localHeatmapOn;
+    renderLocalHeatmap();
+  });
+}
+
+async function ensureSubdivisionLoaded(divKey) {
+  if (!divKey) return null;
+  if (state.subdivisionCache[divKey]) return state.subdivisionCache[divKey];
+  if (state.subdivisionCache[`__inflight_${divKey}`]) return null;
+  state.subdivisionCache[`__inflight_${divKey}`] = true;
+  try {
+    const data = await fetchJsonWithRetry(`/api/subdivision/${encodeURIComponent(divKey)}`, 1);
+    delete state.subdivisionCache[`__inflight_${divKey}`];
+    if (data && data.available !== false) {
+      state.subdivisionCache[divKey] = data;
+      if (state.selectedKey === divKey) {
+        renderLocalHeatmap();
+        refreshLocalSpreadCard(divKey);
+      }
+      return data;
+    }
+  } catch {
+    delete state.subdivisionCache[`__inflight_${divKey}`];
+  }
+  return null;
+}
+
+function traceGeoFeaturePath(ctx, geom, map, offsetX, offsetY) {
+  if (!geom) return;
+  const polys = geom.type === "Polygon"
+    ? [geom.coordinates]
+    : (geom.type === "MultiPolygon" ? geom.coordinates : []);
+  ctx.beginPath();
+  for (const poly of polys) {
+    for (const ring of poly) {
+      if (!Array.isArray(ring) || ring.length < 2) continue;
+      for (let i = 0; i < ring.length; i++) {
+        const pt = map.latLngToLayerPoint([ring[i][1], ring[i][0]]);
+        const x = pt.x - offsetX;
+        const y = pt.y - offsetY;
+        if (i === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      }
+      ctx.closePath();
+    }
+  }
+}
+
+function renderLocalHeatmap() {
+  if (!state.selectedKey || !state.map) {
+    clearLocalHeatmapCanvas();
+    updateLocalHeatmapBar(null, 0);
+    hideLocalSuburbTip();
+    return;
+  }
+
+  const divKey = state.selectedKey;
+  const layer = getActiveLayer();
+  const subData = state.subdivisionCache[divKey];
+  if (!subData) {
+    clearLocalHeatmapCanvas();
+    ensureSubdivisionLoaded(divKey);
+    return;
+  }
+
+  const spec = getSubdivisionMetricSpec(layer.id, subData);
+  const pts = spec ? extractSubdivisionPoints(subData, spec) : [];
+  updateLocalHeatmapBar(spec, pts.length);
+
+  if (!state.localHeatmapOn || !spec || !pts.length) {
+    clearLocalHeatmapCanvas();
+    hideLocalSuburbTip();
+    return;
+  }
+
+  const feature = state.layerByKey[divKey]?.feature;
+  const pane = state.map.getPane?.("localHeatmap");
+  if (!feature?.geometry || !pane || typeof document === "undefined") {
+    clearLocalHeatmapCanvas();
+    return;
+  }
+
+  // Project division rings to compute screen bounding box, clamped to visible map viewport (+24px pad)
+  const polys = feature.geometry.type === "Polygon"
+    ? [feature.geometry.coordinates]
+    : (feature.geometry.type === "MultiPolygon" ? feature.geometry.coordinates : []);
+  let fMinX = Infinity, fMinY = Infinity, fMaxX = -Infinity, fMaxY = -Infinity;
+  for (const poly of polys) {
+    const outer = poly[0] || [];
+    for (let i = 0; i < outer.length; i++) {
+      const p = state.map.latLngToLayerPoint([outer[i][1], outer[i][0]]);
+      if (p.x < fMinX) fMinX = p.x;
+      if (p.y < fMinY) fMinY = p.y;
+      if (p.x > fMaxX) fMaxX = p.x;
+      if (p.y > fMaxY) fMaxY = p.y;
+    }
+  }
+  const mapSize = state.map.getSize();
+  const vpTL = state.map.containerPointToLayerPoint([0, 0]);
+  const vpBR = state.map.containerPointToLayerPoint([mapSize.x, mapSize.y]);
+  const pad = 24;
+  const minX = Math.floor(Math.max(fMinX - 4, vpTL.x - pad));
+  const minY = Math.floor(Math.max(fMinY - 4, vpTL.y - pad));
+  const maxX = Math.ceil(Math.min(fMaxX + 4, vpBR.x + pad));
+  const maxY = Math.ceil(Math.min(fMaxY + 4, vpBR.y + pad));
+  const cssW = maxX - minX;
+  const cssH = maxY - minY;
+  if (cssW < 8 || cssH < 8) {
+    clearLocalHeatmapCanvas();
+    return;
+  }
+
+  // Determine colour domain: match national legend domain except proxy-unit sub-metrics
+  let heatDomain = state.activeDomain;
+  if (PROXY_HEATMAP_LAYERS.has(layer.id) || !heatDomain || !Number.isFinite(heatDomain.min)) {
+    const pVals = pts.map((p) => p.val);
+    const pMin = Math.min(...pVals);
+    const pMax = Math.max(...pVals);
+    heatDomain = { min: pMin, mid: (pMin + pMax) / 2, max: pMax > pMin ? pMax : pMin + 1 };
+  }
+
+  // Fast internal IDW grid (up to 160x160 px, smoothly upscaled -> <8 ms render)
+  const maxGrid = 160;
+  const aspect = cssW / cssH;
+  const gridW = Math.max(24, Math.round(aspect >= 1 ? maxGrid : maxGrid * aspect));
+  const gridH = Math.max(24, Math.round(aspect >= 1 ? maxGrid / aspect : maxGrid));
+  const scaleX = gridW / cssW;
+  const scaleY = gridH / cssH;
+
+  // Project sub-unit points into both layer-space and grid-space
+  const projPts = pts.map((pt) => {
+    const lp = state.map.latLngToLayerPoint([pt.lat, pt.lon]);
+    const cp = state.map.latLngToContainerPoint([pt.lat, pt.lon]);
+    return {
+      ...pt,
+      lx: lp.x - minX,
+      ly: lp.y - minY,
+      gx: (lp.x - minX) * scaleX,
+      gy: (lp.y - minY) * scaleY,
+      cx: cp.x,
+      cy: cp.y,
+    };
+  });
+
+  // Offscreen IDW pixel buffer (adaptive power=2.2 with smooth distance floor)
+  const off = document.createElement("canvas");
+  off.width = gridW;
+  off.height = gridH;
+  const offCtx = off.getContext("2d");
+  const img = offCtx.createImageData(gridW, gridH);
+  const data = img.data;
+  const diag = Math.hypot(gridW, gridH);
+  const epsSq = Math.max(3, (diag * 0.032) ** 2);
+  const alpha = state.basemap === "osm" ? 196 : 220;
+  const nPts = projPts.length;
+
+  for (let y = 0; y < gridH; y++) {
+    const rowOff = y * gridW * 4;
+    for (let x = 0; x < gridW; x++) {
+      let num = 0;
+      let den = 0;
+      for (let i = 0; i < nPts; i++) {
+        const dx = x - projPts[i].gx;
+        const dy = y - projPts[i].gy;
+        const d2 = dx * dx + dy * dy + epsSq;
+        const w = 1 / (d2 * Math.pow(d2, 0.1)); // power = 2.2 on distance (d2^1.1)
+        num += projPts[i].val * w;
+        den += w;
+      }
+      const interp = den > 0 ? num / den : projPts[0].val;
+      const [r, g, b] = rgbForLayerValue(interp, layer, heatDomain);
+      const idx = rowOff + x * 4;
+      data[idx] = r;
+      data[idx + 1] = g;
+      data[idx + 2] = b;
+      data[idx + 3] = alpha;
+    }
+  }
+  offCtx.putImageData(img, 0, 0);
+
+  // Create or reuse overlay canvas inside Leaflet localHeatmap pane
+  let canvas = state.localHeatmapCanvas;
+  if (!canvas || canvas.parentNode !== pane) {
+    clearLocalHeatmapCanvas();
+    canvas = document.createElement("canvas");
+    canvas.className = "leaflet-zoom-hide local-heatmap-canvas";
+    canvas.style.pointerEvents = "none";
+    pane.appendChild(canvas);
+    state.localHeatmapCanvas = canvas;
+  }
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  canvas.width = Math.round(cssW * dpr);
+  canvas.height = Math.round(cssH * dpr);
+  canvas.style.width = `${cssW}px`;
+  canvas.style.height = `${cssH}px`;
+  L.DomUtil.setPosition(canvas, L.point(minX, minY));
+
+  const ctx = canvas.getContext("2d");
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.clearRect(0, 0, cssW, cssH);
+
+  // 1) Clip strictly to exact electorate polygon rings (zero bleed outside border!)
+  ctx.save();
+  traceGeoFeaturePath(ctx, feature.geometry, state.map, minX, minY);
+  ctx.clip("evenodd");
+  ctx.imageSmoothingEnabled = true;
+  ctx.imageSmoothingQuality = "high";
+  ctx.drawImage(off, 0, 0, cssW, cssH);
+
+  // 2) Draw crisp anchor dots for up to 80 sub-units (always keeping min/max + largest-weight)
+  let dots = projPts;
+  if (dots.length > 80) {
+    const byVal = [...dots].sort((a, b) => a.val - b.val);
+    const keep = new Set([byVal[0], byVal[byVal.length - 1]]);
+    const byWeight = [...dots].sort((a, b) => b.weight - a.weight);
+    for (const p of byWeight) {
+      if (keep.size >= 80) break;
+      keep.add(p);
+    }
+    dots = Array.from(keep);
+  }
+  for (let i = 0; i < dots.length; i++) {
+    const p = dots[i];
+    if (p.lx < -6 || p.lx > cssW + 6 || p.ly < -6 || p.ly > cssH + 6) continue;
+    ctx.beginPath();
+    ctx.arc(p.lx, p.ly, 3, 0, Math.PI * 2);
+    ctx.fillStyle = "#181a1b";
+    ctx.fill();
+    ctx.lineWidth = 1.5;
+    ctx.strokeStyle = "#ffffff";
+    ctx.stroke();
+  }
+  ctx.restore();
+
+  // 3) Re-stroke crisp dark electorate border cleanly on top of the gradient
+  ctx.save();
+  traceGeoFeaturePath(ctx, feature.geometry, state.map, minX, minY);
+  ctx.strokeStyle = "#181a1b";
+  ctx.lineWidth = 2.4;
+  ctx.lineJoin = "round";
+  ctx.stroke();
+  ctx.restore();
+
+  state.localHeatmapPoints = projPts;
+  state.localHeatmapMeta = { divKey, spec, layer };
+}
+
+function handleLocalHeatmapPointer(e) {
+  const meta = state.localHeatmapMeta;
+  const pts = state.localHeatmapPoints;
+  if (!state.localHeatmapOn || !meta || !pts || !pts.length || !e?.containerPoint) {
+    hideLocalSuburbTip();
+    return;
+  }
+  const px = e.containerPoint.x;
+  const py = e.containerPoint.y;
+  let best = null;
+  let bestD2 = 34 * 34; // snap within 34px of a sub-unit anchor dot
+  for (let i = 0; i < pts.length; i++) {
+    const dx = pts[i].cx - px;
+    const dy = pts[i].cy - py;
+    const d2 = dx * dx + dy * dy;
+    if (d2 < bestD2) {
+      bestD2 = d2;
+      best = pts[i];
+    }
+  }
+  const tip = document.getElementById("local-suburb-tip");
+  if (!tip) return;
+  if (!best) {
+    tip.classList.add("hidden");
+    return;
+  }
+  const div = state.dataset?.divisions?.[meta.divKey];
+  const divVal = meta.layer.getValue(meta.divKey);
+  const divValStr = divVal !== null && divVal !== undefined ? meta.layer.formatValue(divVal) : "—";
+  const localValStr = formatSubUnitVal(best.val, meta.layer, meta.spec);
+  tip.innerHTML = `
+    <strong>${escapeHtml(best.name)}</strong> <span class="muted">(${escapeHtml(best.subtitle)})</span>: <strong>${escapeHtml(localValStr)}</strong>
+    <span class="tip-sub">${escapeHtml(div?.division || meta.divKey)} overall: ${escapeHtml(divValStr)}</span>
+  `;
+  tip.classList.remove("hidden");
+}
+
 function updateMapStyles() {
   if (!state.geoLayer) return;
   state.geoLayer.setStyle(styleFeature);
@@ -2677,6 +3371,7 @@ function updateMapStyles() {
     state.layerByKey[state.selectedKey].bringToFront();
   }
   setSelectedDivisionOverlay(state.selectedKey);
+  renderLocalHeatmap();
 }
 
 function setBasemap(mode) {
@@ -2774,6 +3469,106 @@ function getPrimaryDivisionBounds(layer) {
   return L.latLngBounds(latLngs);
 }
 
+function isMobileViewport() {
+  if (typeof window === "undefined") return false;
+  if (typeof window.matchMedia === "function") {
+    return window.matchMedia("(max-width: 960px)").matches;
+  }
+  return (window.innerWidth || 1280) <= 960;
+}
+
+function updateMobileChrome() {
+  const mobile = isMobileViewport();
+  const layer = getActiveLayer();
+
+  const fabName = document.getElementById("mobile-layers-fab-name");
+  if (fabName) fabName.textContent = layer.shortName;
+
+  const sidebar = document.getElementById("sidebar");
+  const fabBtn = document.getElementById("mobile-layers-fab");
+  const drawer = document.getElementById("drawer");
+  const backdrop = document.getElementById("mobile-backdrop");
+  const peek = document.getElementById("mobile-drawer-peek");
+  const peekOpenBtn = document.getElementById("mobile-peek-open-btn");
+  const peekTitle = document.getElementById("mobile-peek-title");
+  const peekMetric = document.getElementById("mobile-peek-metric");
+
+  if (!mobile) {
+    state.mobileSidebarOpen = false;
+    state.mobileDrawerOpen = false;
+    sidebar?.classList.remove("mobile-open");
+    drawer?.classList.remove("mobile-open");
+    backdrop?.classList.remove("is-visible");
+    peek?.classList.add("hidden");
+    document.body?.classList?.remove("has-mobile-peek");
+    fabBtn?.setAttribute("aria-expanded", "false");
+    peekOpenBtn?.setAttribute("aria-expanded", "false");
+    return;
+  }
+
+  const sidebarOpen = Boolean(state.mobileSidebarOpen);
+  const drawerOpen = Boolean(state.selectedKey && state.mobileDrawerOpen);
+
+  sidebar?.classList.toggle("mobile-open", sidebarOpen);
+  fabBtn?.setAttribute("aria-expanded", sidebarOpen ? "true" : "false");
+
+  drawer?.classList.toggle("mobile-open", drawerOpen);
+  if (drawerOpen) drawer?.classList.remove("hidden");
+
+  backdrop?.classList.toggle("is-visible", sidebarOpen || drawerOpen);
+  backdrop?.setAttribute("aria-hidden", sidebarOpen || drawerOpen ? "false" : "true");
+
+  const showPeek = Boolean(state.selectedKey && !drawerOpen && !sidebarOpen);
+  if (peek) {
+    peek.classList.toggle("hidden", !showPeek);
+    if (state.selectedKey && state.dataset?.divisions?.[state.selectedKey]) {
+      const div = state.dataset.divisions[state.selectedKey];
+      if (peekTitle) peekTitle.textContent = `${div.division} (${div.state})`;
+      if (peekMetric) {
+        const val = layer.getValue(div.key);
+        const valStr = val !== null && val !== undefined ? layer.formatValue(val) : "No data";
+        peekMetric.textContent = `${layer.shortName}: ${valStr}`;
+      }
+    }
+  }
+  peekOpenBtn?.setAttribute("aria-expanded", drawerOpen ? "true" : "false");
+  document.body?.classList?.toggle("has-mobile-peek", showPeek);
+}
+
+function openMobileSidebar() {
+  state.mobileSidebarOpen = true;
+  state.mobileDrawerOpen = false;
+  updateMobileChrome();
+}
+
+function closeMobileSidebar() {
+  state.mobileSidebarOpen = false;
+  updateMobileChrome();
+}
+
+function openMobileDrawer() {
+  if (!state.selectedKey) return;
+  state.mobileSidebarOpen = false;
+  state.mobileDrawerOpen = true;
+  document.getElementById("drawer")?.classList.remove("hidden");
+  updateMobileChrome();
+}
+
+function collapseMobileDrawer() {
+  state.mobileDrawerOpen = false;
+  updateMobileChrome();
+}
+
+function clearSelectedDivision() {
+  document.getElementById("drawer")?.classList.add("hidden");
+  state.selectedKey = null;
+  state.mobileDrawerOpen = false;
+  state.map?.invalidateSize(false);
+  updateMapStyles();
+  updateMobileChrome();
+  syncUrlState();
+}
+
 function selectDivision(key, zoomTo = false, fitOpts = {}) {
   state.selectedKey = key;
   state.hansardLoadedFor = null;
@@ -2785,15 +3580,28 @@ function selectDivision(key, zoomTo = false, fitOpts = {}) {
 
   // Open drawer FIRST and invalidate map size so centering accounts for the drawer width
   openDrawer(div);
+  state.mobileSidebarOpen = false;
+  state.mobileDrawerOpen = true;
+  updateMobileChrome();
   state.map?.invalidateSize(false);
 
   if (zoomTo && state.layerByKey[key]) {
     const bounds = getPrimaryDivisionBounds(state.layerByKey[key]);
-    state.map.fitBounds(bounds, {
-      maxZoom: 11,
-      padding: [56, 56],
-      animate: fitOpts.animate !== false,
-    });
+    if (isMobileViewport()) {
+      const vh = window.innerHeight || 700;
+      state.map.fitBounds(bounds, {
+        maxZoom: 11,
+        paddingTopLeft: [20, 62],
+        paddingBottomRight: [20, Math.round(vh * 0.48)],
+        animate: fitOpts.animate !== false,
+      });
+    } else {
+      state.map.fitBounds(bounds, {
+        maxZoom: 11,
+        padding: [56, 56],
+        animate: fitOpts.animate !== false,
+      });
+    }
   }
 
   syncUrlState();
@@ -2928,10 +3736,30 @@ function buildMarkdownCitations(div) {
     if (parts.length) lines.push(`- ${parts.join(" | ")}`);
   }
 
+  const edDiv = state.education?.by_division_key?.[div.key];
+  if (edDiv) {
+    lines.push("");
+    lines.push("### Education & Schools (ACARA 2025, ABS Census Education & PC RoGS 2026)");
+    lines.push(
+      `- **Schools Mapped:** ${fmtNum(edDiv.school_count)} (${fmtNum(edDiv.govt_school_count)} Govt, ${fmtNum(edDiv.catholic_school_count)} Catholic, ${fmtNum(edDiv.independent_school_count)} Independent) | **Public Enrolment Share:** ${fmtNum(edDiv.govt_enrolment_share_pct, 1)}%`
+    );
+    lines.push(
+      `- **Mean ICSEA:** ${fmtNum(edDiv.weighted_mean_icsea, 1)} (Public ${fmtNum(edDiv.govt_mean_icsea, 1)} vs. Non-Govt ${fmtNum(edDiv.non_govt_mean_icsea, 1)}; Gap ${edDiv.icsea_sector_gap != null ? `${edDiv.icsea_sector_gap >= 0 ? "+" : ""}${fmtNum(edDiv.icsea_sector_gap, 1)}` : "—"}) | **Students / Teacher:** ${fmtNum(edDiv.student_teacher_ratio_all, 2)}`
+    );
+    if (edDiv.census_2021_available !== false && edDiv.year12_completion_pct != null) {
+      lines.push(
+        `- **Adult Attainment (Census 2021):** Year 12 ${fmtNum(edDiv.year12_completion_pct, 1)}% | Bachelor+ ${fmtNum(edDiv.bachelor_plus_pct, 1)}% | TAFE/Cert/Diploma ${fmtNum(edDiv.tafe_cert_diploma_pct, 1)}%`
+      );
+    }
+  }
+
   if (v) {
     lines.push("");
     lines.push("### Direct 2026 House Roll-Call Votes (OpenAustralia / APH ParlParse XML)");
-    lines.push(`- **Recorded Votes:** ${v.votes_recorded} (${v.aye_total} Aye, ${v.no_total} No; ${fmtNum(v.participation_pct, 1)}% participation across ${state.directVotes?.total_divisions || 199} divisions)`);
+    const sameDay = v.same_day_non_votes ?? 0;
+    const speakerCnt = v.speaker_non_votes ?? (v.is_speaker ? Math.max(0, (state.directVotes?.total_divisions || 199) - (v.votes_recorded || 0)) : 0);
+    const fullDay = v.full_day_absences ?? Math.max(0, (state.directVotes?.total_divisions || 199) - (v.votes_recorded || 0) - sameDay - speakerCnt);
+    lines.push(`- **2026 Roll-Call Breakdown (${state.directVotes?.total_divisions || 199} divisions):** ${v.aye_total} Aye | ${v.no_total} No | ${sameDay} Sat out* | ${fullDay} Absent | ${speakerCnt} Speaker${v.is_speaker ? " (Speaker of the House: does not vote in ordinary divisions)" : ""}`);
   }
 
   const aecByParty = state.moneyData?.aec?.by_party;
@@ -2944,7 +3772,7 @@ function buildMarkdownCitations(div) {
   }
 
   lines.push("");
-  lines.push("_Sources & Licences: ABS Building Approvals BA_SA2, Census 2021 (Housing, Commute G62, Disability G18), SEIFA 2021 & ASGS 2025 (CC BY 4.0); Clean Energy Regulator SRES & NGER (CC BY 4.0); DSS Payment Demographics (CC BY 2.5 AU); WGEA Corporate Gender Pay Gaps (CC BY 3.0 AU); AIHW MyHospitals (CC BY 4.0); DCCEEW EPBC Act & NPI (CC BY 4.0); ATO Corporate Tax Transparency & OAIC FOI (CC BY 3.0 AU); Parliament of Australia (APH Handbook & Register of Interests); OpenAustralia XML (CC BY-NC-ND 3.0 AU / CC BY-SA 2.5 AU); AEC (CC BY 4.0); AusTender OCDS (CC BY 4.0); Direct State & Council DA Portals (with council scrapers ported from github.com/planningalerts-scrapers — OpenAustralia Foundation); Right To Know; OpenStreetMap (ODbL)._");
+  lines.push("_Sources & Licences: ABS Building Approvals BA_SA2, Census 2021 (Housing, Education G15/G16/G49, Commute G62, Disability G18), SEIFA 2021 & ASGS 2025 (CC BY 4.0); ACARA 2025 School Profile & Location (CC BY 4.0); Productivity Commission RoGS 2026 Part B (CC BY 4.0); Clean Energy Regulator SRES & NGER (CC BY 4.0); DSS Payment Demographics (CC BY 2.5 AU); WGEA Corporate Gender Pay Gaps (CC BY 3.0 AU); AIHW MyHospitals, Medicare & MORT (CC BY 4.0); DoHDA NHWDS (CC BY 4.0); DCCEEW EPBC Act & NPI (CC BY 4.0); ATO Taxation Statistics & Corporate Tax Transparency (CC BY 2.5 / 3.0 AU); OAIC FOI (CC BY 3.0 AU); Parliament of Australia (APH Handbook & Register of Interests); OpenAustralia XML (CC BY-NC-ND 3.0 AU / CC BY-SA 2.5 AU); AEC (CC BY 4.0); AusTender OCDS (CC BY 4.0); Direct State & Council DA Portals (with council scrapers ported from github.com/planningalerts-scrapers — OpenAustralia Foundation); Right To Know; OpenStreetMap (ODbL)._");
   return lines.join("\n");
 }
 
@@ -3887,8 +4715,106 @@ function renderPhysicalTab(div) {
     `;
   }
 
+  // 3C) Education & Schools (ACARA 2025 + ABS Census Education + PC RoGS 2026)
+  let educationHtml = "";
+  const edDiv = state.education?.by_division_key?.[div.key];
+  if (edDiv) {
+    const stAbbr = edDiv.state || Object.entries(STATE_FULL_NAMES).find(([, full]) => full === (div.state || "").toLowerCase())?.[0] || "AUS";
+    const rogs = state.education?.state_benchmarks?.[stAbbr] || state.education?.state_benchmarks?.AUS || null;
+    const totSch = Number(edDiv.school_count || 0);
+    const totEnr = Number(edDiv.total_enrolments_fte || 0);
+    const govtShare = Number(edDiv.govt_enrolment_share_pct ?? 0);
+    const nonGovtShare = Number(edDiv.non_govt_enrolment_share_pct ?? Math.max(0, 100 - govtShare));
+    const cathCnt = Number(edDiv.catholic_school_count || 0);
+    const indCnt = Number(edDiv.independent_school_count || 0);
+    const cathIndTotal = Math.max(1, cathCnt + indCnt);
+    const cathShareEst = nonGovtShare * (cathCnt / cathIndTotal);
+    const indShareEst = Math.max(0, nonGovtShare - cathShareEst);
+    const gapVal = edDiv.icsea_sector_gap;
+    const gapStr = gapVal != null ? `${gapVal >= 0 ? "+" : ""}${fmtNum(gapVal, 1)} pts` : "—";
+    const minSch = edDiv.icsea_min_school;
+    const maxSch = edDiv.icsea_max_school;
+
+    educationHtml = `
+      <div class="physical-section-card" id="card-education-schools">
+        <div class="physical-section-head">
+          <span class="physical-section-title">Education &amp; Schools</span>
+          <span class="tag tag-cat">ACARA 2025 · ABS · RoGS 2026</span>
+        </div>
+        <div class="edu-sector-bar" role="img" aria-label="School enrolment split: ${fmtNum(govtShare, 1)}% public, ${fmtNum(nonGovtShare, 1)}% non-government">
+          <div class="edu-seg-govt" style="width:${Math.max(0, Math.min(100, govtShare)).toFixed(1)}%"></div>
+          <div class="edu-seg-cath" style="width:${Math.max(0, Math.min(100, cathShareEst)).toFixed(1)}%"></div>
+          <div class="edu-seg-ind" style="width:${Math.max(0, Math.min(100, indShareEst)).toFixed(1)}%"></div>
+        </div>
+        <div class="edu-sector-legend">
+          <span><span class="edu-dot" style="background:#0f5c52"></span>Public: <strong>${fmtNum(edDiv.govt_school_count)}</strong> schools (${fmtNum(govtShare, 1)}% FTE)</span>
+          <span><span class="edu-dot" style="background:#0284c7"></span>Catholic: <strong>${fmtNum(cathCnt)}</strong></span>
+          <span><span class="edu-dot" style="background:#d97706"></span>Independent: <strong>${fmtNum(indCnt)}</strong> (${fmtNum(nonGovtShare, 1)}% non-govt · ${fmtNum(totEnr, 0)} FTE total)</span>
+        </div>
+        <div class="physical-kpi-grid">
+          <div class="physical-kpi">
+            <div class="physical-kpi-val accent">${edDiv.weighted_mean_icsea != null ? fmtNum(edDiv.weighted_mean_icsea, 1) : "—"}</div>
+            <div class="physical-kpi-lbl">Weighted Mean ICSEA (${fmtNum(totSch)} schools)</div>
+            <div class="physical-kpi-sub">Public ${edDiv.govt_mean_icsea != null ? fmtNum(edDiv.govt_mean_icsea, 1) : "—"} vs. Non-Govt ${edDiv.non_govt_mean_icsea != null ? fmtNum(edDiv.non_govt_mean_icsea, 1) : "—"}</div>
+          </div>
+          <div class="physical-kpi">
+            <div class="physical-kpi-val ${gapVal != null && gapVal >= 60 ? "warn" : ""}">${gapStr}</div>
+            <div class="physical-kpi-lbl">Public vs. Private ICSEA Gap</div>
+            <div class="physical-kpi-sub">${minSch && maxSch ? `${fmtNum(minSch.icsea, 0)} – ${fmtNum(maxSch.icsea, 0)} school range` : "Non-Govt minus Public"}</div>
+          </div>
+          <div class="physical-kpi">
+            <div class="physical-kpi-val ${edDiv.bottom_sea_quarter_pct != null && edDiv.bottom_sea_quarter_pct > 30 ? "warn" : ""}">${edDiv.bottom_sea_quarter_pct != null ? `${fmtNum(edDiv.bottom_sea_quarter_pct, 1)}%` : "—"}</div>
+            <div class="physical-kpi-lbl">Bottom SEA Quarter Students</div>
+            <div class="physical-kpi-sub">Public ${edDiv.govt_bottom_sea_quarter_pct != null ? `${fmtNum(edDiv.govt_bottom_sea_quarter_pct, 1)}%` : "—"} vs. Non-Govt ${edDiv.non_govt_bottom_sea_quarter_pct != null ? `${fmtNum(edDiv.non_govt_bottom_sea_quarter_pct, 1)}%` : "—"}</div>
+          </div>
+          <div class="physical-kpi">
+            <div class="physical-kpi-val">${edDiv.student_teacher_ratio_all != null ? `${fmtNum(edDiv.student_teacher_ratio_all, 2)} : 1` : "—"}</div>
+            <div class="physical-kpi-lbl">Students per Teacher (FTE)</div>
+            <div class="physical-kpi-sub">Public ${edDiv.student_teacher_ratio_govt != null ? fmtNum(edDiv.student_teacher_ratio_govt, 2) : "—"} vs. Non-Govt ${edDiv.student_teacher_ratio_non_govt != null ? fmtNum(edDiv.student_teacher_ratio_non_govt, 2) : "—"}</div>
+          </div>
+        </div>
+        ${
+          minSch && maxSch
+            ? `<div class="data-row">
+                 <span>Lowest / Highest ICSEA School</span>
+                 <span><strong>${escapeHtml(minSch.name)}</strong> (${escapeHtml(minSch.sector)}, ${fmtNum(minSch.icsea, 0)}) · <strong>${escapeHtml(maxSch.name)}</strong> (${escapeHtml(maxSch.sector)}, ${fmtNum(maxSch.icsea, 0)})</span>
+               </div>`
+            : ""
+        }
+        <div class="data-row">
+          <span>Adult Attainment (Census 2021) &amp; Student Profile</span>
+          <span>${
+            edDiv.census_2021_available !== false && edDiv.year12_completion_pct != null
+              ? `Year 12 <strong>${fmtNum(edDiv.year12_completion_pct, 1)}%</strong> · Bach+ <strong>${fmtNum(edDiv.bachelor_plus_pct, 1)}%</strong> · TAFE/Dip <strong>${fmtNum(edDiv.tafe_cert_diploma_pct, 1)}%</strong> · `
+              : `<span class="muted">2021 Census left blank (new 2025 seat)</span> · `
+          }Indigenous <strong>${fmtNum(edDiv.indigenous_student_pct, 1)}%</strong> · LBOTE <strong>${fmtNum(edDiv.lbote_student_pct, 1)}%</strong></span>
+        </div>
+        ${
+          rogs
+            ? `<div class="data-row">
+                 <span>${escapeHtml(rogs.jurisdiction)} RoGS 2026 Public Funding / Student</span>
+                 <span>Public <strong>${fmtAudExact(rogs.govt_per_student_aud)}</strong> (Fed ${fmtAudExact(rogs.govt_per_student_federal_aud)} + State ${fmtAudExact(rogs.govt_per_student_state_aud)}) · Non-Govt <strong>${fmtAudExact(rogs.non_govt_per_student_aud)}</strong> (Fed ${fmtAudExact(rogs.non_govt_per_student_federal_aud)} + State ${fmtAudExact(rogs.non_govt_per_student_state_aud)})</span>
+               </div>
+               <div class="data-row">
+                 <span>${escapeHtml(rogs.jurisdiction)} Year 7/8→12 Retention &amp; Childcare</span>
+                 <span>Retention <strong>${fmtNum(rogs.year12_retention_pct, 1)}%</strong> (Indigenous ${fmtNum(rogs.year12_retention_indigenous_pct, 1)}%) · 50-hr childcare median <strong>$${fmtNum(rogs.childcare_50hr_weekly_cost_aud, 0)}/wk</strong></span>
+               </div>`
+            : ""
+        }
+        <div class="vote-meta">
+          <span>ACARA 2025 School Profile, ABS Census G15/G16/G49 &amp; PC RoGS 2026</span>
+          <a href="https://www.acara.edu.au/contact-us/acara-data-access" target="_blank" rel="noopener">ACARA Data ↗</a>
+        </div>
+      </div>
+    `;
+  }
+
+  // 0B) Inside <Division> (Local Sub-Division Spread Card — populated synchronously if cached, else updated async)
+  const localSpreadHtml = buildLocalSpreadCardHtml(div);
+
   el.innerHTML =
     scorecardHtml +
+    localSpreadHtml +
     ladderHtml +
     incomeNegHtml +
     hvrHtml +
@@ -3898,10 +4824,196 @@ function renderPhysicalTab(div) {
     housingHtml +
     dssHtml +
     mobHtml +
+    educationHtml +
     medicareHealthHtml +
     hospitalsHtml +
     envHtml +
     repHtml;
+}
+
+function buildLocalSpreadCardHtml(div) {
+  if (!div) return "";
+  const sub = state.subdivisionCache[div.key];
+  if (!sub) {
+    ensureSubdivisionLoaded(div.key);
+    return `
+      <div class="physical-section-card" id="card-local-spread">
+        <div class="physical-section-head">
+          <span class="physical-section-title">Inside ${escapeHtml(div.division)} (Local Spread)</span>
+          <span class="tag tag-cat">SA2 · Postcode · SA3 · Schools</span>
+        </div>
+        <p class="muted" style="margin:0;font-size:11px">Loading suburb and school breakdown...</p>
+      </div>
+    `;
+  }
+
+  const spreads = sub.spreads || {};
+  const layer = getActiveLayer();
+  const spec = getSubdivisionMetricSpec(layer.id, sub);
+
+  // Active layer internal range bar (when sub-divisional data exists for active layer)
+  let activeSpreadHtml = "";
+  if (spec) {
+    const pts = extractSubdivisionPoints(sub, spec);
+    if (pts.length >= 2) {
+      let minPt = pts[0], maxPt = pts[0];
+      for (const p of pts) {
+        if (p.val < minPt.val) minPt = p;
+        if (p.val > maxPt.val) maxPt = p;
+      }
+      const divVal = layer.getValue(div.key);
+      const isProxy = PROXY_HEATMAP_LAYERS.has(layer.id);
+      const span = maxPt.val - minPt.val;
+      const markerPct =
+        !isProxy && divVal != null && Number.isFinite(divVal) && span > 0
+          ? Math.max(2, Math.min(98, ((divVal - minPt.val) / span) * 100))
+          : 50;
+      const barGrad =
+        layer.scale === "pressure"
+          ? "linear-gradient(90deg, #e6f2f0 0%, #d97706 55%, #b91c1c 100%)"
+          : "linear-gradient(90deg, #e8dfc9 0%, #5ba395 50%, #0f5c52 100%)";
+
+      activeSpreadHtml = `
+        <div class="spread-active-box">
+          <div class="spread-active-head">
+            <span>Active layer: ${escapeHtml(layer.shortName)}</span>
+            <span class="tag">${escapeHtml(grainBadgeLabel(spec.grain))} · ${pts.length} local units</span>
+          </div>
+          <div class="spread-range-bar">
+            <div class="spread-range-fill" style="background:${barGrad}"></div>
+            <div class="spread-range-marker" style="left:${markerPct.toFixed(1)}%" title="Electorate overall"></div>
+          </div>
+          <div class="spread-endpoints">
+            <div class="spread-end-min">
+              <strong>${escapeHtml(formatSubUnitVal(minPt.val, layer, spec))}</strong>
+              <div class="muted">${escapeHtml(minPt.name)}</div>
+            </div>
+            <div class="spread-end-mid">
+              ${!isProxy && divVal != null ? `<strong>${escapeHtml(layer.formatValue(divVal))}</strong><div>Overall</div>` : `<div>Range</div>`}
+            </div>
+            <div class="spread-end-max">
+              <strong>${escapeHtml(formatSubUnitVal(maxPt.val, layer, spec))}</strong>
+              <div class="muted">${escapeHtml(maxPt.name)}</div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+  }
+
+  // Compute optional postcode 2026 rent spread directly from sub.poa if present
+  let rentSpread = null;
+  const rentPts = (sub.poa || []).filter((p) => p?.m?.median_weekly_rent_2026 != null && Number.isFinite(Number(p.m.median_weekly_rent_2026)));
+  if (rentPts.length >= 2) {
+    let rMin = rentPts[0], rMax = rentPts[0];
+    for (const p of rentPts) {
+      if (p.m.median_weekly_rent_2026 < rMin.m.median_weekly_rent_2026) rMin = p;
+      if (p.m.median_weekly_rent_2026 > rMax.m.median_weekly_rent_2026) rMax = p;
+    }
+    rentSpread = {
+      count: rentPts.length,
+      min: { name: rMin.name, val: rMin.m.median_weekly_rent_2026 },
+      max: { name: rMax.name, val: rMax.m.median_weekly_rent_2026 },
+    };
+  }
+
+  const summaryRows = [];
+  if (spreads.unemployment_rate_pct) {
+    const s = spreads.unemployment_rate_pct;
+    summaryRows.push({
+      label: "Unemployment",
+      sub: `SA2 · ${s.count}`,
+      low: `${fmtNum(s.min.val, 1)}% (${s.min.name})`,
+      high: `${fmtNum(s.max.val, 1)}% (${s.max.name})`,
+    });
+  }
+  if (spreads.median_taxable_income_aud) {
+    const s = spreads.median_taxable_income_aud;
+    summaryRows.push({
+      label: "Median Income",
+      sub: `Postcode · ${s.count}`,
+      low: `${fmtAudExact(s.min.val)} (${s.min.name})`,
+      high: `${fmtAudExact(s.max.val)} (${s.max.name})`,
+    });
+  }
+  if (spreads.weighted_mean_icsea) {
+    const s = spreads.weighted_mean_icsea;
+    summaryRows.push({
+      label: "School ICSEA",
+      sub: `Schools · ${s.count}`,
+      low: `${fmtNum(s.min.val, 0)} (${s.min.name})`,
+      high: `${fmtNum(s.max.val, 0)} (${s.max.name})`,
+    });
+  }
+  if (spreads.approvals_per_1k_residents) {
+    const s = spreads.approvals_per_1k_residents;
+    summaryRows.push({
+      label: "New Homes / 1k",
+      sub: `SA2 · ${s.count}`,
+      low: `${fmtNum(s.min.val, 1)} (${s.min.name})`,
+      high: `${fmtNum(s.max.val, 1)} (${s.max.name})`,
+    });
+  }
+  if (spreads.gp_avg_oop_aud) {
+    const s = spreads.gp_avg_oop_aud;
+    summaryRows.push({
+      label: "GP Gap Fee",
+      sub: `SA3 · ${s.count}`,
+      low: `$${fmtNum(s.min.val, 2)} (${s.min.name})`,
+      high: `$${fmtNum(s.max.val, 2)} (${s.max.name})`,
+    });
+  }
+  if (rentSpread) {
+    summaryRows.push({
+      label: "2026 Bond Rent",
+      sub: `Postcode · ${rentSpread.count}`,
+      low: `$${fmtNum(rentSpread.min.val, 0)}/wk (${rentSpread.min.name})`,
+      high: `$${fmtNum(rentSpread.max.val, 0)}/wk (${rentSpread.max.name})`,
+    });
+  }
+
+  return `
+    <div class="physical-section-card" id="card-local-spread">
+      <div class="physical-section-head">
+        <span class="physical-section-title">Inside ${escapeHtml(div.division)} (Local Spread)</span>
+        <span class="tag tag-cat">${(sub.sa2 || []).length} SA2 · ${(sub.poa || []).length} POA · ${(sub.schools || []).length} schools</span>
+      </div>
+      ${activeSpreadHtml}
+      ${
+        summaryRows.length
+          ? `<div class="spread-table">
+               ${summaryRows
+                 .map(
+                   (r) => `
+                 <div class="spread-row">
+                   <div class="spread-row-label">${escapeHtml(r.label)}<span>${escapeHtml(r.sub)}</span></div>
+                   <div class="spread-row-vals"><strong>${escapeHtml(r.low)}</strong> → <strong>${escapeHtml(r.high)}</strong></div>
+                 </div>`
+                 )
+                 .join("")}
+             </div>`
+          : `<p class="muted" style="margin:0;font-size:11px">Sub-division breakdown unavailable for this electorate.</p>`
+      }
+      <div class="vote-meta">
+        <span>Hover or tap dots on the map to inspect local suburbs and schools</span>
+        <span>${state.localHeatmapOn ? "Heat-map On" : "Heat-map Off"}</span>
+      </div>
+    </div>
+  `;
+}
+
+function refreshLocalSpreadCard(divKey) {
+  if (!divKey || divKey !== state.selectedKey) return;
+  const div = state.dataset?.divisions?.[divKey];
+  const card = document.getElementById("card-local-spread");
+  if (!div || !card) return;
+  const tmp = document.createElement("div");
+  tmp.innerHTML = buildLocalSpreadCardHtml(div).trim();
+  const next = tmp.firstElementChild;
+  if (next && card.parentNode) {
+    card.parentNode.replaceChild(next, card);
+    decorateDrawerShareLinks();
+  }
 }
 
 /* ==================== TAB 2: DIRECT 2026 HOUSE VOTES (RAW PARLPARSE XML) ==================== */
@@ -4062,29 +5174,128 @@ function renderDirectVotesTab(div, activeTopic = "all") {
     `;
   }
 
+  const totalDivs = Number(dv.total_divisions || 199);
+  const ayeCnt = Number(record.aye_total || 0);
+  const noCnt = Number(record.no_total || 0);
+  const sameDayCnt = Number(record.same_day_non_votes ?? 0);
+  const speakerCnt = Number(
+    record.speaker_non_votes ?? (record.is_speaker ? Math.max(0, totalDivs - ayeCnt - noCnt - sameDayCnt) : 0)
+  );
+  const fullDayCnt = Number(
+    record.full_day_absences ?? Math.max(0, totalDivs - ayeCnt - noCnt - sameDayCnt - speakerCnt)
+  );
+  const showSpeakerBox = Boolean(record.is_speaker || speakerCnt > 0);
+  const pctOf = (n) => (totalDivs > 0 ? (n / totalDivs) * 100 : 0);
+  const daysVoted = record.sitting_days_voted;
+  const daysTotal = record.sitting_days_with_divisions ?? dv.window?.sitting_days_with_divisions;
+  const roleBadges = [];
+  if (record.is_speaker) {
+    roleBadges.push(`<span class="vote-role-badge vote-role-speaker">Speaker of the House: does not vote in ordinary divisions</span>`);
+  }
+  if (record.is_minister) {
+    roleBadges.push(`<span class="vote-role-badge">Government Minister</span>`);
+  }
+  const standingNote =
+    dv.standing_orders_note ||
+    "Under House of Representatives Standing Orders, divisions only record Aye and No. There is no formal abstain vote, and informal whip pairs are not published in Hansard XML. Sat out* counts divisions on sitting days when the MP voted on other divisions that same day; Absent counts full sitting days with no votes recorded; Speaker counts divisions presided over from the Chair (votes only to break a tie).";
+
+  const sameDayExamples = Array.isArray(record.same_day_non_vote_examples) ? record.same_day_non_vote_examples : [];
+  const sameDayDrilldownHtml = sameDayCnt > 0 && sameDayExamples.length
+    ? `
+      <details class="vote-abstain-details">
+        <summary>Inspect ${fmtNum(sameDayCnt)} divisions sat out (same sitting day)${sameDayExamples.length < sameDayCnt ? ` (showing ${sameDayExamples.length} most recent)` : ""}</summary>
+        <div class="vote-abstain-list">
+          ${sameDayExamples
+            .map((ex) => {
+              const exUrl = ex.openaustralia_url || (ex.date ? `https://www.openaustralia.org.au/debates/?d=${ex.date}` : "https://www.openaustralia.org.au/");
+              return `
+                <div class="vote-abstain-item">
+                  <div class="vote-abstain-top">
+                    <span class="vote-abstain-title">${escapeHtml(ex.title || "House Division")}</span>
+                    <span class="tag">${escapeHtml(TOPIC_LABELS[ex.topic] || ex.topic || "Other")}</span>
+                  </div>
+                  <div class="vote-meta">
+                    <span>${escapeHtml(ex.date || "")} · House Aye: ${ex.ayes ?? "—"} / No: ${ex.noes ?? "—"}</span>
+                    <a href="${escapeHtml(exUrl)}" target="_blank" rel="noopener">OpenAustralia ↗</a>
+                  </div>
+                </div>
+              `;
+            })
+            .join("")}
+        </div>
+      </details>
+    `
+    : "";
+
+  const breakdownHtml = `
+    <div class="physical-section-card vote-breakdown-card" id="card-vote-breakdown">
+      <div class="physical-section-head">
+        <span class="physical-section-title">2026 Roll-Call Breakdown (${fmtNum(totalDivs)} Divisions)</span>
+        <span class="tag tag-cat">${record.is_speaker ? "Speaker in Chair" : `${fmtNum(record.participation_pct, 1)}% voted`}</span>
+      </div>
+      <div class="vote-kpi-4 ${showSpeakerBox ? "vote-kpi-5" : ""}">
+        <div class="vote-kpi-box" title="Recorded Aye votes">
+          <div class="vote-kpi-num" style="color:#15803d">${fmtNum(ayeCnt)}</div>
+          <div class="vote-kpi-lbl">Aye</div>
+          <div class="vote-kpi-sub">${fmtNum(pctOf(ayeCnt), 1)}%</div>
+        </div>
+        <div class="vote-kpi-box" title="Recorded No votes">
+          <div class="vote-kpi-num" style="color:#b91c1c">${fmtNum(noCnt)}</div>
+          <div class="vote-kpi-lbl">No</div>
+          <div class="vote-kpi-sub">${fmtNum(pctOf(noCnt), 1)}%</div>
+        </div>
+        <div class="vote-kpi-box" title="Present same sitting day, no vote recorded">
+          <div class="vote-kpi-num" style="color:#d97706">${fmtNum(sameDayCnt)}</div>
+          <div class="vote-kpi-lbl">Sat out*</div>
+          <div class="vote-kpi-sub">Same sitting day</div>
+        </div>
+        <div class="vote-kpi-box" title="No votes recorded all sitting day">
+          <div class="vote-kpi-num" style="color:#78716c">${fmtNum(fullDayCnt)}</div>
+          <div class="vote-kpi-lbl">Absent</div>
+          <div class="vote-kpi-sub">Full sitting day</div>
+        </div>
+        ${
+          showSpeakerBox
+            ? `<div class="vote-kpi-box" title="Presiding in the Chair; votes only to break a tie under Section 40 of the Constitution">
+                 <div class="vote-kpi-num" style="color:#475569">${fmtNum(speakerCnt)}</div>
+                 <div class="vote-kpi-lbl">Speaker</div>
+                 <div class="vote-kpi-sub">In Chair</div>
+               </div>`
+            : ""
+        }
+      </div>
+      <div class="vote-bar-4" role="img" aria-label="${ayeCnt} Aye, ${noCnt} No, ${sameDayCnt} sat out, ${fullDayCnt} absent, ${speakerCnt} Speaker out of ${totalDivs} divisions">
+        <div class="vote-seg-aye" style="width:${pctOf(ayeCnt).toFixed(2)}%"></div>
+        <div class="vote-seg-no" style="width:${pctOf(noCnt).toFixed(2)}%"></div>
+        <div class="vote-seg-abstain" style="width:${pctOf(sameDayCnt).toFixed(2)}%"></div>
+        <div class="vote-seg-absent" style="width:${pctOf(fullDayCnt).toFixed(2)}%"></div>
+        <div class="vote-seg-speaker" style="width:${pctOf(speakerCnt).toFixed(2)}%"></div>
+      </div>
+      <div class="vote-context-row">
+        ${
+          daysVoted != null && daysTotal != null
+            ? `<span>Recorded votes on <strong>${fmtNum(daysVoted)}</strong> of <strong>${fmtNum(daysTotal)}</strong> division sitting days</span>`
+            : `<span><strong>${fmtNum(record.votes_recorded)}</strong> of <strong>${fmtNum(totalDivs)}</strong> divisions recorded</span>`
+        }
+        ${roleBadges.length ? `<div class="vote-role-row">${roleBadges.join("")}</div>` : ""}
+      </div>
+      <div class="vote-footnote">
+        <strong>* Standing Orders note:</strong> ${escapeHtml(standingNote)}
+      </div>
+      ${sameDayDrilldownHtml}
+    </div>
+  `;
+
   el.innerHTML = `
     <div class="notice">
       Raw 2026 House of Representatives roll-call votes extracted directly from official
       <strong>OpenAustralia / APH ParlParse XML</strong> (${escapeHtml(winStr)}, ${dv.total_divisions || 199} divisions). Each bill heading and recorded Aye/No vote is shown directly without weighting.
     </div>
+    ${breakdownHtml}
     ${attentionHtml}
-    <div class="money-kpi-grid">
-      <div class="money-kpi">
-        <div class="money-kpi-val">${fmtNum(record.votes_recorded)} / ${fmtNum(dv.total_divisions)}</div>
-        <div class="money-kpi-lbl">Votes Recorded (${fmtNum(record.participation_pct, 1)}%)</div>
-      </div>
-      <div class="money-kpi">
-        <div class="money-kpi-val" style="color:var(--green)">${fmtNum(record.aye_total)}</div>
-        <div class="money-kpi-lbl">Aye Votes</div>
-      </div>
-      <div class="money-kpi">
-        <div class="money-kpi-val" style="color:var(--red)">${fmtNum(record.no_total)}</div>
-        <div class="money-kpi-lbl">No Votes</div>
-      </div>
-    </div>
     <div class="pill-row">${topicChipsHtml}</div>
     ${rulesHtml}
-    <div class="section-label">Recorded Roll-Call Divisions — ${escapeHtml(TOPIC_LABELS[activeTopic] || activeTopic)} (${filteredVotes.length})</div>
+    <div class="section-label">Recorded Roll-Call Divisions (${escapeHtml(TOPIC_LABELS[activeTopic] || activeTopic)} · ${filteredVotes.length})</div>
     ${votesListHtml}
   `;
 
@@ -4950,6 +6161,7 @@ function setupLicensesModal() {
   decorateLicensesShareLinks();
 
   const open = () => {
+    if (isMobileViewport()) closeMobileSidebar();
     state.licensesOpen = true;
     modal.classList.remove("hidden");
     syncUrlState();
@@ -4979,6 +6191,10 @@ function refreshAll() {
   renderLayerSelector();
   renderNationalPhysicalSummary();
   updateMapStyles();
+  if (state.selectedKey) {
+    refreshLocalSpreadCard(state.selectedKey);
+  }
+  updateMobileChrome();
 }
 
 async function fetchJsonWithRetry(url, retries = 2) {
@@ -5030,11 +6246,12 @@ async function boot() {
     fetchJsonWithRetry("/data/direct_votes.json"),
   ]);
 
-  // Wave 3: direct DAs, health/env, medicare/MORT, equity/WGEA/NGER, mobility/waits & attention (6 concurrent requests)
-  const [natDaData, heiData, mhData, eqData, mobData, attnData] = await Promise.all([
+  // Wave 3: direct DAs, health/env, medicare/MORT, education, equity/WGEA/NGER, mobility/waits & attention
+  const [natDaData, heiData, mhData, edData, eqData, mobData, attnData] = await Promise.all([
     fetchJsonWithRetry("/data/national_direct_das.json"),
     fetchJsonWithRetry("/data/health_env_integrity.json"),
     fetchJsonWithRetry("/api/medicare-health"),
+    fetchJsonWithRetry("/api/education"),
     fetchJsonWithRetry("/data/equity_survival.json"),
     fetchJsonWithRetry("/data/mobility_waits.json"),
     fetchJsonWithRetry("/data/parliament_attention.json"),
@@ -5049,6 +6266,7 @@ async function boot() {
   state.incomeLabour = ilData;
   state.headlineVsReality = hvrData;
   state.medicareHealth = mhData;
+  state.education = edData;
   state.parliamentDirect = pdData;
   state.moneyData = moneyData;
   state.directVotes = votesData;
@@ -5101,12 +6319,25 @@ async function boot() {
         }
         showHoverCard(null);
       });
-      layer.on("click", () => selectDivision(key, false));
+      layer.on("click", (ev) => {
+        if (key === state.selectedKey && state.localHeatmapOn && state.localHeatmapPoints.length) {
+          handleLocalHeatmapPointer(ev);
+          if (isMobileViewport() && !state.mobileDrawerOpen) {
+            return;
+          }
+        }
+        selectDivision(key, false);
+      });
     },
   }).addTo(state.map);
 
   // Add Pure Vector SVG state borders, state watermarks, and capital/major city dots & labels
   initVectorOverlays();
+
+  // Keep clipped sub-division heat-map synced across pan/zoom and live pointer hover
+  state.map.on("moveend zoomend", renderLocalHeatmap);
+  state.map.on("mousemove", handleLocalHeatmapPointer);
+  state.map.on("mouseout", hideLocalSuburbTip);
 
   // Basemap switcher (Pure Vector SVG default vs OpenStreetMap ODbL)
   document.querySelectorAll("#basemap-switcher button").forEach((btn) => {
@@ -5116,9 +6347,19 @@ async function boot() {
   // Top-right Copy Map Link button
   const copyMapLinkBtn = document.getElementById("copy-map-link-btn");
   if (copyMapLinkBtn) {
+    const defaultLinkHtml = copyMapLinkBtn.innerHTML;
     copyMapLinkBtn.addEventListener("click", () => {
       const url = buildShareUrl({ includeView: true, hash: window.location.hash });
-      copyTextWithFeedback(copyMapLinkBtn, url, "Copy Map Link");
+      navigator.clipboard
+        .writeText(url)
+        .then(() => {
+          copyMapLinkBtn.textContent = "Copied!";
+          setTimeout(() => (copyMapLinkBtn.innerHTML = defaultLinkHtml), 1600);
+        })
+        .catch(() => {
+          copyMapLinkBtn.textContent = "Copy failed";
+          setTimeout(() => (copyMapLinkBtn.innerHTML = defaultLinkHtml), 1600);
+        });
     });
   }
 
@@ -5127,26 +6368,65 @@ async function boot() {
     btn.addEventListener("click", () => {
       const v = CITY_VIEWS[btn.dataset.view];
       if (v) state.map.setView(v.center, v.zoom);
+      if (isMobileViewport()) closeMobileSidebar();
     });
   });
 
-  // Drawer tabs & close
+  // Mobile slide-over controls (left Layers panel + bottom Division sheet + backdrop + peek bar)
+  document.getElementById("mobile-layers-fab")?.addEventListener("click", () => {
+    if (state.mobileSidebarOpen) closeMobileSidebar();
+    else openMobileSidebar();
+  });
+  document.getElementById("mobile-sidebar-close")?.addEventListener("click", closeMobileSidebar);
+  document.getElementById("mobile-view-map-btn")?.addEventListener("click", closeMobileSidebar);
+  document.getElementById("mobile-backdrop")?.addEventListener("click", () => {
+    closeMobileSidebar();
+    collapseMobileDrawer();
+  });
+  document.getElementById("mobile-sheet-handle")?.addEventListener("click", collapseMobileDrawer);
+  document.getElementById("mobile-peek-open-btn")?.addEventListener("click", openMobileDrawer);
+  document.getElementById("mobile-peek-clear-btn")?.addEventListener("click", clearSelectedDivision);
+
+  // Drawer tabs & close (on mobile collapses to peek bar so map shows behind; on desktop closes & clears)
   document.getElementById("drawer-close").addEventListener("click", () => {
-    document.getElementById("drawer").classList.add("hidden");
-    state.selectedKey = null;
-    state.map?.invalidateSize(false);
-    updateMapStyles();
-    syncUrlState();
+    if (isMobileViewport()) {
+      collapseMobileDrawer();
+    } else {
+      clearSelectedDivision();
+    }
   });
 
   document.querySelectorAll("#drawer-tabs button").forEach((btn) => {
     btn.addEventListener("click", () => switchDrawerTab(btn.dataset.tab));
   });
 
+  // Escape key closes modal or active mobile slide-over panel
+  document.addEventListener("keydown", (e) => {
+    if (e.key !== "Escape") return;
+    if (state.licensesOpen) {
+      document.getElementById("close-licenses-btn")?.click();
+      return;
+    }
+    if (isMobileViewport() && (state.mobileSidebarOpen || state.mobileDrawerOpen)) {
+      closeMobileSidebar();
+      collapseMobileDrawer();
+    }
+  });
+
+  // Re-sync layout, Leaflet viewport, and clipped local heat-map on resize / orientation change
+  const handleViewportResize = () => {
+    updateMobileChrome();
+    state.map?.invalidateSize(false);
+    renderLocalHeatmap();
+  };
+  window.addEventListener("resize", handleViewportResize, { passive: true });
+  window.addEventListener("orientationchange", () => setTimeout(handleViewportResize, 120));
+
   setupSearch();
   setupLicensesModal();
   refreshAll();
   applyUrlState();
+  setTimeout(() => state.map?.invalidateSize(false), 120);
 
   window.addEventListener("hashchange", () => {
     if (window.location.hash) scrollToAnchorTarget(window.location.hash);

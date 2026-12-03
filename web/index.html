@@ -20,14 +20,29 @@
 </head>
 <body>
   <div id="app">
-    <!-- Left Sidebar -->
-    <aside id="sidebar">
+    <!-- Mobile-Only Compact Top Bar (hidden on desktop > 960px) -->
+    <header class="mobile-topbar" aria-label="Mobile navigation">
+      <a class="mobile-brand" href="/map">openabundance.au</a>
+      <div class="mobile-topbar-right">
+        <a class="mobile-nav-link" href="/">Guide</a>
+        <a class="mobile-nav-link active" href="/map" aria-current="page">Live Map</a>
+      </div>
+    </header>
+
+    <!-- Mobile-Only Translucent Map Backdrop (tapping slides open panels closed) -->
+    <div id="mobile-backdrop" class="mobile-backdrop" aria-hidden="true"></div>
+
+    <!-- Left Sidebar (fixed panel on desktop; slide-over drawer on mobile <= 960px) -->
+    <aside id="sidebar" aria-label="Map layers and controls">
       <header class="brand">
         <div class="brand-row">
           <h1>openabundance.au</h1>
-          <button id="open-licenses-btn" class="badge-btn" title="View citations, licences, and methodology">
-            Sources &amp; Licences
-          </button>
+          <div class="brand-actions">
+            <button id="open-licenses-btn" class="badge-btn" title="View citations, licences, and methodology">
+              Sources &amp; Licences
+            </button>
+            <button id="mobile-sidebar-close" class="icon-btn mobile-only-btn" type="button" aria-label="Close layers panel" title="Back to map">✕</button>
+          </div>
         </div>
         <p class="brand-sub">
           Long-term public KPIs for universal baseline abundance: tracking homes built, clean energy, hospitals, and public spending across all 150 divisions.
@@ -62,7 +77,7 @@
         <!-- Direct-from-Source Map Layers -->
         <section class="panel">
           <div class="section-header">
-            <label class="section-label" for="metric-select">Map Layers (42 Direct KPIs)</label>
+            <label class="section-label" for="metric-select">Map Layers (52 Direct KPIs)</label>
           </div>
           <select id="metric-select" class="metric-select" aria-label="Choose a direct-from-source map layer"></select>
           <div id="layer-list" class="layer-quick-picks"></div>
@@ -80,6 +95,7 @@
 
       <!-- National Summary & Sources -->
       <footer class="sidebar-footer">
+        <button id="mobile-view-map-btn" class="primary-btn mobile-view-map-btn" type="button">View Map</button>
         <div id="national-stats" class="stats-grid"></div>
         <div class="attribution">
           <strong>Primary Sources:</strong>
@@ -104,14 +120,24 @@
     <main id="map-wrap">
       <div id="map"></div>
 
+      <!-- Mobile-Only Tap-to-Open Layers Pill (top-left of map) -->
+      <button id="mobile-layers-fab" class="mobile-layers-fab" type="button" aria-controls="sidebar" aria-expanded="false">
+        <svg class="fab-icon" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
+          <path d="M2 4h12M2 8h12M2 12h12" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+        </svg>
+        <span class="fab-label">Layers</span>
+        <span class="fab-sep" aria-hidden="true">·</span>
+        <span id="mobile-layers-fab-name" class="fab-layer-name">How Are We Doing?</span>
+      </button>
+
       <!-- Top-Right Map Controls: Basemap Switcher + Copy Shareable Map Link -->
       <div class="map-top-controls">
         <div class="basemap-switcher" id="basemap-switcher" title="Switch between Pure Vector SVG and OpenStreetMap (ODbL)">
-          <button data-basemap="svg" class="active">Pure Vector SVG</button>
-          <button data-basemap="osm">OpenStreetMap (ODbL)</button>
+          <button data-basemap="svg" class="active"><span class="lbl-full">Pure Vector SVG</span><span class="lbl-short">SVG</span></button>
+          <button data-basemap="osm"><span class="lbl-full">OpenStreetMap (ODbL)</span><span class="lbl-short">OSM</span></button>
         </div>
         <button id="copy-map-link-btn" class="map-share-btn" type="button" title="Copy direct link to this exact map layer, weights, and view">
-          Copy Map Link
+          <span class="lbl-full">Copy Map Link</span><span class="lbl-short">Link</span>
         </button>
       </div>
 
@@ -130,12 +156,31 @@
         </div>
       </div>
 
-      <!-- Hover Tooltip -->
+      <!-- Hover Tooltip (desktop) -->
       <div id="hover-card" class="hover-card hidden"></div>
+
+      <!-- Local Sub-Division Heat-Map Toggle & Suburb Callout (visible when a division is selected) -->
+      <div id="local-heatmap-bar" class="local-heatmap-bar hidden" role="region" aria-label="Local heat-map control"></div>
+      <div id="local-suburb-tip" class="local-suburb-tip hidden" aria-live="polite"></div>
+
+      <!-- Mobile-Only Bottom Division Peek Bar (tap to re-open selected division sheet) -->
+      <div id="mobile-drawer-peek" class="mobile-drawer-peek hidden" role="region" aria-label="Selected electorate summary">
+        <button id="mobile-peek-open-btn" class="mobile-peek-open" type="button" aria-controls="drawer" aria-expanded="false">
+          <span class="mobile-peek-text">
+            <strong id="mobile-peek-title">Select a Division</strong>
+            <span id="mobile-peek-metric" class="mobile-peek-metric"></span>
+          </span>
+          <span class="mobile-peek-cta">Details ▲</span>
+        </button>
+        <button id="mobile-peek-clear-btn" class="mobile-peek-clear" type="button" aria-label="Clear selected division" title="Clear selection">✕</button>
+      </div>
     </main>
 
-    <!-- Right 5-Tab Division Spotlight Drawer -->
-    <aside id="drawer" class="drawer hidden">
+    <!-- Right 5-Tab Division Spotlight Drawer (bottom slide-up sheet on mobile <= 960px) -->
+    <aside id="drawer" class="drawer hidden" aria-label="Electorate details">
+      <button id="mobile-sheet-handle" class="drawer-sheet-handle" type="button" aria-label="Collapse electorate panel to see map">
+        <span class="drawer-sheet-pill" aria-hidden="true"></span>
+      </button>
       <div class="drawer-header">
         <div>
           <div class="drawer-eyebrow" id="drawer-state"></div>
@@ -292,6 +337,21 @@
           <div class="license-links">
             <a href="https://www.wgea.gov.au/data-statistics/data-explorer" target="_blank" rel="noopener">WGEA Data Explorer ↗</a>
             <a href="https://data.gov.au/" target="_blank" rel="noopener">data.gov.au ↗</a>
+          </div>
+        </div>
+
+        <div class="license-item">
+          <div class="license-top">
+            <strong>ACARA 2025 School Profile &amp; Location, ABS Census Education (G15/G16/G49) &amp; PC RoGS 2026 Part B</strong>
+            <span class="tag tag-cat">CC BY 4.0</span>
+          </div>
+          <p>
+            Australian Curriculum, Assessment and Reporting Authority (ACARA) 2025 School Profile and School Location datasets covering 9,755 schools (4.17 million FTE enrolments, sector splits, ICSEA, SEA quarters, and student-to-teacher ratios) mapped to all 150 divisions, paired with ABS 2021 Census Education tables (<code>C21_G15_CED</code>, <code>C21_G16_CED</code>, <code>C21_G49_CED</code>) and Productivity Commission Report on Government Services (RoGS 2026 Part B, Sections 3 &amp; 4) state funding, retention, and childcare benchmarks.
+          </p>
+          <div class="license-links">
+            <a href="https://www.acara.edu.au/contact-us/acara-data-access" target="_blank" rel="noopener">ACARA Data Access Program ↗</a>
+            <a href="https://www.pc.gov.au/ongoing/report-on-government-services" target="_blank" rel="noopener">Productivity Commission RoGS 2026 ↗</a>
+            <a href="https://data.api.abs.gov.au/" target="_blank" rel="noopener">ABS Census Data API ↗</a>
           </div>
         </div>
 

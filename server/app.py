@@ -20,6 +20,7 @@ import os
 import re
 import sqlite3
 import sys
+import threading
 import time
 import urllib.parse
 import urllib.request
@@ -32,6 +33,23 @@ CONFIG_DIR = ROOT / "config"
 DATA_DIR = ROOT / "data" / "processed"
 CACHE_DIR = ROOT / "data" / "cache"
 USER_AGENT = "baseline-abundance/1.0 (open-source Australian civic data viewer)"
+
+_SUBDIVISION_LOCK = threading.Lock()
+_SUBDIVISION_CACHE = {"mtime": None, "data": None}
+
+
+def load_subdivision_index():
+    fpath = DATA_DIR / "subdivision_index.json"
+    if not fpath.exists():
+        return None
+    mtime = fpath.stat().st_mtime
+    with _SUBDIVISION_LOCK:
+        if _SUBDIVISION_CACHE["data"] is not None and _SUBDIVISION_CACHE["mtime"] == mtime:
+            return _SUBDIVISION_CACHE["data"]
+        data = json.loads(fpath.read_text(encoding="utf-8"))
+        _SUBDIVISION_CACHE["mtime"] = mtime
+        _SUBDIVISION_CACHE["data"] = data
+        return data
 
 # Transparent, inspectable keyword lexicons for Hansard speech topic tagging.
 # Shown verbatim alongside original parliamentary quotes — never hidden scores.
@@ -346,37 +364,54 @@ class BaselineAbundanceHandler(SimpleHTTPRequestHandler):
                     "by_division_key": {},
                 },
             )
+        if path in ("/api/education", "/data/education.json"):
+            return self._serve_optional_json(
+                DATA_DIR / "education.json",
+                fallback={
+                    "available": False,
+                    "national_summary": {},
+                    "state_benchmarks": {},
+                    "by_division_key": {},
+                },
+            )
+        if path.startswith("/api/subdivision/"):
+            div_key = urllib.parse.unquote(path[len("/api/subdivision/"):]).strip().lower().strip("/")
+            return self._handle_subdivision(div_key)
         if path == "/api/hansard_fts":
             return self._handle_hansard_fts(qs)
         if path == "/api/hansard":
             return self._handle_hansard(qs)
         if path == "/api/health":
             db_path = DATA_DIR / "hansard_fts.sqlite"
+            files_map = {
+                "divisions_dataset": (DATA_DIR / "divisions_dataset.json").exists(),
+                "electorates_geojson": (DATA_DIR / "electorates.geojson").exists(),
+                "compass_presets": (CONFIG_DIR / "compass_presets.json").exists(),
+                "parliament_direct": (DATA_DIR / "parliament_direct.json").exists(),
+                "hansard_fts": db_path.exists(),
+                "money_and_da": (DATA_DIR / "money_and_da.json").exists(),
+                "physical_energy": (DATA_DIR / "physical_energy.json").exists(),
+                "physical_housing": (DATA_DIR / "physical_housing.json").exists(),
+                "direct_votes": (DATA_DIR / "direct_votes.json").exists(),
+                "building_approvals": (DATA_DIR / "building_approvals.json").exists(),
+                "national_direct_das": (DATA_DIR / "national_direct_das.json").exists(),
+                "health_env_integrity": (DATA_DIR / "health_env_integrity.json").exists(),
+                "equity_survival": (DATA_DIR / "equity_survival.json").exists(),
+                "mobility_waits": (DATA_DIR / "mobility_waits.json").exists(),
+                "parliament_attention": (DATA_DIR / "parliament_attention.json").exists(),
+                "housing_living_floor": (DATA_DIR / "housing_living_floor.json").exists(),
+                "income_and_labour": (DATA_DIR / "income_and_labour.json").exists(),
+                "headline_vs_reality": (DATA_DIR / "headline_vs_reality.json").exists(),
+                "medicare_health": (DATA_DIR / "medicare_health.json").exists(),
+                "education": (DATA_DIR / "education.json").exists(),
+                "subdivision_index": (DATA_DIR / "subdivision_index.json").exists(),
+            }
             return self.send_json({
                 "ok": True,
+                "all_ok": all(files_map.values()),
                 "port": int(os.environ.get("PORT", "8770")),
                 "has_openaust_key": bool(os.environ.get("OPENAUST_KEY")),
-                "files": {
-                    "divisions_dataset": (DATA_DIR / "divisions_dataset.json").exists(),
-                    "electorates_geojson": (DATA_DIR / "electorates.geojson").exists(),
-                    "compass_presets": (CONFIG_DIR / "compass_presets.json").exists(),
-                    "parliament_direct": (DATA_DIR / "parliament_direct.json").exists(),
-                    "hansard_fts": db_path.exists(),
-                    "money_and_da": (DATA_DIR / "money_and_da.json").exists(),
-                    "physical_energy": (DATA_DIR / "physical_energy.json").exists(),
-                    "physical_housing": (DATA_DIR / "physical_housing.json").exists(),
-                    "direct_votes": (DATA_DIR / "direct_votes.json").exists(),
-                    "building_approvals": (DATA_DIR / "building_approvals.json").exists(),
-                    "national_direct_das": (DATA_DIR / "national_direct_das.json").exists(),
-                    "health_env_integrity": (DATA_DIR / "health_env_integrity.json").exists(),
-                    "equity_survival": (DATA_DIR / "equity_survival.json").exists(),
-                    "mobility_waits": (DATA_DIR / "mobility_waits.json").exists(),
-                    "parliament_attention": (DATA_DIR / "parliament_attention.json").exists(),
-                    "housing_living_floor": (DATA_DIR / "housing_living_floor.json").exists(),
-                    "income_and_labour": (DATA_DIR / "income_and_labour.json").exists(),
-                    "headline_vs_reality": (DATA_DIR / "headline_vs_reality.json").exists(),
-                    "medicare_health": (DATA_DIR / "medicare_health.json").exists(),
-                },
+                "files": files_map,
                 "hansard_fts_meta": read_fts_meta(db_path),
             })
 
@@ -419,6 +454,30 @@ class BaselineAbundanceHandler(SimpleHTTPRequestHandler):
             out = dict(fallback)
             out["error"] = str(exc)
             return self.send_json(out, 200)
+
+    def _handle_subdivision(self, div_key: str):
+        if not div_key or not re.fullmatch(r"[a-z0-9]+", div_key):
+            return self.send_json({"error": "Invalid division key"}, 404)
+        idx = load_subdivision_index()
+        if idx is None:
+            return self.send_json({"available": False, "error": "subdivision_index.json not built yet"}, 404)
+        entry = (idx.get("by_division_key") or {}).get(div_key)
+        if not entry:
+            return self.send_json({"error": f"Unknown division key: {div_key}"}, 404)
+        payload = {
+            "available": True,
+            "division_key": div_key,
+            "division": entry.get("division"),
+            "state": entry.get("state"),
+            "metric_grain_map": idx.get("metric_grain_map") or {},
+            "sa2": entry.get("sa2") or [],
+            "poa": entry.get("poa") or [],
+            "sa3": entry.get("sa3") or [],
+            "hospitals": entry.get("hospitals") or [],
+            "schools": entry.get("schools") or [],
+            "spreads": entry.get("spreads") or {},
+        }
+        return self.send_json(payload, 200)
 
     def _handle_hansard_fts(self, qs: dict):
         q = (qs.get("q") or qs.get("query") or [""])[0].strip()
