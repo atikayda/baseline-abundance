@@ -420,6 +420,26 @@
       fmt: (v) => `${fmtNum(v, 1)} / 1k`,
       tick: (v) => `${fmtNum(v, 0)} / 1k`,
     },
+    high_rent_pct: {
+      name: "High-Rent Share ($550+/wk)",
+      scale: "pressure",
+      needs: ["physical_housing"],
+      getValue(k, f, d) {
+        const h = d.physical_housing?.by_division_key?.[k];
+        if (!h || h.census_2021_available === false || h.high_rent_pct == null) return null;
+        return Number(h.high_rent_pct);
+      },
+      fmt: (v) => `${fmtNum(v, 1)}%`,
+      tick: (v) => `${fmtNum(v, 0)}%`,
+    },
+    median_taxable_income_aud: {
+      name: "Median Taxable Income (ATO)",
+      scale: "abundance",
+      needs: ["income_labour"],
+      getValue: (k, f, d) => d.income_labour?.by_division_key?.[k]?.median_taxable_income_aud ?? null,
+      fmt: (v) => `$${fmtNum(v, 0)}`,
+      tick: (v) => `$${fmtNum(v / 1000, 0)}k`,
+    },
     pad_asr_per_100k: {
       name: "Potentially Avoidable Deaths (ASR / 100k)",
       scale: "pressure",
@@ -473,6 +493,26 @@
       scale: "pressure",
       needs: ["education"],
       getValue: (k, f, d) => d.education?.by_division_key?.[k]?.bottom_sea_quarter_pct ?? null,
+      fmt: (v) => `${fmtNum(v, 1)}%`,
+      tick: (v) => `${fmtNum(v, 0)}%`,
+    },
+    year12_completion_pct: {
+      name: "Adult Year 12 Completion (%)",
+      scale: "abundance",
+      needs: ["education"],
+      getValue: (k, f, d) => d.education?.by_division_key?.[k]?.year12_completion_pct ?? null,
+      fmt: (v) => `${fmtNum(v, 1)}%`,
+      tick: (v) => `${fmtNum(v, 0)}%`,
+    },
+    help_debt_holders_pct: {
+      name: "HECS-HELP Debt Share (%)",
+      scale: "pressure",
+      needs: ["income_labour"],
+      getValue(k, f, d) {
+        const il = d.income_labour?.by_division_key?.[k];
+        if (!il || !il.taxpayers_count || il.help_debt_holders_count == null) return null;
+        return (Number(il.help_debt_holders_count) / Number(il.taxpayers_count)) * 100;
+      },
       fmt: (v) => `${fmtNum(v, 1)}%`,
       tick: (v) => `${fmtNum(v, 0)}%`,
     },
@@ -743,7 +783,315 @@
     `;
   }
 
+  function computeValuesAndDomain(spec, features, keys, dataMap, areaMap) {
+    let valuesByKey = {};
+    if (typeof spec.computeAll === "function") {
+      valuesByKey = spec.computeAll(keys, dataMap, areaMap);
+    } else {
+      for (const feat of features) {
+        const k = feat.properties?.key;
+        if (!k) continue;
+        const v = spec.getValue(k, feat, dataMap, areaMap);
+        valuesByKey[k] = v !== null && v !== undefined && Number.isFinite(Number(v)) ? Number(v) : null;
+      }
+    }
+    const domain = computeDomain(valuesByKey, spec);
+    return { valuesByKey, domain };
+  }
+
+  function renderVsCard(el, geojson, areaMap, dataMap) {
+    const layerIdA = (el.getAttribute("data-layer") || "overall_index").trim();
+    const layerIdB = (el.getAttribute("data-vs-layer") || "overall_index").trim();
+    const divKey = (el.getAttribute("data-division") || "").trim().toLowerCase() || null;
+    const catId = (el.getAttribute("data-cat") || "").trim() || null;
+    const rawSplit = parseFloat(el.getAttribute("data-split"));
+    const initSplit = Number.isFinite(rawSplit) ? Math.max(0.12, Math.min(0.88, rawSplit)) : 0.5;
+
+    const specA = LAYER_SPECS[layerIdA] || LAYER_SPECS.overall_index;
+    const specB = LAYER_SPECS[layerIdB] || LAYER_SPECS.overall_index;
+
+    const features = geojson.features || [];
+    const keys = features.map((f) => f.properties?.key).filter(Boolean);
+
+    const resA = computeValuesAndDomain(specA, features, keys, dataMap, areaMap);
+    const resB = computeValuesAndDomain(specB, features, keys, dataMap, areaMap);
+
+    const isZoomed = Boolean(divKey);
+    const targetFeat = isZoomed ? features.find((f) => f.properties?.key === divKey) : null;
+    const W = 720;
+    const H = isZoomed ? 400 : 440;
+    const pad = isZoomed ? 24 : 18;
+    const skew = H * 0.24; // ~64 deg forward slash /
+
+    let bbox;
+    if (targetFeat) {
+      const tb = computeBbox([targetFeat], true);
+      const dx = Math.max(tb.maxX - tb.minX, 0.04);
+      const dy = Math.max(tb.maxY - tb.minY, 0.04);
+      bbox = {
+        minX: tb.minX - dx * 0.32,
+        maxX: tb.maxX + dx * 0.32,
+        minY: tb.minY - dy * 0.32,
+        maxY: tb.maxY + dy * 0.32,
+      };
+    } else {
+      bbox = computeBbox(features, true);
+    }
+
+    const spanX = Math.max(bbox.maxX - bbox.minX, 1e-4);
+    const spanY = Math.max(bbox.maxY - bbox.minY, 1e-4);
+    const scale = Math.min((W - pad * 2) / spanX, (H - pad * 2) / spanY);
+    const drawW = spanX * scale;
+    const drawH = spanY * scale;
+    const offX = (W - drawW) / 2;
+    const offY = (H - drawH) / 2;
+
+    const proj = (lon, lat) => [
+      offX + (mercX(lon) - bbox.minX) * scale,
+      offY + (bbox.maxY - mercY(lat)) * scale,
+    ];
+
+    const pathsA = [];
+    const pathsB = [];
+    let targetPathA = "";
+    let targetPathB = "";
+
+    for (const feat of features) {
+      const k = feat.properties?.key;
+      if (!k) continue;
+      const polys = getFeaturePolygons(feat, true);
+      if (!polys.length) continue;
+
+      if (targetFeat) {
+        const fb = computeBbox([feat], true);
+        if (fb.maxX < bbox.minX || fb.minX > bbox.maxX || fb.maxY < bbox.minY || fb.minY > bbox.maxY) {
+          continue;
+        }
+        const dStr = ringsToPath(polys, proj);
+        if (!dStr) continue;
+        if (k === divKey) {
+          const fillA = colorForScaleValue(resA.valuesByKey[k], specA.scale, resA.domain);
+          const fillB = colorForScaleValue(resB.valuesByKey[k], specB.scale, resB.domain);
+          targetPathA = `<path d="${dStr}" fill="${fillA}" fill-rule="evenodd" fill-opacity="0.9" stroke="#181a1b" stroke-width="2" stroke-linejoin="round" />`;
+          targetPathB = `<path d="${dStr}" fill="${fillB}" fill-rule="evenodd" fill-opacity="0.9" stroke="#181a1b" stroke-width="2" stroke-linejoin="round" />`;
+        } else {
+          const bg = `<path d="${dStr}" fill="#ece9e0" fill-rule="evenodd" stroke="#d1cdc2" stroke-width="0.9" stroke-linejoin="round" />`;
+          pathsA.push(bg);
+          pathsB.push(bg);
+        }
+      } else {
+        const dStr = ringsToPath(polys, proj);
+        if (!dStr) continue;
+        const fillA = colorForScaleValue(resA.valuesByKey[k], specA.scale, resA.domain);
+        const fillB = colorForScaleValue(resB.valuesByKey[k], specB.scale, resB.domain);
+        pathsA.push(`<path d="${dStr}" fill="${fillA}" fill-rule="evenodd" stroke="#ffffff" stroke-width="0.55" stroke-linejoin="round" />`);
+        pathsB.push(`<path d="${dStr}" fill="${fillB}" fill-rule="evenodd" stroke="#ffffff" stroke-width="0.55" stroke-linejoin="round" />`);
+      }
+    }
+
+    function computeSlash(t) {
+      const clamped = Math.max(0.12, Math.min(0.88, t));
+      const cx = clamped * W;
+      const xTop = cx + skew;
+      const xBot = cx - skew;
+      return {
+        t: clamped,
+        cx,
+        xTop,
+        xBot,
+        polyA: `-300,0 ${xTop.toFixed(1)},0 ${xBot.toFixed(1)},${H} -300,${H}`,
+        polyB: `${xTop.toFixed(1)},0 ${W + 300},0 ${W + 300},${H} ${xBot.toFixed(1)},${H}`,
+      };
+    }
+
+    const uid = ++clipIdCounter;
+    const clipIdA = `sm-vs-a-${uid}`;
+    const clipIdB = `sm-vs-b-${uid}`;
+    const slash = computeSlash(initSplit);
+
+    const titleA = (el.getAttribute("data-title-a") || specA.name).trim();
+    const titleB = (el.getAttribute("data-title-b") || specB.name).trim();
+    const title = (el.getAttribute("data-title") || `${titleA} vs. ${titleB}`).trim();
+    const caption = (el.getAttribute("data-caption") || "Drag the / handle to compare · click either side to open interactive map").trim();
+
+    const hrefA = buildMapHref({ layer: layerIdA, division: divKey, cat: catId });
+    const hrefB = buildMapHref({ layer: layerIdB, division: divKey, cat: catId });
+
+    const fmtTickA = specA.tick || ((v) => fmtNum(v, 1));
+    const fmtTickB = specB.tick || ((v) => fmtNum(v, 1));
+    const minLabelA = resA.domain.count ? fmtTickA(resA.domain.min) : "Low";
+    const maxLabelA = resA.domain.count ? fmtTickA(resA.domain.max) : "High";
+    const minLabelB = resB.domain.count ? fmtTickB(resB.domain.min) : "Low";
+    const maxLabelB = resB.domain.count ? fmtTickB(resB.domain.max) : "High";
+    const initPct = Math.round(slash.t * 100);
+
+    el.innerHTML = `
+      <div class="static-map-vs-shell">
+        <div class="static-map-header">
+          <h4 class="static-map-title">${escapeHtml(formatTitleUnits(title))}</h4>
+          <span class="static-map-badge">${targetFeat ? `Zoomed: ${escapeHtml(targetFeat.properties?.division || divKey)}` : "Drag / to compare"}</span>
+        </div>
+        <div class="static-map-stage static-map-stage-vs">
+          <svg class="static-map-svg static-map-svg-vs" viewBox="0 0 ${W} ${H}" role="img" aria-label="${escapeHtml(title)}" preserveAspectRatio="xMidYMid meet">
+            <defs>
+              <clipPath id="${clipIdA}" clipPathUnits="userSpaceOnUse">
+                <polygon class="sm-vs-poly-a" points="${slash.polyA}" />
+              </clipPath>
+              <clipPath id="${clipIdB}" clipPathUnits="userSpaceOnUse">
+                <polygon class="sm-vs-poly-b" points="${slash.polyB}" />
+              </clipPath>
+            </defs>
+            <rect x="0" y="0" width="${W}" height="${H}" fill="#f5f3ec" />
+            <g clip-path="url(#${clipIdA})">${pathsA.join("")}${targetPathA}</g>
+            <g clip-path="url(#${clipIdB})">${pathsB.join("")}${targetPathB}</g>
+            <line class="sm-slash-halo" x1="${slash.xTop.toFixed(1)}" y1="0" x2="${slash.xBot.toFixed(1)}" y2="${H}" stroke="rgba(255,255,255,0.92)" stroke-width="4.5" stroke-linecap="round" />
+            <line class="sm-slash-ink" x1="${slash.xTop.toFixed(1)}" y1="0" x2="${slash.xBot.toFixed(1)}" y2="${H}" stroke="#181a1b" stroke-width="1.8" stroke-linecap="round" />
+            <line class="sm-slash-hit" x1="${slash.xTop.toFixed(1)}" y1="0" x2="${slash.xBot.toFixed(1)}" y2="${H}" stroke="transparent" stroke-width="28" />
+          </svg>
+          <div class="static-map-vs-badge static-map-vs-badge-a">
+            <div class="static-map-vs-badge-title">${escapeHtml(formatTitleUnits(titleA))}</div>
+            <div class="static-map-vs-bar scale-${escapeHtml(specA.scale)}"></div>
+            <div class="static-map-vs-ticks"><span>${escapeHtml(minLabelA)}</span><span>${escapeHtml(maxLabelA)}</span></div>
+          </div>
+          <div class="static-map-vs-badge static-map-vs-badge-b">
+            <div class="static-map-vs-badge-title">${escapeHtml(formatTitleUnits(titleB))}</div>
+            <div class="static-map-vs-bar scale-${escapeHtml(specB.scale)}"></div>
+            <div class="static-map-vs-ticks"><span>${escapeHtml(minLabelB)}</span><span>${escapeHtml(maxLabelB)}</span></div>
+          </div>
+          <button class="static-map-slash-handle" type="button" role="slider" aria-label="Drag diagonal comparison divider" aria-valuemin="12" aria-valuemax="88" aria-valuenow="${initPct}" style="left: ${(slash.t * 100).toFixed(2)}%; top: 50%;">
+            <span class="static-map-slash-icon" aria-hidden="true">&#9664;&#8201;/&#8201;&#9654;</span>
+          </button>
+        </div>
+        <div class="static-map-footer static-map-footer-vs">
+          <div class="static-map-vs-links">
+            <a class="static-map-vs-link static-map-vs-link-a" href="${escapeHtml(hrefA)}">Explore ${escapeHtml(formatTitleUnits(titleA))} on map &rarr;</a>
+            <a class="static-map-vs-link static-map-vs-link-b" href="${escapeHtml(hrefB)}">Explore ${escapeHtml(formatTitleUnits(titleB))} on map &rarr;</a>
+          </div>
+          <span class="static-map-vs-hint">${escapeHtml(caption)}</span>
+        </div>
+      </div>
+    `;
+
+    // Wire interactive drag + keyboard + click-side-to-open if live DOM is available
+    if (typeof el.querySelector !== "function") return;
+    const stage = el.querySelector(".static-map-stage-vs");
+    const svg = el.querySelector(".static-map-svg-vs");
+    const polyAEl = el.querySelector(".sm-vs-poly-a");
+    const polyBEl = el.querySelector(".sm-vs-poly-b");
+    const haloEl = el.querySelector(".sm-slash-halo");
+    const inkEl = el.querySelector(".sm-slash-ink");
+    const hitEl = el.querySelector(".sm-slash-hit");
+    const handle = el.querySelector(".static-map-slash-handle");
+    if (!stage || !svg || !polyAEl || !polyBEl || !handle) return;
+
+    let currentSlash = slash;
+    let dragging = false;
+
+    function applySplit(nextT) {
+      currentSlash = computeSlash(nextT);
+      const x1 = currentSlash.xTop.toFixed(1);
+      const x2 = currentSlash.xBot.toFixed(1);
+      polyAEl.setAttribute("points", currentSlash.polyA);
+      polyBEl.setAttribute("points", currentSlash.polyB);
+      if (haloEl) { haloEl.setAttribute("x1", x1); haloEl.setAttribute("x2", x2); }
+      if (inkEl) { inkEl.setAttribute("x1", x1); inkEl.setAttribute("x2", x2); }
+      if (hitEl) { hitEl.setAttribute("x1", x1); hitEl.setAttribute("x2", x2); }
+      handle.style.left = `${(currentSlash.t * 100).toFixed(2)}%`;
+      handle.setAttribute("aria-valuenow", String(Math.round(currentSlash.t * 100)));
+    }
+
+    function clientToSvg(clientX, clientY) {
+      const rect = svg.getBoundingClientRect();
+      if (!rect || rect.width <= 0 || rect.height <= 0) return { x: W / 2, y: H / 2 };
+      return {
+        x: ((clientX - rect.left) / rect.width) * W,
+        y: ((clientY - rect.top) / rect.height) * H,
+      };
+    }
+
+    function startDrag(e, compensateY) {
+      e.preventDefault();
+      e.stopPropagation();
+      dragging = true;
+      stage.classList.add("is-dragging");
+      const targetEl = e.currentTarget;
+      if (targetEl && typeof targetEl.setPointerCapture === "function") {
+        try { targetEl.setPointerCapture(e.pointerId); } catch {}
+      }
+      const move = (ev) => {
+        if (!dragging) return;
+        const pt = clientToSvg(ev.clientX, ev.clientY);
+        const effX = compensateY ? pt.x - skew * (1 - (2 * pt.y) / H) : pt.x;
+        applySplit(effX / W);
+      };
+      const end = (ev) => {
+        dragging = false;
+        stage.classList.remove("is-dragging");
+        if (targetEl && typeof targetEl.releasePointerCapture === "function") {
+          try { targetEl.releasePointerCapture(ev.pointerId); } catch {}
+        }
+        window.removeEventListener("pointermove", move);
+        window.removeEventListener("pointerup", end);
+        window.removeEventListener("pointercancel", end);
+      };
+      window.addEventListener("pointermove", move);
+      window.addEventListener("pointerup", end);
+      window.addEventListener("pointercancel", end);
+    }
+
+    handle.addEventListener("pointerdown", (e) => startDrag(e, false));
+    if (hitEl) {
+      hitEl.addEventListener("pointerdown", (e) => startDrag(e, true));
+    }
+
+    handle.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowLeft" || e.key === "ArrowDown") {
+        e.preventDefault();
+        applySplit(currentSlash.t - 0.04);
+      } else if (e.key === "ArrowRight" || e.key === "ArrowUp") {
+        e.preventDefault();
+        applySplit(currentSlash.t + 0.04);
+      } else if (e.key === "Home") {
+        e.preventDefault();
+        applySplit(0.12);
+      } else if (e.key === "End") {
+        e.preventDefault();
+        applySplit(0.88);
+      }
+    });
+
+    let stageDown = null;
+    stage.addEventListener("pointerdown", (e) => {
+      if (dragging || e.target === handle || (handle.contains && handle.contains(e.target)) || e.target === hitEl) {
+        stageDown = null;
+        return;
+      }
+      stageDown = { x: e.clientX, y: e.clientY };
+    });
+    stage.addEventListener("pointerup", (e) => {
+      if (!stageDown || dragging) {
+        stageDown = null;
+        return;
+      }
+      const dist = Math.hypot(e.clientX - stageDown.x, e.clientY - stageDown.y);
+      stageDown = null;
+      if (dist >= 6) return;
+      const pt = clientToSvg(e.clientX, e.clientY);
+      const xAtY = currentSlash.cx + skew * (1 - (2 * pt.y) / H);
+      const targetHref = pt.x < xAtY ? hrefA : hrefB;
+      if (typeof window !== "undefined" && window.location) {
+        window.location.href = targetHref;
+      }
+    });
+  }
+
   function renderCard(el, geojson, areaMap, dataMap, subdivData) {
+    const vsLayerId = (el.getAttribute("data-vs-layer") || "").trim();
+    if (vsLayerId) {
+      renderVsCard(el, geojson, areaMap, dataMap);
+      return;
+    }
+
     const layerId = (el.getAttribute("data-layer") || "overall_index").trim();
     const billId = (el.getAttribute("data-bill") || "").trim() || null;
     const divKey = (el.getAttribute("data-division") || "").trim().toLowerCase() || null;
@@ -994,6 +1342,7 @@
     const neededSubdivs = new Set();
     for (const el of cards) {
       const layerId = (el.getAttribute("data-layer") || "overall_index").trim();
+      const vsLayerId = (el.getAttribute("data-vs-layer") || "").trim();
       const billId = (el.getAttribute("data-bill") || "").trim();
       const divKey = (el.getAttribute("data-division") || "").trim().toLowerCase();
       const wantSub = (el.getAttribute("data-subdivision") || "").toLowerCase() === "true";
@@ -1006,8 +1355,12 @@
       } else {
         const spec = LAYER_SPECS[layerId] || LAYER_SPECS.overall_index;
         for (const k of spec.needs || []) neededKeys.add(k);
+        if (vsLayerId) {
+          const vsSpec = LAYER_SPECS[vsLayerId] || LAYER_SPECS.overall_index;
+          for (const k of vsSpec.needs || []) neededKeys.add(k);
+        }
       }
-      if (divKey && wantSub && !billId) {
+      if (divKey && wantSub && !billId && !vsLayerId) {
         neededSubdivs.add(divKey);
       }
     }
