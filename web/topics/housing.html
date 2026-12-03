@@ -14,6 +14,7 @@
     href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%230f5c52'/%3E%3Crect x='7' y='18' width='5' height='8' fill='%23faf9f5'/%3E%3Crect x='14' y='12' width='5' height='14' fill='%23faf9f5'/%3E%3Crect x='21' y='7' width='5' height='19' fill='%23faf9f5'/%3E%3C/svg%3E"
   />
   <link rel="stylesheet" href="/guide.css" />
+  <link rel="stylesheet" href="/live-stats.css" />
   <link rel="stylesheet" href="/static-map.css" />
   <link rel="stylesheet" href="/glossary.css" />
   <script src="/glossary.js" defer></script>
@@ -68,32 +69,32 @@
         <div class="section-body">
           <h2>Rent stress has spread to nurses and teachers while building lags behind</h2>
           <p>
-            National <span class="num">2026</span> median rent sits at <span class="num">$575/wk</span> across Australia&rsquo;s <span class="num">150</span> electorates. At that price, solo JobSeeker recipients are priced into rental stress (paying more than <span class="num">30%</span> of gross income) in every single electorate (<span class="num">150</span> of <span class="num">150</span>), full-time minimum-wage workers can afford local median rent in just <span class="num">4</span> seats, and full-time nurses face rental stress in <span class="num">102</span> of <span class="num">150</span> divisions.
+            National <span class="num" data-literal="true">2026</span> median rent sits at <span class="num" data-src="housing_living_floor:national_summary.median_weekly_rent_2026_aud" data-fmt="aud0" data-suffix="/wk" data-label="National median weekly rent across 150 electorates (2026)">$575/wk</span> across Australia&rsquo;s <span class="num" data-literal="true">150</span> electorates. At that price, solo JobSeeker recipients are priced into rental stress (paying more than <span class="num" data-literal="true">30%</span> of gross income) in every single electorate (<span class="num" data-stat="housing.jobseeker_stress_divisions">150</span> of <span class="num" data-literal="true">150</span>), full-time minimum-wage workers can afford local median rent in just <span class="num" data-src="housing_living_floor:national_summary.divisions_affordable_at_30pct.minimum_wage" data-fmt="num0" data-label="Electorates where local median rent is at or below 30% of full-time minimum wage">4</span> seats, and full-time nurses face rental stress in <span class="num" data-stat="housing.nurse_stress_divisions">102</span> of <span class="num" data-literal="true">150</span> divisions.
           </p>
           <p>
-            New home building is trailing both population demand and the <span class="num">240,000</span>-home annual Housing Accord target: <span class="num">207,359</span> homes were approved over <span class="num">12</span> months, yet only <span class="num">179,879</span> were finished (<span class="num">74.9%</span> of target) with <span class="num">247,710</span> dwellings stuck under construction. Where states built faster, prices cooled: Victoria&rsquo;s dwelling prices moved <span class="num">-1.0%</span> over five years while Western Australia jumped <span class="num">+75.0%</span>, South Australia <span class="num">+67.2%</span>, and Queensland <span class="num">+59.2%</span>.
+            New home building is trailing both population demand and the <span class="num" data-src="headline_vs_reality:national_macro.building_activity.housing_accord_annual_target" data-fmt="num0" data-label="National Housing Accord annual dwelling target">240,000</span>-home annual Housing Accord target: <span class="num" data-src="headline_vs_reality:national_macro.building_activity.dwellings_approved_12m" data-fmt="num0" data-label="Total dwellings approved in Australia over 12 months (ABS Building Approvals)">207,359</span> homes were approved over <span class="num" data-literal="true">12</span> months, yet only <span class="num" data-src="headline_vs_reality:national_macro.building_activity.dwellings_completed_4q" data-fmt="num0" data-label="Total dwellings completed over 4 quarters (ABS Building Activity)">179,879</span> were finished (<span class="num" data-src="headline_vs_reality:national_macro.building_activity.accord_delivery_pct" data-fmt="pct1" data-label="Dwelling completions as a share of the 240,000 Housing Accord annual target">74.9%</span> of target) with <span class="num" data-src="headline_vs_reality:national_macro.building_activity.dwellings_under_construction" data-fmt="num0" data-label="Dwellings currently under construction (ABS Building Activity)">247,710</span> dwellings stuck under construction. Where states built faster, prices cooled: Victoria&rsquo;s dwelling prices moved <span class="num" data-src="housing_living_floor:state_macro_housing.VIC.pct_change_5y.dwelling_price_pct" data-fmt="spct1" data-label="Victoria 5-year dwelling price change (ABS Total Value of Dwellings, 2021-Q3 to 2026-Q3)">-1.0%</span> over five years while Western Australia jumped <span class="num" data-src="housing_living_floor:state_macro_housing.WA.pct_change_5y.dwelling_price_pct" data-fmt="spct1" data-label="Western Australia 5-year dwelling price change (ABS Total Value of Dwellings, 2021-Q3 to 2026-Q3)">+75.0%</span>, South Australia <span class="num" data-src="housing_living_floor:state_macro_housing.SA.pct_change_5y.dwelling_price_pct" data-fmt="spct1" data-label="South Australia 5-year dwelling price change (ABS Total Value of Dwellings, 2021-Q3 to 2026-Q3)">+67.2%</span>, and Queensland <span class="num" data-src="housing_living_floor:state_macro_housing.QLD.pct_change_5y.dwelling_price_pct" data-fmt="spct1" data-label="Queensland 5-year dwelling price change (ABS Total Value of Dwellings, 2021-Q3 to 2026-Q3)">+59.2%</span>.
           </p>
 
           <div class="topic-kpi-grid" role="list" aria-label="Key housing summary indicators">
             <div class="chapter-stat" role="listitem">
               <span class="chapter-stat-label">National median rent</span>
-              <strong class="chapter-stat-val is-warn">$575/wk</strong>
-              <span class="chapter-stat-sub">Solo JobSeeker affordable in <span class="num">0</span> of <span class="num">150</span> seats</span>
+              <strong class="chapter-stat-val is-warn" data-src="housing_living_floor:national_summary.median_weekly_rent_2026_aud" data-fmt="aud0" data-suffix="/wk" data-label="National median weekly rent across 150 electorates (2026)">$575/wk</strong>
+              <span class="chapter-stat-sub">Solo JobSeeker affordable in <span class="num" data-stat="housing.jobseeker_affordable_divisions">0 of 150</span> seats</span>
             </div>
             <div class="chapter-stat" role="listitem">
               <span class="chapter-stat-label">Homes finished (12m)</span>
-              <strong class="chapter-stat-val is-ochre">179,879</strong>
-              <span class="chapter-stat-sub"><span class="num">74.9%</span> of <span class="num">240k</span> target; <span class="num">247,710</span> unfinished</span>
+              <strong class="chapter-stat-val is-ochre" data-src="headline_vs_reality:national_macro.building_activity.dwellings_completed_4q" data-fmt="num0" data-label="Total dwellings completed over 4 quarters (ABS Building Activity)">179,879</strong>
+              <span class="chapter-stat-sub">National approval pace: <span class="num" data-stat="housing.national_approvals_rate">22.56 / 1k</span> dwellings</span>
             </div>
             <div class="chapter-stat" role="listitem">
-              <span class="chapter-stat-label">NSW DA wait (124 councils)</span>
-              <strong class="chapter-stat-val is-warn">42d / 136d</strong>
-              <span class="chapter-stat-sub">Median / <span class="num">90</span>th percentile (vs. <span class="num">17.5d</span> Brisbane)</span>
+              <span class="chapter-stat-label">NSW DA wait (<span data-src="mobility_waits:da_wait_times_summary.nsw_councils_covered" data-fmt="num0" data-label="NSW councils covered in OnlineDA assessment wait sample">124</span> councils)</span>
+              <strong class="chapter-stat-val is-warn"><span data-src="mobility_waits:da_wait_times_summary.nsw_median_days" data-fmt="num0" data-suffix="d" data-label="NSW OnlineDA median council assessment wait (days)">42d</span> / <span data-src="mobility_waits:da_wait_times_summary.nsw_p90_days" data-fmt="num0" data-suffix="d" data-label="NSW OnlineDA 90th-percentile council assessment wait (days)">136d</span></strong>
+              <span class="chapter-stat-sub">Median / <span class="num" data-literal="true">90</span>th percentile (vs. <span class="num" data-src="mobility_waits:da_wait_times_summary.brisbane_median_days" data-fmt="num1" data-suffix="d" data-label="Brisbane City Council Development.i median assessment wait (days)">17.5d</span> Brisbane)</span>
             </div>
             <div class="chapter-stat" role="listitem">
               <span class="chapter-stat-label">Landlord interest deductions</span>
-              <strong class="chapter-stat-val">$31.35B</strong>
-              <span class="chapter-stat-sub"><span class="num">55.2%</span> negatively geared (ATO FY <span class="num">2023</span>&ndash;<span class="num">24</span>)</span>
+              <strong class="chapter-stat-val" data-stat="housing.rent_interest_deductions_bn">$31.35B</strong>
+              <span class="chapter-stat-sub"><span class="num" data-stat="housing.negative_gearing_share_pct">55.2%</span> negatively geared (ATO FY <span class="num" data-literal="true">2023</span>&ndash;<span class="num" data-literal="true">24</span>)</span>
             </div>
           </div>
 
@@ -120,15 +121,15 @@
         <div class="section-body">
           <h2>Where people are doing it tough, and where supply stalls</h2>
           <p>
-            Rent pressure now reaches well into full-time essential work. Solo JobSeeker (<span class="num">$524/wk</span> including max Rent Assistance) sits below local median rent in <span class="num">96</span> of <span class="num">150</span> electorates, hospitality workers (<span class="num">$1,300/wk</span>) are in rental stress (over <span class="num">30%</span> of gross pay) in <span class="num">137</span> seats, and full-time school teachers (<span class="num">$1,903/wk</span>) pay over <span class="num">30%</span> of gross pay in <span class="num">76</span> of <span class="num">150</span> divisions. Between <span class="num">2021</span> and <span class="num">2026</span>, new rental bond medians rose <span class="num">+54.6%</span> in Victoria, <span class="num">+66.7%</span> in NSW, and <span class="num">+88.4%</span> in South Australia, far faster than the lagging stock-average ABS CPI Rent series (<span class="num">+21%</span> to <span class="num">+29%</span>).
+            Rent pressure now reaches well into full-time essential work. Solo JobSeeker (<span class="num" data-src="housing_living_floor:wage_benchmarks[id=jobseeker_solo].weekly_aud" data-fmt="aud0" data-suffix="/wk" data-label="Solo JobSeeker plus maximum Commonwealth Rent Assistance weekly income (Services Australia)">$524/wk</span> including max Rent Assistance) sits below local median rent in <span class="num" data-src="housing_living_floor:national_summary.divisions_jobseeker_negative_after_rent" data-fmt="num0" data-label="Electorates where local median rent exceeds 100% of solo JobSeeker plus max Rent Assistance">96</span> of <span class="num" data-literal="true">150</span> electorates, hospitality workers (<span class="num" data-src="housing_living_floor:wage_benchmarks[id=cafe_hospitality].weekly_aud" data-fmt="aud0" data-suffix="/wk" data-label="Full-time cafe and hospitality worker gross weekly pay benchmark (ABS / FWC)">$1,300/wk</span>) are in rental stress (over <span class="num" data-literal="true">30%</span> of gross pay) in <span class="num" data-stat="housing.cafe_stress_divisions">137</span> seats, and full-time school teachers (<span class="num" data-src="housing_living_floor:wage_benchmarks[id=school_teacher].weekly_aud" data-fmt="aud0" data-suffix="/wk" data-label="Full-time school teacher gross weekly pay benchmark (ABS)">$1,903/wk</span>) pay over <span class="num" data-literal="true">30%</span> of gross pay in <span class="num" data-stat="housing.teacher_stress_divisions">76</span> of <span class="num" data-literal="true">150</span> divisions. Between <span class="num" data-literal="true">2021</span> and <span class="num" data-literal="true">2026</span>, new rental bond medians rose <span class="num" data-src="headline_vs_reality:state_macro.VIC.median_observed_bond_rent_growth_pct" data-fmt="spct1" data-label="Victoria 5-year observed new rental bond median growth (VIC DFFH)">+54.6%</span> in Victoria, <span class="num" data-src="headline_vs_reality:state_macro.NSW.median_observed_bond_rent_growth_pct" data-fmt="spct1" data-label="NSW 5-year observed new rental bond median growth (NSW Fair Trading)">+66.7%</span> in NSW, and <span class="num" data-src="headline_vs_reality:state_macro.SA.median_observed_bond_rent_growth_pct" data-fmt="spct1" data-label="South Australia 5-year observed new rental bond median growth (SA CBS)">+88.5%</span> in South Australia, far faster than the lagging stock-average ABS CPI Rent series (<span class="num" data-src="headline_vs_reality:state_macro.VIC.cpi_rent_5y_pct" data-fmt="pct0" data-prefix="+" data-label="Victoria 5-year ABS CPI Rent growth (2021-Q3 to 2026-Q3)">+21%</span> to <span class="num" data-src="headline_vs_reality:state_macro.SA.cpi_rent_5y_pct" data-fmt="pct0" data-prefix="+" data-label="South Australia 5-year ABS CPI Rent growth (2021-Q3 to 2026-Q3)">+29%</span>).
           </p>
 
           <figure class="figure-box rent-ladder-figure" id="figure-rent-ladder" data-map-layer="rungs_affordable_30pct">
             <figcaption>
               <p class="figure-title">Figure 1. Where everyday workers can afford 2026 local median rent</p>
-              <p class="figure-subtitle">Electorates out of <span class="num">150</span> where local <span class="num">2026</span> median rent (<span class="num">$575/wk</span> national median) is affordable at <span class="num">30%</span> or less of gross weekly pay.</p>
+              <p class="figure-subtitle">Electorates out of <span class="num" data-literal="true">150</span> where local <span class="num" data-literal="true">2026</span> median rent (<span class="num" data-src="housing_living_floor:national_summary.median_weekly_rent_2026_aud" data-fmt="aud0" data-suffix="/wk" data-label="National median weekly rent across 150 electorates (2026)">$575/wk</span> national median) is affordable at <span class="num" data-literal="true">30%</span> or less of gross weekly pay.</p>
               <p class="rent-ladder-why">
-                <strong>Why <span class="num">30%</span>?</strong> Under the standard Australian housing-stress benchmark (used by the ABS and AIHW), rent is considered affordable when it takes <span class="num">30%</span> or less of gross weekly income, leaving enough for food, power, transport, and medical bills. Paying more than <span class="num">30%</span> puts a household into rental stress.
+                <strong>Why <span class="num" data-literal="true">30%</span>?</strong> Under the standard Australian housing-stress benchmark (used by the ABS and AIHW), rent is considered affordable when it takes <span class="num" data-literal="true">30%</span> or less of gross weekly income, leaving enough for food, power, transport, and medical bills. Paying more than <span class="num" data-literal="true">30%</span> puts a household into rental stress.
               </p>
             </figcaption>
 
@@ -149,18 +150,18 @@
               <div class="rent-row rent-row-critical" role="listitem">
                 <div class="rent-meta">
                   <strong class="rent-role">JobSeeker (solo + max Rent Assistance)</strong>
-                  <span class="rent-pay"><span class="num">$524/wk</span> statutory income</span>
+                  <span class="rent-pay"><span class="num" data-src="housing_living_floor:wage_benchmarks[id=jobseeker_solo].weekly_aud" data-fmt="aud0" data-suffix="/wk" data-label="Solo JobSeeker plus maximum Commonwealth Rent Assistance weekly income (Services Australia)">$524/wk</span> statutory income</span>
                 </div>
                 <div class="rent-bar-col">
                   <div class="rent-track" aria-hidden="true">
                     <span class="rent-midline"></span>
                     <div class="rent-fill rent-fill-critical" style="width: 0%"></div>
-                    <span class="rent-count rent-count-zero"><span class="num">0</span> of 150 affordable</span>
+                    <span class="rent-count rent-count-zero"><span class="num" data-stat="housing.jobseeker_affordable_divisions" data-stat-nomath="true">0 of 150</span> affordable</span>
                   </div>
-                  <p class="rent-subnote">Unable to afford rent (over <span class="num">100%</span> of income) in <span class="num">96</span> of <span class="num">150</span>; in rental stress everywhere.</p>
+                  <p class="rent-subnote">Unable to afford rent (over <span class="num" data-literal="true">100%</span> of income) in <span class="num" data-src="housing_living_floor:national_summary.divisions_jobseeker_negative_after_rent" data-fmt="num0" data-label="Electorates where local median rent exceeds 100% of solo JobSeeker plus max Rent Assistance">96</span> of <span class="num" data-literal="true">150</span>; in rental stress everywhere.</p>
                 </div>
                 <div class="rent-share-col">
-                  <span class="rent-pill rent-pill-critical num">109.7%</span>
+                  <span class="rent-pill rent-pill-critical num" data-stat="housing.jobseeker_rent_share_pct">109.7%</span>
                   <span class="rent-share-lbl">of weekly income</span>
                 </div>
               </div>
@@ -168,18 +169,18 @@
               <div class="rent-row rent-row-critical" role="listitem">
                 <div class="rent-meta">
                   <strong class="rent-role">National Minimum Wage</strong>
-                  <span class="rent-pay">Full-time &middot; <span class="num">$1,005/wk</span></span>
+                  <span class="rent-pay">Full-time &middot; <span class="num" data-src="housing_living_floor:wage_benchmarks[id=minimum_wage].weekly_aud" data-fmt="aud0" data-suffix="/wk" data-label="National Minimum Wage full-time gross weekly pay (Fair Work Commission)">$1,005/wk</span></span>
                 </div>
                 <div class="rent-bar-col">
                   <div class="rent-track" aria-hidden="true">
                     <span class="rent-midline"></span>
                     <div class="rent-fill rent-fill-critical" style="width: 2.7%"></div>
-                    <span class="rent-count" style="left: calc(2.7% + 8px)"><span class="num">4</span> of 150 affordable (<span class="num">3%</span>)</span>
+                    <span class="rent-count" style="left: calc(2.7% + 8px)"><span class="num" data-stat="housing.min_wage_affordable_divisions" data-stat-nomath="true">4 of 150</span> affordable (<span class="num" data-src="housing_living_floor:national_summary.divisions_affordable_at_30pct.minimum_wage" data-scale="0.6666667" data-fmt="pct0" data-label="Share of Australia's 150 electorates affordable at 30% of full-time minimum wage">3%</span>)</span>
                   </div>
-                  <p class="rent-subnote">In rental stress in <span class="num">146</span> of <span class="num">150</span>.</p>
+                  <p class="rent-subnote">In rental stress in <span class="num" data-stat="housing.min_wage_stress_divisions">146</span> of <span class="num" data-literal="true">150</span>.</p>
                 </div>
                 <div class="rent-share-col">
-                  <span class="rent-pill rent-pill-critical num">57.2%</span>
+                  <span class="rent-pill rent-pill-critical num" data-stat="housing.min_wage_rent_share_pct">57.2%</span>
                   <span class="rent-share-lbl">of gross pay</span>
                 </div>
               </div>
@@ -187,18 +188,18 @@
               <div class="rent-row rent-row-strained" role="listitem">
                 <div class="rent-meta">
                   <strong class="rent-role">Cafe / hospitality worker</strong>
-                  <span class="rent-pay">Full-time &middot; <span class="num">$1,300/wk</span></span>
+                  <span class="rent-pay">Full-time &middot; <span class="num" data-src="housing_living_floor:wage_benchmarks[id=cafe_hospitality].weekly_aud" data-fmt="aud0" data-suffix="/wk" data-label="Full-time cafe and hospitality worker gross weekly pay benchmark (ABS / FWC)">$1,300/wk</span></span>
                 </div>
                 <div class="rent-bar-col">
                   <div class="rent-track" aria-hidden="true">
                     <span class="rent-midline"></span>
                     <div class="rent-fill rent-fill-strained" style="width: 8.7%"></div>
-                    <span class="rent-count" style="left: calc(8.7% + 8px)"><span class="num">13</span> of 150 affordable (<span class="num">9%</span>)</span>
+                    <span class="rent-count" style="left: calc(8.7% + 8px)"><span class="num" data-stat="housing.cafe_affordable_divisions" data-stat-nomath="true">13 of 150</span> affordable (<span class="num" data-src="housing_living_floor:national_summary.divisions_affordable_at_30pct.cafe_hospitality" data-scale="0.6666667" data-fmt="pct0" data-label="Share of Australia's 150 electorates affordable at 30% of full-time hospitality pay">9%</span>)</span>
                   </div>
-                  <p class="rent-subnote">In rental stress in <span class="num">137</span> of <span class="num">150</span>.</p>
+                  <p class="rent-subnote">In rental stress in <span class="num" data-stat="housing.cafe_stress_divisions">137</span> of <span class="num" data-literal="true">150</span>.</p>
                 </div>
                 <div class="rent-share-col">
-                  <span class="rent-pill rent-pill-strained num">44.2%</span>
+                  <span class="rent-pill rent-pill-strained num" data-stat="housing.cafe_rent_share_pct">44.2%</span>
                   <span class="rent-share-lbl">of gross pay</span>
                 </div>
               </div>
@@ -206,18 +207,18 @@
               <div class="rent-row rent-row-strained" role="listitem">
                 <div class="rent-meta">
                   <strong class="rent-role">Nurse / health worker</strong>
-                  <span class="rent-pay">Full-time &middot; <span class="num">$1,689/wk</span></span>
+                  <span class="rent-pay">Full-time &middot; <span class="num" data-src="housing_living_floor:wage_benchmarks[id=nurse_health].weekly_aud" data-fmt="aud0" data-suffix="/wk" data-label="Full-time nurse and health worker gross weekly pay benchmark (ABS)">$1,689/wk</span></span>
                 </div>
                 <div class="rent-bar-col">
                   <div class="rent-track" aria-hidden="true">
                     <span class="rent-midline"></span>
                     <div class="rent-fill rent-fill-strained" style="width: 32%"></div>
-                    <span class="rent-count" style="left: calc(32% + 8px)"><span class="num">48</span> of 150 affordable (<span class="num">32%</span>)</span>
+                    <span class="rent-count" style="left: calc(32% + 8px)"><span class="num" data-stat="housing.nurse_affordable_divisions" data-stat-nomath="true">48 of 150</span> affordable (<span class="num" data-src="housing_living_floor:national_summary.divisions_affordable_at_30pct.nurse_health" data-scale="0.6666667" data-fmt="pct0" data-label="Share of Australia's 150 electorates affordable at 30% of full-time nurse pay">32%</span>)</span>
                   </div>
-                  <p class="rent-subnote">In rental stress in <span class="num">102</span> of <span class="num">150</span>.</p>
+                  <p class="rent-subnote">In rental stress in <span class="num" data-stat="housing.nurse_stress_divisions">102</span> of <span class="num" data-literal="true">150</span>.</p>
                 </div>
                 <div class="rent-share-col">
-                  <span class="rent-pill rent-pill-strained num">34.0%</span>
+                  <span class="rent-pill rent-pill-strained num" data-stat="housing.nurse_rent_share_pct">34.0%</span>
                   <span class="rent-share-lbl">of gross pay</span>
                 </div>
               </div>
@@ -225,31 +226,31 @@
               <div class="rent-row rent-row-borderline" role="listitem">
                 <div class="rent-meta">
                   <strong class="rent-role">School teacher</strong>
-                  <span class="rent-pay">Full-time &middot; <span class="num">$1,903/wk</span></span>
+                  <span class="rent-pay">Full-time &middot; <span class="num" data-src="housing_living_floor:wage_benchmarks[id=school_teacher].weekly_aud" data-fmt="aud0" data-suffix="/wk" data-label="Full-time school teacher gross weekly pay benchmark (ABS)">$1,903/wk</span></span>
                 </div>
                 <div class="rent-bar-col">
                   <div class="rent-track" aria-hidden="true">
                     <span class="rent-midline"></span>
                     <div class="rent-fill rent-fill-borderline" style="width: 49.3%"></div>
-                    <span class="rent-count" style="left: calc(49.3% + 8px)"><span class="num">74</span> of 150 affordable (<span class="num">49%</span>)</span>
+                    <span class="rent-count" style="left: calc(49.3% + 8px)"><span class="num" data-stat="housing.teacher_affordable_divisions" data-stat-nomath="true">74 of 150</span> affordable (<span class="num" data-src="housing_living_floor:national_summary.divisions_affordable_at_30pct.school_teacher" data-scale="0.6666667" data-fmt="pct0" data-label="Share of Australia's 150 electorates affordable at 30% of full-time teacher pay">49%</span>)</span>
                   </div>
-                  <p class="rent-subnote">In rental stress in <span class="num">76</span> of <span class="num">150</span>.</p>
+                  <p class="rent-subnote">In rental stress in <span class="num" data-stat="housing.teacher_stress_divisions">76</span> of <span class="num" data-literal="true">150</span>.</p>
                 </div>
                 <div class="rent-share-col">
-                  <span class="rent-pill rent-pill-borderline num">30.2%</span>
+                  <span class="rent-pill rent-pill-borderline num" data-stat="housing.teacher_rent_share_pct">30.2%</span>
                   <span class="rent-share-lbl">of gross pay</span>
                 </div>
               </div>
             </div>
 
             <p class="figure-note">
-              Sources: NSW Fair Trading, VIC DFFH, SA CBS bond medians, ABS CPI-Rent-indexed state series, Services Australia (Sep <span class="num">2026</span>), Fair Work Commission, and ABS Earnings.
+              Sources: NSW Fair Trading, VIC DFFH, SA CBS bond medians, ABS CPI-Rent-indexed state series, Services Australia (Sep <span class="num" data-literal="true">2026</span>), Fair Work Commission, and ABS Earnings.
             </p>
           </figure>
 
           <h3>Five-year dwelling prices vs. rents and local wages by state</h3>
           <p>
-            ABS residential dwelling price and wage accounts (<span class="num">2021-Q3</span> to <span class="num">2026-Q3</span>) show wide state-by-state differences tied to new supply. Victoria built at a higher per-capita pace and held five-year dwelling price growth to <span class="num">-1.0%</span>, while Western Australia, South Australia, and Queensland saw prices outpace wages by <span class="num">39</span> to <span class="num">54</span> percentage points.
+            ABS residential dwelling price and wage accounts (<span class="num" data-literal="true">2021-Q3</span> to <span class="num" data-literal="true">2026-Q3</span>) show wide state-by-state differences tied to new supply. Victoria built at a higher per-capita pace and held five-year dwelling price growth to <span class="num" data-src="housing_living_floor:state_macro_housing.VIC.pct_change_5y.dwelling_price_pct" data-fmt="spct1" data-label="Victoria 5-year dwelling price change (ABS, 2021-Q3 to 2026-Q3)">-1.0%</span>, while Western Australia, South Australia, and Queensland saw prices outpace wages by <span class="num" data-stat="housing.qld_dwelling_vs_wage_gap_pp">39</span> to <span class="num" data-stat="housing.wa_dwelling_vs_wage_gap_pp">54</span> percentage points.
           </p>
 
           <div class="topic-table-wrap">
@@ -266,59 +267,59 @@
               <tbody>
                 <tr>
                   <td><strong>Western Australia</strong></td>
-                  <td class="num-col ledger-out">+75.0%</td>
-                  <td class="num-col ledger-out">+45.5%</td>
-                  <td class="num-col">+20.6%</td>
-                  <td class="num-col">$938,000</td>
+                  <td class="num-col ledger-out" data-src="housing_living_floor:state_macro_housing.WA.pct_change_5y.dwelling_price_pct" data-fmt="spct1" data-label="Western Australia 5-year dwelling price change (ABS)">+75.0%</td>
+                  <td class="num-col ledger-out" data-src="housing_living_floor:state_macro_housing.WA.pct_change_5y.rent_cpi_pct" data-fmt="spct1" data-label="Western Australia 5-year rent CPI change (ABS)">+45.5%</td>
+                  <td class="num-col" data-src="housing_living_floor:state_macro_housing.WA.pct_change_5y.wage_wpi_pct" data-fmt="spct1" data-label="Western Australia 5-year Wage Price Index growth (ABS)">+20.6%</td>
+                  <td class="num-col" data-src="housing_living_floor:state_macro_housing.WA.median_house_price_capital_aud" data-fmt="aud0" data-label="Perth median house price (ABS Total Value of Dwellings)">$938,000</td>
                 </tr>
                 <tr>
                   <td><strong>South Australia</strong></td>
-                  <td class="num-col ledger-out">+67.2%</td>
-                  <td class="num-col">+28.5%</td>
-                  <td class="num-col">+19.5%</td>
-                  <td class="num-col">$930,000</td>
+                  <td class="num-col ledger-out" data-src="housing_living_floor:state_macro_housing.SA.pct_change_5y.dwelling_price_pct" data-fmt="spct1" data-label="South Australia 5-year dwelling price change (ABS)">+67.2%</td>
+                  <td class="num-col" data-src="housing_living_floor:state_macro_housing.SA.pct_change_5y.rent_cpi_pct" data-fmt="spct1" data-label="South Australia 5-year rent CPI change (ABS)">+28.5%</td>
+                  <td class="num-col" data-src="housing_living_floor:state_macro_housing.SA.pct_change_5y.wage_wpi_pct" data-fmt="spct1" data-label="South Australia 5-year Wage Price Index growth (ABS)">+19.5%</td>
+                  <td class="num-col" data-src="housing_living_floor:state_macro_housing.SA.median_house_price_capital_aud" data-fmt="aud0" data-label="Adelaide median house price (ABS Total Value of Dwellings)">$930,000</td>
                 </tr>
                 <tr>
                   <td><strong>Queensland</strong></td>
-                  <td class="num-col ledger-out">+59.2%</td>
-                  <td class="num-col ledger-out">+34.3%</td>
-                  <td class="num-col">+20.5%</td>
-                  <td class="num-col">$1,075,000</td>
+                  <td class="num-col ledger-out" data-src="housing_living_floor:state_macro_housing.QLD.pct_change_5y.dwelling_price_pct" data-fmt="spct1" data-label="Queensland 5-year dwelling price change (ABS)">+59.2%</td>
+                  <td class="num-col ledger-out" data-src="housing_living_floor:state_macro_housing.QLD.pct_change_5y.rent_cpi_pct" data-fmt="spct1" data-label="Queensland 5-year rent CPI change (ABS)">+34.3%</td>
+                  <td class="num-col" data-src="housing_living_floor:state_macro_housing.QLD.pct_change_5y.wage_wpi_pct" data-fmt="spct1" data-label="Queensland 5-year Wage Price Index growth (ABS)">+20.5%</td>
+                  <td class="num-col" data-src="housing_living_floor:state_macro_housing.QLD.median_house_price_capital_aud" data-fmt="aud0" data-label="Brisbane median house price (ABS Total Value of Dwellings)">$1,075,000</td>
                 </tr>
                 <tr>
                   <td><strong>Northern Territory</strong></td>
-                  <td class="num-col">+26.0%</td>
-                  <td class="num-col">+30.1%</td>
-                  <td class="num-col">+17.0%</td>
-                  <td class="num-col">$760,000</td>
+                  <td class="num-col" data-src="housing_living_floor:state_macro_housing.NT.pct_change_5y.dwelling_price_pct" data-fmt="spct1" data-label="Northern Territory 5-year dwelling price change (ABS)">+26.0%</td>
+                  <td class="num-col" data-src="housing_living_floor:state_macro_housing.NT.pct_change_5y.rent_cpi_pct" data-fmt="spct1" data-label="Northern Territory 5-year rent CPI change (ABS)">+30.1%</td>
+                  <td class="num-col" data-src="housing_living_floor:state_macro_housing.NT.pct_change_5y.wage_wpi_pct" data-fmt="spct1" data-label="Northern Territory 5-year Wage Price Index growth (ABS)">+17.0%</td>
+                  <td class="num-col" data-src="housing_living_floor:state_macro_housing.NT.median_house_price_capital_aud" data-fmt="aud0" data-label="Darwin median house price (ABS Total Value of Dwellings)">$760,000</td>
                 </tr>
                 <tr>
                   <td><strong>Tasmania</strong></td>
-                  <td class="num-col">+17.8%</td>
-                  <td class="num-col">+8.8%</td>
-                  <td class="num-col">+20.2%</td>
-                  <td class="num-col">$740,000</td>
+                  <td class="num-col" data-src="housing_living_floor:state_macro_housing.TAS.pct_change_5y.dwelling_price_pct" data-fmt="spct1" data-label="Tasmania 5-year dwelling price change (ABS)">+17.8%</td>
+                  <td class="num-col" data-src="housing_living_floor:state_macro_housing.TAS.pct_change_5y.rent_cpi_pct" data-fmt="spct1" data-label="Tasmania 5-year rent CPI change (ABS)">+8.8%</td>
+                  <td class="num-col" data-src="housing_living_floor:state_macro_housing.TAS.pct_change_5y.wage_wpi_pct" data-fmt="spct1" data-label="Tasmania 5-year Wage Price Index growth (ABS)">+20.2%</td>
+                  <td class="num-col" data-src="housing_living_floor:state_macro_housing.TAS.median_house_price_capital_aud" data-fmt="aud0" data-label="Hobart median house price (ABS Total Value of Dwellings)">$740,000</td>
                 </tr>
                 <tr>
                   <td><strong>New South Wales</strong></td>
-                  <td class="num-col">+7.7%</td>
-                  <td class="num-col">+26.3%</td>
-                  <td class="num-col">+18.6%</td>
-                  <td class="num-col">$1,400,000</td>
+                  <td class="num-col" data-src="housing_living_floor:state_macro_housing.NSW.pct_change_5y.dwelling_price_pct" data-fmt="spct1" data-label="New South Wales 5-year dwelling price change (ABS)">+7.7%</td>
+                  <td class="num-col" data-src="housing_living_floor:state_macro_housing.NSW.pct_change_5y.rent_cpi_pct" data-fmt="spct1" data-label="New South Wales 5-year rent CPI change (ABS)">+26.3%</td>
+                  <td class="num-col" data-src="housing_living_floor:state_macro_housing.NSW.pct_change_5y.wage_wpi_pct" data-fmt="spct1" data-label="New South Wales 5-year Wage Price Index growth (ABS)">+18.6%</td>
+                  <td class="num-col" data-src="housing_living_floor:state_macro_housing.NSW.median_house_price_capital_aud" data-fmt="aud0" data-label="Sydney median house price (ABS Total Value of Dwellings)">$1,400,000</td>
                 </tr>
                 <tr>
                   <td><strong>Australian Capital Territory</strong></td>
-                  <td class="num-col">+4.4%</td>
-                  <td class="num-col">+12.0%</td>
-                  <td class="num-col">+18.7%</td>
-                  <td class="num-col">$990,000</td>
+                  <td class="num-col" data-src="housing_living_floor:state_macro_housing.ACT.pct_change_5y.dwelling_price_pct" data-fmt="spct1" data-label="ACT 5-year dwelling price change (ABS)">+4.4%</td>
+                  <td class="num-col" data-src="housing_living_floor:state_macro_housing.ACT.pct_change_5y.rent_cpi_pct" data-fmt="spct1" data-label="ACT 5-year rent CPI change (ABS)">+12.0%</td>
+                  <td class="num-col" data-src="housing_living_floor:state_macro_housing.ACT.pct_change_5y.wage_wpi_pct" data-fmt="spct1" data-label="ACT 5-year Wage Price Index growth (ABS)">+18.7%</td>
+                  <td class="num-col" data-src="housing_living_floor:state_macro_housing.ACT.median_house_price_capital_aud" data-fmt="aud0" data-label="Canberra median house price (ABS Total Value of Dwellings)">$990,000</td>
                 </tr>
                 <tr class="is-highlight">
                   <td><strong>Victoria</strong></td>
-                  <td class="num-col ledger-in">-1.0%</td>
-                  <td class="num-col">+21.2%</td>
-                  <td class="num-col">+17.7%</td>
-                  <td class="num-col">$807,500</td>
+                  <td class="num-col ledger-in" data-src="housing_living_floor:state_macro_housing.VIC.pct_change_5y.dwelling_price_pct" data-fmt="spct1" data-label="Victoria 5-year dwelling price change (ABS)">-1.0%</td>
+                  <td class="num-col" data-src="housing_living_floor:state_macro_housing.VIC.pct_change_5y.rent_cpi_pct" data-fmt="spct1" data-label="Victoria 5-year rent CPI change (ABS)">+21.2%</td>
+                  <td class="num-col" data-src="housing_living_floor:state_macro_housing.VIC.pct_change_5y.wage_wpi_pct" data-fmt="spct1" data-label="Victoria 5-year Wage Price Index growth (ABS)">+17.7%</td>
+                  <td class="num-col" data-src="housing_living_floor:state_macro_housing.VIC.median_house_price_capital_aud" data-fmt="aud0" data-label="Melbourne median house price (ABS Total Value of Dwellings)">$807,500</td>
                 </tr>
               </tbody>
             </table>
@@ -338,7 +339,7 @@
 
           <h3>Ten times more approvals in Longman than Wentworth</h3>
           <p data-map-layer="housing_approvals_rate">
-            High-rent inner-city seats approve far fewer new homes than outer growth corridors. Wentworth (<span class="num">68.3%</span> high-rent dwellings, <span class="num">$1,075/wk</span> <span class="num">2026</span> median bond rent, <span class="num">0</span> of <span class="num">9</span> income rungs affordable) approved just <span class="num">6.8</span> homes per <span class="num">1,000</span> dwellings over <span class="num">12</span> months (<span class="num">409</span> homes), and Warringah (<span class="num">65.8%</span> high-rent) approved <span class="num">11.8</span> per <span class="num">1,000</span>. By contrast, Longman in outer South East Queensland approved <span class="num">67.8</span> homes per <span class="num">1,000</span> dwellings (<span class="num">4,487</span> homes, ten times Wentworth&rsquo;s rate), yet even there only <span class="num">2</span> of <span class="num">9</span> income rungs sit within the <span class="num">30%</span> rent threshold (<span class="num">$470/wk</span> median rent).
+            High-rent inner-city seats approve far fewer new homes than outer growth corridors. Wentworth (<span class="num" data-src="physical_housing:by_division_key.wentworth.high_rent_pct" data-fmt="pct1" data-label="Wentworth share of rented dwellings paying high rent (ABS Census 2021)">68.3%</span> high-rent dwellings, <span class="num" data-src="housing_living_floor:by_division_key.wentworth.est_weekly_rent_2026" data-fmt="aud0" data-suffix="/wk" data-label="Wentworth 2026 median weekly bond rent (NSW Fair Trading)">$1,075/wk</span> <span class="num" data-literal="true">2026</span> median bond rent, <span class="num" data-src="housing_living_floor:by_division_key.wentworth.rungs_affordable_30pct" data-fmt="num0" data-label="Income rungs out of 9 able to afford Wentworth median rent at 30% of pay">0</span> of <span class="num" data-literal="true">9</span> income rungs affordable) approved just <span class="num" data-src="building_approvals:by_division_key.wentworth.approvals_per_1000_dwellings" data-fmt="num1" data-label="Wentworth 12-month dwelling approvals per 1,000 existing dwellings (ABS)">6.8</span> homes per <span class="num" data-literal="true">1,000</span> dwellings over <span class="num" data-literal="true">12</span> months (<span class="num" data-src="building_approvals:by_division_key.wentworth.dwellings_approved_12m" data-fmt="num0" data-label="Wentworth dwellings approved over 12 months (ABS Building Approvals)">409</span> homes), and Warringah (<span class="num" data-src="physical_housing:by_division_key.warringah.high_rent_pct" data-fmt="pct1" data-label="Warringah share of rented dwellings paying high rent (ABS Census 2021)">65.8%</span> high-rent) approved <span class="num" data-src="building_approvals:by_division_key.warringah.approvals_per_1000_dwellings" data-fmt="num1" data-label="Warringah 12-month dwelling approvals per 1,000 existing dwellings (ABS)">11.8</span> per <span class="num" data-literal="true">1,000</span>. By contrast, Longman in outer South East Queensland approved <span class="num" data-src="building_approvals:by_division_key.longman.approvals_per_1000_dwellings" data-fmt="num1" data-label="Longman 12-month dwelling approvals per 1,000 existing dwellings (ABS)">67.8</span> homes per <span class="num" data-literal="true">1,000</span> dwellings (<span class="num" data-src="building_approvals:by_division_key.longman.dwellings_approved_12m" data-fmt="num0" data-label="Longman dwellings approved over 12 months (ABS Building Approvals)">4,487</span> homes, <span class="num" data-stat="housing.wentworth_vs_longman_approvals_ratio">10.0&times;</span> Wentworth&rsquo;s rate), yet even there only <span class="num" data-src="housing_living_floor:by_division_key.longman.rungs_affordable_30pct" data-fmt="num0" data-label="Income rungs out of 9 able to afford Longman median rent at 30% of pay">2</span> of <span class="num" data-literal="true">9</span> income rungs sit within the <span class="num" data-literal="true">30%</span> rent threshold (<span class="num" data-src="housing_living_floor:by_division_key.longman.est_weekly_rent_2026" data-fmt="aud0" data-suffix="/wk" data-label="Longman 2026 estimated median weekly rent">$470/wk</span> median rent).
           </p>
 
           <div class="topic-map-slot">
@@ -357,7 +358,7 @@
 
           <h3>Where councils, states, and federal rules stall or hide data</h3>
           <p>
-            Across <span class="num">124</span> NSW councils tracked on the Live Map (<span class="num">4,000</span> determined applications), development applications take a median of <span class="num">42</span> days to decide and <span class="num">136</span> days at the <span class="num">90</span>th percentile (reaching <span class="num">122</span> days median in Tweed Shire and <span class="num">87</span> days in Sutherland Shire), compared with a <span class="num">17.5</span>-day median (<span class="num">26</span> days at the <span class="num">90</span>th percentile) in Brisbane. NSW planning clocks also exclude pre-lodgement portal validation delays (typically adding <span class="num">11.5</span> to <span class="num">14</span> days before formal assessment starts). On the tax side, ATO FY <span class="num">2023</span>&ndash;<span class="num">24</span> records <span class="num">$31.35</span> billion in landlord rental interest deductions (<span class="num">55.2%</span> negatively geared), and in the <span class="num">2026</span> House window <span class="num">0</span> of <span class="num">199</span> divisions carried housing in their bill title despite <span class="num">1,590</span> speeches (<span class="num">14.5%</span> of all speeches) raising it (with Tax Reform No. <span class="num">1</span> bundling future negative gearing limits inside a broader tax package).
+            Across <span class="num" data-src="mobility_waits:da_wait_times_summary.nsw_councils_covered" data-fmt="num0" data-label="NSW councils covered in OnlineDA assessment wait sample">124</span> NSW councils tracked on the Live Map (<span class="num" data-src="mobility_waits:da_wait_times_summary.nsw_count" data-fmt="num0" data-label="Determined NSW OnlineDA applications analyzed">4,000</span> determined applications), development applications take a median of <span class="num" data-src="mobility_waits:da_wait_times_summary.nsw_median_days" data-fmt="num0" data-label="NSW OnlineDA median assessment wait (days)">42</span> days to decide and <span class="num" data-src="mobility_waits:da_wait_times_summary.nsw_p90_days" data-fmt="num0" data-label="NSW OnlineDA 90th-percentile assessment wait (days)">136</span> days at the <span class="num" data-literal="true">90</span>th percentile (reaching <span class="num" data-src="mobility_waits:da_wait_times_summary.slowest_nsw_councils[council=Tweed Shire Council].median_days" data-fmt="num0" data-label="Tweed Shire Council median DA assessment wait (days)">122</span> days median in Tweed Shire and <span class="num" data-src="mobility_waits:da_wait_times_summary.slowest_nsw_councils[council=Sutherland Shire Council].median_days" data-fmt="num0" data-label="Sutherland Shire Council median DA assessment wait (days)">87</span> days in Sutherland Shire), compared with a <span class="num" data-src="mobility_waits:da_wait_times_summary.brisbane_median_days" data-fmt="num1" data-label="Brisbane City Council Development.i median assessment wait (days)">17.5</span>-day median (<span class="num" data-src="mobility_waits:da_wait_times_summary.brisbane_p90_days" data-fmt="num0" data-label="Brisbane City Council Development.i 90th-percentile assessment wait (days)">26</span> days at the <span class="num" data-literal="true">90</span>th percentile) in Brisbane. NSW planning clocks also exclude pre-lodgement portal validation delays (adding <span class="num" data-src="mobility_waits:by_division_key.cook.da_wait_times.pre_lodgement_median_days" data-fmt="num1" data-label="Cook NSW median pre-lodgement validation delay before formal DA clock starts (days)">11.5</span> to <span class="num" data-src="mobility_waits:by_division_key.hughes.da_wait_times.pre_lodgement_median_days" data-fmt="num0" data-label="Hughes NSW median pre-lodgement validation delay before formal DA clock starts (days)">14</span> median days in slower southern Sydney divisions before formal assessment starts). On the tax side, ATO FY <span class="num" data-literal="true">2023</span>&ndash;<span class="num" data-literal="true">24</span> records <span class="num" data-src="income_and_labour:national_summary.rent_interest_deductions_total_aud" data-scale="0.000000001" data-fmt="aud2" data-label="Total landlord rental interest deductions in billions AUD (ATO FY 2023-24)">$31.35</span> billion in landlord rental interest deductions (<span class="num" data-stat="housing.negative_gearing_share_pct">55.2%</span> negatively geared), and in the <span class="num" data-literal="true">2026</span> House window <span class="num" data-src="bills_spotlight:absent_from_floor_gaps.housing_divisions" data-fmt="num0" data-label="House of Representatives divisions carrying housing in the bill title (2026 window)">0</span> of <span class="num" data-stat="parliament.house_divisions_total">199</span> divisions carried housing in their bill title despite <span class="num" data-src="parliament_attention:domain_summary[id=housing_shelter].speech_count" data-fmt="num0" data-label="House speeches mentioning housing and shelter (2026 Hansard window)">1,590</span> speeches (<span class="num" data-src="parliament_attention:domain_summary[id=housing_shelter].speech_pct" data-fmt="pct1" data-label="Share of all indexed House speeches raising housing and shelter">14.5%</span> of all speeches) raising it (with Tax Reform No. <span class="num" data-literal="true">1</span> bundling future negative gearing limits inside a broader tax package).
           </p>
 
           <aside class="explainer-box" id="how-it-works" aria-label="How negative gearing, CGT, and council planning approvals work">
@@ -365,15 +366,18 @@
             <h3>Tax rules and planning clocks explained</h3>
             <div class="explainer-grid">
               <div class="explainer-card">
-                <h4>What are negative gearing and the 50% CGT discount?</h4>
+                <h4>How negative gearing and Capital Gains Tax work (and what changed in 2026)</h4>
                 <p>
-                  A rental property is <strong>negatively geared</strong> when its deductible costs (chiefly mortgage interest, council rates, maintenance, and depreciation) exceed the rent collected. Australian tax law lets landlords deduct that net rental loss straight off their salary or other taxable income. Across FY <span class="num">2023</span>&ndash;<span class="num">24</span>, landlords claimed <span class="num">$31.35B</span> in rental interest deductions, producing <span class="num">-$2.84B</span> in net taxable rental losses across the sector with <span class="num">55.2%</span> of rental filers reporting a net loss.
+                  A rental property is <strong>negatively geared</strong> when its deductible costs (chiefly mortgage interest, council rates, maintenance, and depreciation) exceed the rent collected. Under the pre-reform rules reflected in the latest ATO FY <span class="num" data-literal="true">2023</span>&ndash;<span class="num" data-literal="true">24</span> data, landlords claimed <span class="num" data-stat="housing.rent_interest_deductions_bn">$31.35B</span> in rental interest deductions against wages and other income, producing <span class="num" data-src="income_and_labour:national_summary.total_net_rent_aud" data-fmt="aud_bn2" data-label="Total net taxable rental income/loss across all landlords (ATO FY 2023-24)">-$2.84B</span> in net taxable rental losses across the sector with <span class="num" data-stat="housing.negative_gearing_share_pct">55.2%</span> reporting a net loss.
                 </p>
                 <p>
-                  When a property is held for more than <span class="num">12</span> months and sold at a profit, the <strong><span class="num">50%</span> Capital Gains Tax (CGT) discount</strong> halves the tax payable on that capital gain, encouraging investors to accept annual rental losses in expectation of higher resale prices.
+                  Under the <span class="num" data-literal="true">2026</span>&ndash;<span class="num" data-literal="true">27</span> Federal Budget (<span class="num" data-literal="true">12</span> May <span class="num" data-literal="true">2026</span>) and the passed <a href="/topics/parliament#bill-tax_reform_no1_negative_gearing_workers">Treasury Laws Amendment (Tax Reform No. 1) Act 2026</a>, negative gearing against ordinary wages for properties bought after <span class="num" data-literal="true">7:30</span> pm AEST on <span class="num" data-literal="true">12</span> May <span class="num" data-literal="true">2026</span> is limited to <strong>new residential builds</strong> (losses on newly purchased established homes are quarantined, while properties bought before <span class="num" data-literal="true">12</span> May <span class="num" data-literal="true">2026</span> remain grandfathered).
+                </p>
+                <p>
+                  For resident individuals, trusts, and partnerships, capital gains accruing <strong>on or after <span class="num" data-literal="true">1</span> July <span class="num" data-literal="true">2027</span></strong> also transition off the flat <span class="num" data-literal="true">50%</span> Capital Gains Tax (CGT) discount to inflation-adjusted <strong>cost base indexation</strong> alongside a <span class="num" data-literal="true">30%</span> minimum tax rate on certain net real capital gains (gains accrued before <span class="num" data-literal="true">1</span> July <span class="num" data-literal="true">2027</span> remain grandfathered under the <span class="num" data-literal="true">50%</span> discount; main residence, complying super, and small business concessions are unchanged).
                 </p>
                 <p class="explainer-debate">
-                  <strong>Why it is contested:</strong> Supporters argue investor deductions help fund rental stock; critics argue pairing unlimited loss deductions with the <span class="num">50%</span> CGT discount tilts bidding toward existing homes and pushes up prices for first-home buyers.
+                  <strong>Why it is contested:</strong> Supporters of the pre-reform settings argued investor deductions helped fund rental stock; critics argued pairing unlimited loss deductions with a flat <span class="num" data-literal="true">50%</span> CGT discount tilted bidding toward existing homes and lifted prices for first-home buyers.
                 </p>
               </div>
 
@@ -383,7 +387,7 @@
                   Most inner and middle suburbs are governed by local zoning height limits, minimum lot sizes, setback rules, and broad heritage overlays that prohibit townhouses or low-rise apartments near train stations even when demand is intense.
                 </p>
                 <p>
-                  Even where a project fits the zone, builders face sequential state and council sign-offs plus council pre-lodgement validation loops. In NSW, those pre-lodgement checks typically add <span class="num">11</span> to <span class="num">14</span> hidden days before the official statutory assessment clock even starts ticking, adding holding interest and design costs that get passed onto buyers and renters.
+                  Even where a project fits the zone, builders face sequential state and council sign-offs plus council pre-lodgement validation loops. In NSW, those pre-lodgement checks add <span class="num" data-src="mobility_waits:by_division_key.cook.da_wait_times.pre_lodgement_median_days" data-fmt="num1" data-label="Cook NSW median pre-lodgement validation delay before formal DA clock starts (days)">11.5</span> to <span class="num" data-src="mobility_waits:by_division_key.hughes.da_wait_times.pre_lodgement_median_days" data-fmt="num0" data-label="Hughes NSW median pre-lodgement validation delay before formal DA clock starts (days)">14</span> hidden median days in slower divisions before the official statutory assessment clock even starts ticking, adding holding interest and design costs that get passed onto buyers and renters.
                 </p>
               </div>
             </div>
@@ -433,5 +437,6 @@
       </div>
     </div>
   </footer>
+  <script defer src="/live-stats.js"></script>
 </body>
 </html>

@@ -14,6 +14,7 @@
     href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%230f5c52'/%3E%3Crect x='7' y='18' width='5' height='8' fill='%23faf9f5'/%3E%3Crect x='14' y='12' width='5' height='14' fill='%23faf9f5'/%3E%3Crect x='21' y='7' width='5' height='19' fill='%23faf9f5'/%3E%3C/svg%3E"
   />
   <link rel="stylesheet" href="/guide.css" />
+  <link rel="stylesheet" href="/live-stats.css" />
   <link rel="stylesheet" href="/static-map.css" />
   <link rel="stylesheet" href="/glossary.css" />
   <script src="/glossary.js" defer></script>
@@ -52,7 +53,7 @@
         <div class="topic-part-nav">
           <a href="#summary">Part 1: Executive Summary</a>
           <a href="#details">Part 2: Charts &amp; Local Comparisons</a>
-          <a href="/topics/pay-gaps">Pay &amp; Income Gaps (8,617 employers)</a>
+          <a href="/topics/pay-gaps">Pay &amp; Income Gaps (<span data-src="pay_gaps:pillar_1_gender.wgea.total_employers" data-fmt="num0" data-label="Reporting WGEA employers">8,617</span> employers)</a>
           <a class="is-primary" href="/map?cat=income">Explore Income &amp; Safety Net on Live Map &rarr;</a>
         </div>
       </div>
@@ -66,34 +67,34 @@
           <span class="section-tag">Executive Summary</span>
         </div>
         <div class="section-body">
-          <h2>Underutilisation sits at 11.07% as living costs outrun wages</h2>
+          <h2>Underutilisation sits at <span data-src="headline_vs_reality:national_macro.labour_underutilisation.underutilisation_rate_pct" data-fmt="pct2" data-label="ABS labour underutilisation rate">11.07%</span> as living costs outrun wages</h2>
           <p>
-            Official headline job numbers rely on a narrow one-hour-per-week rule that understates labour slack. Local JSA SALM estimates put unemployment at <span class="num">4.30%</span> (and ABS monthly headline at <span class="num">4.86%</span>), yet <span class="num">925,790</span> people receive JobSeeker (<span class="num">6.03%</span> of the labour force, or <span class="num">1.40</span>&times; headline SALM unemployment) and ABS underutilisation reaches <span class="num">11.07%</span> (<span class="num">1.72M</span> people).
+            Official headline job numbers rely on a narrow one-hour-per-week rule that understates labour slack. Local JSA SALM estimates put unemployment at <span class="num" data-stat="employment.salm_unemployment_pct">4.30%</span> (and ABS monthly headline at <span class="num" data-src="headline_vs_reality:national_macro.labour_underutilisation.unemployment_rate_pct" data-fmt="pct2" data-label="ABS monthly unemployment rate">4.86%</span>), yet <span class="num" data-src="income_and_labour:national_summary.dss_jobseeker_total" data-fmt="num0" data-label="DSS JobSeeker recipients">925,790</span> people receive JobSeeker (<span class="num" data-stat="employment.jobseeker_share_pct">6.03%</span> of the labour force, or <span class="num" data-stat="employment.jobseeker_to_unemployed_ratio">1.40&times;</span> headline SALM unemployment) and ABS underutilisation reaches <span class="num" data-src="headline_vs_reality:national_macro.labour_underutilisation.underutilisation_rate_pct" data-fmt="pct2" data-label="ABS labour underutilisation rate">11.07%</span> (<span class="num" data-stat="employment.underutilised_m">1.72M</span> people).
           </p>
           <p>
-            Over five years (<span class="num">2021-Q3</span> to <span class="num">2026-Q3</span>), the ABS Wage Price Index rose <span class="num">+19.0%</span> while the ABS Employee Living Cost Index (which includes mortgage interest) climbed <span class="num">+31.4%</span>, opening a <span class="num">-12.4</span> percentage-point gap in real purchasing power. Nationally <span class="num">6.22M</span> Australians hold concession cards (<span class="num">24.5</span> per <span class="num">100</span> residents), alongside <span class="num">1.44M</span> households on Rent Assistance and <span class="num">856,000</span> on the Disability Support Pension.
+            Over five years (<span class="num" data-literal="true">2021-Q3</span> to <span class="num" data-literal="true">2026-Q3</span>), the ABS Wage Price Index rose <span class="num" data-src="headline_vs_reality:national_summary.wpi_5y_pct" data-fmt="spct1" data-label="5-year Wage Price Index growth">+19.0%</span> while the ABS Employee Living Cost Index (which includes mortgage interest) climbed <span class="num" data-src="headline_vs_reality:national_summary.employee_lci_5y_pct" data-fmt="spct1" data-label="5-year Employee Living Cost Index rise">+31.4%</span>, opening a <span class="num" data-stat="employment.lci_vs_wpi_real_gap_pp">-12.4 pp</span> gap in real purchasing power. Nationally <span class="num" data-stat="employment.concession_cards_m">6.22M</span> Australians hold concession cards (<span class="num" data-src="income_and_labour:national_summary.concession_cards_per_100_residents" data-fmt="num1" data-label="Concession cards per 100 residents">24.5</span> per <span class="num" data-literal="true">100</span> residents), alongside <span class="num" data-src="equity_survival:dss_by_division.national_totals.rent_assistance" data-scale="0.000001" data-fmt="num2" data-suffix="M" data-label="Commonwealth Rent Assistance recipients">1.44M</span> households on Rent Assistance and <span class="num" data-src="equity_survival:dss_by_division.national_totals.disability_support_pension" data-fmt="num0" data-label="Disability Support Pension recipients">856,485</span> on the Disability Support Pension.
           </p>
 
           <div class="topic-kpi-grid" role="list" aria-label="Key employment and safety net indicators">
             <div class="chapter-stat" role="listitem">
               <span class="chapter-stat-label">ABS underutilisation</span>
-              <strong class="chapter-stat-val is-warn">11.07%</strong>
-              <span class="chapter-stat-sub"><span class="num">1.72M</span> people (<span class="num">2.28</span>&times; <span class="num">4.86%</span> headline)</span>
+              <strong class="chapter-stat-val is-warn" data-src="headline_vs_reality:national_macro.labour_underutilisation.underutilisation_rate_pct" data-fmt="pct2" data-label="ABS labour underutilisation rate">11.07%</strong>
+              <span class="chapter-stat-sub"><span class="num" data-stat="employment.underutilised_m">1.72M</span> people (<span class="num" data-src="headline_vs_reality:national_macro.labour_underutilisation.underutilisation_to_unemployment_ratio" data-fmt="num2" data-label="Underutilisation to unemployment ratio">2.28</span>&times; <span class="num" data-src="headline_vs_reality:national_macro.labour_underutilisation.unemployment_rate_pct" data-fmt="pct2" data-label="ABS monthly unemployment rate">4.86%</span> headline)</span>
             </div>
             <div class="chapter-stat" role="listitem">
               <span class="chapter-stat-label">Living costs vs. wages</span>
-              <strong class="chapter-stat-val is-warn">-12.4 pp</strong>
-              <span class="chapter-stat-sub">Employee LCI <span class="num">+31.4%</span> vs. WPI <span class="num">+19.0%</span> (<span class="num">5</span> yr)</span>
+              <strong class="chapter-stat-val is-warn" data-stat="employment.lci_vs_wpi_real_gap_pp">-12.4 pp</strong>
+              <span class="chapter-stat-sub">Employee LCI <span class="num" data-src="headline_vs_reality:national_summary.employee_lci_5y_pct" data-fmt="spct1" data-label="5-year Employee LCI rise">+31.4%</span> vs. WPI <span class="num" data-src="headline_vs_reality:national_summary.wpi_5y_pct" data-fmt="spct1" data-label="5-year WPI rise">+19.0%</span> (<span class="num" data-literal="true">5</span> yr)</span>
             </div>
             <div class="chapter-stat" role="listitem">
               <span class="chapter-stat-label">Concession card holders</span>
-              <strong class="chapter-stat-val is-ochre">6.22M</strong>
-              <span class="chapter-stat-sub"><span class="num">47.5/100</span> in Hinkler vs. <span class="num">8.5/100</span> in Warringah</span>
+              <strong class="chapter-stat-val is-ochre" data-stat="employment.concession_cards_m">6.22M</strong>
+              <span class="chapter-stat-sub"><span class="num" data-stat="employment.hinkler_vs_warringah_concession_ratio">5.6&times;</span> gap: Hinkler <span class="num" data-src="income_and_labour:by_division_key.hinkler.concession_cards_per_100_residents" data-fmt="num1" data-label="Hinkler concession cards per 100 residents">47.5</span> vs. Warringah <span class="num" data-src="income_and_labour:by_division_key.warringah.concession_cards_per_100_residents" data-fmt="num1" data-label="Warringah concession cards per 100 residents">8.5</span>/100</span>
             </div>
             <div class="chapter-stat" role="listitem">
               <span class="chapter-stat-label">Employer gender pay gap</span>
-              <strong class="chapter-stat-val">7.9%</strong>
-              <span class="chapter-stat-sub">Median across <span class="num">8,617</span> WGEA employers (<span class="num">279</span> AusTender)</span>
+              <strong class="chapter-stat-val" data-stat="pay_gaps.wgea_median_gpg_pct">7.9%</strong>
+              <span class="chapter-stat-sub">Median across <span class="num" data-src="pay_gaps:pillar_1_gender.wgea.total_employers" data-fmt="num0" data-label="Reporting WGEA employers">8,617</span> WGEA employers (<span class="num" data-src="pay_gaps:pillar_1_gender.wgea.austender_abn_overlap.matched_employer_count" data-fmt="num0" data-label="WGEA employers matched by ABN to AusTender">279</span> AusTender)</span>
             </div>
           </div>
 
@@ -135,18 +136,18 @@
                 <div class="hvr-compare">
                   <div class="hvr-col hvr-col-headline">
                     <span class="hvr-col-tag">Headline quoted</span>
-                    <strong class="hvr-big num">4.86%</strong>
-                    <span class="hvr-desc">ABS unemployment (Oct <span class="num">2026</span>, <span class="num">1</span>-hour rule; <span class="num">754k</span> people)</span>
+                    <strong class="hvr-big num" data-src="headline_vs_reality:national_macro.labour_underutilisation.unemployment_rate_pct" data-fmt="pct2" data-label="ABS monthly unemployment rate">4.86%</strong>
+                    <span class="hvr-desc">ABS unemployment (Oct <span class="num" data-literal="true">2026</span>, <span class="num" data-literal="true">1</span>-hour rule; <span class="num" data-src="headline_vs_reality:national_macro.labour_underutilisation.unemployed_persons" data-scale="0.001" data-fmt="num0" data-suffix="k" data-label="ABS unemployed persons">754k</span> people)</span>
                   </div>
                   <div class="hvr-arrow" aria-hidden="true">&rarr;</div>
                   <div class="hvr-col hvr-col-reality">
                     <span class="hvr-col-tag">Primary measure</span>
-                    <strong class="hvr-big hvr-big-warn num">11.07%</strong>
-                    <span class="hvr-desc">ABS underutilisation (<span class="num">1.72M</span>, <span class="num">2.28</span>&times;) &middot; <span class="num">6.73%</span> DSS unemployment payments (<span class="num">1.03M</span>) &middot; <span class="num">9.27%</span> working-age support (<span class="num">2.56M</span>)</span>
+                    <strong class="hvr-big hvr-big-warn num" data-src="headline_vs_reality:national_macro.labour_underutilisation.underutilisation_rate_pct" data-fmt="pct2" data-label="ABS labour underutilisation rate">11.07%</strong>
+                    <span class="hvr-desc">ABS underutilisation (<span class="num" data-stat="employment.underutilised_m">1.72M</span>, <span class="num" data-src="headline_vs_reality:national_macro.labour_underutilisation.underutilisation_to_unemployment_ratio" data-fmt="num2" data-label="Underutilisation to unemployment ratio">2.28</span>&times;) &middot; <span class="num" data-src="headline_vs_reality:national_summary.unemployment_payment_rate_pct" data-fmt="pct2" data-label="DSS unemployment payment share">6.73%</span> DSS unemployment payments (<span class="num" data-src="headline_vs_reality:national_summary.unemployment_payment_total" data-scale="0.000001" data-fmt="num2" data-suffix="M" data-label="DSS unemployment payment recipients">1.03M</span>) &middot; <span class="num" data-src="headline_vs_reality:national_summary.working_age_support_pct_residents" data-fmt="pct2" data-label="Working-age income support share">9.27%</span> working-age support (<span class="num" data-src="headline_vs_reality:national_summary.working_age_support_total" data-scale="0.000001" data-fmt="num2" data-suffix="M" data-label="Working-age income support recipients">2.56M</span>)</span>
                   </div>
                 </div>
                 <div class="hvr-foot">
-                  <span>ABS <code>LF_UNDER</code> &amp; DSS Sep <span class="num">2026</span></span>
+                  <span>ABS <code>LF_UNDER</code> &amp; DSS Sep <span class="num" data-literal="true">2026</span></span>
                   <a href="/map?layer=unemployment_payment_rate_pct">Map layer &rarr;</a>
                 </div>
               </article>
@@ -156,14 +157,14 @@
                 <div class="hvr-compare">
                   <div class="hvr-col hvr-col-headline">
                     <span class="hvr-col-tag">Headline quoted</span>
-                    <strong class="hvr-big num">+21&ndash;29%</strong>
+                    <strong class="hvr-big num"><span data-src="headline_vs_reality:state_macro.VIC.cpi_rent_5y_pct" data-fmt="num0" data-prefix="+" data-label="VIC 5-year CPI Rent">+21</span>&ndash;<span data-src="headline_vs_reality:state_macro.SA.cpi_rent_5y_pct" data-fmt="pct0" data-label="SA 5-year CPI Rent">29%</span></strong>
                     <span class="hvr-desc">ABS CPI Rent (NSW/VIC/SA stock average across existing leases)</span>
                   </div>
                   <div class="hvr-arrow" aria-hidden="true">&rarr;</div>
                   <div class="hvr-col hvr-col-reality">
                     <span class="hvr-col-tag">Primary measure</span>
-                    <strong class="hvr-big hvr-big-warn num">+55&ndash;88%</strong>
-                    <span class="hvr-desc">Observed <span class="num">2021</span> to <span class="num">2026</span> new bond medians: VIC <span class="num">+54.6%</span>, NSW <span class="num">+66.7%</span>, SA <span class="num">+88.4%</span> (<span class="num">+40.8</span> pp median gap)</span>
+                    <strong class="hvr-big hvr-big-warn num"><span data-src="headline_vs_reality:state_macro.VIC.median_observed_bond_rent_growth_pct" data-fmt="num0" data-prefix="+" data-label="VIC observed bond rent growth">+55</span>&ndash;<span data-src="headline_vs_reality:state_macro.SA.median_observed_bond_rent_growth_pct" data-fmt="pct0" data-label="SA observed bond rent growth">89%</span></strong>
+                    <span class="hvr-desc">Observed <span class="num" data-literal="true">2021</span> to <span class="num" data-literal="true">2026</span> new bond medians: VIC <span class="num" data-src="headline_vs_reality:state_macro.VIC.median_observed_bond_rent_growth_pct" data-fmt="spct1" data-label="VIC median new bond rent growth">+54.6%</span>, NSW <span class="num" data-src="headline_vs_reality:state_macro.NSW.median_observed_bond_rent_growth_pct" data-fmt="spct1" data-label="NSW median new bond rent growth">+66.7%</span>, SA <span class="num" data-src="headline_vs_reality:state_macro.SA.median_observed_bond_rent_growth_pct" data-fmt="spct1" data-label="SA median new bond rent growth">+88.5%</span> (<span class="num" data-src="headline_vs_reality:national_summary.median_bond_vs_cpi_rent_gap_pp" data-fmt="spp1" data-label="Median bond vs. CPI rent gap">+40.8 pp</span> median gap)</span>
                   </div>
                 </div>
                 <div class="hvr-foot">
@@ -177,14 +178,14 @@
                 <div class="hvr-compare">
                   <div class="hvr-col hvr-col-headline">
                     <span class="hvr-col-tag">Headline quoted</span>
-                    <strong class="hvr-big num">240k / yr</strong>
-                    <span class="hvr-desc">Housing Accord target (<span class="num">207,359</span> homes approved in <span class="num">12</span>m)</span>
+                    <strong class="hvr-big num" data-src="headline_vs_reality:national_macro.building_activity.housing_accord_annual_target" data-scale="0.001" data-fmt="num0" data-suffix="k / yr" data-label="National Housing Accord annual target">240k / yr</strong>
+                    <span class="hvr-desc">Housing Accord target (<span class="num" data-src="headline_vs_reality:national_macro.building_activity.dwellings_approved_12m" data-fmt="num0" data-label="12-month dwellings approved">207,359</span> homes approved in <span class="num" data-literal="true">12</span>m)</span>
                   </div>
                   <div class="hvr-arrow" aria-hidden="true">&rarr;</div>
                   <div class="hvr-col hvr-col-reality">
                     <span class="hvr-col-tag">Primary measure</span>
-                    <strong class="hvr-big hvr-big-warn num">179,879</strong>
-                    <span class="hvr-desc">Actual ABS completions (<span class="num">74.9%</span> of target) with <span class="num">247,710</span> dwellings still under construction</span>
+                    <strong class="hvr-big hvr-big-warn num" data-src="headline_vs_reality:national_macro.building_activity.dwellings_completed_4q" data-fmt="num0" data-label="4-quarter dwelling completions">179,879</strong>
+                    <span class="hvr-desc">Actual ABS completions (<span class="num" data-src="headline_vs_reality:national_macro.building_activity.accord_delivery_pct" data-fmt="pct1" data-label="Housing Accord delivery share">74.9%</span> of target) with <span class="num" data-src="headline_vs_reality:national_macro.building_activity.dwellings_under_construction" data-fmt="num0" data-label="Dwellings currently under construction">247,710</span> dwellings still under construction</span>
                   </div>
                 </div>
                 <div class="hvr-foot">
@@ -198,14 +199,14 @@
                 <div class="hvr-compare">
                   <div class="hvr-col hvr-col-headline">
                     <span class="hvr-col-tag">Headline quoted</span>
-                    <strong class="hvr-big num">+19.0%</strong>
-                    <span class="hvr-desc">ABS Wage Price Index (<span class="num">2021-Q3</span> to <span class="num">2026-Q3</span>)</span>
+                    <strong class="hvr-big num" data-src="headline_vs_reality:national_summary.wpi_5y_pct" data-fmt="spct1" data-label="5-year Wage Price Index growth">+19.0%</strong>
+                    <span class="hvr-desc">ABS Wage Price Index (<span class="num" data-literal="true">2021-Q3</span> to <span class="num" data-literal="true">2026-Q3</span>)</span>
                   </div>
                   <div class="hvr-arrow" aria-hidden="true">&rarr;</div>
                   <div class="hvr-col hvr-col-reality">
                     <span class="hvr-col-tag">Primary measure</span>
-                    <strong class="hvr-big hvr-big-warn num">+31.4%</strong>
-                    <span class="hvr-desc">ABS Employee Living Cost Index (includes mortgage interest): <span class="num">-12.4</span> pp cumulative real gap</span>
+                    <strong class="hvr-big hvr-big-warn num" data-src="headline_vs_reality:national_summary.employee_lci_5y_pct" data-fmt="spct1" data-label="5-year Employee Living Cost Index rise">+31.4%</strong>
+                    <span class="hvr-desc">ABS Employee Living Cost Index (includes mortgage interest): <span class="num" data-stat="employment.lci_vs_wpi_real_gap_pp">-12.4 pp</span> cumulative real gap</span>
                   </div>
                 </div>
                 <div class="hvr-foot">
@@ -219,14 +220,14 @@
                 <div class="hvr-compare">
                   <div class="hvr-col hvr-col-headline">
                     <span class="hvr-col-tag">Headline quoted</span>
-                    <strong class="hvr-big num">+13.8%</strong>
-                    <span class="hvr-desc">Aggregate Real GDP (<span class="num">2021-Q3</span> to <span class="num">2026-Q3</span>; <span class="num">+1.91%</span> past year)</span>
+                    <strong class="hvr-big num" data-src="headline_vs_reality:national_macro.gdp_per_capita.five_year_gdp_pct" data-fmt="spct1" data-label="5-year aggregate Real GDP growth">+13.8%</strong>
+                    <span class="hvr-desc">Aggregate Real GDP (<span class="num" data-literal="true">2021-Q3</span> to <span class="num" data-literal="true">2026-Q3</span>; <span class="num" data-src="headline_vs_reality:national_macro.gdp_per_capita.yoy_gdp_pct" data-fmt="num2" data-prefix="+" data-suffix="%" data-label="1-year aggregate Real GDP growth">+1.91%</span> past year)</span>
                   </div>
                   <div class="hvr-arrow" aria-hidden="true">&rarr;</div>
                   <div class="hvr-col hvr-col-reality">
                     <span class="hvr-col-tag">Primary measure</span>
-                    <strong class="hvr-big hvr-big-warn num">+4.14%</strong>
-                    <span class="hvr-desc">Real GDP per capita (<span class="num">+0.52%</span> past year; <span class="num">7</span> of the last <span class="num">12</span> quarters flat or falling)</span>
+                    <strong class="hvr-big hvr-big-warn num" data-src="headline_vs_reality:national_macro.gdp_per_capita.five_year_gdp_per_capita_pct" data-fmt="num2" data-prefix="+" data-suffix="%" data-label="5-year Real GDP per capita growth">+4.14%</strong>
+                    <span class="hvr-desc">Real GDP per capita (<span class="num" data-src="headline_vs_reality:national_macro.gdp_per_capita.yoy_gdp_per_capita_pct" data-fmt="num2" data-prefix="+" data-suffix="%" data-label="1-year Real GDP per capita growth">+0.52%</span> past year; <span class="num" data-src="headline_vs_reality:national_macro.gdp_per_capita.recent_12q_flat_or_negative_pca_quarters" data-fmt="num0" data-label="Quarters with flat or falling GDP per capita">7</span> of the last <span class="num" data-literal="true">12</span> quarters flat or falling)</span>
                   </div>
                 </div>
                 <div class="hvr-foot">
@@ -240,18 +241,18 @@
                 <div class="hvr-compare">
                   <div class="hvr-col hvr-col-headline" data-map-layer="mean_to_median_income_ratio">
                     <span class="hvr-col-tag">Headline quoted</span>
-                    <strong class="hvr-big num">1.23&times;</strong>
-                    <span class="hvr-desc">Mean taxable income sits <span class="num">1.23</span>&times; above local median (up to <span class="num">2.11</span>&times; in Wentworth)</span>
+                    <strong class="hvr-big num" data-src="headline_vs_reality:national_summary.median_mean_to_median_income_ratio" data-fmt="num2" data-suffix="&times;" data-label="Median electorate mean-to-median income ratio">1.23&times;</strong>
+                    <span class="hvr-desc">Mean taxable income sits <span class="num" data-src="headline_vs_reality:national_summary.median_mean_to_median_income_ratio" data-fmt="num2" data-label="Median mean-to-median income ratio">1.23</span>&times; above local median (up to <span class="num" data-src="headline_vs_reality:by_division_key.wentworth.mean_to_median_income_ratio" data-fmt="num2" data-label="Wentworth mean-to-median income ratio">2.11</span>&times; in Wentworth)</span>
                   </div>
                   <div class="hvr-arrow" aria-hidden="true">&rarr;</div>
                   <div class="hvr-col hvr-col-reality" data-map-layer="local_rent_to_local_wage_pct">
                     <span class="hvr-col-tag">Primary measure</span>
-                    <strong class="hvr-big hvr-big-warn num">44.6%</strong>
-                    <span class="hvr-desc">Share of local ATO median weekly wage spent on <span class="num">2026</span> median rent (up to <span class="num">84.6%</span> in Richmond)</span>
+                    <strong class="hvr-big hvr-big-warn num" data-src="headline_vs_reality:national_summary.median_local_rent_to_local_wage_pct" data-fmt="pct1" data-label="Median local rent share of local median wage">44.6%</strong>
+                    <span class="hvr-desc">Share of local ATO median weekly wage spent on <span class="num" data-literal="true">2026</span> median rent (up to <span class="num" data-src="headline_vs_reality:by_division_key.richmond.local_rent_to_local_wage_pct" data-fmt="pct1" data-label="Richmond rent share of local median wage">84.6%</span> in Richmond)</span>
                   </div>
                 </div>
                 <div class="hvr-foot">
-                  <span>ATO FY <span class="num">2023</span>&ndash;<span class="num">24</span> &amp; <span class="num">2026</span> Rents</span>
+                  <span>ATO FY <span class="num" data-literal="true">2023</span>&ndash;<span class="num" data-literal="true">24</span> &amp; <span class="num" data-literal="true">2026</span> Rents</span>
                   <a href="/map?layer=mean_to_median_income_ratio">Map layer &rarr;</a>
                 </div>
               </article>
@@ -272,7 +273,7 @@
 
           <h3>Neighbourhood unemployment in Spence vs. Warringah</h3>
           <p>
-            Electorate averages mask sharp neighbourhood differences. <span data-map-layer="unemployment_rate_pct">In northern Adelaide seat Spence (<span class="num">15</span> SA2s), local SALM unemployment averages <span class="num">8.54%</span> (second highest in Australia), nearly three times Sydney&rsquo;s Warringah (<span class="num">2.93%</span> across <span class="num">12</span> SA2s).</span> <span data-map-layer="concession_cards_per_100_residents">Concession card reliance shows a similar spread, climbing more than fivefold from <span class="num">8.5</span> per <span class="num">100</span> residents in Warringah to <span class="num">47.5</span> per <span class="num">100</span> in Hinkler (and <span class="num">31.5</span> in Longman).</span> Across young people on Youth Allowance, the share on jobseeker payments instead of student support swings <span class="num">18</span>&times; from <span class="num">5.5%</span> in Kooyong to <span class="num">97.9%</span> in Lingiari.
+            Electorate averages mask sharp neighbourhood differences. <span data-map-layer="unemployment_rate_pct">In northern Adelaide seat Spence (<span class="num" data-literal="true">15</span> SA2s), local SALM unemployment averages <span class="num" data-src="income_and_labour:by_division_key.spence.unemployment_rate_pct" data-fmt="pct2" data-label="Spence SALM unemployment rate">8.54%</span> (second highest in Australia), <span class="num" data-stat="employment.spence_vs_warringah_unemployment_ratio">2.9&times;</span> Sydney&rsquo;s Warringah (<span class="num" data-src="income_and_labour:by_division_key.warringah.unemployment_rate_pct" data-fmt="pct2" data-label="Warringah SALM unemployment rate">2.93%</span> across <span class="num" data-literal="true">12</span> SA2s).</span> <span data-map-layer="concession_cards_per_100_residents">Concession card reliance shows a similar spread, climbing more than fivefold from <span class="num" data-src="income_and_labour:by_division_key.warringah.concession_cards_per_100_residents" data-fmt="num1" data-label="Warringah concession cards per 100 residents">8.5</span> per <span class="num" data-literal="true">100</span> residents in Warringah to <span class="num" data-src="income_and_labour:by_division_key.hinkler.concession_cards_per_100_residents" data-fmt="num1" data-label="Hinkler concession cards per 100 residents">47.5</span> per <span class="num" data-literal="true">100</span> in Hinkler (and <span class="num" data-src="income_and_labour:by_division_key.longman.concession_cards_per_100_residents" data-fmt="num1" data-label="Longman concession cards per 100 residents">31.5</span> in Longman).</span> Across young people on Youth Allowance, the share on jobseeker payments instead of student support swings <span class="num" data-stat="employment.lingiari_vs_kooyong_ya_ratio">18&times;</span> from <span class="num" data-src="income_and_labour:by_division_key.kooyong.youth_allowance_jobseeker_share_pct" data-fmt="pct1" data-label="Kooyong Youth Allowance jobseeker share">5.5%</span> in Kooyong to <span class="num" data-src="income_and_labour:by_division_key.lingiari.youth_allowance_jobseeker_share_pct" data-fmt="pct1" data-label="Lingiari Youth Allowance jobseeker share">97.9%</span> in Lingiari.
           </p>
 
           <div class="topic-map-slot">
@@ -291,11 +292,11 @@
 
           <h3>Workplace pay gaps, 2026 floor votes, and missing breakdowns</h3>
           <p>
-            WGEA records a <span class="num">7.9%</span> median employer gender pay gap across <span class="num">8,617</span> employers, including <span class="num">279</span> employers matched directly by ABN to AusTender federal contracts. Two gaps in the public record: DSS publishes working-age pension totals (DSP, Carer, Parenting) by electorate without separating zero-earnings recipients from part-time earners, and in Parliament during <span class="num">2026</span>, both the crossbench NDIS plan-sufficiency safeguard amendment (<span class="num">9</span> Ayes, <span class="num">64</span> Noes, <span class="num">67</span> sat out) and an Opposition child-support debt-collection amendment (<span class="num">44</span> Ayes, <span class="num">81</span> Noes) were defeated on the floor.
+            WGEA records a <span class="num" data-stat="pay_gaps.wgea_median_gpg_pct">7.9%</span> median employer gender pay gap across <span class="num" data-src="pay_gaps:pillar_1_gender.wgea.total_employers" data-fmt="num0" data-label="Reporting WGEA employers">8,617</span> employers, including <span class="num" data-src="pay_gaps:pillar_1_gender.wgea.austender_abn_overlap.matched_employer_count" data-fmt="num0" data-label="WGEA employers matched by ABN to AusTender">279</span> employers matched directly by ABN to AusTender federal contracts. Two gaps in the public record: DSS publishes working-age pension totals (DSP, Carer, Parenting) by electorate without separating zero-earnings recipients from part-time earners, and in Parliament during <span class="num" data-literal="true">2026</span>, both the crossbench NDIS plan-sufficiency safeguard amendment (<span class="num" data-src="bills_spotlight:spotlight_bills[id=ndis_plan_sufficiency_safeguard].totals.aye" data-fmt="num0" data-label="NDIS safeguard Ayes">9</span> Ayes, <span class="num" data-src="bills_spotlight:spotlight_bills[id=ndis_plan_sufficiency_safeguard].totals.no" data-fmt="num0" data-label="NDIS safeguard Noes">64</span> Noes, <span class="num" data-src="bills_spotlight:spotlight_bills[id=ndis_plan_sufficiency_safeguard].totals.sat_out" data-fmt="num0" data-label="NDIS safeguard MPs who sat out">67</span> sat out) and an Opposition child-support debt-collection amendment (<span class="num" data-src="bills_spotlight:spotlight_bills[id=child_support_debt_collection_amendment].totals.aye" data-fmt="num0" data-label="Child-support amendment Ayes">44</span> Ayes, <span class="num" data-src="bills_spotlight:spotlight_bills[id=child_support_debt_collection_amendment].totals.no" data-fmt="num0" data-label="Child-support amendment Noes">81</span> Noes) were defeated on the floor.
           </p>
 
           <div class="note-box">
-            <strong>Deep dive on pay and income inequality:</strong> Open the dedicated <a href="/topics/pay-gaps">Pay &amp; Income Gaps report &rarr;</a> for WGEA&rsquo;s four-quartile ladder, First Nations and migrant visa earnings, capital vs. wage income by tax bracket, and a searchable lookup covering all <span class="num">8,617</span> WGEA employers and <span class="num">1,179</span> ATO occupations.
+            <strong>Deep dive on pay and income inequality:</strong> Open the dedicated <a href="/topics/pay-gaps">Pay &amp; Income Gaps report &rarr;</a> for WGEA&rsquo;s four-quartile ladder, First Nations and migrant visa earnings, capital vs. wage income by tax bracket, and a searchable lookup covering all <span class="num" data-src="pay_gaps:pillar_1_gender.wgea.total_employers" data-fmt="num0" data-label="Reporting WGEA employers">8,617</span> WGEA employers and <span class="num" data-src="pay_gaps:pillar_1_gender.ato_occupations.total_occupations" data-fmt="num0" data-label="ATO Table 15A 6-digit occupations">1,179</span> ATO occupations.
           </div>
 
           <aside class="explainer-box" id="how-it-works" aria-label="How headline unemployment and JobSeeker counts differ">
@@ -308,7 +309,7 @@
                   Both the ABS Labour Force Survey and local JSA SALM estimates follow the international ILO definition: anyone who works <strong>even one paid hour in the survey reference week</strong> is counted as &ldquo;employed&rdquo; and removed from headline unemployment. People who have stopped actively applying due to caring duties, illness, or discouragement are also excluded from the unemployment rate.
                 </p>
                 <p>
-                  By contrast, <strong>DSS JobSeeker counts (<span class="num">925,790</span> people, <span class="num">6.03%</span> of the labour force)</strong> include casual workers earning small part-time amounts below the payment cut-off, older jobseekers, and people assessed with partial capacity to work. Pairing headline unemployment beside JobSeeker and <strong>ABS underutilisation (<span class="num">11.07%</span>, which adds underemployed workers wanting more hours)</strong> gives a clearer count of people looking for work or extra hours.
+                  By contrast, <strong>DSS JobSeeker counts (<span class="num" data-src="income_and_labour:national_summary.dss_jobseeker_total" data-fmt="num0" data-label="DSS JobSeeker recipients">925,790</span> people, <span class="num" data-stat="employment.jobseeker_share_pct">6.03%</span> of the labour force)</strong> include casual workers earning small part-time amounts below the payment cut-off, older jobseekers, and people assessed with partial capacity to work. Pairing headline unemployment beside JobSeeker and <strong>ABS underutilisation (<span class="num" data-src="headline_vs_reality:national_macro.labour_underutilisation.underutilisation_rate_pct" data-fmt="pct2" data-label="ABS labour underutilisation rate">11.07%</span>, which adds underemployed workers wanting more hours)</strong> gives a clearer count of people looking for work or extra hours.
                 </p>
               </div>
             </div>
@@ -359,5 +360,6 @@
       </div>
     </div>
   </footer>
+  <script defer src="/live-stats.js"></script>
 </body>
 </html>

@@ -14,6 +14,7 @@
     href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%230f5c52'/%3E%3Crect x='7' y='18' width='5' height='8' fill='%23faf9f5'/%3E%3Crect x='14' y='12' width='5' height='14' fill='%23faf9f5'/%3E%3Crect x='21' y='7' width='5' height='19' fill='%23faf9f5'/%3E%3C/svg%3E"
   />
   <link rel="stylesheet" href="/guide.css" />
+  <link rel="stylesheet" href="/live-stats.css" />
   <link rel="stylesheet" href="/static-map.css" />
   <link rel="stylesheet" href="/glossary.css" />
   <script src="/glossary.js" defer></script>
@@ -68,32 +69,32 @@
         <div class="section-body">
           <h2>Midday power goes free while renters stay locked out of solar</h2>
           <p>
-            Australia has installed <span class="num">31.2</span> GW of rooftop solar across <span class="num">4.59M</span> systems and <span class="num">16.2</span> GWh of home batteries across <span class="num">582.6k</span> homes (Clean Energy Regulator). Most of that capacity sits on standalone owner-occupied homes: Wright carries <span class="num">10.09</span> kW of rooftop solar per dwelling and Mayo carries <span class="num">6.83</span> kW, compared with <span class="num">0.42</span> kW in renter-heavy Melbourne and <span class="num">0.48</span> kW in Sydney (a <span class="num">24</span>&times; gap).
+            Australia has installed <span class="num" data-stat="energy.national_solar_gw">31.20 GW</span> of rooftop solar across <span class="num" data-src="physical_energy:national_totals.solar_installs_total" data-scale="0.000001" data-fmt="num2" data-suffix="M" data-label="Cumulative rooftop solar installations">4.59M</span> systems and <span class="num" data-stat="energy.national_battery_gwh">16.2 GWh</span> of home batteries across <span class="num" data-src="physical_energy:national_totals.battery_installs_total" data-scale="0.001" data-fmt="num1" data-suffix="k" data-label="Cumulative home battery installations">582.6k</span> homes (<span class="num" data-stat="energy.national_battery_attach_pct">12.7%</span> battery attachment, Clean Energy Regulator). Most of that capacity sits on standalone owner-occupied homes: Wright carries <span class="num" data-stat="energy.wright_solar_kw_per_dw">10.09 kW</span> of rooftop solar per dwelling and Mayo carries <span class="num" data-stat="energy.mayo_solar_kw_per_dw">6.83 kW</span>, compared with <span class="num" data-stat="energy.melbourne_solar_kw_per_dw">0.42 kW</span> in renter-heavy Melbourne and <span class="num" data-stat="energy.sydney_solar_kw_per_dw">0.48 kW</span> in Sydney (a <span class="num" data-stat="energy.wright_vs_melbourne_solar_ratio">24.0&times;</span> gap).
           </p>
           <p>
-            In the National Electricity Market, abundant solar now pushes midday wholesale prices negative (<span class="num">-$12.00/MWh</span> in Victoria, <span class="num">-$2.24/MWh</span> in Queensland) before evening peaks jump to <span class="num">+$149.29/MWh</span> in South Australia and <span class="num">+$122.93/MWh</span> in NSW. Since <span class="num">1</span> July <span class="num">2026</span>, the federal <strong>Solar Sharer Offer</strong> lets households without solar claim <span class="num">3</span> free hours of midday power, but only if they actively opt in.
+            In the National Electricity Market, abundant solar now pushes midday wholesale prices negative (<span class="num" data-src="bill_savers:aemo_wholesale_24h.by_region.VIC1.midday_avg_mwh" data-fmt="aud2" data-suffix="/MWh" data-label="AEMO VIC1 midday average wholesale price">-$12.00/MWh</span> in Victoria, <span class="num" data-src="bill_savers:aemo_wholesale_24h.by_region.QLD1.midday_avg_mwh" data-fmt="aud2" data-suffix="/MWh" data-label="AEMO QLD1 midday average wholesale price">-$2.24/MWh</span> in Queensland) before evening peaks jump to <span class="num" data-src="bill_savers:aemo_wholesale_24h.by_region.SA1.evening_peak_avg_mwh" data-fmt="aud2" data-prefix="+" data-suffix="/MWh" data-label="AEMO SA1 evening peak average wholesale price">+$149.29/MWh</span> in South Australia and <span class="num" data-src="bill_savers:aemo_wholesale_24h.by_region.NSW1.evening_peak_avg_mwh" data-fmt="aud2" data-prefix="+" data-suffix="/MWh" data-label="AEMO NSW1 evening peak average wholesale price">+$122.93/MWh</span> in NSW. Since <span class="num" data-literal="true">1</span> July <span class="num" data-literal="true">2026</span>, the federal <strong>Solar Sharer Offer</strong> lets households without solar claim <span class="num" data-literal="true">3</span> free hours of midday power, but only if they actively opt in.
           </p>
 
           <div class="topic-kpi-grid" role="list" aria-label="Key electrical and energy indicators">
             <div class="chapter-stat" role="listitem">
               <span class="chapter-stat-label">Rooftop solar installed</span>
-              <strong class="chapter-stat-val is-accent">31.2 GW</strong>
-              <span class="chapter-stat-sub"><span class="num">10.09</span> kW/dw Wright vs. <span class="num">0.42</span> kW Melbourne</span>
+              <strong class="chapter-stat-val is-accent" data-stat="energy.national_solar_gw">31.20 GW</strong>
+              <span class="chapter-stat-sub"><span class="num" data-stat="energy.wright_solar_kw_per_dw">10.09 kW</span>/dw Wright vs. <span class="num" data-stat="energy.melbourne_solar_kw_per_dw">0.42 kW</span> Melbourne</span>
             </div>
             <div class="chapter-stat" role="listitem">
               <span class="chapter-stat-label">Battery share of solar</span>
-              <strong class="chapter-stat-val is-ochre">5.7&times; gap</strong>
-              <span class="chapter-stat-sub">Bradfield <span class="num">28.6%</span> vs. Lingiari <span class="num">5.0%</span></span>
+              <strong class="chapter-stat-val is-ochre"><span data-stat="energy.bradfield_vs_lingiari_battery_attach_ratio">5.7&times;</span> gap</strong>
+              <span class="chapter-stat-sub">Bradfield <span class="num" data-stat="energy.bradfield_battery_attach_pct">28.6%</span> vs. Lingiari <span class="num" data-stat="energy.lingiari_battery_attach_pct">5.0%</span></span>
             </div>
             <div class="chapter-stat" role="listitem">
               <span class="chapter-stat-label">AEMO wholesale swing</span>
-              <strong class="chapter-stat-val is-warn">-$12 to +$149</strong>
+              <strong class="chapter-stat-val is-warn"><span data-src="bill_savers:aemo_wholesale_24h.by_region.VIC1.midday_avg_mwh" data-fmt="aud0" data-label="AEMO VIC1 midday wholesale avg">-$12</span> to <span data-src="bill_savers:aemo_wholesale_24h.by_region.SA1.evening_peak_avg_mwh" data-fmt="aud0" data-prefix="+" data-label="AEMO SA1 evening peak wholesale avg">+$149</span></strong>
               <span class="chapter-stat-sub">VIC1 midday avg vs. SA1 evening peak ($/MWh)</span>
             </div>
             <div class="chapter-stat" role="listitem">
               <span class="chapter-stat-label">Solar Sharer Offer</span>
               <strong class="chapter-stat-val is-accent">3 hrs $0/kWh</strong>
-              <span class="chapter-stat-sub">Strictly opt-in since <span class="num">1</span> Jul <span class="num">2026</span> (NSW/SEQ/SA)</span>
+              <span class="chapter-stat-sub">Strictly opt-in since <span class="num" data-literal="true">1</span> Jul <span class="num" data-literal="true">2026</span> (NSW/SEQ/SA)</span>
             </div>
           </div>
 
@@ -120,7 +121,7 @@
         <div class="section-body">
           <h2>Solar renter exclusion, battery concentration, and the wholesale swing</h2>
           <p>
-            Homeowners who install solar and a battery now shelter themselves from evening peak tariffs, while renters and apartment residents carry the full peak load. <span data-map-layer="battery_per_dwelling">Home batteries follow the same pattern: <span class="num">28.6%</span> of solar homes in Bradfield (<span class="num">3.07</span> kWh per dwelling) have a battery installed, compared with <span class="num">5.0%</span> in Lingiari (<span class="num">0.68</span> kWh per dwelling).</span> Across the NEM, AEMO <span class="num">3</span>-day wholesale data (<span class="num">30</span> Nov to <span class="num">2</span> Dec <span class="num">2026</span>) records negative wholesale prices during <span class="num">38.2%</span> of intervals in Victoria, <span class="num">36.1%</span> in Tasmania, <span class="num">29.3%</span> in South Australia, and <span class="num">23.1%</span> in Queensland.
+            Homeowners who install solar and a battery now shelter themselves from evening peak tariffs, while renters and apartment residents carry the full peak load. <span data-map-layer="battery_per_dwelling">Home batteries follow the same pattern: <span class="num" data-stat="energy.bradfield_battery_attach_pct">28.6%</span> of solar homes in Bradfield (<span class="num" data-stat="energy.bradfield_battery_kwh_per_dw">3.07 kWh/dw</span>) have a battery installed, compared with <span class="num" data-stat="energy.lingiari_battery_attach_pct">5.0%</span> in Lingiari (<span class="num" data-stat="energy.lingiari_battery_kwh_per_dw">0.68 kWh/dw</span>).</span> Across the NEM, AEMO <span class="num" data-src="bill_savers:aemo_wholesale_24h.days_averaged" data-fmt="num0" data-label="AEMO wholesale sample window (days)">3</span>-day wholesale data (<span class="num" data-literal="true">30</span> Nov to <span class="num" data-literal="true">2</span> Dec <span class="num" data-literal="true">2026</span>) records negative wholesale prices during <span class="num" data-src="bill_savers:aemo_wholesale_24h.by_region.VIC1.negative_intervals_pct" data-fmt="pct1" data-label="VIC1 negative wholesale price intervals">38.2%</span> of intervals in Victoria, <span class="num" data-src="bill_savers:aemo_wholesale_24h.by_region.TAS1.negative_intervals_pct" data-fmt="pct1" data-label="TAS1 negative wholesale price intervals">36.1%</span> in Tasmania, <span class="num" data-src="bill_savers:aemo_wholesale_24h.by_region.SA1.negative_intervals_pct" data-fmt="pct1" data-label="SA1 negative wholesale price intervals">29.3%</span> in South Australia, and <span class="num" data-src="bill_savers:aemo_wholesale_24h.by_region.QLD1.negative_intervals_pct" data-fmt="pct1" data-label="QLD1 negative wholesale price intervals">23.1%</span> in Queensland.
           </p>
 
           <figure class="compact-figure" id="figure-energy-divide">
@@ -139,26 +140,26 @@
                   <div class="mini-bar-row">
                     <span class="mini-bar-label">Wright <small>Outer owner-occ.</small></span>
                     <div class="mini-bar-track"><div class="mini-bar-fill fill-good" style="width: 100%"></div></div>
-                    <span class="mini-bar-val num">10.09 kW</span>
+                    <span class="mini-bar-val num" data-stat="energy.wright_solar_kw_per_dw">10.09 kW</span>
                   </div>
                   <div class="mini-bar-row">
                     <span class="mini-bar-label">Mayo <small>SA hills / regional</small></span>
                     <div class="mini-bar-track"><div class="mini-bar-fill fill-good" style="width: 67.7%"></div></div>
-                    <span class="mini-bar-val num">6.83 kW</span>
+                    <span class="mini-bar-val num" data-stat="energy.mayo_solar_kw_per_dw">6.83 kW</span>
                   </div>
                   <div class="mini-bar-row">
                     <span class="mini-bar-label">Sydney <small>High-renter inner</small></span>
                     <div class="mini-bar-track"><div class="mini-bar-fill fill-warn" style="width: 4.8%"></div></div>
-                    <span class="mini-bar-val is-warn num">0.48 kW</span>
+                    <span class="mini-bar-val is-warn num" data-stat="energy.sydney_solar_kw_per_dw">0.48 kW</span>
                   </div>
                   <div class="mini-bar-row">
-                    <span class="mini-bar-label">Melbourne <small>63% rented</small></span>
+                    <span class="mini-bar-label">Melbourne <small><span data-src="physical_housing:by_division_key.melbourne.rented_pct" data-fmt="pct0" data-label="Melbourne rented dwelling share">63%</span> rented</small></span>
                     <div class="mini-bar-track"><div class="mini-bar-fill fill-warn" style="width: 4.2%"></div></div>
-                    <span class="mini-bar-val is-warn num">0.42 kW</span>
+                    <span class="mini-bar-val is-warn num" data-stat="energy.melbourne_solar_kw_per_dw">0.42 kW</span>
                   </div>
                 </div>
                 <p class="mini-panel-note" data-map-layer="battery_per_dwelling">
-                  <strong>Battery share of solar homes:</strong> Bradfield <span class="num">28.6%</span> vs. Lingiari <span class="num">5.0%</span> (<span class="num">5.7</span>&times; gap).
+                  <strong>Battery share of solar homes:</strong> Bradfield <span class="num" data-stat="energy.bradfield_battery_attach_pct">28.6%</span> vs. Lingiari <span class="num" data-stat="energy.lingiari_battery_attach_pct">5.0%</span> (<span class="num" data-stat="energy.bradfield_vs_lingiari_battery_attach_ratio">5.7&times;</span> gap).
                 </p>
               </div>
 
@@ -169,29 +170,29 @@
                 </div>
                 <div class="mini-bars">
                   <div class="mini-bar-row">
-                    <span class="mini-bar-label">VIC1 midday <small>38.2% neg. intervals</small></span>
+                    <span class="mini-bar-label">VIC1 midday <small><span data-src="bill_savers:aemo_wholesale_24h.by_region.VIC1.negative_intervals_pct" data-fmt="pct1" data-label="VIC1 negative wholesale price intervals">38.2%</span> neg. intervals</small></span>
                     <div class="mini-bar-track"><div class="mini-bar-fill fill-good" style="width: 14%"></div></div>
-                    <span class="mini-bar-val is-good num">-$12.00</span>
+                    <span class="mini-bar-val is-good num" data-src="bill_savers:aemo_wholesale_24h.by_region.VIC1.midday_avg_mwh" data-fmt="aud2" data-label="AEMO VIC1 midday wholesale avg ($/MWh)">-$12.00</span>
                   </div>
                   <div class="mini-bar-row">
-                    <span class="mini-bar-label">TAS1 midday <small>36.1% neg. intervals</small></span>
+                    <span class="mini-bar-label">TAS1 midday <small><span data-src="bill_savers:aemo_wholesale_24h.by_region.TAS1.negative_intervals_pct" data-fmt="pct1" data-label="TAS1 negative wholesale price intervals">36.1%</span> neg. intervals</small></span>
                     <div class="mini-bar-track"><div class="mini-bar-fill fill-good" style="width: 13%"></div></div>
-                    <span class="mini-bar-val is-good num">-$11.64</span>
+                    <span class="mini-bar-val is-good num" data-src="bill_savers:aemo_wholesale_24h.by_region.TAS1.midday_avg_mwh" data-fmt="aud2" data-label="AEMO TAS1 midday wholesale avg ($/MWh)">-$11.64</span>
                   </div>
                   <div class="mini-bar-row">
-                    <span class="mini-bar-label">QLD1 midday <small>23.1% neg. intervals</small></span>
+                    <span class="mini-bar-label">QLD1 midday <small><span data-src="bill_savers:aemo_wholesale_24h.by_region.QLD1.negative_intervals_pct" data-fmt="pct1" data-label="QLD1 negative wholesale price intervals">23.1%</span> neg. intervals</small></span>
                     <div class="mini-bar-track"><div class="mini-bar-fill fill-good" style="width: 6%"></div></div>
-                    <span class="mini-bar-val is-good num">-$2.24</span>
+                    <span class="mini-bar-val is-good num" data-src="bill_savers:aemo_wholesale_24h.by_region.QLD1.midday_avg_mwh" data-fmt="aud2" data-label="AEMO QLD1 midday wholesale avg ($/MWh)">-$2.24</span>
                   </div>
                   <div class="mini-bar-row">
                     <span class="mini-bar-label">NSW1 evening <small>Peak demand</small></span>
                     <div class="mini-bar-track"><div class="mini-bar-fill fill-ochre" style="width: 82.3%"></div></div>
-                    <span class="mini-bar-val num">+$122.93</span>
+                    <span class="mini-bar-val num" data-src="bill_savers:aemo_wholesale_24h.by_region.NSW1.evening_peak_avg_mwh" data-fmt="aud2" data-prefix="+" data-label="AEMO NSW1 evening peak wholesale avg ($/MWh)">+$122.93</span>
                   </div>
                   <div class="mini-bar-row">
                     <span class="mini-bar-label">SA1 evening <small>Highest NEM peak</small></span>
                     <div class="mini-bar-track"><div class="mini-bar-fill fill-warn" style="width: 100%"></div></div>
-                    <span class="mini-bar-val is-warn num">+$149.29</span>
+                    <span class="mini-bar-val is-warn num" data-src="bill_savers:aemo_wholesale_24h.by_region.SA1.evening_peak_avg_mwh" data-fmt="aud2" data-prefix="+" data-label="AEMO SA1 evening peak wholesale avg ($/MWh)">+$149.29</span>
                   </div>
                 </div>
               </div>
@@ -212,12 +213,12 @@
 
           <h3>The 1 July 2026 Federal Solar Sharer Offer (and why it stays underused)</h3>
           <div class="note-box">
-            <strong>Exact federal rule since <span class="num">1</span> July <span class="num">2026</span>:</strong> Retailers with more than <span class="num">1,000</span> residential customers in NSW, South East Queensland, and South Australia are federally required under the AER Default Market Offer (DMO) to offer the <strong>Solar Sharer Offer</strong>: <span class="num">3</span> hours of free electricity (<span class="num">$0/kWh</span>, up to <span class="num">24</span> kWh/day) every day (<span class="num">11</span> am&ndash;<span class="num">2</span> pm in NSW and SE QLD, <span class="num">12</span> pm&ndash;<span class="num">3</span> pm in SA), while Victoria runs its own <strong>Midday Power Saver</strong> equivalent. No rooftop solar is needed, so renters with a smart meter outside embedded networks can opt in. However, it is strictly opt-in: retailers do not switch customers automatically, and daily supply charges plus higher evening peak rates (<span class="num">49c&ndash;64c/kWh</span>, with Time-of-Use spreads up to <span class="num">63.72</span> c/kWh) still apply outside the <span class="num">3</span>-hour window, so households need to check whether shifting daytime loads (hot water, laundry, dishwasher, EV, or battery) beats a flat rate.
+            <strong>Exact federal rule since <span class="num" data-literal="true">1</span> July <span class="num" data-literal="true">2026</span>:</strong> Retailers with more than <span class="num" data-literal="true">1,000</span> residential customers in NSW, South East Queensland, and South Australia are federally required under the AER Default Market Offer (DMO) to offer the <strong>Solar Sharer Offer</strong>: <span class="num" data-literal="true">3</span> hours of free electricity (<span class="num" data-literal="true">$0/kWh</span>, up to <span class="num" data-literal="true">24</span> kWh/day) every day (<span class="num" data-literal="true">11</span> am&ndash;<span class="num" data-literal="true">2</span> pm in NSW and SE QLD, <span class="num" data-literal="true">12</span> pm&ndash;<span class="num" data-literal="true">3</span> pm in SA), while Victoria runs its own <strong>Midday Power Saver</strong> equivalent. No rooftop solar is needed, so renters with a smart meter outside embedded networks can opt in. However, it is strictly opt-in: retailers do not switch customers automatically, and daily supply charges plus higher evening peak rates (<span class="num" data-literal="true">49c&ndash;64c/kWh</span>, with Time-of-Use spreads up to <span class="num" data-src="bill_savers:headline_summary.largest_tou_spread_c_kwh" data-fmt="num2" data-label="Largest live AER Time-of-Use tariff spread (c/kWh)">63.72</span> c/kWh) still apply outside the <span class="num" data-literal="true">3</span>-hour window, so households need to check whether shifting daytime loads (hot water, laundry, dishwasher, EV, or battery) beats a flat rate.
           </div>
 
-          <h3>Rooftop solar in Melbourne vs. Wright (24&times; gap)</h3>
+          <h3>Rooftop solar in Melbourne vs. Wright (<span data-stat="energy.wright_vs_melbourne_solar_ratio">24.0&times;</span> gap)</h3>
           <p>
-            Melbourne and Wright sit at opposite ends of Australia&rsquo;s <span class="num">24</span>&times; solar gap. In Melbourne, <span class="num">63.0%</span> of dwellings are rented and rooftop solar sits at just <span class="num">0.42</span> kW per dwelling (<span class="num">4,426</span> systems across <span class="num">15</span> postcodes). In outer South East Queensland seat Wright, owner-occupied detached houses carry <span class="num">10.09</span> kW of rooftop solar per dwelling (<span class="num">84,704</span> systems across <span class="num">24</span> postcodes). <span data-map-layer="battery_per_dwelling">Home battery uptake shows a similar gap: in Bradfield, <span class="num">28.6%</span> of solar homes (<span class="num">3.07</span> kWh/dwelling) carry a battery vs. <span class="num">5.0%</span> in Lingiari.</span> In Parliament during <span class="num">2026</span>, a crossbench amendment to cap new LNG export licences under the domestic gas reservation scheme at <span class="num">10</span> years instead of <span class="num">20</span> to <span class="num">50</span> years was defeated <span class="num">8</span> Ayes to <span class="num">101</span> Noes (<span class="num">30</span> sat out).
+            Melbourne and Wright sit at opposite ends of Australia&rsquo;s <span class="num" data-stat="energy.wright_vs_melbourne_solar_ratio">24.0&times;</span> solar gap. In Melbourne, <span class="num" data-src="physical_housing:by_division_key.melbourne.rented_pct" data-fmt="pct1" data-label="Melbourne rented dwelling share">63.0%</span> of dwellings are rented and rooftop solar sits at just <span class="num" data-stat="energy.melbourne_solar_kw_per_dw">0.42 kW</span> per dwelling (<span class="num" data-src="physical_energy:by_division_key.melbourne.solar_installs_total" data-fmt="num0" data-label="Melbourne cumulative solar installations">4,426</span> systems across <span class="num" data-literal="true">15</span> mapped postcodes). In outer South East Queensland seat Wright, owner-occupied detached houses carry <span class="num" data-stat="energy.wright_solar_kw_per_dw">10.09 kW</span> of rooftop solar per dwelling (<span class="num" data-src="physical_energy:by_division_key.wright.solar_installs_total" data-fmt="num0" data-label="Wright cumulative solar installations">84,704</span> systems across <span class="num" data-literal="true">24</span> mapped postcodes). <span data-map-layer="battery_per_dwelling">Home battery uptake shows a similar gap: in Bradfield, <span class="num" data-stat="energy.bradfield_battery_attach_pct">28.6%</span> of solar homes (<span class="num" data-stat="energy.bradfield_battery_kwh_per_dw">3.07 kWh/dw</span>) carry a battery vs. <span class="num" data-stat="energy.lingiari_battery_attach_pct">5.0%</span> in Lingiari.</span> In Parliament during <span class="num" data-literal="true">2026</span>, a crossbench amendment to cap new LNG export licences under the domestic gas reservation scheme at <span class="num" data-literal="true">10</span> years instead of <span class="num" data-literal="true">20</span> to <span class="num" data-literal="true">50</span> years was defeated <span class="num" data-src="bills_spotlight:spotlight_bills[id=domestic_gas_licence_10yr_cap].totals.aye" data-fmt="num0" data-label="Domestic gas licence cap Ayes">8</span> Ayes to <span class="num" data-src="bills_spotlight:spotlight_bills[id=domestic_gas_licence_10yr_cap].totals.no" data-fmt="num0" data-label="Domestic gas licence cap Noes">101</span> Noes (<span class="num" data-src="bills_spotlight:spotlight_bills[id=domestic_gas_licence_10yr_cap].totals.sat_out" data-fmt="num0" data-label="Domestic gas licence cap MPs who sat out">30</span> sat out).
           </p>
 
           <div class="topic-map-slot">
@@ -241,10 +242,10 @@
               <div class="explainer-card">
                 <h4>The daily duck curve and the Solar Sharer Offer</h4>
                 <p>
-                  Energy planners call Australia&rsquo;s daily power pattern the <strong>&ldquo;duck curve&rdquo;</strong>. Between roughly <span class="num">10</span> am and <span class="num">3</span> pm, more than <span class="num">4.5</span> million rooftop solar systems plus utility solar farms flood the grid faster than homes and factories use it. Because generators still bid to stay running, wholesale prices frequently drop below <span class="num">$0/MWh</span> (averaging <span class="num">-$12.00/MWh</span> at midday in Victoria).
+                  Energy planners call Australia&rsquo;s daily power pattern the <strong>&ldquo;duck curve&rdquo;</strong>. Between roughly <span class="num" data-literal="true">10</span> am and <span class="num" data-literal="true">3</span> pm, <span class="num" data-src="physical_energy:national_totals.solar_installs_total" data-scale="0.000001" data-fmt="num2" data-label="Cumulative rooftop solar installations (millions)">4.59</span> million rooftop solar systems plus utility solar farms flood the grid faster than homes and factories use it. Because generators still bid to stay running, wholesale prices frequently drop below <span class="num" data-literal="true">$0/MWh</span> (averaging <span class="num" data-src="bill_savers:aemo_wholesale_24h.by_region.VIC1.midday_avg_mwh" data-fmt="aud2" data-suffix="/MWh" data-label="AEMO VIC1 midday wholesale avg">-$12.00/MWh</span> at midday in Victoria).
                 </p>
                 <p>
-                  At sunset, solar generation drops sharply right as millions of households switch on ovens, air-conditioners, and heaters. Expensive gas peaking plants, hydro, and coal units then set the market price, lifting evening wholesale averages past <span class="num">+$120</span> to <span class="num">+$149/MWh</span>. That exact daily swing is why the <strong><span class="num">1</span> July <span class="num">2026</span> Federal Solar Sharer Offer</strong> requires large retailers in NSW, South East Queensland, and South Australia to offer <span class="num">3</span> free midday hours (<span class="num">$0/kWh</span>, up to <span class="num">24</span> kWh/day, strictly opt-in with a smart meter) so households without panels can shift hot water, laundry, dishwashers, and EV charging into the sunny trough.
+                  At sunset, solar generation drops sharply right as millions of households switch on ovens, air-conditioners, and heaters. Expensive gas peaking plants, hydro, and coal units then set the market price, lifting evening wholesale averages past <span class="num" data-src="bill_savers:aemo_wholesale_24h.by_region.NSW1.evening_peak_avg_mwh" data-fmt="aud0" data-prefix="+" data-label="AEMO NSW1 evening peak wholesale avg">+$123</span> to <span class="num" data-src="bill_savers:aemo_wholesale_24h.by_region.SA1.evening_peak_avg_mwh" data-fmt="aud0" data-prefix="+" data-suffix="/MWh" data-label="AEMO SA1 evening peak wholesale avg">+$149/MWh</span>. That exact daily swing is why the <strong><span class="num" data-literal="true">1</span> July <span class="num" data-literal="true">2026</span> Federal Solar Sharer Offer</strong> requires large retailers in NSW, South East Queensland, and South Australia to offer <span class="num" data-literal="true">3</span> free midday hours (<span class="num" data-literal="true">$0/kWh</span>, up to <span class="num" data-literal="true">24</span> kWh/day, strictly opt-in with a smart meter) so households without panels can shift hot water, laundry, dishwashers, and EV charging into the sunny trough.
                 </p>
               </div>
             </div>
@@ -293,5 +294,6 @@
       </div>
     </div>
   </footer>
+  <script defer src="/live-stats.js"></script>
 </body>
 </html>

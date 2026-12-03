@@ -101,6 +101,7 @@ TIER_STEPS: Dict[str, List[StepSpec]] = {
         StepSpec("fetch_fuel_and_excise.py", "fuel_and_excise.json"),
         StepSpec("fetch_bill_savers.py", "bill_savers.json"),
         StepSpec("build_subdivision_index.py", "subdivision_index.json"),
+        StepSpec("build_stats_registry.py", "stats_registry.json"),
     ],
     "weekly": [
         StepSpec("ingest_national_das.py", "national_direct_das.json"),
@@ -112,6 +113,7 @@ TIER_STEPS: Dict[str, List[StepSpec]] = {
         StepSpec("build_attention_audit.py", "parliament_attention.json"),
         StepSpec("ingest_austender.py", "money_and_da.json"),
         StepSpec("ingest_moreton_da.py", "money_and_da.json"),
+        StepSpec("build_stats_registry.py", "stats_registry.json"),
     ],
     "monthly": [
         StepSpec("ingest_physical_energy.py", "physical_energy.json"),
@@ -131,6 +133,7 @@ TIER_STEPS: Dict[str, List[StepSpec]] = {
         StepSpec("fetch_fuel_and_excise.py", "fuel_and_excise.json"),
         StepSpec("fetch_bill_savers.py", "bill_savers.json"),
         StepSpec("build_subdivision_index.py", "subdivision_index.json"),
+        StepSpec("build_stats_registry.py", "stats_registry.json"),
     ],
 }
 
@@ -145,13 +148,14 @@ def resolve_plan(tier: str) -> Tuple[List[str], List[StepSpec]]:
                 if pat not in evictions:
                     evictions.append(pat)
             for sp in TIER_STEPS[t]:
-                # Keep final build_subdivision_index.py once at the very end
-                if sp.script == "build_subdivision_index.py":
+                # Keep final aggregation scripts once at the very end
+                if sp.script in ("build_subdivision_index.py", "build_stats_registry.py"):
                     continue
                 if sp.script not in seen_scripts:
                     seen_scripts.add(sp.script)
                     steps.append(sp)
         steps.append(StepSpec("build_subdivision_index.py", "subdivision_index.json"))
+        steps.append(StepSpec("build_stats_registry.py", "stats_registry.json"))
         return evictions, steps
     return list(TIER_CACHE_EVICTIONS[tier]), list(TIER_STEPS[tier])
 

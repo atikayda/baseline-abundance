@@ -14,6 +14,7 @@
     href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%230f5c52'/%3E%3Crect x='7' y='18' width='5' height='8' fill='%23faf9f5'/%3E%3Crect x='14' y='12' width='5' height='14' fill='%23faf9f5'/%3E%3Crect x='21' y='7' width='5' height='19' fill='%23faf9f5'/%3E%3C/svg%3E"
   />
   <link rel="stylesheet" href="/guide.css" />
+  <link rel="stylesheet" href="/live-stats.css" />
   <link rel="stylesheet" href="/static-map.css" />
   <link rel="stylesheet" href="/glossary.css" />
   <script src="/glossary.js" defer></script>
@@ -44,7 +45,7 @@
           <span class="crumb-sep" aria-hidden="true">&rsaquo;</span>
           <span aria-current="page">Education &amp; Childcare</span>
         </nav>
-        <p class="kicker">Topic Report 03 &middot; Live across 9,755 schools &amp; 150 seats</p>
+        <p class="kicker">Topic Report 03 &middot; Live across <span data-stat="education.schools_mapped">9,755</span> schools &amp; 150 seats</p>
         <h1>Education &amp; Childcare</h1>
         <p class="topic-standfirst">
           How school advantage, public vs. non-government funding, childcare fees, Year 12 completion, and HECS-HELP balances are distributed across Australia&rsquo;s 150 electorates.
@@ -67,32 +68,32 @@
         <div class="section-body">
           <h2>School advantage splits sharpest inside regional and lower-income seats</h2>
           <p>
-            Across all <span class="num">9,755</span> Australian schools (<span class="num">4.17M</span> FTE students, ACARA <span class="num">2025</span>), <span class="num">62.9%</span> attend public schools (mean ICSEA <span class="num">1,011.4</span>; <span class="num">12.87</span> students per teacher) and <span class="num">37.1%</span> attend Catholic or independent schools (mean ICSEA <span class="num">1,075.2</span>; <span class="num">12.49</span> students per teacher). That <span class="num">+63.8</span>-point national gap is widest inside regional and lower-income seats.
+            Across all <span class="num" data-stat="education.schools_mapped">9,755</span> Australian schools (<span class="num" data-stat="education.students_fte_m">4.17M</span> FTE students, ACARA <span class="num" data-literal="true">2025</span>), <span class="num" data-src="education:national_summary.govt_enrolment_share_pct" data-fmt="pct1" data-label="Public school share of FTE enrolments (ACARA 2025)">62.9%</span> attend public schools (mean ICSEA <span class="num" data-src="education:national_summary.govt_mean_icsea" data-fmt="num1" data-label="Public schools enrolment-weighted mean ICSEA (ACARA 2025)">1,011.4</span>; <span class="num" data-src="education:national_summary.student_teacher_ratio_govt" data-fmt="num2" data-label="Public schools student-to-teacher ratio (ACARA 2025)">12.87</span> students per teacher) and <span class="num" data-src="education:national_summary.non_govt_enrolment_share_pct" data-fmt="pct1" data-label="Non-government school share of FTE enrolments (ACARA 2025)">37.1%</span> attend Catholic or independent schools (mean ICSEA <span class="num" data-src="education:national_summary.non_govt_mean_icsea" data-fmt="num1" data-label="Non-government schools enrolment-weighted mean ICSEA (ACARA 2025)">1,075.2</span>; <span class="num" data-src="education:national_summary.student_teacher_ratio_non_govt" data-fmt="num2" data-label="Non-government schools student-to-teacher ratio (ACARA 2025)">12.49</span> students per teacher). That <span class="num" data-stat="education.icsea_sector_gap" data-stat-nomath="true">+63.8 pts</span> national gap is widest inside regional and lower-income seats.
           </p>
           <p>
-            On either side of schooling, families carry rising private costs: median <span class="num">50</span>-hour centre-based childcare sits at <span class="num">$711/wk</span> before subsidy (Productivity Commission RoGS <span class="num">2026</span>), and <span class="num">2.35M</span> Australians carry <span class="num">$66.89</span> billion in outstanding HECS-HELP debt (ATO FY <span class="num">2023</span>&ndash;<span class="num">24</span>).
+            On either side of schooling, families carry rising private costs: median <span class="num" data-literal="true">50</span>-hour centre-based childcare sits at <span class="num" data-stat="education.childcare_weekly_fee" data-stat-nomath="true">$711/wk</span> before subsidy (Productivity Commission RoGS <span class="num" data-literal="true">2026</span>), and <span class="num" data-src="income_and_labour:national_summary.help_debt_holders_total" data-scale="0.000001" data-fmt="num2" data-suffix="M" data-label="Australians holding outstanding HECS-HELP debt (ATO FY 2023-24)">2.35M</span> Australians carry <span class="num" data-stat="education.hecs_help_total_debt_bn" data-stat-nomath="true">$66.89B</span> in outstanding HECS-HELP debt (ATO FY <span class="num" data-literal="true">2023</span>&ndash;<span class="num" data-literal="true">24</span>).
           </p>
 
           <div class="topic-kpi-grid" role="list" aria-label="Key education and childcare indicators">
             <div class="chapter-stat" role="listitem">
               <span class="chapter-stat-label">Public vs. private ICSEA</span>
-              <strong class="chapter-stat-val is-warn">+63.8 pts</strong>
-              <span class="chapter-stat-sub">Reaches <span class="num">+135.0</span> in Parkes &amp; <span class="num">+125.4</span> in Lingiari</span>
+              <strong class="chapter-stat-val is-warn" data-stat="education.icsea_sector_gap">+63.8 pts</strong>
+              <span class="chapter-stat-sub">Reaches <span class="num" data-stat="education.parkes_icsea_sector_gap">+135.0 pts</span> in Parkes &amp; <span class="num" data-src="education:by_division_key.lingiari.icsea_sector_gap" data-fmt="num1" data-prefix="+" data-label="Lingiari non-government minus public ICSEA gap (ACARA 2025)">+125.4</span> in Lingiari</span>
             </div>
             <div class="chapter-stat" role="listitem">
               <span class="chapter-stat-label">Taxpayer funding split</span>
-              <strong class="chapter-stat-val">$26.1k / $15.3k</strong>
-              <span class="chapter-stat-sub">Public vs. non-govt (<span class="num">$4,277</span> vs. <span class="num">$12,055</span> Fed)</span>
+              <strong class="chapter-stat-val"><span data-stat="education.govt_funding_per_student">$26,140</span> / <span data-stat="education.nongovt_funding_per_student">$15,262</span></strong>
+              <span class="chapter-stat-sub">Public vs. non-govt (<span class="num" data-src="education:state_benchmarks.AUS.govt_per_student_federal_aud" data-fmt="aud0" data-label="Federal recurrent funding per public school student (PC RoGS 2026)">$4,277</span> vs. <span class="num" data-src="education:state_benchmarks.AUS.non_govt_per_student_federal_aud" data-fmt="aud0" data-label="Federal recurrent funding per non-government school student (PC RoGS 2026)">$12,055</span> Fed)</span>
             </div>
             <div class="chapter-stat" role="listitem">
               <span class="chapter-stat-label">50-hr childcare median</span>
-              <strong class="chapter-stat-val is-ochre">$711/wk</strong>
-              <span class="chapter-stat-sub">Centre-based before subsidy (PC RoGS <span class="num">2026</span>)</span>
+              <strong class="chapter-stat-val is-ochre" data-stat="education.childcare_weekly_fee">$711/wk</strong>
+              <span class="chapter-stat-sub">Centre-based before subsidy (PC RoGS <span class="num" data-literal="true">2026</span>)</span>
             </div>
             <div class="chapter-stat" role="listitem">
               <span class="chapter-stat-label">HECS-HELP balances</span>
-              <strong class="chapter-stat-val">$66.89B</strong>
-              <span class="chapter-stat-sub">Held by <span class="num">2.35M</span> borrowers (ATO FY <span class="num">2023</span>&ndash;<span class="num">24</span>)</span>
+              <strong class="chapter-stat-val" data-stat="education.hecs_help_total_debt_bn">$66.89B</strong>
+              <span class="chapter-stat-sub">Held by <span class="num" data-src="income_and_labour:national_summary.help_debt_holders_total" data-scale="0.000001" data-fmt="num2" data-suffix="M" data-label="Australians holding outstanding HECS-HELP debt (ATO FY 2023-24)">2.35M</span> borrowers (ATO FY <span class="num" data-literal="true">2023</span>&ndash;<span class="num" data-literal="true">24</span>)</span>
             </div>
           </div>
 
@@ -119,51 +120,51 @@
         <div class="section-body">
           <h2>School segregation, Year 12 completion, and the funding split</h2>
           <p>
-            Grouping all <span class="num">9,755</span> schools across five equal <span class="num">30</span>-seat ABS SEIFA tiers shows the biggest gap between public and private school intakes sits inside lower-income and regional electorates. In Q1 (the <span class="num">30</span> lowest-SEIFA divisions), non-government schools sit <span class="num">+81.8</span> ICSEA points above neighbouring public schools, compared with <span class="num">+21.4</span> points in Q5. Across the entire country, only four inner-Melbourne seats (Wills, Hotham, Cooper, Melbourne) record higher public than non-government ICSEA.
+            Grouping all <span class="num" data-stat="education.schools_mapped">9,755</span> schools across five equal <span class="num" data-literal="true">30</span>-seat ABS SEIFA tiers shows the biggest gap between public and private school intakes sits inside lower-income and regional electorates. In Q1 (the <span class="num" data-literal="true">30</span> lowest-SEIFA divisions), non-government schools sit <span class="num" data-stat="education.seifa_q1_icsea_gap">+81.8</span> ICSEA points above neighbouring public schools, compared with <span class="num" data-stat="education.seifa_q5_icsea_gap">+21.4</span> points in Q5. Across the entire country, only four inner-Melbourne seats (Wills, Hotham, Cooper, Melbourne) record higher public than non-government ICSEA.
           </p>
 
           <figure class="figure-box health-grad-figure" id="figure-education-divide">
             <figcaption>
               <p class="figure-title">Figure 1. Schools, public vs. non-government gap, and Year 12 completion across all 150 electorates</p>
-              <p class="figure-subtitle">All <span class="num">9,755</span> Australian schools (<span class="num">4.17M</span> FTE students, ACARA <span class="num">2025</span>) and adult Year <span class="num">12</span> completion grouped into five <span class="num">30</span>-seat ABS SEIFA tiers.</p>
+              <p class="figure-subtitle">All <span class="num" data-stat="education.schools_mapped">9,755</span> Australian schools (<span class="num" data-stat="education.students_fte_m">4.17M</span> FTE students, ACARA <span class="num" data-literal="true">2025</span>) and adult Year <span class="num" data-literal="true">12</span> completion grouped into five <span class="num" data-literal="true">30</span>-seat ABS SEIFA tiers.</p>
             </figcaption>
 
             <div class="hg-panels" role="list" aria-label="Three-panel comparison of school ICSEA, public versus non-government ICSEA gap, and Year 12 completion">
               <article class="hg-panel" data-map-layer="weighted_mean_icsea" role="listitem">
                 <div class="hg-panel-head">
                   <h3 class="hg-panel-title">School advantage (mean ICSEA)</h3>
-                  <span class="hg-badge hg-badge-accent">+156 pts Q1 to Q5</span>
+                  <span class="hg-badge hg-badge-accent"><span data-stat="education.seifa_q1_mean_icsea">961.8</span> to <span data-stat="education.seifa_q5_mean_icsea">1,118.2</span></span>
                 </div>
-                <p class="hg-panel-unit">Enrolment-weighted mean ICSEA (ACARA 2025, 9,755 schools)</p>
+                <p class="hg-panel-unit">Enrolment-weighted mean ICSEA (ACARA 2025, <span data-stat="education.schools_mapped">9,755</span> schools)</p>
                 <div class="hg-bars">
                   <div class="hg-row">
                     <span class="hg-tier"><strong>Q1</strong> Low SEIFA</span>
                     <div class="hg-track"><div class="hg-fill hg-fill-accent" style="width: 86.0%; opacity: 0.56"></div></div>
-                    <span class="hg-val num">961.8</span>
+                    <span class="hg-val num" data-stat="education.seifa_q1_mean_icsea">961.8</span>
                   </div>
                   <div class="hg-row">
                     <span class="hg-tier"><strong>Q2</strong> Lower-mid</span>
                     <div class="hg-track"><div class="hg-fill hg-fill-accent" style="width: 89.0%; opacity: 0.67"></div></div>
-                    <span class="hg-val num">995.3</span>
+                    <span class="hg-val num" data-stat="education.seifa_q2_mean_icsea">995.3</span>
                   </div>
                   <div class="hg-row">
                     <span class="hg-tier"><strong>Q3</strong> Middle</span>
                     <div class="hg-track"><div class="hg-fill hg-fill-accent" style="width: 91.7%; opacity: 0.78"></div></div>
-                    <span class="hg-val num">1,025.0</span>
+                    <span class="hg-val num" data-stat="education.seifa_q3_mean_icsea">1,025.0</span>
                   </div>
                   <div class="hg-row">
                     <span class="hg-tier"><strong>Q4</strong> Upper-mid</span>
                     <div class="hg-track"><div class="hg-fill hg-fill-accent" style="width: 95.2%; opacity: 0.89"></div></div>
-                    <span class="hg-val num">1,064.1</span>
+                    <span class="hg-val num" data-stat="education.seifa_q4_mean_icsea">1,064.1</span>
                   </div>
                   <div class="hg-row">
                     <span class="hg-tier"><strong>Q5</strong> High SEIFA</span>
                     <div class="hg-track"><div class="hg-fill hg-fill-accent" style="width: 100%"></div></div>
-                    <span class="hg-val num">1,118.2</span>
+                    <span class="hg-val num" data-stat="education.seifa_q5_mean_icsea">1,118.2</span>
                   </div>
                 </div>
                 <div class="hg-panel-foot">
-                  <span>Range: Lingiari <span class="num">817.4</span> vs. Wentworth <span class="num">1,164.5</span></span>
+                  <span>Range: Lingiari <span class="num" data-src="education:by_division_key.lingiari.weighted_mean_icsea" data-fmt="num1" data-label="Lingiari enrolment-weighted mean school ICSEA (ACARA 2025)">817.4</span> vs. Wentworth <span class="num" data-src="education:by_division_key.wentworth.weighted_mean_icsea" data-fmt="num1" data-label="Wentworth enrolment-weighted mean school ICSEA (ACARA 2025)">1,164.5</span></span>
                   <a href="/map?layer=weighted_mean_icsea">Map &rarr;</a>
                 </div>
               </article>
@@ -171,38 +172,38 @@
               <article class="hg-panel" data-map-layer="icsea_sector_gap" role="listitem">
                 <div class="hg-panel-head">
                   <h3 class="hg-panel-title">Non-govt minus public ICSEA</h3>
-                  <span class="hg-badge hg-badge-warn">+63.8 pts nationally</span>
+                  <span class="hg-badge hg-badge-warn"><span data-stat="education.icsea_sector_gap" data-stat-nomath="true">+63.8 pts</span> nationally</span>
                 </div>
-                <p class="hg-panel-unit">ICSEA gap inside each electorate (only 4 seats favour public)</p>
+                <p class="hg-panel-unit">ICSEA gap inside each electorate (non-government minus public)</p>
                 <div class="hg-bars">
                   <div class="hg-row">
                     <span class="hg-tier"><strong>Q1</strong> Low SEIFA</span>
                     <div class="hg-track"><div class="hg-fill hg-fill-warn" style="width: 100%"></div></div>
-                    <span class="hg-val num">+81.8</span>
+                    <span class="hg-val num" data-stat="education.seifa_q1_icsea_gap">+81.8</span>
                   </div>
                   <div class="hg-row">
                     <span class="hg-tier"><strong>Q2</strong> Lower-mid</span>
                     <div class="hg-track"><div class="hg-fill hg-fill-warn" style="width: 95.4%; opacity: 0.88"></div></div>
-                    <span class="hg-val num">+78.0</span>
+                    <span class="hg-val num" data-stat="education.seifa_q2_icsea_gap">+78.0</span>
                   </div>
                   <div class="hg-row">
                     <span class="hg-tier"><strong>Q3</strong> Middle</span>
                     <div class="hg-track"><div class="hg-fill hg-fill-warn" style="width: 73.2%; opacity: 0.76"></div></div>
-                    <span class="hg-val num">+59.9</span>
+                    <span class="hg-val num" data-stat="education.seifa_q3_icsea_gap">+59.9</span>
                   </div>
                   <div class="hg-row">
                     <span class="hg-tier"><strong>Q4</strong> Upper-mid</span>
                     <div class="hg-track"><div class="hg-fill hg-fill-warn" style="width: 46.2%; opacity: 0.64"></div></div>
-                    <span class="hg-val num">+37.8</span>
+                    <span class="hg-val num" data-stat="education.seifa_q4_icsea_gap">+37.8</span>
                   </div>
                   <div class="hg-row">
                     <span class="hg-tier"><strong>Q5</strong> High SEIFA</span>
                     <div class="hg-track"><div class="hg-fill hg-fill-warn" style="width: 26.2%; opacity: 0.52"></div></div>
-                    <span class="hg-val num">+21.4</span>
+                    <span class="hg-val num" data-stat="education.seifa_q5_icsea_gap">+21.4</span>
                   </div>
                 </div>
                 <div class="hg-panel-foot">
-                  <span>Widest: Parkes <span class="num">+135.0</span>, Lingiari <span class="num">+125.4</span></span>
+                  <span>Widest: Parkes <span class="num" data-src="education:by_division_key.parkes.icsea_sector_gap" data-fmt="num1" data-prefix="+" data-label="Parkes non-government minus public ICSEA gap (ACARA 2025)">+135.0</span>, Lingiari <span class="num" data-src="education:by_division_key.lingiari.icsea_sector_gap" data-fmt="num1" data-prefix="+" data-label="Lingiari non-government minus public ICSEA gap (ACARA 2025)">+125.4</span></span>
                   <a href="/map?layer=icsea_sector_gap">Map &rarr;</a>
                 </div>
               </article>
@@ -210,38 +211,38 @@
               <article class="hg-panel" data-map-layer="year12_completion_pct" role="listitem">
                 <div class="hg-panel-head">
                   <h3 class="hg-panel-title">Adult Year 12 completion</h3>
-                  <span class="hg-badge hg-badge-ochre">62.8% nationally</span>
+                  <span class="hg-badge hg-badge-ochre"><span data-src="education:national_summary.census_2021.year12_completion_pct" data-fmt="pct1" data-label="National adult Year 12 completion rate (ABS Census 2021)">62.8%</span> nationally</span>
                 </div>
                 <p class="hg-panel-unit">% of adults 15+ not at school (ABS Census 2021, 149 CEDs)</p>
                 <div class="hg-bars">
                   <div class="hg-row">
                     <span class="hg-tier"><strong>Q1</strong> Low SEIFA</span>
                     <div class="hg-track"><div class="hg-fill hg-fill-ochre" style="width: 60.0%; opacity: 0.56"></div></div>
-                    <span class="hg-val num">48.1%</span>
+                    <span class="hg-val num" data-stat="education.seifa_q1_year12_pct">48.1%</span>
                   </div>
                   <div class="hg-row">
                     <span class="hg-tier"><strong>Q2</strong> Lower-mid</span>
                     <div class="hg-track"><div class="hg-fill hg-fill-ochre" style="width: 68.2%; opacity: 0.67"></div></div>
-                    <span class="hg-val num">54.7%</span>
+                    <span class="hg-val num" data-stat="education.seifa_q2_year12_pct">54.7%</span>
                   </div>
                   <div class="hg-row">
                     <span class="hg-tier"><strong>Q3</strong> Middle</span>
                     <div class="hg-track"><div class="hg-fill hg-fill-ochre" style="width: 74.4%; opacity: 0.78"></div></div>
-                    <span class="hg-val num">59.7%</span>
+                    <span class="hg-val num" data-stat="education.seifa_q3_year12_pct">59.7%</span>
                   </div>
                   <div class="hg-row">
                     <span class="hg-tier"><strong>Q4</strong> Upper-mid</span>
                     <div class="hg-track"><div class="hg-fill hg-fill-ochre" style="width: 84.8%; opacity: 0.89"></div></div>
-                    <span class="hg-val num">68.0%</span>
+                    <span class="hg-val num" data-stat="education.seifa_q4_year12_pct">68.0%</span>
                   </div>
                   <div class="hg-row">
                     <span class="hg-tier"><strong>Q5</strong> High SEIFA</span>
                     <div class="hg-track"><div class="hg-fill hg-fill-ochre" style="width: 100%"></div></div>
-                    <span class="hg-val num">80.2%</span>
+                    <span class="hg-val num" data-stat="education.seifa_q5_year12_pct">80.2%</span>
                   </div>
                 </div>
                 <div class="hg-panel-foot">
-                  <span>Public share: <span class="num">62.9%</span> Govt vs. <span class="num">37.1%</span> Non-Govt</span>
+                  <span>Public share: <span class="num" data-src="education:national_summary.govt_enrolment_share_pct" data-fmt="pct1" data-label="Public school share of FTE enrolments (ACARA 2025)">62.9%</span> Govt vs. <span class="num" data-src="education:national_summary.non_govt_enrolment_share_pct" data-fmt="pct1" data-label="Non-government school share of FTE enrolments (ACARA 2025)">37.1%</span> Non-Govt</span>
                   <a href="/map?layer=year12_completion_pct">Map &rarr;</a>
                 </div>
               </article>
@@ -249,18 +250,18 @@
 
             <div class="hg-callouts">
               <div class="hg-callout" data-map-layer="bottom_sea_quarter_pct">
-                <strong>Student concentration:</strong> In Lingiari, <span class="num">57.6%</span> of students sit in the bottom socio-educational quarter compared with <span class="num">2.4%</span> in Wentworth (<span class="num">65.8%</span> non-government enrolments).
+                <strong>Student concentration:</strong> In Lingiari, <span class="num" data-src="education:by_division_key.lingiari.bottom_sea_quarter_pct" data-fmt="pct1" data-label="Lingiari students in the bottom socio-educational quarter (ACARA 2025)">57.6%</span> of students sit in the bottom socio-educational quarter compared with <span class="num" data-src="education:by_division_key.wentworth.bottom_sea_quarter_pct" data-fmt="pct1" data-label="Wentworth students in the bottom socio-educational quarter (ACARA 2025)">2.4%</span> in Wentworth (<span class="num" data-src="education:by_division_key.wentworth.non_govt_enrolment_share_pct" data-fmt="pct1" data-label="Wentworth non-government school enrolment share (ACARA 2025)">65.8%</span> non-government enrolments).
               </div>
               <div class="hg-callout">
-                <strong>Federal vs. State funding (PC RoGS <span class="num">2026</span>):</strong> Public schools receive <span class="num">$26,140</span>/student (<span class="num">$4,277</span> Federal + <span class="num">$21,862</span> State), while non-government schools receive <span class="num">$15,262</span>/student (<span class="num">$12,055</span> Federal + <span class="num">$3,207</span> State) before private fees.
+                <strong>Federal vs. State funding (PC RoGS <span class="num" data-literal="true">2026</span>):</strong> Public schools receive <span class="num" data-stat="education.govt_funding_per_student">$26,140</span>/student (<span class="num" data-src="education:state_benchmarks.AUS.govt_per_student_federal_aud" data-fmt="aud0" data-label="Federal recurrent funding per public school student (PC RoGS 2026)">$4,277</span> Federal + <span class="num" data-src="education:state_benchmarks.AUS.govt_per_student_state_aud" data-fmt="aud0" data-label="State/Territory recurrent funding per public school student (PC RoGS 2026)">$21,862</span> State), while non-government schools receive <span class="num" data-stat="education.nongovt_funding_per_student">$15,262</span>/student (<span class="num" data-src="education:state_benchmarks.AUS.non_govt_per_student_federal_aud" data-fmt="aud0" data-label="Federal recurrent funding per non-government school student (PC RoGS 2026)">$12,055</span> Federal + <span class="num" data-src="education:state_benchmarks.AUS.non_govt_per_student_state_aud" data-fmt="aud0" data-label="State/Territory recurrent funding per non-government school student (PC RoGS 2026)">$3,207</span> State) before private fees.
               </div>
               <div class="hg-callout" data-map-layer="help_debt_holders_pct">
-                <strong>HECS-HELP &amp; childcare:</strong> <span class="num">2.35M</span> borrowers hold <span class="num">$66.89B</span> in HELP debt while median <span class="num">50</span>-hour childcare costs <span class="num">$711/wk</span>. <a href="/map?layer=help_debt_holders_pct">HELP map &rarr;</a>
+                <strong>HECS-HELP &amp; childcare:</strong> <span class="num" data-src="income_and_labour:national_summary.help_debt_holders_total" data-scale="0.000001" data-fmt="num2" data-suffix="M" data-label="Australians holding outstanding HECS-HELP debt (ATO FY 2023-24)">2.35M</span> borrowers hold <span class="num" data-stat="education.hecs_help_total_debt_bn">$66.89B</span> in HELP debt while median <span class="num" data-literal="true">50</span>-hour childcare costs <span class="num" data-stat="education.childcare_weekly_fee">$711/wk</span>. <a href="/map?layer=help_debt_holders_pct">HELP map &rarr;</a>
               </div>
             </div>
 
             <p class="figure-note">
-              Sources: ACARA School Profile &amp; Location (<span class="num">2025</span>, <span class="num">9,755</span> schools), ABS Census <span class="num">2021</span> (<span class="num">G15</span>/<span class="num">G16</span>/<span class="num">G49</span>), Productivity Commission RoGS <span class="num">2026</span> Part B, and ATO Taxation Statistics FY <span class="num">2023</span>&ndash;<span class="num">24</span>.
+              Sources: ACARA School Profile &amp; Location (<span class="num" data-literal="true">2025</span>, <span class="num" data-stat="education.schools_mapped">9,755</span> schools), ABS Census <span class="num" data-literal="true">2021</span> (<span class="num" data-literal="true">G15</span>/<span class="num" data-literal="true">G16</span>/<span class="num" data-literal="true">G49</span>), Productivity Commission RoGS <span class="num" data-literal="true">2026</span> Part B, and ATO Taxation Statistics FY <span class="num" data-literal="true">2023</span>&ndash;<span class="num" data-literal="true">24</span>.
             </p>
           </figure>
 
@@ -276,9 +277,9 @@
             ></div>
           </div>
 
-          <h3>Wentworth vs. Longman: a 182.9-point gap in school ICSEA</h3>
+          <h3>Wentworth vs. Longman: <span data-stat="education.wentworth_vs_longman_icsea_gap" data-stat-nomath="true">182.9 pts</span> apart in school ICSEA</h3>
           <p>
-            Comparing individual ACARA school profiles across electorates shows how far apart neighbouring school systems sit. In Wentworth (<span class="num">47</span> schools), enrolment-weighted mean ICSEA reaches <span class="num">1,164.5</span> (Australia&rsquo;s highest, with only <span class="num">2.4%</span> of students in the bottom socio-educational quarter and a <span class="num">+25.3</span> sector gap). In outer-suburban Queensland seat Longman (<span class="num">44</span> schools, <span class="num">30,755</span> FTE students), mean ICSEA sits <span class="num">182.9</span> points lower at <span class="num">981.6</span> (<span class="num">959.7</span> in public schools vs. <span class="num">1,035.8</span> in non-government schools, a <span class="num">+76.1</span> gap, with adult Year <span class="num">12</span> completion at <span class="num">50.3%</span>). <span data-map-layer="icsea_sector_gap">In regional seats such as Parkes (<span class="num">+135.0</span>) and Lingiari (<span class="num">+125.4</span>), the gap between public and non-government schools is even larger.</span>
+            Comparing individual ACARA school profiles across electorates shows how far apart neighbouring school systems sit. In Wentworth (<span class="num" data-src="education:by_division_key.wentworth.school_count" data-fmt="num0" data-label="Wentworth schools mapped (ACARA 2025)">47</span> schools), enrolment-weighted mean ICSEA reaches <span class="num" data-src="education:by_division_key.wentworth.weighted_mean_icsea" data-fmt="num1" data-label="Wentworth enrolment-weighted mean school ICSEA (ACARA 2025)">1,164.5</span> (Australia&rsquo;s highest, with only <span class="num" data-src="education:by_division_key.wentworth.bottom_sea_quarter_pct" data-fmt="pct1" data-label="Wentworth students in the bottom socio-educational quarter (ACARA 2025)">2.4%</span> of students in the bottom socio-educational quarter and a <span class="num" data-src="education:by_division_key.wentworth.icsea_sector_gap" data-fmt="num1" data-prefix="+" data-label="Wentworth non-government minus public ICSEA gap (ACARA 2025)">+25.3</span> sector gap). In outer-suburban Queensland seat Longman (<span class="num" data-src="education:by_division_key.longman.school_count" data-fmt="num0" data-label="Longman schools mapped (ACARA 2025)">44</span> schools, <span class="num" data-src="education:by_division_key.longman.total_enrolments_fte" data-fmt="num0" data-label="Longman total FTE school enrolments (ACARA 2025)">30,755</span> FTE students), mean ICSEA sits <span class="num" data-stat="education.wentworth_vs_longman_icsea_gap">182.9 pts</span> lower at <span class="num" data-src="education:by_division_key.longman.weighted_mean_icsea" data-fmt="num1" data-label="Longman enrolment-weighted mean school ICSEA (ACARA 2025)">981.6</span> (<span class="num" data-src="education:by_division_key.longman.govt_mean_icsea" data-fmt="num1" data-label="Longman public schools mean ICSEA (ACARA 2025)">959.7</span> in public schools vs. <span class="num" data-src="education:by_division_key.longman.non_govt_mean_icsea" data-fmt="num1" data-label="Longman non-government schools mean ICSEA (ACARA 2025)">1,035.8</span> in non-government schools, a <span class="num" data-src="education:by_division_key.longman.icsea_sector_gap" data-fmt="num1" data-prefix="+" data-label="Longman non-government minus public ICSEA gap (ACARA 2025)">+76.1</span> gap, with adult Year <span class="num" data-literal="true">12</span> completion at <span class="num" data-src="education:by_division_key.longman.year12_completion_pct" data-fmt="pct1" data-label="Longman adult Year 12 completion rate (ABS Census 2021)">50.3%</span>). <span data-map-layer="icsea_sector_gap">In regional seats such as Parkes (<span class="num" data-src="education:by_division_key.parkes.icsea_sector_gap" data-fmt="num1" data-prefix="+" data-label="Parkes non-government minus public ICSEA gap (ACARA 2025)">+135.0</span>) and Lingiari (<span class="num" data-src="education:by_division_key.lingiari.icsea_sector_gap" data-fmt="num1" data-prefix="+" data-label="Lingiari non-government minus public ICSEA gap (ACARA 2025)">+125.4</span>), the gap between public and non-government schools is even larger.</span>
           </p>
 
           <div class="topic-map-slot">
@@ -297,7 +298,7 @@
 
           <h3>Where funding and transparency stall</h3>
           <p>
-            Taxpayer recurrent funding is divided across two tiers of government with opposite tilts: Canberra spends nearly three times more per student on non-government schools (<span class="num">$12,055</span>) than on public schools (<span class="num">$4,277</span>), leaving states to fund <span class="num">83.6%</span> of public recurrent budgets (<span class="num">$21,862</span> per student). Early childhood fees also vary widely with little central price reporting, while Senate inquiries into rural, regional, and remote early childhood education plus private school accountability remain queued before Parliament for <span class="num">2027</span>.
+            Taxpayer recurrent funding is divided across two tiers of government with opposite tilts: Canberra spends nearly three times more per student on non-government schools (<span class="num" data-src="education:state_benchmarks.AUS.non_govt_per_student_federal_aud" data-fmt="aud0" data-label="Federal recurrent funding per non-government school student (PC RoGS 2026)">$12,055</span>) than on public schools (<span class="num" data-src="education:state_benchmarks.AUS.govt_per_student_federal_aud" data-fmt="aud0" data-label="Federal recurrent funding per public school student (PC RoGS 2026)">$4,277</span>), leaving states to fund <span class="num" data-stat="education.govt_state_funding_share_pct">83.6%</span> of public recurrent budgets (<span class="num" data-src="education:state_benchmarks.AUS.govt_per_student_state_aud" data-fmt="aud0" data-label="State/Territory recurrent funding per public school student (PC RoGS 2026)">$21,862</span> per student). Early childhood fees also vary widely with little central price reporting, while Senate inquiries into rural, regional, and remote early childhood education plus private school accountability remain queued before Parliament for <span class="num" data-literal="true">2027</span>.
           </p>
 
           <aside class="explainer-box" id="how-it-works" aria-label="How Australian school funding, ICSEA, and HECS-HELP work">
@@ -307,7 +308,7 @@
               <div class="explainer-card">
                 <h4>Why is school funding split between Canberra and the states?</h4>
                 <p>
-                  Under Australia&rsquo;s Schooling Resource Standard (originally recommended by the Gonski review), states and territories are the primary funders of public schools (<span class="num">$21,862</span> per student, plus <span class="num">$4,277</span> federal = <span class="num">$26,140</span> total) while the Commonwealth is the primary taxpayer funder of Catholic and independent schools (<span class="num">$12,055</span> federal, plus <span class="num">$3,207</span> state = <span class="num">$15,262</span> before private tuition fees).
+                  Under Australia&rsquo;s Schooling Resource Standard (originally recommended by the Gonski review), states and territories are the primary funders of public schools (<span class="num" data-src="education:state_benchmarks.AUS.govt_per_student_state_aud" data-fmt="aud0" data-label="State/Territory recurrent funding per public school student (PC RoGS 2026)">$21,862</span> per student, plus <span class="num" data-src="education:state_benchmarks.AUS.govt_per_student_federal_aud" data-fmt="aud0" data-label="Federal recurrent funding per public school student (PC RoGS 2026)">$4,277</span> federal = <span class="num" data-stat="education.govt_funding_per_student">$26,140</span> total) while the Commonwealth is the primary taxpayer funder of Catholic and independent schools (<span class="num" data-src="education:state_benchmarks.AUS.non_govt_per_student_federal_aud" data-fmt="aud0" data-label="Federal recurrent funding per non-government school student (PC RoGS 2026)">$12,055</span> federal, plus <span class="num" data-src="education:state_benchmarks.AUS.non_govt_per_student_state_aud" data-fmt="aud0" data-label="State/Territory recurrent funding per non-government school student (PC RoGS 2026)">$3,207</span> state = <span class="num" data-stat="education.nongovt_funding_per_student">$15,262</span> before private tuition fees).
                 </p>
                 <p class="explainer-debate">
                   <strong>Why it is contested:</strong> Public systems enrol the majority of higher-need, regional, and remote students yet rely on tighter state budgets to reach their full funding standard, while non-government schools combine substantial federal grants with private fees and donations.
@@ -317,10 +318,10 @@
               <div class="explainer-card">
                 <h4>What does ICSEA actually measure, and how does HECS-HELP indexation work?</h4>
                 <p>
-                  <strong>ICSEA</strong> (Index of Community Socio-Educational Advantage, centred at <span class="num">1,000</span>) measures the background of a school&rsquo;s student intake (parents&rsquo; education and occupation, remoteness, and Indigenous student share), <strong>not</strong> exam results or teaching quality. A wide public vs. non-government ICSEA gap inside an electorate therefore measures socio-economic sorting between local schools.
+                  <strong>ICSEA</strong> (Index of Community Socio-Educational Advantage, centred at <span class="num" data-literal="true">1,000</span>) measures the background of a school&rsquo;s student intake (parents&rsquo; education and occupation, remoteness, and Indigenous student share), <strong>not</strong> exam results or teaching quality. A wide public vs. non-government ICSEA gap inside an electorate therefore measures socio-economic sorting between local schools.
                 </p>
                 <p>
-                  <strong>HECS-HELP loans</strong> (<span class="num">$66.89B</span> across <span class="num">2.35M</span> borrowers) carry no commercial interest rate, but unpaid balances are indexed on <span class="num">1</span> June each year (capped at the lower of CPI or WPI) before compulsory tax-return repayments withheld during the year are credited against the loan.
+                  <strong>HECS-HELP loans</strong> (<span class="num" data-stat="education.hecs_help_total_debt_bn">$66.89B</span> across <span class="num" data-src="income_and_labour:national_summary.help_debt_holders_total" data-scale="0.000001" data-fmt="num2" data-suffix="M" data-label="Australians holding outstanding HECS-HELP debt (ATO FY 2023-24)">2.35M</span> borrowers) carry no commercial interest rate, but unpaid balances are indexed on <span class="num" data-literal="true">1</span> June each year (capped at the lower of CPI or WPI) before compulsory tax-return repayments withheld during the year are credited against the loan.
                 </p>
               </div>
             </div>
@@ -370,5 +371,6 @@
       </div>
     </div>
   </footer>
+  <script defer src="/live-stats.js"></script>
 </body>
 </html>

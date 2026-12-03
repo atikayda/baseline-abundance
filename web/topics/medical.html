@@ -14,6 +14,7 @@
     href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%230f5c52'/%3E%3Crect x='7' y='18' width='5' height='8' fill='%23faf9f5'/%3E%3Crect x='14' y='12' width='5' height='14' fill='%23faf9f5'/%3E%3Crect x='21' y='7' width='5' height='19' fill='%23faf9f5'/%3E%3C/svg%3E"
   />
   <link rel="stylesheet" href="/guide.css" />
+  <link rel="stylesheet" href="/live-stats.css" />
   <link rel="stylesheet" href="/static-map.css" />
   <link rel="stylesheet" href="/glossary.css" />
   <script src="/glossary.js" defer></script>
@@ -66,34 +67,34 @@
           <span class="section-tag">Executive Summary</span>
         </div>
         <div class="section-body">
-          <h2>Avoidable deaths run 1.79&times; higher in lower-income seats</h2>
+          <h2>Avoidable deaths run <span data-stat="medical.seifa_pad_q1_vs_q5_ratio">1.79&times;</span> higher in lower-income seats</h2>
           <p>
-            Australia employs <span class="num">34,185</span> specialist GPs (<span class="num">102.5</span> Clinical FTE per <span class="num">100k</span> residents) alongside <span class="num">691</span> public hospitals mapped on this site (<span class="num">302</span> with emergency department wait records and <span class="num">278</span> with elective surgery records). Outcomes split sharply by where people live: roughly half (<span class="num">~49%</span>) of deaths under age <span class="num">75</span> are classified by the AIHW as potentially avoidable, occurring <span class="num">1.79</span>&times; more often in the <span class="num">30</span> most disadvantaged electorates than in the <span class="num">30</span> most advantaged.
+            Australia employs <span class="num" data-src="medicare_health:national_summary.gp_headcount_total" data-fmt="num0" data-label="Employed specialist GPs (NHWDS)">34,185</span> specialist GPs (<span class="num" data-src="medicare_health:national_summary.gp_fte_per_100k" data-fmt="num1" data-label="Clinical GP FTE per 100k residents">102.5</span> Clinical FTE per <span class="num" data-literal="true">100k</span> residents) alongside <span class="num" data-src="health_env_integrity:national_summary.public_hospitals_mapped" data-fmt="num0" data-label="Mapped public hospitals (AIHW MyHospitals)">691</span> public hospitals mapped on this site (<span class="num" data-src="health_env_integrity:national_summary.hospitals_with_ed_metrics" data-fmt="num0" data-label="Public hospitals with ED wait metrics">302</span> with emergency department wait records and <span class="num" data-src="health_env_integrity:national_summary.hospitals_with_elective_metrics" data-fmt="num0" data-label="Public hospitals with elective surgery metrics">278</span> with elective surgery records). Outcomes split sharply by where people live: nearly half (<span class="num" data-src="medicare_health:national_summary.pad_pct_of_premature" data-fmt="pct1" data-label="Avoidable share of deaths under age 75">48.6%</span>) of deaths under age <span class="num" data-literal="true">75</span> are classified by the AIHW as potentially avoidable, occurring <span class="num" data-stat="medical.seifa_pad_q1_vs_q5_ratio">1.79&times;</span> more often in the <span class="num" data-literal="true">30</span> most disadvantaged electorates than in the <span class="num" data-literal="true">30</span> most advantaged.
           </p>
           <p>
-            Out-of-pocket costs rise fastest beyond bulk-billed GP clinics. Medicare covers <span class="num">84.3%</span> of GP fees (<span class="num">$10.83</span> average patient gap) but only <span class="num">55.9%</span> of specialist fees (<span class="num">$80.29</span> average gap). For privately insured hospital procedures, APRA records <span class="num">$1.74</span> billion in patient in-hospital medical gaps over four quarters.
+            Out-of-pocket costs rise fastest beyond bulk-billed GP clinics. Medicare covers <span class="num" data-stat="medical.gp_medicare_coverage_pct">84.3%</span> of GP fees (<span class="num" data-stat="medical.gp_avg_oop_national">$10.83</span> average patient gap) but only <span class="num" data-src="medicare_health:national_summary.specialist_medicare_coverage_pct" data-fmt="pct1" data-label="Medicare fee coverage for non-GP specialists">55.9%</span> of specialist fees (<span class="num" data-src="medicare_health:national_summary.specialist_avg_oop_aud" data-fmt="aud2" data-label="Average non-GP specialist out-of-pocket gap">$80.29</span> average gap). For privately insured hospital procedures, APRA records <span class="num" data-src="insurance:private_health_insurance.by_state.AUS.total_patient_oop_4q_aud_m" data-scale="1000000" data-fmt="aud_bn2" data-label="Private in-hospital medical gaps (4 quarters)">$1.74B</span> in patient in-hospital medical gaps over four quarters.
           </p>
 
           <div class="topic-kpi-grid" role="list" aria-label="Key medical and health indicators">
             <div class="chapter-stat" role="listitem">
               <span class="chapter-stat-label">Avoidable death ratio</span>
-              <strong class="chapter-stat-val is-warn">1.79&times;</strong>
-              <span class="chapter-stat-sub">Q1 (<span class="num">130.0</span>) vs. Q5 (<span class="num">72.7</span>) per <span class="num">100k</span> (&lt;<span class="num">75</span>)</span>
+              <strong class="chapter-stat-val is-warn" data-stat="medical.seifa_pad_q1_vs_q5_ratio">1.79&times;</strong>
+              <span class="chapter-stat-sub">Q1 (<span class="num" data-stat="medical.seifa_q1_pad_asr">130.0</span>) vs. Q5 (<span class="num" data-stat="medical.seifa_q5_pad_asr">72.7</span>) per <span class="num" data-literal="true">100k</span> (&lt;<span class="num" data-literal="true">75</span>)</span>
             </div>
             <div class="chapter-stat" role="listitem">
               <span class="chapter-stat-label">Clinical GP supply</span>
-              <strong class="chapter-stat-val is-accent">102.5 / 100k</strong>
-              <span class="chapter-stat-sub">Ranges from <span class="num">64.1</span> in Lyons to <span class="num">184.4</span> in Clark</span>
+              <strong class="chapter-stat-val is-accent" data-stat="medical.gp_fte_per_100k">102.5 / 100k</strong>
+              <span class="chapter-stat-sub">Ranges from <span class="num" data-src="medicare_health:by_division_key.lyons.gp_fte_per_100k" data-fmt="num1" data-label="Lyons Clinical GP FTE per 100k">64.1</span> in Lyons to <span class="num" data-src="medicare_health:by_division_key.clark.gp_fte_per_100k" data-fmt="num1" data-label="Clark Clinical GP FTE per 100k">184.4</span> in Clark</span>
             </div>
             <div class="chapter-stat" role="listitem">
               <span class="chapter-stat-label">Avg specialist gap</span>
-              <strong class="chapter-stat-val is-ochre">$80.29</strong>
-              <span class="chapter-stat-sub"><span class="num">55.9%</span> Medicare covered (vs. <span class="num">$10.83</span> GP gap)</span>
+              <strong class="chapter-stat-val is-ochre" data-src="medicare_health:national_summary.specialist_avg_oop_aud" data-fmt="aud2" data-label="Average non-GP specialist out-of-pocket gap">$80.29</strong>
+              <span class="chapter-stat-sub"><span class="num" data-src="medicare_health:national_summary.specialist_medicare_coverage_pct" data-fmt="pct1" data-label="Medicare specialist fee coverage">55.9%</span> Medicare covered (vs. <span class="num" data-stat="medical.gp_avg_oop_national" data-stat-nomath="true">$10.83</span> GP gap)</span>
             </div>
             <div class="chapter-stat" role="listitem">
               <span class="chapter-stat-label">In-hospital private gaps</span>
-              <strong class="chapter-stat-val is-warn">$1.74B</strong>
-              <span class="chapter-stat-sub"><span class="num">81.9%</span> No-Gap nationally (<span class="num">66.7%</span> ACT)</span>
+              <strong class="chapter-stat-val is-warn" data-src="insurance:private_health_insurance.by_state.AUS.total_patient_oop_4q_aud_m" data-scale="1000000" data-fmt="aud_bn2" data-label="Private in-hospital medical gaps (4 quarters)">$1.74B</strong>
+              <span class="chapter-stat-sub"><span class="num" data-src="insurance:national_summary.phi_no_gap_services_pct" data-fmt="pct1" data-label="National private hospital No-Gap services share">81.9%</span> No-Gap nationally (<span class="num" data-stat="medical.act_hospital_no_gap_pct">66.7%</span> ACT)</span>
             </div>
           </div>
 
@@ -120,51 +121,51 @@
         <div class="section-body">
           <h2>The three-way health gradient across all 150 electorates</h2>
           <p>
-            Across five equal <span class="num">30</span>-seat tiers ranked by ABS SEIFA score, the areas with the greatest health need have fewer GPs. Higher-income areas have <span class="num">25%</span> denser specialist GP supply (<span class="num">118.6</span> vs. <span class="num">94.7</span> Clinical FTE per <span class="num">100k</span>) and lower weekly GP workload (<span class="num">93</span> vs. <span class="num">131</span> resident visits per GP FTE/wk), while carrying nearly double the average GP gap fee (<span class="num">$16.79</span> vs. <span class="num">$8.63</span>). Lower-SEIFA seats carry far heavier GP workloads and nearly double the rate of potentially avoidable deaths under age <span class="num">75</span>, even after age-standardisation removes population age differences.
+            Across five equal <span class="num" data-literal="true">30</span>-seat tiers ranked by ABS SEIFA score, the areas with the greatest health need have fewer GPs. Higher-income areas have <span class="num" data-stat="medical.seifa_gp_fte_q5_vs_q1_pct">+25.3%</span> denser specialist GP supply (<span class="num" data-stat="medical.seifa_q5_gp_fte">118.6</span> vs. <span class="num" data-stat="medical.seifa_q1_gp_fte">94.7</span> Clinical FTE per <span class="num" data-literal="true">100k</span>) and lower weekly GP workload (<span class="num" data-stat="medical.seifa_q5_gp_load">93/wk</span> vs. <span class="num" data-stat="medical.seifa_q1_gp_load">131/wk</span> resident visits per GP FTE), while carrying nearly double the average GP gap fee (<span class="num" data-stat="medical.seifa_q5_gp_oop">$16.79</span> vs. <span class="num" data-stat="medical.seifa_q1_gp_oop">$8.63</span>). Lower-SEIFA seats carry far heavier GP workloads and nearly double the rate of potentially avoidable deaths under age <span class="num" data-literal="true">75</span>, even after age-standardisation removes population age differences.
           </p>
 
           <figure class="figure-box health-grad-figure" id="figure-health-gradient">
             <figcaption>
               <p class="figure-title">Figure 1. GP supply, out-of-pocket gaps, and avoidable deaths across all 150 electorates</p>
-              <p class="figure-subtitle">All <span class="num">150</span> federal divisions grouped into five equal <span class="num">30</span>-seat tiers by ABS SEIFA score (Q1 most disadvantaged to Q5 most advantaged).</p>
+              <p class="figure-subtitle">All <span class="num" data-literal="true">150</span> federal divisions grouped into five equal <span class="num" data-literal="true">30</span>-seat tiers by ABS SEIFA score (Q1 most disadvantaged to Q5 most advantaged).</p>
             </figcaption>
 
             <div class="hg-panels" role="list" aria-label="Three-panel comparison of avoidable mortality, Clinical GP supply, and GP gap fees across five socio-economic tiers">
               <article class="hg-panel" data-map-layer="pad_asr_per_100k" role="listitem">
                 <div class="hg-panel-head">
                   <h3 class="hg-panel-title">Avoidable deaths (&lt;75, age-adj.)</h3>
-                  <span class="hg-badge hg-badge-warn">1.79&times; higher in Q1 &middot; r = &minus;0.74</span>
+                  <span class="hg-badge hg-badge-warn"><span data-stat="medical.seifa_pad_q1_vs_q5_ratio">1.79&times;</span> higher in Q1 &middot; <span data-src="medicare_health:correlations.seifa_irsad_vs_pad_asr.r" data-fmt="num2" data-prefix="r = " data-label="Correlation: SEIFA IRSAD vs. avoidable deaths">r = -0.74</span></span>
                 </div>
                 <p class="hg-panel-unit">Potentially avoidable deaths / 100k (AIHW MORT 2020&ndash;24)</p>
                 <div class="hg-bars">
                   <div class="hg-row">
                     <span class="hg-tier"><strong>Q1</strong> Low SEIFA</span>
                     <div class="hg-track"><div class="hg-fill hg-fill-warn" style="width: 100%"></div></div>
-                    <span class="hg-val num">130.0</span>
+                    <span class="hg-val num" data-stat="medical.seifa_q1_pad_asr">130.0</span>
                   </div>
                   <div class="hg-row">
                     <span class="hg-tier"><strong>Q2</strong> Lower-mid</span>
                     <div class="hg-track"><div class="hg-fill hg-fill-warn" style="width: 86%; opacity: 0.88"></div></div>
-                    <span class="hg-val num">111.8</span>
+                    <span class="hg-val num" data-stat="medical.seifa_q2_pad_asr">111.8</span>
                   </div>
                   <div class="hg-row">
                     <span class="hg-tier"><strong>Q3</strong> Middle</span>
                     <div class="hg-track"><div class="hg-fill hg-fill-warn" style="width: 74.8%; opacity: 0.76"></div></div>
-                    <span class="hg-val num">97.3</span>
+                    <span class="hg-val num" data-stat="medical.seifa_q3_pad_asr">97.3</span>
                   </div>
                   <div class="hg-row">
                     <span class="hg-tier"><strong>Q4</strong> Upper-mid</span>
                     <div class="hg-track"><div class="hg-fill hg-fill-warn" style="width: 67.1%; opacity: 0.64"></div></div>
-                    <span class="hg-val num">87.2</span>
+                    <span class="hg-val num" data-stat="medical.seifa_q4_pad_asr">87.2</span>
                   </div>
                   <div class="hg-row">
                     <span class="hg-tier"><strong>Q5</strong> High SEIFA</span>
                     <div class="hg-track"><div class="hg-fill hg-fill-warn" style="width: 55.9%; opacity: 0.52"></div></div>
-                    <span class="hg-val num">72.7</span>
+                    <span class="hg-val num" data-stat="medical.seifa_q5_pad_asr">72.7</span>
                   </div>
                 </div>
                 <div class="hg-panel-foot">
-                  <span>Extremes: Lingiari <span class="num">247.8</span> vs. Bradfield <span class="num">45.7</span></span>
+                  <span>Extremes: Lingiari <span class="num" data-src="medicare_health:by_division_key.lingiari.pad_asr_per_100k" data-fmt="num1" data-label="Lingiari avoidable deaths per 100k">247.8</span> vs. Bradfield <span class="num" data-src="medicare_health:by_division_key.bradfield.pad_asr_per_100k" data-fmt="num1" data-label="Bradfield avoidable deaths per 100k">45.7</span></span>
                   <a href="/map?layer=pad_asr_per_100k">Map &rarr;</a>
                 </div>
               </article>
@@ -172,38 +173,38 @@
               <article class="hg-panel" data-map-layer="gp_fte_per_100k" role="listitem">
                 <div class="hg-panel-head">
                   <h3 class="hg-panel-title">Clinical GPs per 100k residents</h3>
-                  <span class="hg-badge hg-badge-accent">+25% in Q5 &middot; r = +0.40</span>
+                  <span class="hg-badge hg-badge-accent"><span data-stat="medical.seifa_gp_fte_q5_vs_q1_pct">+25.3%</span> in Q5 &middot; <span data-src="medicare_health:correlations.gp_fte_per_100k_vs_seifa_irsad.r" data-fmt="num2" data-prefix="r = +" data-label="Correlation: GP FTE per 100k vs. SEIFA IRSAD">r = +0.40</span></span>
                 </div>
                 <p class="hg-panel-unit">Employed specialist GP Clinical FTE / 100k (NHWDS 2025)</p>
                 <div class="hg-bars">
                   <div class="hg-row">
                     <span class="hg-tier"><strong>Q1</strong> Low SEIFA</span>
                     <div class="hg-track"><div class="hg-fill hg-fill-accent" style="width: 79.8%; opacity: 0.58"></div></div>
-                    <span class="hg-val num">94.7</span>
+                    <span class="hg-val num" data-stat="medical.seifa_q1_gp_fte">94.7</span>
                   </div>
                   <div class="hg-row">
                     <span class="hg-tier"><strong>Q2</strong> Lower-mid</span>
                     <div class="hg-track"><div class="hg-fill hg-fill-accent" style="width: 80.7%; opacity: 0.68"></div></div>
-                    <span class="hg-val num">95.7</span>
+                    <span class="hg-val num" data-stat="medical.seifa_q2_gp_fte">95.7</span>
                   </div>
                   <div class="hg-row">
                     <span class="hg-tier"><strong>Q3</strong> Middle</span>
                     <div class="hg-track"><div class="hg-fill hg-fill-accent" style="width: 83.7%; opacity: 0.78"></div></div>
-                    <span class="hg-val num">99.3</span>
+                    <span class="hg-val num" data-stat="medical.seifa_q3_gp_fte">99.3</span>
                   </div>
                   <div class="hg-row">
                     <span class="hg-tier"><strong>Q4</strong> Upper-mid</span>
                     <div class="hg-track"><div class="hg-fill hg-fill-accent" style="width: 88.2%; opacity: 0.89"></div></div>
-                    <span class="hg-val num">104.6</span>
+                    <span class="hg-val num" data-stat="medical.seifa_q4_gp_fte">104.6</span>
                   </div>
                   <div class="hg-row">
                     <span class="hg-tier"><strong>Q5</strong> High SEIFA</span>
                     <div class="hg-track"><div class="hg-fill hg-fill-accent" style="width: 100%"></div></div>
-                    <span class="hg-val num">118.6</span>
+                    <span class="hg-val num" data-stat="medical.seifa_q5_gp_fte">118.6</span>
                   </div>
                 </div>
                 <div class="hg-panel-foot">
-                  <span>Extremes: Lyons <span class="num">64.1</span> vs. Clark <span class="num">184.4</span></span>
+                  <span>Extremes: Lyons <span class="num" data-src="medicare_health:by_division_key.lyons.gp_fte_per_100k" data-fmt="num1" data-label="Lyons Clinical GP FTE per 100k">64.1</span> vs. Clark <span class="num" data-src="medicare_health:by_division_key.clark.gp_fte_per_100k" data-fmt="num1" data-label="Clark Clinical GP FTE per 100k">184.4</span></span>
                   <a href="/map?layer=gp_fte_per_100k">Map &rarr;</a>
                 </div>
               </article>
@@ -211,38 +212,38 @@
               <article class="hg-panel" data-map-layer="gp_avg_oop_aud" role="listitem">
                 <div class="hg-panel-head">
                   <h3 class="hg-panel-title">Avg GP gap fee (&amp; weekly load)</h3>
-                  <span class="hg-badge hg-badge-ochre">1.95&times; in Q5 &middot; r = &minus;0.69 vs load</span>
+                  <span class="hg-badge hg-badge-ochre"><span data-stat="medical.seifa_gp_oop_q5_vs_q1_ratio">1.95&times;</span> in Q5 &middot; <span data-src="medicare_health:correlations.gp_workload_vs_gp_oop_gap.r" data-fmt="num2" data-prefix="r = " data-label="Correlation: GP weekly workload vs. GP out-of-pocket gap">r = -0.69</span> vs load</span>
                 </div>
                 <p class="hg-panel-unit">Patient gap $/visit (AIHW 2024&ndash;25) &middot; visits/GP FTE/wk</p>
                 <div class="hg-bars">
                   <div class="hg-row">
-                    <span class="hg-tier"><strong>Q1</strong> <span class="hg-load num">131/wk</span></span>
+                    <span class="hg-tier"><strong>Q1</strong> <span class="hg-load num" data-stat="medical.seifa_q1_gp_load">131/wk</span></span>
                     <div class="hg-track"><div class="hg-fill hg-fill-ochre" style="width: 51.4%; opacity: 0.58"></div></div>
-                    <span class="hg-val num">$8.63</span>
+                    <span class="hg-val num" data-stat="medical.seifa_q1_gp_oop">$8.63</span>
                   </div>
                   <div class="hg-row">
-                    <span class="hg-tier"><strong>Q2</strong> <span class="hg-load num">131/wk</span></span>
+                    <span class="hg-tier"><strong>Q2</strong> <span class="hg-load num" data-stat="medical.seifa_q2_gp_load">131/wk</span></span>
                     <div class="hg-track"><div class="hg-fill hg-fill-ochre" style="width: 53.7%; opacity: 0.68"></div></div>
-                    <span class="hg-val num">$9.01</span>
+                    <span class="hg-val num" data-stat="medical.seifa_q2_gp_oop">$9.01</span>
                   </div>
                   <div class="hg-row">
-                    <span class="hg-tier"><strong>Q3</strong> <span class="hg-load num">129/wk</span></span>
+                    <span class="hg-tier"><strong>Q3</strong> <span class="hg-load num" data-stat="medical.seifa_q3_gp_load">129/wk</span></span>
                     <div class="hg-track"><div class="hg-fill hg-fill-ochre" style="width: 67.7%; opacity: 0.78"></div></div>
-                    <span class="hg-val num">$11.36</span>
+                    <span class="hg-val num" data-stat="medical.seifa_q3_gp_oop">$11.36</span>
                   </div>
                   <div class="hg-row">
-                    <span class="hg-tier"><strong>Q4</strong> <span class="hg-load num">117/wk</span></span>
+                    <span class="hg-tier"><strong>Q4</strong> <span class="hg-load num" data-stat="medical.seifa_q4_gp_load">117/wk</span></span>
                     <div class="hg-track"><div class="hg-fill hg-fill-ochre" style="width: 71%; opacity: 0.89"></div></div>
-                    <span class="hg-val num">$11.92</span>
+                    <span class="hg-val num" data-stat="medical.seifa_q4_gp_oop">$11.92</span>
                   </div>
                   <div class="hg-row">
-                    <span class="hg-tier"><strong>Q5</strong> <span class="hg-load num">93/wk</span></span>
+                    <span class="hg-tier"><strong>Q5</strong> <span class="hg-load num" data-stat="medical.seifa_q5_gp_load">93/wk</span></span>
                     <div class="hg-track"><div class="hg-fill hg-fill-ochre" style="width: 100%"></div></div>
-                    <span class="hg-val num">$16.79</span>
+                    <span class="hg-val num" data-stat="medical.seifa_q5_gp_oop">$16.79</span>
                   </div>
                 </div>
                 <div class="hg-panel-foot">
-                  <span>Extremes: McMahon <span class="num">$1.14</span> vs. Canberra <span class="num">$29.85</span></span>
+                  <span>Extremes: McMahon <span class="num" data-src="medicare_health:by_division_key.mcmahon.gp_avg_oop_aud" data-fmt="aud2" data-label="McMahon average GP out-of-pocket gap">$1.14</span> vs. Canberra <span class="num" data-stat="medical.gp_avg_oop_canberra">$29.85</span></span>
                   <span class="hg-panel-links">
                     <a href="/map?layer=gp_avg_oop_aud">GP gap &rarr;</a>
                     <a href="/map?layer=gp_visits_per_gp_fte_per_week">Workload &rarr;</a>
@@ -253,18 +254,18 @@
 
             <div class="hg-callouts">
               <div class="hg-callout">
-                <strong>Age check (<span class="num">150</span> divisions):</strong> Average age explains crude deaths (<span class="num">r = +0.85</span>), but almost none of the gap in age-standardised avoidable deaths (<span class="num">r = +0.10</span>).
+                <strong>Age check (<span class="num" data-literal="true">150</span> divisions):</strong> Average age explains crude deaths (<span class="num" data-src="medicare_health:correlations.avg_age_vs_crude_mortality.r" data-fmt="num2" data-prefix="r = +" data-label="Correlation: average age vs. crude mortality">r = +0.85</span>), but almost none of the gap in age-standardised avoidable deaths (<span class="num" data-src="medicare_health:correlations.avg_age_vs_pad_asr.r" data-fmt="num2" data-prefix="r = +" data-label="Correlation: average age vs. age-standardised avoidable deaths">r = +0.10</span>).
               </div>
               <div class="hg-callout">
-                <strong>In-hospital private gaps (APRA):</strong> Privately insured Australians paid <span class="num">$1.74B</span> over four quarters (<span class="num">81.9%</span> No-Gap nationally; <span class="num">66.7%</span> in the ACT at <span class="num">$327.68</span> avg gap when billed vs. <span class="num">$220.99</span> nationally).
+                <strong>In-hospital private gaps (APRA):</strong> Privately insured Australians paid <span class="num" data-src="insurance:private_health_insurance.by_state.AUS.total_patient_oop_4q_aud_m" data-scale="1000000" data-fmt="aud_bn2" data-label="Private in-hospital medical gaps (4 quarters)">$1.74B</span> over four quarters (<span class="num" data-src="insurance:national_summary.phi_no_gap_services_pct" data-fmt="pct1" data-label="National private hospital No-Gap services share">81.9%</span> No-Gap nationally; <span class="num" data-stat="medical.act_hospital_no_gap_pct">66.7%</span> in the ACT at <span class="num" data-src="insurance:private_health_insurance.by_state.ACT.avg_oop_when_gap_charged_aud" data-fmt="aud2" data-label="ACT average private hospital gap when billed">$327.68</span> avg gap when billed vs. <span class="num" data-src="insurance:national_summary.phi_avg_oop_when_gap_charged_aud" data-fmt="aud2" data-label="National average private hospital gap when billed">$220.99</span> nationally).
               </div>
               <div class="hg-callout" data-map-layer="gp_visits_per_gp_fte_per_week">
-                <strong>Workload pressure:</strong> Outer growth seats face the heaviest GP ratios (up to <span class="num">204.4</span> resident visits per GP FTE/wk in Holt).
+                <strong>Workload pressure:</strong> Outer growth seats face the heaviest GP ratios (up to <span class="num" data-src="medicare_health:by_division_key.holt.gp_visits_per_gp_fte_per_week" data-fmt="num1" data-label="Holt resident visits per GP FTE per week">204.4</span> resident visits per GP FTE/wk in Holt).
               </div>
             </div>
 
             <p class="figure-note">
-              Sources: DoHDA NHWDS (<span class="num">2025</span>), AIHW Medicare Across Local Areas (PHC <span class="num">19</span>, FY <span class="num">2024</span>&ndash;<span class="num">25</span>), AIHW MORT SA3 Books (<span class="num">2020</span>&ndash;<span class="num">2024</span>), APRA PHI Quarterly Statistics, and ABS SEIFA <span class="num">2021</span>.
+              Sources: DoHDA NHWDS (<span class="num" data-literal="true">2025</span>), AIHW Medicare Across Local Areas (PHC <span class="num" data-literal="true">19</span>, FY <span class="num" data-literal="true">2024</span>&ndash;<span class="num" data-literal="true">25</span>), AIHW MORT SA3 Books (<span class="num" data-literal="true">2020</span>&ndash;<span class="num" data-literal="true">2024</span>), APRA PHI Quarterly Statistics, and ABS SEIFA <span class="num" data-literal="true">2021</span>.
             </p>
           </figure>
 
@@ -280,9 +281,9 @@
             ></div>
           </div>
 
-          <h3>Avoidable deaths in Lingiari run 5.4&times; higher than Bradfield</h3>
+          <h3>Avoidable deaths in Lingiari run <span data-stat="medical.avoidable_deaths_ratio">5.4&times;</span> higher than Bradfield</h3>
           <p>
-            On the same age-standardised measure, Lingiari and Bradfield sit <span class="num">5.4</span>&times; apart. In Lingiari, age-standardised avoidable deaths under age <span class="num">75</span> reach <span class="num">247.8</span> per <span class="num">100k</span> residents, driven by remote access and chronic-care gaps, compared with <span class="num">45.7</span> per <span class="num">100k</span> in Bradfield (Australia&rsquo;s lowest). Out-of-pocket GP fees vary just as steeply, running from <span class="num">$1.14</span> per visit in McMahon to <span class="num">$29.85</span> in Canberra alongside ACT private hospital gaps averaging <span class="num">$327.68</span>.
+            On the same age-standardised measure, Lingiari and Bradfield sit <span class="num" data-stat="medical.avoidable_deaths_ratio">5.4&times;</span> apart. In Lingiari, age-standardised avoidable deaths under age <span class="num" data-literal="true">75</span> reach <span class="num" data-src="medicare_health:by_division_key.lingiari.pad_asr_per_100k" data-fmt="num1" data-label="Lingiari avoidable deaths per 100k">247.8</span> per <span class="num" data-literal="true">100k</span> residents, driven by remote access and chronic-care gaps, compared with <span class="num" data-src="medicare_health:by_division_key.bradfield.pad_asr_per_100k" data-fmt="num1" data-label="Bradfield avoidable deaths per 100k">45.7</span> per <span class="num" data-literal="true">100k</span> in Bradfield (Australia&rsquo;s lowest). Out-of-pocket GP fees vary just as steeply, running from <span class="num" data-src="medicare_health:by_division_key.mcmahon.gp_avg_oop_aud" data-fmt="aud2" data-label="McMahon average GP out-of-pocket gap">$1.14</span> per visit in McMahon to <span class="num" data-stat="medical.gp_avg_oop_canberra">$29.85</span> in Canberra alongside ACT private hospital gaps averaging <span class="num" data-src="insurance:private_health_insurance.by_state.ACT.avg_oop_when_gap_charged_aud" data-fmt="aud2" data-label="ACT average private hospital gap when billed">$327.68</span>.
           </p>
 
           <div class="topic-map-slot">
@@ -300,7 +301,7 @@
 
           <h3>Hospital queues, hidden &ldquo;wait-to-wait&rdquo; lists, and 2026 floor votes</h3>
           <p>
-            Public hospital emergency department and elective surgery wait times vary widely across the <span class="num">691</span> hospitals mapped on this site (for example, Royal Adelaide Hospital records <span class="num">33.0%</span> of emergency patients seen within four hours). Those figures still leave out a major queue: national AIHW elective surgery waitlists only start once a specialist puts a patient on the list, leaving the GP-to-outpatient &ldquo;wait-to-wait&rdquo; queue unmeasured nationwide. In Parliament during <span class="num">2026</span>, crossbench amendments to publish median specialist out-of-pocket fees on the federal Medical Costs Finder (<span class="num">9</span> Ayes, <span class="num">69</span> Noes, <span class="num">60</span> sat out) and reinstate the optional <span class="num">$1</span> PBS pharmacy discount (<span class="num">7</span> Ayes, <span class="num">51</span> Noes, <span class="num">81</span> sat out) were both defeated on the floor.
+            Public hospital emergency department and elective surgery wait times vary widely across the <span class="num" data-src="health_env_integrity:national_summary.public_hospitals_mapped" data-fmt="num0" data-label="Mapped public hospitals (AIHW MyHospitals)">691</span> hospitals mapped on this site (for example, Royal Adelaide Hospital records <span class="num" data-src="health_env_integrity:by_division_key.adelaide.hospitals.items[code=H0540].ed_4hr_pct" data-fmt="pct1" data-label="Royal Adelaide Hospital ED patients seen within 4 hours">33.0%</span> of emergency patients seen within four hours). Those figures still leave out a major queue: national AIHW elective surgery waitlists only start once a specialist puts a patient on the list, leaving the GP-to-outpatient &ldquo;wait-to-wait&rdquo; queue unmeasured nationwide. In Parliament during <span class="num" data-literal="true">2026</span>, crossbench amendments to publish median specialist out-of-pocket fees on the federal Medical Costs Finder (<span class="num" data-src="bills_spotlight:spotlight_bills[id=medical_costs_finder_gap_transparency].totals.aye" data-fmt="num0" data-label="Medical Costs Finder amendment Aye votes">9</span> Ayes, <span class="num" data-src="bills_spotlight:spotlight_bills[id=medical_costs_finder_gap_transparency].totals.no" data-fmt="num0" data-label="Medical Costs Finder amendment No votes">69</span> Noes, <span class="num" data-src="bills_spotlight:spotlight_bills[id=medical_costs_finder_gap_transparency].totals.sat_out" data-fmt="num0" data-label="Medical Costs Finder amendment Sat out count">60</span> sat out) and reinstate the optional <span class="num" data-literal="true">$1</span> PBS pharmacy discount (<span class="num" data-src="bills_spotlight:spotlight_bills[id=pbs_allowable_dollar_discount].totals.aye" data-fmt="num0" data-label="PBS $1 discount amendment Aye votes">7</span> Ayes, <span class="num" data-src="bills_spotlight:spotlight_bills[id=pbs_allowable_dollar_discount].totals.no" data-fmt="num0" data-label="PBS $1 discount amendment No votes">51</span> Noes, <span class="num" data-src="bills_spotlight:spotlight_bills[id=pbs_allowable_dollar_discount].totals.sat_out" data-fmt="num0" data-label="PBS $1 discount amendment Sat out count">81</span> sat out) were both defeated on the floor.
           </p>
 
           <aside class="explainer-box" id="how-it-works" aria-label="How Medicare rebates, bulk billing, and hospital gap fees work">
@@ -310,20 +311,20 @@
               <div class="explainer-card">
                 <h4>How do Medicare bulk-billing and out-of-pocket gap fees work?</h4>
                 <p>
-                  Every GP or specialist consultation has a fixed government fee listed on the <strong>Medicare Benefits Schedule (MBS)</strong>. When a clinic <strong>bulk bills</strong>, it accepts that MBS rebate as full payment and the patient pays <span class="num">$0</span>.
+                  Every GP or specialist consultation has a fixed government fee listed on the <strong>Medicare Benefits Schedule (MBS)</strong>. When a clinic <strong>bulk bills</strong>, it accepts that MBS rebate as full payment and the patient pays <span class="num" data-literal="true">$0</span>.
                 </p>
                 <p>
-                  Doctors in private practice are legally free to set their own fees. Whenever rent, nursing wages, and insurance rise faster than MBS rebate indexation, clinics charge above the rebate and the patient pays the difference (the <strong>out-of-pocket gap</strong>). For non-GP specialists, Medicare covers only <span class="num">55.9%</span> of billed fees on average (<span class="num">$80.29</span> average gap per visit).
+                  Doctors in private practice are legally free to set their own fees. Whenever rent, nursing wages, and insurance rise faster than MBS rebate indexation, clinics charge above the rebate and the patient pays the difference (the <strong>out-of-pocket gap</strong>). For non-GP specialists, Medicare covers only <span class="num" data-src="medicare_health:national_summary.specialist_medicare_coverage_pct" data-fmt="pct1" data-label="Medicare specialist fee coverage">55.9%</span> of billed fees on average (<span class="num" data-src="medicare_health:national_summary.specialist_avg_oop_aud" data-fmt="aud2" data-label="Average non-GP specialist out-of-pocket gap">$80.29</span> average gap per visit).
                 </p>
               </div>
 
               <div class="explainer-card">
-                <h4>Why do privately insured hospital patients still pay $1.74B in medical gaps?</h4>
+                <h4>Why do privately insured hospital patients still pay <span data-src="insurance:private_health_insurance.by_state.AUS.total_patient_oop_4q_aud_m" data-scale="1000000" data-fmt="aud_bn2" data-label="Private in-hospital medical gaps (4 quarters)">$1.74B</span> in medical gaps?</h4>
                 <p>
-                  For an inpatient procedure in a private hospital, Medicare pays <span class="num">75%</span> of the MBS schedule fee and the patient&rsquo;s private health insurer pays the remaining <span class="num">25%</span>. Anything a surgeon or anaesthetist charges above the MBS fee is only covered if that specialist chooses to participate in the patient&rsquo;s fund&rsquo;s <strong>No-Gap</strong> or <strong>Known-Gap</strong> agreement for that exact procedure.
+                  For an inpatient procedure in a private hospital, Medicare pays <span class="num" data-literal="true">75%</span> of the MBS schedule fee and the patient&rsquo;s private health insurer pays the remaining <span class="num" data-literal="true">25%</span>. Anything a surgeon or anaesthetist charges above the MBS fee is only covered if that specialist chooses to participate in the patient&rsquo;s fund&rsquo;s <strong>No-Gap</strong> or <strong>Known-Gap</strong> agreement for that exact procedure.
                 </p>
                 <p>
-                  Because specialists can opt out case by case, privately insured Australians still paid <span class="num">$1.74B</span> in in-hospital medical gaps over four quarters, hitting <span class="num">$327.68</span> per billed service on average in the ACT where No-Gap participation drops to <span class="num">66.7%</span>.
+                  Because specialists can opt out case by case, privately insured Australians still paid <span class="num" data-src="insurance:private_health_insurance.by_state.AUS.total_patient_oop_4q_aud_m" data-scale="1000000" data-fmt="aud_bn2" data-label="Private in-hospital medical gaps (4 quarters)">$1.74B</span> in in-hospital medical gaps over four quarters, hitting <span class="num" data-src="insurance:private_health_insurance.by_state.ACT.avg_oop_when_gap_charged_aud" data-fmt="aud2" data-label="ACT average private hospital gap when billed">$327.68</span> per billed service on average in the ACT where No-Gap participation drops to <span class="num" data-stat="medical.act_hospital_no_gap_pct">66.7%</span>.
                 </p>
               </div>
             </div>
@@ -374,5 +375,6 @@
       </div>
     </div>
   </footer>
+  <script defer src="/live-stats.js"></script>
 </body>
 </html>

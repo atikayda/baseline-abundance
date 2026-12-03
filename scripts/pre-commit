@@ -2,4 +2,11 @@
 set -euo pipefail
 
 REPO_ROOT="$(git rev-parse --show-toplevel)"
-exec python3 "$REPO_ROOT/scripts/check_writing_style.py" --staged
+
+python3 "$REPO_ROOT/scripts/check_writing_style.py" --staged
+
+STAGED_GUIDE_HTML="$(git diff --cached --name-only --diff-filter=ACM | grep -E '^web/(guide\.html|topics/[^/]+\.html)$' || true)"
+if [ -n "$STAGED_GUIDE_HTML" ]; then
+  # shellcheck disable=SC2086
+  python3 "$REPO_ROOT/scripts/check_sourced_numbers.py" $STAGED_GUIDE_HTML
+fi

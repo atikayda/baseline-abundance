@@ -494,6 +494,16 @@ class BaselineAbundanceHandler(SimpleHTTPRequestHandler):
                     "ato_occupations": [],
                 },
             )
+        if path in ("/api/stats-registry", "/data/stats_registry.json"):
+            return self._serve_optional_json(
+                DATA_DIR / "stats_registry.json",
+                fallback={
+                    "available": False,
+                    "generated_at": None,
+                    "stat_count": 0,
+                    "stats": {},
+                },
+            )
         if path.startswith("/api/subdivision/"):
             div_key = urllib.parse.unquote(path[len("/api/subdivision/"):]).strip().lower().strip("/")
             return self._handle_subdivision(div_key)
@@ -534,6 +544,7 @@ class BaselineAbundanceHandler(SimpleHTTPRequestHandler):
                 "insurance_providers": (DATA_DIR / "insurance_providers.json").exists(),
                 "pay_gaps": (DATA_DIR / "pay_gaps.json").exists(),
                 "pay_gaps_directory": (DATA_DIR / "pay_gaps_directory.json").exists(),
+                "stats_registry": (DATA_DIR / "stats_registry.json").exists(),
             }
             return self.send_json({
                 "ok": True,

@@ -14,6 +14,7 @@
     href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%230f5c52'/%3E%3Crect x='7' y='18' width='5' height='8' fill='%23faf9f5'/%3E%3Crect x='14' y='12' width='5' height='14' fill='%23faf9f5'/%3E%3Crect x='21' y='7' width='5' height='19' fill='%23faf9f5'/%3E%3C/svg%3E"
   />
   <link rel="stylesheet" href="/guide.css" />
+  <link rel="stylesheet" href="/live-stats.css" />
   <link rel="stylesheet" href="/static-map.css" />
   <link rel="stylesheet" href="/glossary.css" />
   <script src="/glossary.js" defer></script>
@@ -47,7 +48,7 @@
         <p class="kicker">Topic Report 08 &middot; ABS Insurance CPI, APRA &amp; PrivateHealth.gov.au</p>
         <h1>Insurance</h1>
         <p class="topic-standfirst">
-          Insurance is Australia&rsquo;s fastest-rising major household bill, yet how much of each premium dollar actually returns as claims varies from 93.8 cents on CTP down to 12.3 cents on Lenders Mortgage Insurance.
+          Insurance is Australia&rsquo;s fastest-rising major household bill, yet how much of each premium dollar actually returns as claims varies from <span data-src="insurance:national_summary.ctp_motor_payout_ratio_pct" data-fmt="num1" data-label="CTP motor claims payout ratio">93.8</span> cents on CTP down to <span data-src="insurance:general_insurance.by_class.lenders_mortgage.claims_payout_ratio_pct" data-fmt="num1" data-label="LMI claims payout ratio">12.3</span> cents on Lenders Mortgage Insurance.
         </p>
         <div class="topic-part-nav">
           <a href="#summary">Part 1: Executive Summary</a>
@@ -66,34 +67,34 @@
           <span class="section-tag">Executive Summary</span>
         </div>
         <div class="section-body">
-          <h2>Insurance jumped +46.9% in five years, while claim returns run from 94c down to 12c</h2>
+          <h2>Insurance jumped <span data-stat="insurance.cpi_5y_pct">+46.9%</span> in five years, while claim returns run from <span data-src="insurance:national_summary.ctp_motor_payout_ratio_pct" data-fmt="num0" data-suffix="c" data-label="CTP motor claims payout ratio">94c</span> down to <span data-src="insurance:general_insurance.by_class.lenders_mortgage.claims_payout_ratio_pct" data-fmt="num0" data-suffix="c" data-label="LMI claims payout ratio">12c</span></h2>
           <p>
-            ABS Insurance CPI jumped <span class="num">+46.9%</span> over five years (<span class="num">+27.9</span> percentage points faster than wages), led by Adelaide (<span class="num">+71.0%</span>), Brisbane (<span class="num">+53.3%</span>), Melbourne (<span class="num">+50.5%</span>), Hobart (<span class="num">+48.7%</span>), and Perth (<span class="num">+47.8%</span>).
+            ABS Insurance CPI jumped <span class="num" data-stat="insurance.cpi_5y_pct">+46.9%</span> over five years (<span class="num" data-src="insurance:national_summary.insurance_vs_wage_gap_pp" data-fmt="num1" data-prefix="+" data-label="Insurance CPI minus Wage Price Index (5-yr)">+27.9</span> percentage points faster than wages), led by Adelaide (<span class="num" data-src="insurance:cpi_insurance.by_state.SA.insurance_5y_pct" data-fmt="spct1" data-label="Adelaide 5-yr Insurance CPI">+71.0%</span>), Brisbane (<span class="num" data-src="insurance:cpi_insurance.by_state.QLD.insurance_5y_pct" data-fmt="spct1" data-label="Brisbane 5-yr Insurance CPI">+53.3%</span>), Melbourne (<span class="num" data-src="insurance:cpi_insurance.by_state.VIC.insurance_5y_pct" data-fmt="spct1" data-label="Melbourne 5-yr Insurance CPI">+50.5%</span>), Hobart (<span class="num" data-src="insurance:cpi_insurance.by_state.TAS.insurance_5y_pct" data-fmt="spct1" data-label="Hobart 5-yr Insurance CPI">+48.7%</span>), and Perth (<span class="num" data-src="insurance:cpi_insurance.by_state.WA.insurance_5y_pct" data-fmt="spct1" data-label="Perth 5-yr Insurance CPI">+47.8%</span>).
           </p>
           <p>
-            APRA data shows wide differences in value returned per premium dollar: Compulsory Third Party returns <span class="num">93.8c</span> and Private Health Hospital returns <span class="num">85.8c</span> (with not-for-profit health funds returning <span class="num">85.9%</span> vs. <span class="num">83.6%</span> for for-profit funds), whereas Direct Death returns <span class="num">41.7c</span>, Funeral cover <span class="num">37.6c</span>, and Lenders Mortgage Insurance just <span class="num">12.3c</span> (<span class="num">60.1%</span> underwriting margin).
+            APRA data shows wide differences in value returned per premium dollar: Compulsory Third Party returns <span class="num" data-stat="insurance.ctp_payout_cents">93.8c</span> and Private Health Hospital returns <span class="num" data-stat="insurance.health_hospital_payout_cents">85.8c</span> (with not-for-profit health funds returning <span class="num" data-src="insurance_providers:headline_summary.phi_nfp_weighted_payout_pct" data-fmt="pct1" data-label="Not-for-profit health fund payout ratio">85.9%</span> vs. <span class="num" data-src="insurance_providers:headline_summary.phi_for_profit_weighted_payout_pct" data-fmt="pct1" data-label="For-profit health fund payout ratio">83.6%</span> for for-profit funds), whereas Direct Death returns <span class="num" data-src="insurance:life_insurance.claims_paid_ratios_jun2026_pct[Individual Non-Advised].Death" data-fmt="num1" data-suffix="c" data-label="Direct non-advised death payout ratio">41.7c</span>, Funeral cover <span class="num" data-src="insurance:national_summary.life_funeral_claims_paid_ratio_pct" data-fmt="num1" data-suffix="c" data-label="Funeral cover claims paid ratio">37.6c</span>, and Lenders Mortgage Insurance just <span class="num" data-stat="insurance.lmi_payout_cents">12.3c</span> (<span class="num" data-src="insurance:general_insurance.by_class.lenders_mortgage.underwriting_margin_pct" data-fmt="pct1" data-label="LMI underwriting margin">60.1%</span> underwriting margin).
           </p>
 
           <div class="topic-kpi-grid" role="list" aria-label="Key insurance indicators">
             <div class="chapter-stat" role="listitem">
               <span class="chapter-stat-label">5-yr Insurance CPI</span>
-              <strong class="chapter-stat-val is-warn">+46.9%</strong>
-              <span class="chapter-stat-sub">Adelaide <span class="num">+71.0%</span>, Brisbane <span class="num">+53.3%</span>, Melb <span class="num">+50.5%</span></span>
+              <strong class="chapter-stat-val is-warn" data-stat="insurance.cpi_5y_pct">+46.9%</strong>
+              <span class="chapter-stat-sub">Adelaide <span class="num" data-src="insurance:cpi_insurance.by_state.SA.insurance_5y_pct" data-fmt="spct1" data-label="Adelaide 5-yr Insurance CPI">+71.0%</span> (<span class="num" data-stat="insurance.adelaide_vs_solomon_cpi_ratio">2.4&times;</span> Darwin), Bris <span class="num" data-src="insurance:cpi_insurance.by_state.QLD.insurance_5y_pct" data-fmt="spct1" data-label="Brisbane 5-yr Insurance CPI">+53.3%</span></span>
             </div>
             <div class="chapter-stat" role="listitem">
               <span class="chapter-stat-label">Home weather payout gap</span>
-              <strong class="chapter-stat-val is-ochre">133% vs. 42%</strong>
-              <span class="chapter-stat-sub">QLD <span class="num">133.2%</span> &amp; NT <span class="num">132.5%</span> vs. NSW <span class="num">42.1%</span></span>
+              <strong class="chapter-stat-val is-ochre"><span data-src="insurance:general_insurance.by_class.home_and_contents.by_state.QLD.claims_payout_ratio_pct" data-fmt="pct0" data-label="QLD Home &amp; Contents claims payout ratio">133%</span> vs. <span data-src="insurance:general_insurance.by_class.home_and_contents.by_state.NSW.claims_payout_ratio_pct" data-fmt="pct0" data-label="NSW Home &amp; Contents claims payout ratio">42%</span></strong>
+              <span class="chapter-stat-sub">QLD <span class="num" data-src="insurance:general_insurance.by_class.home_and_contents.by_state.QLD.claims_payout_ratio_pct" data-fmt="pct1" data-label="QLD Home &amp; Contents claims payout ratio">133.2%</span> &amp; NT <span class="num" data-src="insurance:general_insurance.by_class.home_and_contents.by_state.NT.claims_payout_ratio_pct" data-fmt="pct1" data-label="NT Home &amp; Contents claims payout ratio">132.5%</span> vs. NSW <span class="num" data-src="insurance:general_insurance.by_class.home_and_contents.by_state.NSW.claims_payout_ratio_pct" data-fmt="pct1" data-label="NSW Home &amp; Contents claims payout ratio">42.1%</span></span>
             </div>
             <div class="chapter-stat" role="listitem">
               <span class="chapter-stat-label">Health fund NFP edge</span>
-              <strong class="chapter-stat-val is-accent">85.9% vs. 83.6%</strong>
-              <span class="chapter-stat-sub">APRA FY <span class="num">2024</span>&ndash;<span class="num">25</span>; up to <span class="num">$2,760/yr</span> policy spread</span>
+              <strong class="chapter-stat-val is-accent" data-stat="insurance.nfp_vs_forprofit_payout_pp">+2.3 pp</strong>
+              <span class="chapter-stat-sub">NFP <span class="num" data-src="insurance_providers:headline_summary.phi_nfp_weighted_payout_pct" data-fmt="pct1" data-label="Not-for-profit health fund payout ratio">85.9%</span> vs. for-profit <span class="num" data-src="insurance_providers:headline_summary.phi_for_profit_weighted_payout_pct" data-fmt="pct1" data-label="For-profit health fund payout ratio">83.6%</span> (<span class="num" data-stat="insurance.open_hospital_policies">16,137</span> plans)</span>
             </div>
             <div class="chapter-stat" role="listitem">
               <span class="chapter-stat-label">Group Super vs. Direct TPD</span>
-              <strong class="chapter-stat-val is-warn">88.5% vs. 71.1%</strong>
-              <span class="chapter-stat-sub">APRA life claims admitted (Jun <span class="num">2026</span>)</span>
+              <strong class="chapter-stat-val is-warn"><span data-src="insurance_providers:headline_summary.life_group_super_tpd_admitted_pct" data-fmt="pct1" data-label="Group Super TPD claims admitted">88.5%</span> vs. <span data-src="insurance_providers:headline_summary.life_non_advised_tpd_admitted_pct" data-fmt="pct1" data-label="Direct Retail TPD claims admitted">71.1%</span></strong>
+              <span class="chapter-stat-sub">APRA life claims admitted (Jun <span class="num" data-literal="true">2026</span>)</span>
             </div>
           </div>
 
@@ -120,56 +121,56 @@
         <div class="section-body">
           <h2>What insurers return per dollar of premium, and where weather costs hit</h2>
           <p>
-            National averages conceal two completely different pressures in Australian insurance. On Home &amp; Contents, climate-driven weather losses pushed four-quarter claims payout ratios to <span class="num">133.2%</span> in Queensland and <span class="num">132.5%</span> in the Northern Territory while NSW sat at <span class="num">42.1%</span> and the ACT at <span class="num">36.5%</span> (averaging <span class="num">67.2%</span> nationally). By contrast, Lenders Mortgage Insurance returned just <span class="num">12.3c</span> per dollar of premium (<span class="num">60.1%</span> underwriting margin on <span class="num">$10,341</span> average premiums), and direct non-advised life products return far less than group superannuation policies.
+            National averages conceal two completely different pressures in Australian insurance. On Home &amp; Contents, climate-driven weather losses pushed four-quarter claims payout ratios to <span class="num" data-src="insurance:general_insurance.by_class.home_and_contents.by_state.QLD.claims_payout_ratio_pct" data-fmt="pct1" data-label="QLD Home &amp; Contents claims payout ratio">133.2%</span> in Queensland and <span class="num" data-src="insurance:general_insurance.by_class.home_and_contents.by_state.NT.claims_payout_ratio_pct" data-fmt="pct1" data-label="NT Home &amp; Contents claims payout ratio">132.5%</span> in the Northern Territory while NSW sat at <span class="num" data-src="insurance:general_insurance.by_class.home_and_contents.by_state.NSW.claims_payout_ratio_pct" data-fmt="pct1" data-label="NSW Home &amp; Contents claims payout ratio">42.1%</span> and the ACT at <span class="num" data-src="insurance:general_insurance.by_class.home_and_contents.by_state.ACT.claims_payout_ratio_pct" data-fmt="pct1" data-label="ACT Home &amp; Contents claims payout ratio">36.5%</span> (averaging <span class="num" data-src="insurance:national_summary.home_contents_payout_ratio_pct" data-fmt="pct1" data-label="National Home &amp; Contents claims payout ratio">67.2%</span> nationally). By contrast, Lenders Mortgage Insurance returned just <span class="num" data-stat="insurance.lmi_payout_cents">12.3c</span> per dollar of premium (<span class="num" data-src="insurance:general_insurance.by_class.lenders_mortgage.underwriting_margin_pct" data-fmt="pct1" data-label="LMI underwriting margin">60.1%</span> underwriting margin on <span class="num" data-src="insurance:general_insurance.by_class.lenders_mortgage.avg_gwp_per_risk_aud" data-fmt="aud0" data-label="LMI average premium per policy">$10,341</span> average premiums), and direct non-advised life products return far less than group superannuation policies.
           </p>
 
           <figure class="compact-figure" id="figure-insurance-payouts">
             <figcaption>
-              <p class="compact-figure-title">Figure 1. APRA cents returned per $1 of premium and 5-year Insurance CPI by capital city</p>
+              <p class="compact-figure-title">Figure 1. APRA cents returned per <span data-literal="true">$1</span> of premium and 5-year Insurance CPI by capital city</p>
               <p class="compact-figure-sub">APRA 4-quarter general, private health, and life claims ratios (to Sep 2026) paired with 5-year ABS Insurance CPI (2021-Q3 to 2026-Q3).</p>
             </figcaption>
 
             <div class="mini-compare-grid">
               <div class="mini-panel">
                 <div class="mini-panel-head">
-                  <h3 class="mini-panel-title">Cents returned per $1 premium</h3>
+                  <h3 class="mini-panel-title">Cents returned per <span data-literal="true">$1</span> premium</h3>
                   <span class="mini-panel-tag">APRA</span>
                 </div>
                 <div class="mini-bars">
                   <div class="mini-bar-row">
                     <span class="mini-bar-label">CTP motor</span>
                     <div class="mini-bar-track"><div class="mini-bar-fill fill-good" style="width: 93.8%"></div></div>
-                    <span class="mini-bar-val is-good num">93.8c</span>
+                    <span class="mini-bar-val is-good num" data-stat="insurance.ctp_payout_cents">93.8c</span>
                   </div>
                   <div class="mini-bar-row">
                     <span class="mini-bar-label">Health hospital</span>
                     <div class="mini-bar-track"><div class="mini-bar-fill fill-good" style="width: 85.8%"></div></div>
-                    <span class="mini-bar-val is-good num">85.8c</span>
+                    <span class="mini-bar-val is-good num" data-stat="insurance.health_hospital_payout_cents">85.8c</span>
                   </div>
                   <div class="mini-bar-row">
                     <span class="mini-bar-label">Domestic car</span>
                     <div class="mini-bar-track"><div class="mini-bar-fill" style="width: 68.9%"></div></div>
-                    <span class="mini-bar-val num">68.9c</span>
+                    <span class="mini-bar-val num" data-src="insurance:national_summary.domestic_motor_payout_ratio_pct" data-fmt="num1" data-suffix="c" data-label="Domestic motor claims payout ratio">68.9c</span>
                   </div>
                   <div class="mini-bar-row">
-                    <span class="mini-bar-label">Home &amp; contents <small>QLD 133% / NSW 42%</small></span>
+                    <span class="mini-bar-label">Home &amp; contents <small>QLD <span data-src="insurance:general_insurance.by_class.home_and_contents.by_state.QLD.claims_payout_ratio_pct" data-fmt="pct0" data-label="QLD Home &amp; Contents claims payout ratio">133%</span> / NSW <span data-src="insurance:general_insurance.by_class.home_and_contents.by_state.NSW.claims_payout_ratio_pct" data-fmt="pct0" data-label="NSW Home &amp; Contents claims payout ratio">42%</span></small></span>
                     <div class="mini-bar-track"><div class="mini-bar-fill" style="width: 67.2%"></div></div>
-                    <span class="mini-bar-val num">67.2c</span>
+                    <span class="mini-bar-val num" data-stat="insurance.home_contents_payout_cents">67.2c</span>
                   </div>
                   <div class="mini-bar-row">
                     <span class="mini-bar-label">Direct death</span>
                     <div class="mini-bar-track"><div class="mini-bar-fill fill-ochre" style="width: 41.7%"></div></div>
-                    <span class="mini-bar-val num">41.7c</span>
+                    <span class="mini-bar-val num" data-src="insurance:life_insurance.claims_paid_ratios_jun2026_pct[Individual Non-Advised].Death" data-fmt="num1" data-suffix="c" data-label="Direct non-advised death payout ratio">41.7c</span>
                   </div>
                   <div class="mini-bar-row">
                     <span class="mini-bar-label">Funeral cover</span>
                     <div class="mini-bar-track"><div class="mini-bar-fill fill-ochre" style="width: 37.6%"></div></div>
-                    <span class="mini-bar-val num">37.6c</span>
+                    <span class="mini-bar-val num" data-src="insurance:national_summary.life_funeral_claims_paid_ratio_pct" data-fmt="num1" data-suffix="c" data-label="Funeral cover claims paid ratio">37.6c</span>
                   </div>
                   <div class="mini-bar-row">
-                    <span class="mini-bar-label">Lenders Mortgage <small>60.1% margin</small></span>
+                    <span class="mini-bar-label">Lenders Mortgage <small><span data-src="insurance:general_insurance.by_class.lenders_mortgage.underwriting_margin_pct" data-fmt="pct1" data-label="LMI underwriting margin">60.1%</span> margin</small></span>
                     <div class="mini-bar-track"><div class="mini-bar-fill fill-warn" style="width: 12.3%"></div></div>
-                    <span class="mini-bar-val is-warn num">12.3c</span>
+                    <span class="mini-bar-val is-warn num" data-stat="insurance.lmi_payout_cents">12.3c</span>
                   </div>
                 </div>
               </div>
@@ -183,37 +184,37 @@
                   <div class="mini-bar-row">
                     <span class="mini-bar-label">Adelaide</span>
                     <div class="mini-bar-track"><div class="mini-bar-fill fill-warn" style="width: 100%"></div></div>
-                    <span class="mini-bar-val is-warn num">+71.0%</span>
+                    <span class="mini-bar-val is-warn num" data-src="insurance:cpi_insurance.by_state.SA.insurance_5y_pct" data-fmt="spct1" data-label="Adelaide 5-yr Insurance CPI">+71.0%</span>
                   </div>
                   <div class="mini-bar-row">
                     <span class="mini-bar-label">Brisbane</span>
                     <div class="mini-bar-track"><div class="mini-bar-fill fill-warn" style="width: 75.1%"></div></div>
-                    <span class="mini-bar-val is-warn num">+53.3%</span>
+                    <span class="mini-bar-val is-warn num" data-src="insurance:cpi_insurance.by_state.QLD.insurance_5y_pct" data-fmt="spct1" data-label="Brisbane 5-yr Insurance CPI">+53.3%</span>
                   </div>
                   <div class="mini-bar-row">
                     <span class="mini-bar-label">Melbourne</span>
                     <div class="mini-bar-track"><div class="mini-bar-fill fill-ochre" style="width: 71.1%"></div></div>
-                    <span class="mini-bar-val num">+50.5%</span>
+                    <span class="mini-bar-val num" data-src="insurance:cpi_insurance.by_state.VIC.insurance_5y_pct" data-fmt="spct1" data-label="Melbourne 5-yr Insurance CPI">+50.5%</span>
                   </div>
                   <div class="mini-bar-row">
                     <span class="mini-bar-label">Hobart</span>
                     <div class="mini-bar-track"><div class="mini-bar-fill fill-ochre" style="width: 68.6%"></div></div>
-                    <span class="mini-bar-val num">+48.7%</span>
+                    <span class="mini-bar-val num" data-src="insurance:cpi_insurance.by_state.TAS.insurance_5y_pct" data-fmt="spct1" data-label="Hobart 5-yr Insurance CPI">+48.7%</span>
                   </div>
                   <div class="mini-bar-row">
                     <span class="mini-bar-label">Perth</span>
                     <div class="mini-bar-track"><div class="mini-bar-fill fill-ochre" style="width: 67.3%"></div></div>
-                    <span class="mini-bar-val num">+47.8%</span>
+                    <span class="mini-bar-val num" data-src="insurance:cpi_insurance.by_state.WA.insurance_5y_pct" data-fmt="spct1" data-label="Perth 5-yr Insurance CPI">+47.8%</span>
                   </div>
                   <div class="mini-bar-row">
                     <span class="mini-bar-label">Sydney</span>
                     <div class="mini-bar-track"><div class="mini-bar-fill fill-muted" style="width: 50.1%"></div></div>
-                    <span class="mini-bar-val num">+35.6%</span>
+                    <span class="mini-bar-val num" data-src="insurance:cpi_insurance.by_state.NSW.insurance_5y_pct" data-fmt="spct1" data-label="Sydney 5-yr Insurance CPI">+35.6%</span>
                   </div>
                   <div class="mini-bar-row">
                     <span class="mini-bar-label">Wages WPI (ref)</span>
                     <div class="mini-bar-track"><div class="mini-bar-fill" style="width: 26.8%"></div></div>
-                    <span class="mini-bar-val num">+19.0%</span>
+                    <span class="mini-bar-val num" data-src="insurance:national_summary.wpi_5y_pct" data-fmt="spct1" data-label="National 5-yr Wage Price Index">+19.0%</span>
                   </div>
                 </div>
               </div>
@@ -222,7 +223,7 @@
 
           <h3>Private health fund payouts and life insurer claim acceptance</h3>
           <p>
-            Unlike home and car quotes, private health hospital policies and life insurer claim outcomes are published in official federal registers (PrivateHealth.gov.au Dec <span class="num">2026</span> open product XML covering <span class="num">16,137</span> open policies, and APRA insurer-by-insurer tables). On the exact same statutory hospital tier, open funds show annual price spreads of <span class="num">$2,222/yr</span> on NSW Single Gold, <span class="num">$2,760/yr</span> on Queensland Family Silver, and <span class="num">$1,176/yr</span> on Victorian Family Bronze. In life insurance (APRA Jun <span class="num">2026</span>), Group Super TPD policies admit <span class="num">88.5%</span> of claims compared with <span class="num">71.1%</span> on Direct Retail (Non-Advised) TPD, and Group Super Death admits <span class="num">98.5%</span> vs. <span class="num">90.9%</span> for Direct Retail Death.
+            Unlike home and car quotes, private health hospital policies and life insurer claim outcomes are published in official federal registers (PrivateHealth.gov.au Dec <span class="num" data-literal="true">2026</span> open product XML covering <span class="num" data-stat="insurance.open_hospital_policies">16,137</span> open policies, and APRA insurer-by-insurer tables). On the exact same statutory hospital tier, open funds show annual price spreads of <span class="num" data-src="insurance_providers:headline_summary.nsw_single_gold_annual_spread_aud" data-fmt="aud0" data-suffix="/yr" data-label="NSW Single Gold annual premium spread">$2,222/yr</span> on NSW Single Gold, <span class="num" data-src="insurance_providers:headline_summary.qld_family_silver_annual_spread_aud" data-fmt="aud0" data-suffix="/yr" data-label="QLD Family Silver annual premium spread">$2,760/yr</span> on Queensland Family Silver, and <span class="num" data-src="insurance_providers:headline_summary.vic_family_bronze_annual_spread_aud" data-fmt="aud0" data-suffix="/yr" data-label="VIC Family Bronze annual premium spread">$1,176/yr</span> on Victorian Family Bronze. In life insurance (APRA Jun <span class="num" data-literal="true">2026</span>), Group Super TPD policies admit <span class="num" data-src="insurance_providers:headline_summary.life_group_super_tpd_admitted_pct" data-fmt="pct1" data-label="Group Super TPD claims admitted">88.5%</span> of claims compared with <span class="num" data-src="insurance_providers:headline_summary.life_non_advised_tpd_admitted_pct" data-fmt="pct1" data-label="Direct Retail TPD claims admitted">71.1%</span> on Direct Retail (Non-Advised) TPD, and Group Super Death admits <span class="num" data-src="insurance_providers:headline_summary.life_group_super_death_admitted_pct" data-fmt="pct1" data-label="Group Super Death claims admitted">98.5%</span> vs. <span class="num" data-src="insurance_providers:headline_summary.life_non_advised_death_admitted_pct" data-fmt="pct1" data-label="Direct Retail Death claims admitted">90.9%</span> for Direct Retail Death.
           </p>
 
           <div class="topic-table-wrap">
@@ -238,35 +239,35 @@
               <tbody>
                 <tr>
                   <td><strong>Private Health Funds (FY 2024&ndash;25 payout ratio)</strong></td>
-                  <td class="num-col ledger-in">Not-for-profit: 85.9%</td>
-                  <td class="num-col">For-profit: 83.6%</td>
-                  <td>NFP funds return +2.3 pp more per dollar (restricted funds up to 94.0%)</td>
+                  <td class="num-col ledger-in">Not-for-profit: <span class="num" data-src="insurance_providers:headline_summary.phi_nfp_weighted_payout_pct" data-fmt="pct1" data-label="Not-for-profit health fund payout ratio">85.9%</span></td>
+                  <td class="num-col">For-profit: <span class="num" data-src="insurance_providers:headline_summary.phi_for_profit_weighted_payout_pct" data-fmt="pct1" data-label="For-profit health fund payout ratio">83.6%</span></td>
+                  <td>NFP funds return <span class="num" data-stat="insurance.nfp_vs_forprofit_payout_pp">+2.3 pp</span> more per dollar</td>
                 </tr>
                 <tr>
                   <td><strong>Life Insurance &middot; TPD claims admitted (Jun 2026)</strong></td>
-                  <td class="num-col ledger-in">Group Super: 88.5%</td>
-                  <td class="num-col ledger-out">Direct Retail: 71.1%</td>
-                  <td>+17.4 pp higher acceptance inside default group super cover</td>
+                  <td class="num-col ledger-in">Group Super: <span class="num" data-src="insurance_providers:headline_summary.life_group_super_tpd_admitted_pct" data-fmt="pct1" data-label="Group Super TPD claims admitted">88.5%</span></td>
+                  <td class="num-col ledger-out">Direct Retail: <span class="num" data-src="insurance_providers:headline_summary.life_non_advised_tpd_admitted_pct" data-fmt="pct1" data-label="Direct Retail TPD claims admitted">71.1%</span></td>
+                  <td><span class="num" data-stat="insurance.life_tpd_group_vs_direct_pp">+17.4 pp</span> higher acceptance inside default group super cover</td>
                 </tr>
                 <tr>
                   <td><strong>Life Insurance &middot; Death claims admitted (Jun 2026)</strong></td>
-                  <td class="num-col ledger-in">Group Super: 98.5%</td>
-                  <td class="num-col">Direct Retail: 90.9%</td>
-                  <td>+7.6 pp higher acceptance on group super death cover</td>
+                  <td class="num-col ledger-in">Group Super: <span class="num" data-src="insurance_providers:headline_summary.life_group_super_death_admitted_pct" data-fmt="pct1" data-label="Group Super Death claims admitted">98.5%</span></td>
+                  <td class="num-col">Direct Retail: <span class="num" data-src="insurance_providers:headline_summary.life_non_advised_death_admitted_pct" data-fmt="pct1" data-label="Direct Retail Death claims admitted">90.9%</span></td>
+                  <td><span class="num" data-stat="insurance.life_death_group_vs_direct_pp">+7.6 pp</span> higher acceptance on group super death cover</td>
                 </tr>
                 <tr>
-                  <td><strong>Open Hospital Policies (Dec 2026, 16,137 plans)</strong></td>
-                  <td class="num-col ledger-in">QLD Family Silver min: $326/mo</td>
-                  <td class="num-col ledger-out">Median: $556/mo</td>
-                  <td>$2,760/yr spread across identical statutory hospital tier</td>
+                  <td><strong>Open Hospital Policies (Dec 2026, <span class="num" data-stat="insurance.open_hospital_policies">16,137</span> plans)</strong></td>
+                  <td class="num-col ledger-in">QLD Family Silver min: <span class="num" data-src="insurance_providers:private_health_pricing.by_state.QLD.Family.Silver.min_monthly_aud" data-fmt="aud0" data-suffix="/mo" data-label="QLD Family Silver lowest monthly premium">$326/mo</span></td>
+                  <td class="num-col ledger-out">Median: <span class="num" data-src="insurance_providers:private_health_pricing.by_state.QLD.Family.Silver.median_monthly_aud" data-fmt="aud0" data-suffix="/mo" data-label="QLD Family Silver median monthly premium">$556/mo</span></td>
+                  <td><span class="num" data-src="insurance_providers:headline_summary.qld_family_silver_annual_spread_aud" data-fmt="aud0" data-suffix="/yr" data-label="QLD Family Silver annual spread">$2,760/yr</span> spread across identical statutory hospital tier</td>
                 </tr>
               </tbody>
             </table>
           </div>
 
-          <h3>Adelaide (+71.0%) vs. Darwin&rsquo;s Solomon (+30.0%)</h3>
+          <h3>Adelaide (<span data-src="insurance:cpi_insurance.by_state.SA.insurance_5y_pct" data-fmt="spct1" data-label="Adelaide 5-yr Insurance CPI">+71.0%</span>) vs. Darwin&rsquo;s Solomon (<span data-src="insurance:cpi_insurance.by_state.NT.insurance_5y_pct" data-fmt="spct1" data-label="Darwin 5-yr Insurance CPI">+30.0%</span>)</h3>
           <p>
-            Five-year ABS Insurance CPI climbed more than twice as fast in Adelaide (<span class="num">+71.0%</span>, nearly four times South Australia&rsquo;s <span class="num">+19.5%</span> five-year wage growth) as in Darwin&rsquo;s Solomon (<span class="num">+30.0%</span>, the lowest capital-city five-year rise, ahead of Sydney at <span class="num">+35.6%</span>). Yet despite steep premium jumps, Australia still has no open postcode-level home or car quote register to inspect flood-risk surcharges or renewal loyalty penalties, and <span class="num">0</span> of <span class="num">199</span> recorded <span class="num">2026</span> House divisions brought insurance affordability to a floor vote.
+            Five-year ABS Insurance CPI climbed more than twice as fast in Adelaide (<span class="num" data-src="insurance:cpi_insurance.by_state.SA.insurance_5y_pct" data-fmt="spct1" data-label="Adelaide 5-yr Insurance CPI">+71.0%</span>, nearly four times South Australia&rsquo;s <span class="num" data-src="insurance:cpi_insurance.by_state.SA.wpi_5y_pct" data-fmt="spct1" data-label="South Australia 5-yr Wage Price Index">+19.5%</span> five-year wage growth) as in Darwin&rsquo;s Solomon (<span class="num" data-src="insurance:cpi_insurance.by_state.NT.insurance_5y_pct" data-fmt="spct1" data-label="Darwin 5-yr Insurance CPI">+30.0%</span>, the lowest capital-city five-year rise, ahead of Sydney at <span class="num" data-src="insurance:cpi_insurance.by_state.NSW.insurance_5y_pct" data-fmt="spct1" data-label="Sydney 5-yr Insurance CPI">+35.6%</span>). Yet despite steep premium jumps, Australia still has no open postcode-level home or car quote register to inspect flood-risk surcharges or renewal loyalty penalties, and <span class="num" data-src="bills_spotlight:absent_from_floor_gaps.insurance_affordability_divisions" data-fmt="num0" data-label="Insurance affordability House divisions">0</span> of <span class="num" data-stat="parliament.house_divisions_total">199</span> recorded <span class="num" data-literal="true">2026</span> House divisions brought insurance affordability to a floor vote.
           </p>
 
           <div class="topic-map-slot">
@@ -287,22 +288,22 @@
             <h3>Payout ratios, LMI, community rating, and Group Super explained</h3>
             <div class="explainer-grid">
               <div class="explainer-card">
-                <h4>What is a payout ratio, and why does LMI return only 12.3 cents?</h4>
+                <h4>What is a payout ratio, and why does LMI return only <span data-src="insurance:general_insurance.by_class.lenders_mortgage.claims_payout_ratio_pct" data-fmt="num1" data-label="LMI claims payout ratio">12.3</span> cents?</h4>
                 <p>
-                  An APRA <strong>claims payout ratio</strong> shows how many cents of every <span class="num">$1</span> in premiums flow back to policyholders in claims instead of going to administration, sales commissions, reinsurance, or insurer profit.
+                  An APRA <strong>claims payout ratio</strong> shows how many cents of every <span class="num" data-literal="true">$1</span> in premiums flow back to policyholders in claims instead of going to administration, sales commissions, reinsurance, or insurer profit.
                 </p>
                 <p>
-                  <strong>Lenders Mortgage Insurance (LMI)</strong> is a one-off fee charged to homebuyers who have less than a <span class="num">20%</span> deposit (averaging <span class="num">$10,341</span> per policy), yet the policy protects the <strong>bank</strong> against default, not the borrower. Because Australian mortgage defaults are rare, LMI insurers return just <span class="num">12.3c</span> per dollar in claims while posting a <span class="num">60.1%</span> underwriting margin.
+                  <strong>Lenders Mortgage Insurance (LMI)</strong> is a one-off fee charged to homebuyers who have less than a <span class="num" data-literal="true">20%</span> deposit (averaging <span class="num" data-src="insurance:general_insurance.by_class.lenders_mortgage.avg_gwp_per_risk_aud" data-fmt="aud0" data-label="LMI average premium per policy">$10,341</span> per policy), yet the policy protects the <strong>bank</strong> against default, not the borrower. Because Australian mortgage defaults are rare, LMI insurers return just <span class="num" data-stat="insurance.lmi_payout_cents">12.3c</span> per dollar in claims while posting a <span class="num" data-src="insurance:general_insurance.by_class.lenders_mortgage.underwriting_margin_pct" data-fmt="pct1" data-label="LMI underwriting margin">60.1%</span> underwriting margin.
                 </p>
               </div>
 
               <div class="explainer-card">
                 <h4>Community rating vs. risk pricing, and why Group Super beats direct life cover</h4>
                 <p>
-                  Australian <strong>private health insurance</strong> runs under <strong>community rating</strong>: funds must charge everyone in a state the same base rate for a hospital tier regardless of age or medical history, and not-for-profit funds return <span class="num">85.9%</span> of premiums vs. <span class="num">83.6%</span> for for-profit funds. By contrast, <strong>home insurance</strong> uses <strong>address-level risk pricing</strong>, which is why severe flood and cyclone losses pushed home claims ratios above <span class="num">132%</span> in Queensland and the NT while NSW sat at <span class="num">42.1%</span>.
+                  Australian <strong>private health insurance</strong> runs under <strong>community rating</strong>: funds must charge everyone in a state the same base rate for a hospital tier regardless of age or medical history, and not-for-profit funds return <span class="num" data-src="insurance_providers:headline_summary.phi_nfp_weighted_payout_pct" data-fmt="pct1" data-label="Not-for-profit health fund payout ratio">85.9%</span> of premiums vs. <span class="num" data-src="insurance_providers:headline_summary.phi_for_profit_weighted_payout_pct" data-fmt="pct1" data-label="For-profit health fund payout ratio">83.6%</span> for for-profit funds. By contrast, <strong>home insurance</strong> uses <strong>address-level risk pricing</strong>, which is why severe flood and cyclone losses pushed home claims ratios to <span class="num" data-src="insurance:general_insurance.by_class.home_and_contents.by_state.NT.claims_payout_ratio_pct" data-fmt="pct1" data-label="NT Home &amp; Contents claims payout ratio">132.5%</span> in the NT and <span class="num" data-src="insurance:general_insurance.by_class.home_and_contents.by_state.QLD.claims_payout_ratio_pct" data-fmt="pct1" data-label="QLD Home &amp; Contents claims payout ratio">133.2%</span> in Queensland while NSW sat at <span class="num" data-src="insurance:general_insurance.by_class.home_and_contents.by_state.NSW.claims_payout_ratio_pct" data-fmt="pct1" data-label="NSW Home &amp; Contents claims payout ratio">42.1%</span>.
                 </p>
                 <p>
-                  In <strong>life insurance</strong>, default <strong>Group Super</strong> policies pool millions of workers wholesale with minimal marketing cost (<span class="num">88.5%</span> of TPD claims admitted), whereas direct retail TV-advertised life and funeral cover carries heavy sales expenses, stricter exclusions, lower acceptance (<span class="num">71.1%</span> TPD admitted), and low payout ratios (<span class="num">18%</span> to <span class="num">42%</span>).
+                  In <strong>life insurance</strong>, default <strong>Group Super</strong> policies pool millions of workers wholesale with minimal marketing cost (<span class="num" data-src="insurance_providers:headline_summary.life_group_super_tpd_admitted_pct" data-fmt="pct1" data-label="Group Super TPD claims admitted">88.5%</span> of TPD claims admitted), whereas direct retail TV-advertised life and funeral cover carries heavy sales expenses, stricter exclusions, lower acceptance (<span class="num" data-src="insurance_providers:headline_summary.life_non_advised_tpd_admitted_pct" data-fmt="pct1" data-label="Direct Retail TPD claims admitted">71.1%</span> TPD admitted), and low payout ratios (<span class="num" data-src="insurance:life_insurance.claims_paid_ratios_jun2026_pct[Individual Non-Advised].Accident" data-fmt="pct0" data-label="Direct non-advised accident payout ratio">18%</span> to <span class="num" data-src="insurance:life_insurance.claims_paid_ratios_jun2026_pct[Individual Non-Advised].Death" data-fmt="pct0" data-label="Direct non-advised death payout ratio">42%</span>).
                 </p>
               </div>
             </div>
@@ -351,5 +352,6 @@
       </div>
     </div>
   </footer>
+  <script defer src="/live-stats.js"></script>
 </body>
 </html>

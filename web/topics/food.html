@@ -14,6 +14,7 @@
     href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%230f5c52'/%3E%3Crect x='7' y='18' width='5' height='8' fill='%23faf9f5'/%3E%3Crect x='14' y='12' width='5' height='14' fill='%23faf9f5'/%3E%3Crect x='21' y='7' width='5' height='19' fill='%23faf9f5'/%3E%3C/svg%3E"
   />
   <link rel="stylesheet" href="/guide.css" />
+  <link rel="stylesheet" href="/live-stats.css" />
   <link rel="stylesheet" href="/static-map.css" />
   <link rel="stylesheet" href="/glossary.css" />
   <script src="/glossary.js" defer></script>
@@ -66,34 +67,34 @@
           <span class="section-tag">Executive Summary</span>
         </div>
         <div class="section-body">
-          <h2>Groceries outpaced wages by 6.5 pp while farm-gate cuts rarely reached checkouts</h2>
+          <h2>Groceries outpaced wages by <span data-src="food_prices:national_summary.food_vs_wage_gap_pp" data-fmt="pp1" data-label="5-year national Food CPI minus Wage Price Index gap (2021-Q3 to 2026-Q3)">6.5 pp</span> while farm-gate cuts rarely reached checkouts</h2>
           <p>
-            Over five years (<span class="num">2021-Q3</span> to <span class="num">2026-Q3</span>), ABS Food CPI rose <span class="num">+25.5%</span> against <span class="num">+19.0%</span> for the Wage Price Index (<span class="num">+6.5</span> percentage points faster than pay). Everyday staples led the rise: oils and fats climbed <span class="num">+44.3%</span>, eggs <span class="num">+41.8%</span>, milk <span class="num">+35.0%</span>, fruit <span class="num">+32.4%</span>, and dairy products <span class="num">+31.4%</span>.
+            Over five years (<span class="num" data-literal="true">2021-Q3</span> to <span class="num" data-literal="true">2026-Q3</span>), ABS Food CPI rose <span class="num" data-src="food_prices:national_summary.food_5y_pct" data-fmt="spct1" data-label="5-year national Food CPI change">+25.5%</span> against <span class="num" data-src="food_prices:national_summary.wpi_5y_pct" data-fmt="spct1" data-label="5-year national Wage Price Index change">+19.0%</span> for the Wage Price Index (<span class="num" data-stat="food.cpi_vs_wpi_5y_gap_pp">+6.5 pp</span> faster than pay). Everyday staples led the rise: oils and fats climbed <span class="num" data-src="food_prices:by_state.AUS.categories.oils_fats.change_5y_pct" data-fmt="spct1" data-label="5-year ABS CPI rise: Oils and fats">+44.3%</span>, eggs <span class="num" data-src="food_prices:by_state.AUS.categories.eggs.change_5y_pct" data-fmt="spct1" data-label="5-year ABS CPI rise: Eggs">+41.8%</span>, milk <span class="num" data-src="food_prices:by_state.AUS.categories.milk.change_5y_pct" data-fmt="spct1" data-label="5-year ABS CPI rise: Milk">+35.0%</span>, fruit <span class="num" data-src="food_prices:by_state.AUS.categories.fruit.change_5y_pct" data-fmt="spct1" data-label="5-year ABS CPI rise: Fruit">+32.4%</span>, and dairy products <span class="num" data-src="food_prices:by_state.AUS.categories.dairy_related.change_5y_pct" data-fmt="spct1" data-label="5-year ABS CPI rise: Dairy and related products">+31.4%</span>.
           </p>
           <p>
-            ABARES December <span class="num">2026</span> farm-gate figures show asymmetric pass-through between paddocks and supermarkets: farm-gate wheat fell <span class="num">-11.8%</span> over four financial years while retail bread rose <span class="num">+26.3%</span>, and remote Northern Territory communities pay <span class="num">+40.4%</span> more than urban supermarkets for a healthy family food basket.
+            ABARES December <span class="num" data-literal="true">2026</span> farm-gate figures show asymmetric pass-through between paddocks and supermarkets: farm-gate wheat fell <span class="num" data-src="food_prices:farm_gate_vs_retail.commodities[id=wheat_vs_bread].farm_4y_pct" data-fmt="spct1" data-label="4-year farm-gate wheat price change">-11.8%</span> over four financial years while retail bread rose <span class="num" data-src="food_prices:farm_gate_vs_retail.commodities[id=wheat_vs_bread].retail_4y_pct" data-fmt="spct1" data-label="4-year retail bread CPI change">+26.3%</span>, and remote Northern Territory communities pay <span class="num" data-stat="food.nt_remote_basket_premium_pct">+40.4%</span> more than urban supermarkets for a healthy family food basket.
           </p>
 
           <div class="topic-kpi-grid" role="list" aria-label="Key food and grocery indicators">
             <div class="chapter-stat" role="listitem">
               <span class="chapter-stat-label">5-yr Food CPI vs. wages</span>
-              <strong class="chapter-stat-val is-warn">+25.5%</strong>
-              <span class="chapter-stat-sub"><span class="num">+6.5</span> pp ahead of <span class="num">+19.0%</span> WPI wages</span>
+              <strong class="chapter-stat-val is-warn" data-src="food_prices:national_summary.food_5y_pct" data-fmt="spct1" data-label="5-year national Food CPI change">+25.5%</strong>
+              <span class="chapter-stat-sub"><span class="num" data-stat="food.cpi_vs_wpi_5y_gap_pp">+6.5 pp</span> ahead of <span class="num" data-src="food_prices:national_summary.wpi_5y_pct" data-fmt="spct1" data-label="5-year national Wage Price Index change">+19.0%</span> WPI wages</span>
             </div>
             <div class="chapter-stat" role="listitem">
               <span class="chapter-stat-label">Wheat vs. bread gap</span>
-              <strong class="chapter-stat-val is-warn">38.1 pp</strong>
-              <span class="chapter-stat-sub">Wheat <span class="num">-11.8%</span> at farm vs. bread <span class="num">+26.3%</span></span>
+              <strong class="chapter-stat-val is-warn" data-stat="food.wheat_vs_bread_4y_spread_pp">+38.1 pp</strong>
+              <span class="chapter-stat-sub">Wheat <span class="num" data-src="food_prices:farm_gate_vs_retail.commodities[id=wheat_vs_bread].farm_4y_pct" data-fmt="spct1" data-label="4-year farm-gate wheat price change">-11.8%</span> at farm vs. bread <span class="num" data-src="food_prices:farm_gate_vs_retail.commodities[id=wheat_vs_bread].retail_4y_pct" data-fmt="spct1" data-label="4-year retail bread CPI change">+26.3%</span></span>
             </div>
             <div class="chapter-stat" role="listitem">
               <span class="chapter-stat-label">NT remote basket gap</span>
-              <strong class="chapter-stat-val is-ochre">+40.4%</strong>
-              <span class="chapter-stat-sub"><span class="num">$1,017</span> remote vs. <span class="num">$724</span> urban (family of <span class="num">6</span>)</span>
+              <strong class="chapter-stat-val is-ochre" data-stat="food.nt_remote_basket_premium_pct">+40.4%</strong>
+              <span class="chapter-stat-sub"><span class="num" data-src="food_prices:regional_remote_basket.nt_average.remote_store_hfb_aud" data-fmt="aud0" data-label="NT remote store healthy food basket (fortnight)">$1,017</span> remote vs. <span class="num" data-src="food_prices:regional_remote_basket.nt_average.supermarket_hfb_aud" data-fmt="aud0" data-label="NT urban supermarket healthy food basket (fortnight)">$724</span> urban (family of <span class="num" data-literal="true">6</span>)</span>
             </div>
             <div class="chapter-stat" role="listitem">
               <span class="chapter-stat-label">Open supermarket API</span>
               <strong class="chapter-stat-val is-warn">None</strong>
-              <span class="chapter-stat-sub"><span class="num">0</span> of <span class="num">199</span> House votes on supermarket pricing</span>
+              <span class="chapter-stat-sub"><span class="num" data-stat="parliament.floor_gap_bills" data-stat-nomath="true">0 of 199</span> House votes on supermarket pricing</span>
             </div>
           </div>
 
@@ -120,7 +121,7 @@
         <div class="section-body">
           <h2>Staple inflation vs. wages, and asymmetric farm-to-shelf pricing</h2>
           <p>
-            Comparing ABARES farm-gate prices (<span class="num">2021</span>&ndash;<span class="num">22</span> to <span class="num">2025</span>&ndash;<span class="num">26</span>) against matching ABS CPI categories shows that checkout prices climb quickly when farm costs rise but stay sticky when farm prices fall. When saleyard cattle prices fell <span class="num">-29.8%</span> in <span class="num">2023</span>&ndash;<span class="num">24</span>, retail beef moved just <span class="num">-0.5%</span>; when lamb saleyard prices dropped <span class="num">-30.6%</span>, retail lamb fell <span class="num">-11.3%</span>. At the same time, farmers&rsquo; own terms of trade fell <span class="num">-12.5%</span> over four years as farm insurance (<span class="num">+41.5%</span>), electricity (<span class="num">+27.4%</span>), labour (<span class="num">+19.0%</span>), and water (<span class="num">+16.8%</span>) climbed.
+            Comparing ABARES farm-gate prices (<span class="num" data-literal="true">2021</span>&ndash;<span class="num" data-literal="true">22</span> to <span class="num" data-literal="true">2025</span>&ndash;<span class="num" data-literal="true">26</span>) against matching ABS CPI categories shows that checkout prices climb quickly when farm costs rise but stay sticky when farm prices fall. When saleyard cattle prices fell <span class="num" data-src="food_prices:farm_gate_vs_retail.commodities[id=cattle_vs_beef].farm_trough_vs_2122_pct" data-fmt="spct1" data-label="Saleyard cattle price trough (2023-24 vs 2021-22)">-29.8%</span> in <span class="num" data-literal="true">2023</span>&ndash;<span class="num" data-literal="true">24</span>, retail beef moved just <span class="num" data-src="food_prices:farm_gate_vs_retail.commodities[id=cattle_vs_beef].retail_at_farm_trough_vs_2122_pct" data-fmt="spct1" data-label="Retail beef CPI at cattle trough (2023-24 vs 2021-22)">-0.5%</span>; when lamb saleyard prices dropped <span class="num" data-src="food_prices:farm_gate_vs_retail.commodities[id=lambs_vs_lamb].farm_trough_vs_2122_pct" data-fmt="spct1" data-label="Saleyard lamb price trough (2023-24 vs 2021-22)">-30.6%</span>, retail lamb fell <span class="num" data-src="food_prices:farm_gate_vs_retail.commodities[id=lambs_vs_lamb].retail_at_farm_trough_vs_2122_pct" data-fmt="spct1" data-label="Retail lamb CPI at lamb trough (2023-24 vs 2021-22)">-11.3%</span>. At the same time, farmers&rsquo; own terms of trade fell <span class="num" data-src="food_prices:farm_gate_vs_retail.farm_terms_of_trade.terms_of_trade_4y_pct" data-fmt="spct1" data-label="ABARES 4-year farmers terms of trade change">-12.5%</span> over four years as farm insurance (<span class="num" data-src="food_prices:farm_gate_vs_retail.farm_terms_of_trade.input_cost_4y_pct.insurance" data-fmt="spct1" data-label="4-year farm input cost rise: Insurance">+41.5%</span>), electricity (<span class="num" data-src="food_prices:farm_gate_vs_retail.farm_terms_of_trade.input_cost_4y_pct.electricity" data-fmt="spct1" data-label="4-year farm input cost rise: Electricity">+27.4%</span>), labour (<span class="num" data-src="food_prices:farm_gate_vs_retail.farm_terms_of_trade.input_cost_4y_pct.labour" data-fmt="spct1" data-label="4-year farm input cost rise: Labour">+19.0%</span>), and water (<span class="num" data-src="food_prices:farm_gate_vs_retail.farm_terms_of_trade.input_cost_4y_pct.water" data-fmt="spct1" data-label="4-year farm input cost rise: Water">+16.8%</span>) climbed.
           </p>
 
           <figure class="compact-figure" id="figure-food-divergence">
@@ -139,32 +140,32 @@
                   <div class="mini-bar-row">
                     <span class="mini-bar-label">Oils &amp; fats</span>
                     <div class="mini-bar-track"><div class="mini-bar-fill fill-warn" style="width: 100%"></div></div>
-                    <span class="mini-bar-val is-warn num">+44.3%</span>
+                    <span class="mini-bar-val is-warn num" data-src="food_prices:by_state.AUS.categories.oils_fats.change_5y_pct" data-fmt="spct1" data-label="5-year ABS CPI rise: Oils and fats">+44.3%</span>
                   </div>
                   <div class="mini-bar-row">
                     <span class="mini-bar-label">Eggs</span>
                     <div class="mini-bar-track"><div class="mini-bar-fill fill-warn" style="width: 94.4%"></div></div>
-                    <span class="mini-bar-val is-warn num">+41.8%</span>
+                    <span class="mini-bar-val is-warn num" data-src="food_prices:by_state.AUS.categories.eggs.change_5y_pct" data-fmt="spct1" data-label="5-year ABS CPI rise: Eggs">+41.8%</span>
                   </div>
                   <div class="mini-bar-row">
                     <span class="mini-bar-label">Milk</span>
                     <div class="mini-bar-track"><div class="mini-bar-fill fill-ochre" style="width: 79.0%"></div></div>
-                    <span class="mini-bar-val num">+35.0%</span>
+                    <span class="mini-bar-val num" data-src="food_prices:by_state.AUS.categories.milk.change_5y_pct" data-fmt="spct1" data-label="5-year ABS CPI rise: Milk">+35.0%</span>
                   </div>
                   <div class="mini-bar-row">
                     <span class="mini-bar-label">Fruit</span>
                     <div class="mini-bar-track"><div class="mini-bar-fill fill-ochre" style="width: 73.1%"></div></div>
-                    <span class="mini-bar-val num">+32.4%</span>
+                    <span class="mini-bar-val num" data-src="food_prices:by_state.AUS.categories.fruit.change_5y_pct" data-fmt="spct1" data-label="5-year ABS CPI rise: Fruit">+32.4%</span>
                   </div>
                   <div class="mini-bar-row">
                     <span class="mini-bar-label">All food CPI</span>
                     <div class="mini-bar-track"><div class="mini-bar-fill fill-ochre" style="width: 57.6%"></div></div>
-                    <span class="mini-bar-val num">+25.5%</span>
+                    <span class="mini-bar-val num" data-src="food_prices:national_summary.food_5y_pct" data-fmt="spct1" data-label="5-year national Food CPI change">+25.5%</span>
                   </div>
                   <div class="mini-bar-row">
                     <span class="mini-bar-label">Wages (WPI ref)</span>
                     <div class="mini-bar-track"><div class="mini-bar-fill" style="width: 42.9%"></div></div>
-                    <span class="mini-bar-val num">+19.0%</span>
+                    <span class="mini-bar-val num" data-src="food_prices:national_summary.wpi_5y_pct" data-fmt="spct1" data-label="5-year national Wage Price Index change">+19.0%</span>
                   </div>
                 </div>
               </div>
@@ -178,31 +179,31 @@
                   <div class="divergence-item">
                     <div class="divergence-head">
                       <span>Wheat vs. Bread (4-year change)</span>
-                      <span class="divergence-gap">38.1 pp gap</span>
+                      <span class="divergence-gap" data-stat="food.wheat_vs_bread_4y_spread_pp">+38.1 pp</span>
                     </div>
                     <div class="divergence-pair">
-                      <div class="div-side is-down"><span>Farm-gate wheat</span><strong class="num">-11.8%</strong></div>
-                      <div class="div-side is-up"><span>Retail bread (CPI)</span><strong class="num">+26.3%</strong></div>
+                      <div class="div-side is-down"><span>Farm-gate wheat</span><strong class="num" data-src="food_prices:farm_gate_vs_retail.commodities[id=wheat_vs_bread].farm_4y_pct" data-fmt="spct1" data-label="4-year farm-gate wheat price change">-11.8%</strong></div>
+                      <div class="div-side is-up"><span>Retail bread (CPI)</span><strong class="num" data-src="food_prices:farm_gate_vs_retail.commodities[id=wheat_vs_bread].retail_4y_pct" data-fmt="spct1" data-label="4-year retail bread CPI change">+26.3%</strong></div>
                     </div>
                   </div>
                   <div class="divergence-item">
                     <div class="divergence-head">
                       <span>Cattle vs. Beef (2023&ndash;24 trough)</span>
-                      <span class="divergence-gap">29.3 pp gap</span>
+                      <span class="divergence-gap">Trough: <span data-src="food_prices:farm_gate_vs_retail.commodities[id=cattle_vs_beef].farm_trough_vs_2122_pct" data-fmt="spct1" data-label="Saleyard cattle price trough (2023-24 vs 2021-22)">-29.8%</span> vs. <span data-src="food_prices:farm_gate_vs_retail.commodities[id=cattle_vs_beef].retail_at_farm_trough_vs_2122_pct" data-fmt="spct1" data-label="Retail beef CPI at cattle trough (2023-24 vs 2021-22)">-0.5%</span></span>
                     </div>
                     <div class="divergence-pair">
-                      <div class="div-side is-down"><span>Saleyard cattle</span><strong class="num">-29.8%</strong></div>
-                      <div class="div-side"><span>Retail beef (CPI)</span><strong class="num">-0.5%</strong></div>
+                      <div class="div-side is-down"><span>Saleyard cattle</span><strong class="num" data-src="food_prices:farm_gate_vs_retail.commodities[id=cattle_vs_beef].farm_trough_vs_2122_pct" data-fmt="spct1" data-label="Saleyard cattle price trough (2023-24 vs 2021-22)">-29.8%</strong></div>
+                      <div class="div-side"><span>Retail beef (CPI)</span><strong class="num" data-src="food_prices:farm_gate_vs_retail.commodities[id=cattle_vs_beef].retail_at_farm_trough_vs_2122_pct" data-fmt="spct1" data-label="Retail beef CPI at cattle trough (2023-24 vs 2021-22)">-0.5%</strong></div>
                     </div>
                   </div>
                   <div class="divergence-item">
                     <div class="divergence-head">
                       <span>NT Remote Healthy Basket</span>
-                      <span class="divergence-gap">+40.4% markup</span>
+                      <span class="divergence-gap" data-stat="food.nt_remote_basket_premium_pct">+40.4%</span>
                     </div>
                     <div class="divergence-pair">
-                      <div class="div-side"><span>Urban supermarket</span><strong class="num">$724 / fn</strong></div>
-                      <div class="div-side is-up"><span>Remote store (Big Rivers +57.5%)</span><strong class="num">$1,017 / fn</strong></div>
+                      <div class="div-side"><span>Urban supermarket</span><strong class="num" data-src="food_prices:regional_remote_basket.nt_average.supermarket_hfb_aud" data-fmt="aud0" data-suffix=" / fn" data-label="NT urban supermarket healthy food basket (fortnight)">$724 / fn</strong></div>
+                      <div class="div-side is-up"><span>Remote store (Big Rivers <span data-src="food_prices:regional_remote_basket.by_district[district=Big Rivers].remote_vs_supermarket_hfb_pct" data-fmt="spct1" data-label="Big Rivers remote store healthy food basket premium">+57.5%</span>)</span><strong class="num" data-src="food_prices:regional_remote_basket.nt_average.remote_store_hfb_aud" data-fmt="aud0" data-suffix=" / fn" data-label="NT remote store healthy food basket (fortnight)">$1,017 / fn</strong></div>
                     </div>
                   </div>
                 </div>
@@ -212,7 +213,7 @@
 
           <h3>Grocery inflation vs. wages in Lingiari and Perth</h3>
           <p>
-            Remoteness and slower local wage growth put the biggest squeeze on Northern Territory shoppers. In Lingiari (covering remote Northern Territory communities), NT five-year Food CPI (<span class="num">+25.0%</span>) outpaced local WPI wages (<span class="num">+17.0%</span>) by <span class="num">+8.0</span> percentage points, on top of NT Health&rsquo;s Market Basket Survey showing remote stores charge <span class="num">$1,017</span> per fortnight for a family-of-six healthy food basket vs. <span class="num">$724</span> in urban supermarkets (<span class="num">+40.4%</span> higher, peaking at <span class="num">+57.5%</span> in Big Rivers). In Perth, WA Food CPI rose similarly (<span class="num">+25.1%</span>), yet stronger WA wage growth (<span class="num">+20.6%</span>) kept the five-year gap to <span class="num">+4.5</span> percentage points.
+            Remoteness and slower local wage growth put the biggest squeeze on Northern Territory shoppers. In Lingiari (covering remote Northern Territory communities), NT five-year Food CPI (<span class="num" data-src="food_prices:by_state.NT.food_overall_5y_pct" data-fmt="spct1" data-label="NT 5-year Food CPI rise">+25.0%</span>) outpaced local WPI wages (<span class="num" data-src="food_prices:by_state.NT.wpi_5y_pct" data-fmt="spct1" data-label="NT 5-year Wage Price Index rise">+17.0%</span>) by <span class="num" data-stat="food.lingiari_vs_perth_gap_pp">+8.0 pp</span>, on top of NT Health&rsquo;s Market Basket Survey showing remote stores charge <span class="num" data-src="food_prices:regional_remote_basket.nt_average.remote_store_hfb_aud" data-fmt="aud0" data-label="NT remote store healthy food basket (fortnight)">$1,017</span> per fortnight for a family-of-six healthy food basket vs. <span class="num" data-src="food_prices:regional_remote_basket.nt_average.supermarket_hfb_aud" data-fmt="aud0" data-label="NT urban supermarket healthy food basket (fortnight)">$724</span> in urban supermarkets (<span class="num" data-stat="food.nt_remote_basket_premium_pct">+40.4%</span> higher, peaking at <span class="num" data-src="food_prices:regional_remote_basket.by_district[district=Big Rivers].remote_vs_supermarket_hfb_pct" data-fmt="spct1" data-label="Big Rivers remote store healthy food basket premium">+57.5%</span> in Big Rivers). In Perth, WA Food CPI rose similarly (<span class="num" data-src="food_prices:by_state.WA.food_overall_5y_pct" data-fmt="spct1" data-label="WA 5-year Food CPI rise">+25.1%</span>), yet stronger WA wage growth (<span class="num" data-src="food_prices:by_state.WA.wpi_5y_pct" data-fmt="spct1" data-label="WA 5-year Wage Price Index rise">+20.6%</span>) kept the five-year gap to <span class="num" data-src="food_prices:by_state.WA.food_vs_wage_gap_pp" data-fmt="spp1" data-label="WA 5-year Food CPI minus wages gap">+4.5 pp</span>.
           </p>
 
           <div class="topic-map-slot">
@@ -230,7 +231,7 @@
 
           <h3>The missing open supermarket pricing feed</h3>
           <p>
-            Unlike retail petrol in WA, Queensland, NSW, and the ACT, or residential energy plans under the federal Consumer Data Right, Australia has no mandatory open supermarket unit-pricing API allowing households or independent researchers to compare basket prices across chains and regions. In Parliament during <span class="num">2026</span>, <span class="num">0</span> of <span class="num">199</span> recorded House divisions brought supermarket pricing transparency to a floor vote.
+            Unlike retail petrol in WA, Queensland, NSW, and the ACT, or residential energy plans under the federal Consumer Data Right, Australia has no mandatory open supermarket unit-pricing API allowing households or independent researchers to compare basket prices across chains and regions. In Parliament during <span class="num" data-literal="true">2026</span>, <span class="num" data-src="bills_spotlight:absent_from_floor_gaps.supermarket_pricing_divisions" data-fmt="num0" data-label="2026 House divisions on supermarket pricing">0</span> of <span class="num" data-stat="parliament.house_divisions_total">199</span> recorded House divisions brought supermarket pricing transparency to a floor vote.
           </p>
 
           <aside class="explainer-box" id="how-it-works" aria-label="How grocery market concentration and farm-to-shelf pricing work">
@@ -240,10 +241,10 @@
               <div class="explainer-card">
                 <h4>Why do checkout prices stay sticky when farm-gate prices fall?</h4>
                 <p>
-                  Australia has one of the most concentrated grocery markets in the developed world: Coles and Woolworths together account for roughly two-thirds of national supermarket sales. In a concentrated market, retail prices respond rapidly when wholesale costs climb, yet rarely drop back at the same pace when raw farm prices fall (for example, retail bread rose <span class="num">+26.3%</span> over four years even as farm-gate wheat fell <span class="num">-11.8%</span>).
+                  Australia has one of the most concentrated grocery markets in the developed world: Coles and Woolworths together account for roughly two-thirds of national supermarket sales. In a concentrated market, retail prices respond rapidly when wholesale costs climb, yet rarely drop back at the same pace when raw farm prices fall (for example, retail bread rose <span class="num" data-src="food_prices:farm_gate_vs_retail.commodities[id=wheat_vs_bread].retail_4y_pct" data-fmt="spct1" data-label="4-year retail bread CPI change">+26.3%</span> over four years even as farm-gate wheat fell <span class="num" data-src="food_prices:farm_gate_vs_retail.commodities[id=wheat_vs_bread].farm_4y_pct" data-fmt="spct1" data-label="4-year farm-gate wheat price change">-11.8%</span>).
                 </p>
                 <p>
-                  Processing, cold-chain transport, packaging, and retail overheads also sit between the farm gate and the shelf. Farmers themselves face a simultaneous cost squeeze, with ABARES recording four-year farm input rises of <span class="num">+41.5%</span> for insurance and <span class="num">+27.4%</span> for electricity.
+                  Processing, cold-chain transport, packaging, and retail overheads also sit between the farm gate and the shelf. Farmers themselves face a simultaneous cost squeeze, with ABARES recording four-year farm input rises of <span class="num" data-src="food_prices:farm_gate_vs_retail.farm_terms_of_trade.input_cost_4y_pct.insurance" data-fmt="spct1" data-label="4-year farm input cost rise: Insurance">+41.5%</span> for insurance and <span class="num" data-src="food_prices:farm_gate_vs_retail.farm_terms_of_trade.input_cost_4y_pct.electricity" data-fmt="spct1" data-label="4-year farm input cost rise: Electricity">+27.4%</span> for electricity.
                 </p>
               </div>
 
@@ -301,5 +302,6 @@
       </div>
     </div>
   </footer>
+  <script defer src="/live-stats.js"></script>
 </body>
 </html>

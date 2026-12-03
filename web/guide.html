@@ -14,6 +14,7 @@
     href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%230f5c52'/%3E%3Crect x='7' y='18' width='5' height='8' fill='%23faf9f5'/%3E%3Crect x='14' y='12' width='5' height='14' fill='%23faf9f5'/%3E%3Crect x='21' y='7' width='5' height='19' fill='%23faf9f5'/%3E%3C/svg%3E"
   />
   <link rel="stylesheet" href="/guide.css" />
+  <link rel="stylesheet" href="/live-stats.css" />
   <link rel="stylesheet" href="/static-map.css" />
   <link rel="stylesheet" href="/glossary.css" />
   <script src="/glossary.js" defer></script>
@@ -42,7 +43,7 @@
         <p class="kicker">Public KPIs &middot; Australia &middot; 150 electorates</p>
         <h1>Cut through the noise. Check how Australia is actually being run.</h1>
         <p class="standfirst">
-          Fake outrage and daily news cycles keep everyone arguing about this week&rsquo;s headlines while rent, hospital queues, power bills, and national debt keep climbing. Here are 30 official Australian government datasets in one place so you can check how well federal politicians are running the country: everyday living costs, natural resources, public finances, ecology, and independence from corporate pressure.
+          Fake outrage and daily news cycles keep everyone arguing about this week&rsquo;s headlines while rent, hospital queues, power bills, and national debt keep climbing. Here are <span class="num" data-stat="parliament.datasets_tracked" data-stat-nomath="true">31</span> official Australian government datasets in one place so you can check how well federal politicians are running the country: everyday living costs, natural resources, public finances, ecology, and independence from corporate pressure.
         </p>
         <div class="hero-actions">
           <a class="btn-primary" href="/map">Explore the Live Australia Map &rarr;</a>
@@ -57,19 +58,19 @@
             Most jobs have clear KPIs. Federal politicians are trusted with far more: acting as custodians of Australia&rsquo;s natural resources, public finances, national debt, ecology, and everyday living standards, not just for this week, year, or election cycle, but for the decades ahead. These are the KPIs every party should be held to.
           </blockquote>
           <p class="kpi-callout-metrics">
-            <strong>Measured across <span class="num">30</span> official Australian datasets, <span class="num">62</span> map layers, and all <span class="num">150</span> electorates:</strong> rent and housing supply, health and hospitals, schools, wages and JobSeeker, pay and income gaps, clean energy, fuel excise and road budgets, groceries, insurance, corporate tax and Fuel Tax Credits, political donations, limited-tender contracts, emissions, and parliamentary voting records.
+            <strong>Measured across <span class="num" data-stat="parliament.datasets_tracked">31</span> official Australian datasets, <span class="num" data-stat="parliament.map_layers">62</span> map layers, and all <span class="num" data-literal="true">150</span> electorates:</strong> rent and housing supply, health and hospitals, schools, wages and JobSeeker, pay and income gaps, clean energy, fuel excise and road budgets, groceries, insurance, corporate tax and Fuel Tax Credits, political donations, limited-tender contracts, emissions, and parliamentary voting records.
           </p>
         </aside>
 
         <nav class="toc-bar" aria-label="Guide sections">
           <span class="toc-label">In this guide</span>
           <div class="toc-links">
-            <a href="#plain-english"><span class="num">01</span> Custodianship &amp; KPIs</a>
-            <a href="#topics-directory"><span class="num">02</span> Eleven topic reports</a>
-            <a href="#bottlenecks"><span class="num">03</span> Outrage cycles &amp; stalls</a>
-            <a href="#global-benchmarks"><span class="num">04</span> Global baselines</a>
-            <a href="#bills-spotlight"><span class="num">05</span> Parliamentary votes</a>
-            <a href="#two-halves"><span class="num">06</span> Tools &amp; FAQ</a>
+            <a href="#plain-english"><span class="num" data-literal="true">01</span> Custodianship &amp; KPIs</a>
+            <a href="#topics-directory"><span class="num" data-literal="true">02</span> Eleven topic reports</a>
+            <a href="#bottlenecks"><span class="num" data-literal="true">03</span> Outrage cycles &amp; stalls</a>
+            <a href="#global-benchmarks"><span class="num" data-literal="true">04</span> Global baselines</a>
+            <a href="#bills-spotlight"><span class="num" data-literal="true">05</span> Parliamentary votes</a>
+            <a href="#two-halves"><span class="num" data-literal="true">06</span> Tools &amp; FAQ</a>
           </div>
         </nav>
       </div>
@@ -169,14 +170,14 @@
                 <p class="flow-lead">Where political donations, contracts, tax concessions, and floor votes line up.</p>
                 <ul class="flow-list">
                   <li>AEC political donations compared with limited-tender AusTender contracts.</li>
-                  <li>Large corporations paying $0 income tax and Fuel Tax Credit concentration.</li>
+                  <li>Large corporations paying <span data-literal="true">$0</span> income tax and Fuel Tax Credit concentration.</li>
                   <li>How MPs vote in House divisions compared with what they raise in speeches.</li>
                 </ul>
               </li>
             </ol>
 
             <p class="figure-note">
-              Inspect these public KPIs live across all <span class="num">150</span> electorates:<br />
+              Inspect these public KPIs live across all <span class="num" data-literal="true">150</span> electorates:<br />
               <span class="figure-links">
                 <a href="/map?layer=overall_index">Overall Abundance Index &rarr;</a>
                 <a href="/map?cat=housing">Housing category grade &rarr;</a>
@@ -232,11 +233,11 @@
             <a class="topic-dir-card" href="/topics/housing" id="area-housing" role="listitem">
               <div class="topic-dir-top">
                 <span class="topic-dir-num">01 &middot; Housing &amp; Planning</span>
-                <span class="topic-dir-metric">$575/wk median rent</span>
+                <span class="topic-dir-metric"><span data-src="housing_living_floor:national_summary.median_weekly_rent_2026_aud" data-fmt="aud0" data-suffix="/wk" data-label="National median weekly rent">$575/wk</span> median rent</span>
               </div>
               <h3>Housing &amp; Planning</h3>
               <p class="topic-dir-summary">
-                Full-time nurses face rent stress in 102 of 150 seats, WA prices rose +75.0% vs. -1.0% in Victoria, and NSW councils take a 42-day median (136d p90) to decide DAs.
+                Full-time nurses face rent stress in 102 of 150 seats, WA prices rose <span data-src="housing_living_floor:state_macro_housing.WA.pct_change_5y.dwelling_price_pct" data-fmt="spct1" data-label="WA 5-year dwelling price change">+75.0%</span> vs. <span data-src="housing_living_floor:state_macro_housing.VIC.pct_change_5y.dwelling_price_pct" data-fmt="spct1" data-label="Victoria 5-year dwelling price change">-1.0%</span> in Victoria, and NSW councils take a 42-day median (136d p90) to decide DAs.
               </p>
               <span class="topic-dir-cta">Read full report &rarr;</span>
             </a>
@@ -244,11 +245,11 @@
             <a class="topic-dir-card" href="/topics/medical" id="area-medical" role="listitem">
               <div class="topic-dir-top">
                 <span class="topic-dir-num">02 &middot; Medical &amp; Health</span>
-                <span class="topic-dir-metric">1.79&times; avoidable deaths</span>
+                <span class="topic-dir-metric"><span data-stat="medical.seifa_pad_q1_vs_q5_ratio" data-stat-nomath="true">1.79&times;</span> avoidable deaths</span>
               </div>
               <h3>Medical &amp; Health</h3>
               <p class="topic-dir-summary">
-                Avoidable deaths under 75 run 1.79&times; higher in disadvantaged seats, GP supply swings nearly threefold, and private patients paid $1.74B in in-hospital medical gaps.
+                Avoidable deaths under 75 run <span data-stat="medical.seifa_pad_q1_vs_q5_ratio" data-stat-nomath="true">1.79&times;</span> higher in disadvantaged seats, GP supply swings nearly threefold, and private patients paid <span data-src="insurance:private_health_insurance.by_state.AUS.total_patient_oop_4q_aud_m" data-scale="1000000" data-fmt="aud_bn2" data-label="Private in-hospital medical gaps (4 quarters)">$1.74B</span> in in-hospital medical gaps.
               </p>
               <span class="topic-dir-cta">Read full report &rarr;</span>
             </a>
@@ -256,11 +257,11 @@
             <a class="topic-dir-card" href="/topics/education" id="area-education" role="listitem">
               <div class="topic-dir-top">
                 <span class="topic-dir-num">03 &middot; Education &amp; Childcare</span>
-                <span class="topic-dir-metric">+63.8 ICSEA gap</span>
+                <span class="topic-dir-metric"><span data-stat="education.icsea_sector_gap" data-stat-nomath="true">+63.8 pts</span> ICSEA gap</span>
               </div>
               <h3>Education &amp; Childcare</h3>
               <p class="topic-dir-summary">
-                Across 9,755 schools, non-government ICSEA averages +63.8 points above public schools (over +125 in some regional seats), childcare sits at $711/wk, and HELP debt hits $66.89B.
+                Across <span data-stat="education.schools_mapped" data-stat-nomath="true">9,755</span> schools, non-government ICSEA averages <span data-stat="education.icsea_sector_gap" data-stat-nomath="true">+63.8 pts</span> above public schools (over +125 in some regional seats), childcare sits at <span data-stat="education.childcare_weekly_fee" data-stat-nomath="true">$711/wk</span>, and HELP debt hits <span data-stat="education.hecs_help_total_debt_bn" data-stat-nomath="true">$66.89B</span>.
               </p>
               <span class="topic-dir-cta">Read full report &rarr;</span>
             </a>
@@ -268,11 +269,11 @@
             <a class="topic-dir-card" href="/topics/employment" id="area-employment" role="listitem">
               <div class="topic-dir-top">
                 <span class="topic-dir-num">04 &middot; Employment &amp; Safety Net</span>
-                <span class="topic-dir-metric">11.07% underutilisation</span>
+                <span class="topic-dir-metric"><span data-src="headline_vs_reality:national_macro.labour_underutilisation.underutilisation_rate_pct" data-fmt="pct2" data-label="ABS national labour underutilisation rate">11.07%</span> underutilisation</span>
               </div>
               <h3>Employment, Wages &amp; Safety Net</h3>
               <p class="topic-dir-summary">
-                JobSeeker counts sit 1.40&times; above local SALM unemployment, employee living costs outpaced wages by 12.4 pp over five years, and concession cards reach 6.22M people.
+                JobSeeker counts sit <span data-stat="employment.jobseeker_to_unemployed_ratio" data-stat-nomath="true">1.40&times;</span> above local SALM unemployment, employee living costs opened a <span data-stat="employment.lci_vs_wpi_real_gap_pp" data-stat-nomath="true">-12.4 pp</span> real gap against wages over five years, and concession cards reach <span data-stat="employment.concession_cards_m" data-stat-nomath="true">6.22M</span> people.
               </p>
               <span class="topic-dir-cta">Read full report &rarr;</span>
             </a>
@@ -280,11 +281,11 @@
             <a class="topic-dir-card" href="/topics/energy" id="area-electrical" role="listitem">
               <div class="topic-dir-top">
                 <span class="topic-dir-num">05 &middot; Electrical &amp; Energy</span>
-                <span class="topic-dir-metric">24&times; solar renter gap</span>
+                <span class="topic-dir-metric"><span data-stat="energy.wright_vs_melbourne_solar_ratio" data-stat-nomath="true">23.9&times;</span> solar renter gap</span>
               </div>
               <h3>Electrical &amp; Energy</h3>
               <p class="topic-dir-summary">
-                Owner-occupied suburbs hold up to 10.09 kW of solar per dwelling vs. 0.42 kW in renter-heavy Melbourne, while the 1 July 2026 Solar Sharer Offer remains strictly opt-in.
+                Owner-occupied suburbs hold up to <span data-stat="energy.wright_solar_kw_per_dw" data-stat-nomath="true">10.09 kW</span> of solar per dwelling vs. <span data-stat="energy.melbourne_solar_kw_per_dw" data-stat-nomath="true">0.42 kW</span> in renter-heavy Melbourne, while the 1 July 2026 Solar Sharer Offer remains strictly opt-in.
               </p>
               <span class="topic-dir-cta">Read full report &rarr;</span>
             </a>
@@ -292,11 +293,11 @@
             <a class="topic-dir-card" href="/topics/fuel-transport" id="area-fuel" role="listitem">
               <div class="topic-dir-top">
                 <span class="topic-dir-num">06 &middot; Fuel &amp; Transport</span>
-                <span class="topic-dir-metric">199.9 c/L median ULP</span>
+                <span class="topic-dir-metric"><span data-src="fuel_and_excise:bowser_breakdown_national.observed_median_retail_ulp_cpl" data-fmt="cpl1" data-label="Observed median retail unleaded petrol price">199.9 c/L</span> median ULP</span>
               </div>
               <h3>Fuel &amp; Transport</h3>
               <p class="topic-dir-summary">
-                Where every bowser dollar goes, fuel excise against public road spending (-$12.02B net gap), 5&times; higher car dependence in outer suburbs, and four states without live price feeds.
+                Where every bowser dollar goes, fuel excise against public road spending (<span data-stat="fuel.net_road_funding_gap_bn" data-stat-nomath="true">-$12.02B</span> net gap), <span data-stat="fuel.hinkler_vs_sydney_car_ratio" data-stat-nomath="true">2.2&times;</span> higher car commuting in outer seats, and four states without live price feeds.
               </p>
               <span class="topic-dir-cta">Read full report &rarr;</span>
             </a>
@@ -304,11 +305,11 @@
             <a class="topic-dir-card" href="/topics/food" id="area-food" role="listitem">
               <div class="topic-dir-top">
                 <span class="topic-dir-num">07 &middot; Food &amp; Groceries</span>
-                <span class="topic-dir-metric">+25.5% 5-yr Food CPI</span>
+                <span class="topic-dir-metric"><span data-src="food_prices:national_summary.food_5y_pct" data-fmt="spct1" data-label="5-year ABS Food CPI growth">+25.5%</span> 5-yr Food CPI</span>
               </div>
               <h3>Food &amp; Groceries</h3>
               <p class="topic-dir-summary">
-                Farm-gate wheat fell -11.8% while retail bread rose +26.3%, remote NT healthy food baskets cost +40.4% more, and Australia still has no open supermarket unit-pricing feed.
+                Farm-gate wheat fell <span data-src="food_prices:farm_gate_vs_retail.commodities[id=wheat_vs_bread].farm_4y_pct" data-fmt="spct1" data-label="4-year farm-gate wheat price change">-11.8%</span> while retail bread rose <span data-src="food_prices:farm_gate_vs_retail.commodities[id=wheat_vs_bread].retail_4y_pct" data-fmt="spct1" data-label="4-year retail bread CPI change">+26.3%</span>, remote NT healthy food baskets cost <span data-stat="food.nt_remote_basket_premium_pct" data-stat-nomath="true">+40.4%</span> more, and Australia still has no open supermarket unit-pricing feed.
               </p>
               <span class="topic-dir-cta">Read full report &rarr;</span>
             </a>
@@ -316,11 +317,11 @@
             <a class="topic-dir-card" href="/topics/insurance" id="area-insurance" role="listitem">
               <div class="topic-dir-top">
                 <span class="topic-dir-num">08 &middot; Insurance</span>
-                <span class="topic-dir-metric">+46.9% 5-yr CPI</span>
+                <span class="topic-dir-metric"><span data-stat="insurance.cpi_5y_pct" data-stat-nomath="true">+46.9%</span> 5-yr CPI</span>
               </div>
               <h3>Insurance</h3>
               <p class="topic-dir-summary">
-                Insurance rose +46.9% (+71.0% in Adelaide), APRA payouts run from 93.8c (CTP) down to 12.3c (LMI), and not-for-profit health funds return 85.9% vs. 83.6% for-profit.
+                Insurance rose <span data-stat="insurance.cpi_5y_pct" data-stat-nomath="true">+46.9%</span> (<span data-src="insurance:cpi_insurance.by_state.SA.insurance_5y_pct" data-fmt="spct1" data-label="Adelaide 5-year insurance CPI increase">+71.0%</span> in Adelaide), APRA payouts run from <span data-stat="insurance.ctp_payout_cents" data-stat-nomath="true">93.8c</span> (CTP) down to <span data-stat="insurance.lmi_payout_cents" data-stat-nomath="true">12.3c</span> (LMI), and not-for-profit health funds return <span data-src="insurance_providers:headline_summary.phi_nfp_weighted_payout_pct" data-fmt="pct1" data-label="Not-for-profit health fund weighted payout ratio">85.9%</span> vs. <span data-src="insurance_providers:headline_summary.phi_for_profit_weighted_payout_pct" data-fmt="pct1" data-label="For-profit health fund weighted payout ratio">83.6%</span> for-profit.
               </p>
               <span class="topic-dir-cta">Read full report &rarr;</span>
             </a>
@@ -332,7 +333,7 @@
               </div>
               <h3>Water &amp; Environment</h3>
               <p class="topic-dir-summary">
-                BOM publishes catchment storage by river basin, not electorate; NPI industrial sites peak at 92.3 per 100 km&sup2; in Fraser, and NGER records 363.5 Mt in corporate Scope 1 emissions.
+                BOM publishes catchment storage by river basin, not electorate; NPI industrial sites peak at <span data-stat="water_env.fraser_npi_density" data-stat-nomath="true">92.3</span> per 100 km&sup2; in Fraser, and NGER records <span data-stat="water_env.nger_scope1_plus_2_mt" data-stat-nomath="true">363.5 Mt</span> in corporate Scope 1 + 2 emissions.
               </p>
               <span class="topic-dir-cta">Read full report &rarr;</span>
             </a>
@@ -352,11 +353,11 @@
             <a class="topic-dir-card" href="/topics/pay-gaps" id="area-pay-gaps" role="listitem">
               <div class="topic-dir-top">
                 <span class="topic-dir-num">11 &middot; Pay &amp; Income Gaps</span>
-                <span class="topic-dir-metric">7.9% WGEA &middot; 33.7% FN</span>
+                <span class="topic-dir-metric"><span data-stat="pay_gaps.wgea_median_gpg_pct" data-stat-nomath="true">7.9%</span> WGEA &middot; <span data-stat="pay_gaps.first_nations_personal_gap_pct" data-stat-nomath="true">33.7%</span> FN</span>
               </div>
               <h3>Pay &amp; Income Gaps</h3>
               <p class="topic-dir-summary">
-                WGEA 7.9% median gender pay gap across 8,617 employers, 33.7% First Nations weekly gap, migrant visa pay spreads, $1M+ earners drawing 41.8% from capital, plus a searchable employer and job directory.
+                WGEA <span data-stat="pay_gaps.wgea_median_gpg_pct" data-stat-nomath="true">7.9%</span> median gender pay gap across <span data-src="pay_gaps:pillar_1_gender.wgea.total_employers" data-fmt="num0" data-label="WGEA reporting employers">8,617</span> employers, <span data-stat="pay_gaps.first_nations_personal_gap_pct" data-stat-nomath="true">33.7%</span> First Nations weekly gap, migrant visa pay spreads, <span data-literal="true">$1M+</span> earners drawing <span data-stat="pay_gaps.millionaire_capital_share_pct" data-stat-nomath="true">41.8%</span> from capital, plus a searchable employer and job directory.
               </p>
               <span class="topic-dir-cta">Read full report &rarr;</span>
             </a>
@@ -391,21 +392,21 @@
               <div class="bottleneck-label">02 &middot; Approval &amp; planning drag</div>
               <h3>Slow sign-offs and outdated rules</h3>
               <p>
-                Across <span class="num">124</span> NSW councils tracked on the Live Map, development applications take a median of <span class="num">42</span> days (<span class="num">136</span> days at the <span class="num">90</span>th percentile), compared with <span class="num">17.5</span> days in Brisbane. Outdated zoning and grid rules also slow down new housing and storage.
+                Across <span class="num" data-src="mobility_waits:da_wait_times_summary.nsw_councils_covered" data-fmt="num0" data-label="NSW councils covered in DA wait times">124</span> NSW councils tracked on the Live Map, development applications take a median of <span class="num" data-src="mobility_waits:da_wait_times_summary.nsw_median_days" data-fmt="num0" data-label="NSW median council DA wait (days)">42</span> days (<span class="num" data-src="mobility_waits:da_wait_times_summary.nsw_p90_days" data-fmt="num0" data-label="NSW 90th-percentile council DA wait (days)">136</span> days at the <span class="num" data-literal="true">90</span>th percentile), compared with <span class="num" data-src="mobility_waits:da_wait_times_summary.brisbane_median_days" data-fmt="num1" data-label="Brisbane median council DA wait (days)">17.5</span> days in Brisbane. Outdated zoning and grid rules also slow down new housing and storage.
               </p>
             </div>
             <div class="bottleneck-cell" id="bottleneck-data">
               <div class="bottleneck-label">03 &middot; Hidden &amp; scattered data</div>
               <h3>Public records split across silos</h3>
               <p>
-                Supermarket unit prices, postcode insurance quotes, and hospital &ldquo;wait-to-wait&rdquo; queues are not published openly at all, and federal agencies refuse <span class="num">24.8%</span> of FOI requests outright.
+                Supermarket unit prices, postcode insurance quotes, and hospital &ldquo;wait-to-wait&rdquo; queues are not published openly at all, and federal agencies refuse <span class="num" data-src="health_env_integrity:oaic_foi.national_summary.refused_pct" data-fmt="pct1" data-label="Federal FOI requests refused outright (OAIC)">24.8%</span> of FOI requests outright.
               </p>
             </div>
             <div class="bottleneck-cell" id="bottleneck-pipelines">
               <div class="bottleneck-label">04 &middot; Corporate &amp; donor leverage</div>
               <h3>Lobbying pressure and narrow tenders</h3>
               <p>
-                Political parties disclosed <span class="num">$917.3M</span> in receipts, <span class="num">62.3%</span> of sampled AusTender contracts went through limited tender, <span class="num">26.7%</span> of large corporations paid <span class="num">$0</span> income tax, and Mining took <span class="num">47.3%</span> of <span class="num">$9.81B</span> in Fuel Tax Credits.
+                Political parties disclosed <span class="num" data-src="money_and_da:aec.summary.total_disclosed_party_receipts_aud" data-fmt="aud_m1" data-label="AEC disclosed political party receipts (FY 2024-25)">$917.3M</span> in receipts, <span class="num" data-src="money_and_da:austender.summary.limited_pct" data-fmt="pct1" data-label="AusTender sampled contracts awarded via limited tender">62.3%</span> of sampled AusTender contracts went through limited tender, <span class="num" data-src="health_env_integrity:ato_tax_transparency.summary.zero_tax_share_pct" data-fmt="pct1" data-label="Large corporations paying $0 income tax (ATO)">26.7%</span> of large corporations paid <span class="num" data-literal="true">$0</span> income tax, and Mining took <span class="num" data-stat="fuel.ftc_mining_share_pct">47.3%</span> of <span class="num" data-stat="fuel.ftc_paid_bn">$9.80B</span> in Fuel Tax Credits.
               </p>
             </div>
           </div>
@@ -517,7 +518,7 @@
                   <span class="bench-focus">Housing &amp; public transport</span>
                 </td>
                 <td class="bench-outcome">
-                  Roughly <span class="num">60%</span> of residents live in municipal flats (<span class="num">~220,000</span> homes) or limited-profit association dwellings (<span class="num">~200,000</span> homes) with broad income eligibility, anchoring rents across the whole city. Paired with a <span class="num">&euro;365</span> annual public transport pass covering frequent trams, buses, and metro lines.
+                  Roughly <span data-literal="true">60%</span> of residents live in municipal flats (<span data-literal="true">~220,000</span> homes) or limited-profit association dwellings (<span data-literal="true">~200,000</span> homes) with broad income eligibility, anchoring rents across the whole city. Paired with a &euro;365 annual public transport pass covering frequent trams, buses, and metro lines.
                 </td>
                 <td class="bench-caveat">
                   Built through decades of steady public land banking and dedicated housing funding; municipal flats carry residency waiting rules for newcomers.
@@ -529,7 +530,7 @@
                   <span class="bench-focus">Housing supply</span>
                 </td>
                 <td class="bench-outcome">
-                  Japan&rsquo;s national planning rules use <span class="num">12</span> standard zones that automatically allow apartments and shops near train stations, so local councils cannot block projects that meet the code. Greater Tokyo regularly starts over <span class="num">130,000</span> homes a year, keeping real rents broadly flat for decades.
+                  Japan&rsquo;s national planning rules use 12 standard zones that automatically allow apartments and shops near train stations, so local councils cannot block projects that meet the code. Greater Tokyo regularly starts over <span data-literal="true">130,000</span> homes a year, keeping real rents broadly flat for decades.
                 </td>
                 <td class="bench-caveat">
                   Average dwellings are smaller than Australian houses, with denser streetscapes and less local veto over neighbouring building height.
@@ -541,10 +542,10 @@
                   <span class="bench-focus">Homelessness &amp; warmth</span>
                 </td>
                 <td class="bench-outcome">
-                  A national Housing First program replaced temporary congregate shelters with permanent self-contained flats plus mental health and addiction support, cutting chronic homelessness by about <span class="num">68%</span> from <span class="num">2008</span> onward. Strict Nordic building codes also keep homes warm in deep winter.
+                  A national Housing First program replaced temporary congregate shelters with permanent self-contained flats plus mental health and addiction support, cutting chronic homelessness by about <span data-literal="true">68%</span> from 2008 onward. Strict Nordic building codes also keep homes warm in deep winter.
                 </td>
                 <td class="bench-caveat">
-                  Requires steady supply of small affordable units; inflation and benefit tightening after <span class="num">2023</span> caused a modest uptick, showing funding continuity matters.
+                  Requires steady supply of small affordable units; inflation and benefit tightening after 2023 caused a modest uptick, showing funding continuity matters.
                 </td>
               </tr>
               <tr id="benchmark-norway">
@@ -553,7 +554,7 @@
                   <span class="bench-focus">Resource wealth &amp; grid</span>
                 </td>
                 <td class="bench-outcome">
-                  Captures public natural resource revenues into a citizen sovereign wealth fund (now above <span class="num">USD 1.7</span> trillion, invested offshore with a disciplined <span class="num">~3%</span> annual budget drawdown rule), alongside a near-<span class="num">100%</span> hydro electricity grid and world-leading electric vehicle uptake.
+                  Captures public natural resource revenues into a citizen sovereign wealth fund (now above <span data-literal="true">USD 1.7 trillion</span>, invested offshore with a disciplined <span data-literal="true">~3%</span> annual budget drawdown rule), alongside a <span data-literal="true">near-100%</span> hydro electricity grid and world-leading electric vehicle uptake.
                 </td>
                 <td class="bench-caveat">
                   Still exports fossil fuels abroad while running cleanly at home; keeping the drawdown limit intact takes sustained cross-party discipline.
@@ -565,7 +566,7 @@
                   <span class="bench-focus">Clean power &amp; public floor</span>
                 </td>
                 <td class="bench-outcome">
-                  A <span class="num">2008</span> cross-party energy pact lifted renewables (wind, hydro, biomass, and solar) to roughly <span class="num">98%</span> of electricity and turned the grid into a net clean-power exporter. Uruguay also pairs universal integrated healthcare (SNIS) and free public education (including Plan Ceibal, which gives every public school student a free laptop or tablet and internet access) with Latin America&rsquo;s strongest democratic accountability.
+                  A 2008 cross-party energy pact lifted renewables (wind, hydro, biomass, and solar) to roughly <span data-literal="true">98%</span> of electricity and turned the grid into a net clean-power exporter. Uruguay also pairs universal integrated healthcare (SNIS) and free public education (including Plan Ceibal, which gives every public school student a free laptop or tablet and internet access) with Latin America&rsquo;s strongest democratic accountability.
                 </td>
                 <td class="bench-caveat">
                   High retail living costs relative to local wages, lower upper-secondary school completion rates, and urban security pressures remain ongoing problems.
@@ -601,24 +602,24 @@
         <div class="section-body">
           <h2>Parliamentary Spotlight &amp; what is queued next</h2>
           <p>
-            Speeches and press releases get most of the coverage; floor votes show where MPs actually landed. We checked <span class="num">10</span> substantive <span class="num">2026</span> House bill readings and amendments verbatim in Hansard XML, alongside live Parliament of Australia sitting dates, queued bills, and open Senate inquiries.
+            Speeches and press releases get most of the coverage; floor votes show where MPs actually landed. We checked <span class="num" data-src="bills_spotlight:window.spotlight_bills_count" data-fmt="num0" data-label="Substantive 2026 House bills and amendments verified">10</span> substantive <span class="num" data-literal="true">2026</span> House bill readings and amendments verbatim in Hansard XML, alongside live Parliament of Australia sitting dates, queued bills, and open Senate inquiries.
           </p>
 
           <div class="parliament-teaser-box">
             <div class="parliament-teaser-grid" role="list" aria-label="2026 Parliamentary record summary">
               <div class="parliament-teaser-tile" role="listitem">
-                <span class="parliament-teaser-num is-warn">7 defeated &middot; 3 passed</span>
+                <span class="parliament-teaser-num is-warn"><span data-stat="parliament.spotlight_defeated_count">7 of 10</span> defeated</span>
                 <span class="parliament-teaser-lbl">10 verified 2026 House divisions</span>
-                <span class="parliament-teaser-note">Crossbench bids on the $1 PBS discount (7 Aye), specialist fee transparency (9 Aye), $50M corporate FTC cap (11 Aye), and 10-year gas export caps (8 Aye) all failed; three tax and consultation bills passed.</span>
+                <span class="parliament-teaser-note">Crossbench bids on the <span data-literal="true">$1</span> PBS discount (7 Aye), specialist fee transparency (9 Aye), <span data-literal="true">$50M</span> corporate FTC cap (11 Aye), and 10-year gas export caps (8 Aye) all failed; three tax and consultation bills passed.</span>
               </div>
               <div class="parliament-teaser-tile" role="listitem">
-                <span class="parliament-teaser-num is-warn">0 / 199 divisions</span>
+                <span class="parliament-teaser-num is-warn"><span data-stat="parliament.floor_gap_bills">0 of 199</span> divisions</span>
                 <span class="parliament-teaser-lbl">Housing, groceries &amp; insurance</span>
-                <span class="parliament-teaser-note">Across 40 sitting days and 10,965 speeches, no dedicated housing-titled, supermarket pricing, or insurance affordability bill reached a floor vote (despite 14.5% of speeches raising housing).</span>
+                <span class="parliament-teaser-note">Across 40 sitting days and <span data-src="parliament_attention:window.total_speeches" data-fmt="num0" data-label="Total 2026 House speeches indexed">10,965</span> speeches, no dedicated housing-titled, supermarket pricing, or insurance affordability bill reached a floor vote (despite <span data-src="parliament_attention:domain_summary[id=housing_shelter].speech_pct" data-fmt="pct1" data-label="Share of 2026 House speeches raising housing">14.5%</span> of speeches raising housing).</span>
               </div>
               <div class="parliament-teaser-tile" role="listitem">
                 <span class="parliament-teaser-num is-accent" id="teaser-next-sitting">2 to 5 Feb 2027</span>
-                <span class="parliament-teaser-lbl">Next sitting &middot; <span id="teaser-bills-inqs">121 bills &middot; 29 inquiries</span></span>
+                <span class="parliament-teaser-lbl">Next sitting &middot; <span id="teaser-bills-inqs"><span data-stat="parliament.active_aph_bills" data-stat-nomath="true">121</span> bills &middot; <span data-stat="parliament.open_senate_inquiries" data-stat-nomath="true">29</span> inquiries</span></span>
                 <span class="parliament-teaser-note">Both Houses resume in February 2027 with 121 active bills queued and 29 open Senate committee inquiries including Social Housing, Mortgage Offset Accounts, and Domestic Gas Reservation.</span>
               </div>
             </div>
@@ -654,7 +655,7 @@
               </p>
               <ul>
                 <li><strong>Overview and local detail:</strong> every topic pairs headline figures and a national map with charts and zoomed electorate comparisons.</li>
-                <li><strong>2026 Parliamentary Record:</strong> <span class="num">10</span> verified divisions plus live APH sitting dates, active bills, and open committee inquiries.</li>
+                <li><strong>2026 Parliamentary Record:</strong> <span class="num" data-src="bills_spotlight:window.spotlight_bills_count" data-fmt="num0" data-label="Substantive 2026 House divisions verified">10</span> verified divisions plus live APH sitting dates, active bills, and open committee inquiries.</li>
                 <li><strong>Observed global baselines:</strong> real international reference points alongside their practical trade-offs.</li>
               </ul>
               <div class="half-action">
@@ -663,15 +664,15 @@
             </div>
 
             <div class="half-panel map-panel">
-              <span class="half-kicker">2 &middot; <span class="num">62</span> layers &middot; <span class="num">30</span> official datasets</span>
+              <span class="half-kicker">2 &middot; <span class="num" data-stat="parliament.map_layers" data-stat-nomath="true">62</span> layers &middot; <span class="num" data-stat="parliament.datasets_tracked" data-stat-nomath="true">31</span> official datasets</span>
               <h3>The Live Australia Map</h3>
               <p>
-                Opens to an overall <strong>&ldquo;How Are We Doing?&rdquo; Abundance Index (<span class="num">0&ndash;100</span>)</strong> across all <span class="num">150</span> electorates, with breadcrumb drill-down into <span class="num">6</span> graded categories, adjustable scoring sliders at every level, and clipped local suburb heat-maps:
+                Opens to an overall <strong>&ldquo;How Are We Doing?&rdquo; Abundance Index (<span class="num" data-literal="true">0&ndash;100</span>)</strong> across all <span class="num" data-literal="true">150</span> electorates, with breadcrumb drill-down into <span class="num" data-literal="true">6</span> graded categories, adjustable scoring sliders at every level, and clipped local suburb heat-maps:
               </p>
               <ul>
                 <li><strong>Six cascading categories:</strong> Housing, Income &amp; Safety Net, Medical, Education, Energy/Fuel/Food/Transport, and Environment &amp; Parliament.</li>
-                <li><strong>Sub-division local heat-map:</strong> <span class="num">2,454</span> SA2s, <span class="num">2,635</span> postcodes, <span class="num">331</span> SA3s, <span class="num">9,755</span> schools, and <span class="num">4,739</span> fuel stations.</li>
-                <li><strong>Parliament &amp; public money:</strong> per-bill <span class="num">2026</span> MP roll-call maps, local Hansard search, AusTender, AEC, ATO, WGEA, and NGER emissions.</li>
+                <li><strong>Sub-division local heat-map:</strong> <span class="num" data-src="building_approvals:national_totals.sa2s_mapped_spatial" data-fmt="num0" data-label="ABS SA2 statistical areas mapped">2,454</span> SA2s, <span class="num" data-literal="true">2,635</span> postcodes, <span class="num" data-literal="true">331</span> SA3s, <span class="num" data-stat="education.schools_mapped">9,755</span> schools, and <span class="num" data-src="fuel_and_excise:coverage_summary.total_ulp_stations" data-fmt="num0" data-label="Open-feed retail petrol stations mapped">4,739</span> fuel stations.</li>
+                <li><strong>Parliament &amp; public money:</strong> per-bill <span class="num" data-literal="true">2026</span> MP roll-call maps, local Hansard search, AusTender, AEC, ATO, WGEA, and NGER emissions.</li>
               </ul>
               <div class="half-action">
                 <a class="btn-primary" href="/map">Open the Live Map &rarr;</a>
@@ -685,7 +686,7 @@
                 We do not promote or favour any provider, we take no money or commissions from any company, and we run no tracking on this site. Everything here is built from publicly available government data to help Australians pay less on everyday bills and utilities:
               </p>
               <ul>
-                <li><strong>Electricity &amp; Solar Sharer Offer:</strong> live AER CDR Time-of-Use and <span class="num">$0/kWh</span> midday plans paired with AEMO wholesale curves.</li>
+                <li><strong>Electricity &amp; Solar Sharer Offer:</strong> live AER CDR Time-of-Use and <span class="num" data-literal="true">$0/kWh</span> midday plans paired with AEMO wholesale curves.</li>
                 <li><strong>Mortgages &amp; savings:</strong> live CDR Open Banking rates to check mortgage loyalty gaps and high-interest savings accounts.</li>
                 <li><strong>Fuel, NBN &amp; insurance:</strong> cheapest local stations, ACCC measured NBN speeds, PrivateHealth.gov.au Policy Finder, and APRA fund payout ratios.</li>
               </ul>
@@ -717,7 +718,7 @@
               <summary>How should I read the parliamentary votes and public records on the Live Map?</summary>
               <div class="faq-answer">
                 <p>
-                  Every number, council development application, contract notice, and Hansard speech links straight back to its official Australian source. In House of Representatives divisions, Hansard records only Ayes and Noes (there is no formal abstain vote and no official pairs list), so the Live Map and <a href="/topics/parliament">Parliamentary votes</a> separate same-day non-votes from full-day absences and keep the Speaker separate under Section <span class="num">40</span> of the Constitution. Newly created <span class="num">2025</span> electorates such as Bullwinkel are left blank on <span class="num">2021</span> Census layers with no estimated fill-in.
+                  Every number, council development application, contract notice, and Hansard speech links straight back to its official Australian source. In House of Representatives divisions, Hansard records only Ayes and Noes (there is no formal abstain vote and no official pairs list), so the Live Map and <a href="/topics/parliament">Parliamentary votes</a> separate same-day non-votes from full-day absences and keep the Speaker separate under Section <span class="num" data-literal="true">40</span> of the Constitution. Newly created <span class="num" data-literal="true">2025</span> electorates such as Bullwinkel are left blank on <span class="num" data-literal="true">2021</span> Census layers with no estimated fill-in.
                 </p>
               </div>
             </details>
@@ -736,7 +737,7 @@
             <div>
               <h3>Inspect the public record in your electorate</h3>
               <p>
-                Search all <span class="num">150</span> Australian federal divisions to view local suburb heat-maps, parliamentary votes, Hansard debates, council DAs, and public contracts linked directly to primary sources.
+                Search all <span class="num" data-literal="true">150</span> Australian federal divisions to view local suburb heat-maps, parliamentary votes, Hansard debates, council DAs, and public contracts linked directly to primary sources.
               </p>
             </div>
             <a class="btn-primary" href="/map">Explore the Live Australia Map &rarr;</a>
@@ -797,5 +798,6 @@
         .catch(function () {});
     })();
   </script>
+  <script defer src="/live-stats.js"></script>
 </body>
 </html>

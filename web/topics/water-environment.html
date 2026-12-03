@@ -6,7 +6,7 @@
   <title>Water &amp; Environment | openabundance.au</title>
   <meta
     name="description"
-    content="Australian water and environment baseline report: National Pollutant Inventory urban industrial density, 363.5 Mt NGER corporate Scope 1 emissions, 1,063 EPBC referrals, and the BOM basin-level water reporting gap."
+    content="Australian water and environment baseline report: National Pollutant Inventory urban industrial density, 363.5 Mt NGER corporate Scope 1 + 2 emissions, 1,063 EPBC referrals, and the BOM basin-level water reporting gap."
   />
   <link
     rel="icon"
@@ -14,6 +14,7 @@
     href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%230f5c52'/%3E%3Crect x='7' y='18' width='5' height='8' fill='%23faf9f5'/%3E%3Crect x='14' y='12' width='5' height='14' fill='%23faf9f5'/%3E%3Crect x='21' y='7' width='5' height='19' fill='%23faf9f5'/%3E%3C/svg%3E"
   />
   <link rel="stylesheet" href="/guide.css" />
+  <link rel="stylesheet" href="/live-stats.css" />
   <link rel="stylesheet" href="/static-map.css" />
   <link rel="stylesheet" href="/glossary.css" />
   <script src="/glossary.js" defer></script>
@@ -67,27 +68,27 @@
         <div class="section-body">
           <h2>Industrial sites cluster in inner-west suburbs while water data stays basin-only</h2>
           <p>
-            Universal baseline abundance requires clean air, safe water, and a stable climate alongside affordable housing and power. Across <span class="num">7,964</span> reporting facilities in the National Pollutant Inventory (NPI), industrial pollutant density is heavily concentrated in working-class and inner urban corridors, peaking at <span class="num">92.3</span> sites per <span class="num">100</span> km<sup>2</sup> in Fraser (<span class="num">90</span> sites), <span class="num">80.8</span> in Melbourne, and <span class="num">67.2</span> in Kingsford Smith.
+            Universal baseline abundance requires clean air, safe water, and a stable climate alongside affordable housing and power. Across <span class="num" data-src="health_env_integrity:national_summary.npi_facilities_mapped" data-fmt="num0" data-label="NPI reporting facilities mapped">7,964</span> reporting facilities in the National Pollutant Inventory (NPI), industrial pollutant density is heavily concentrated in working-class and inner urban corridors, peaking at <span class="num" data-stat="water_env.fraser_npi_density">92.3</span> sites per <span class="num" data-literal="true">100</span> km<sup>2</sup> in Fraser (<span class="num" data-src="health_env_integrity:by_division_key.fraser.npi_facilities.facility_count" data-fmt="num0" data-label="Fraser NPI facilities">90</span> sites), <span class="num" data-stat="water_env.melbourne_npi_density">80.8</span> in Melbourne, and <span class="num" data-stat="water_env.kingsfordsmith_npi_density">67.2</span> in Kingsford Smith.
           </p>
           <p>
-            At the national scale, <span class="num">398</span> major corporate emitters report <span class="num">363.5</span> Mt CO<sub>2</sub>-e of gross Scope 1 emissions under the Clean Energy Regulator&rsquo;s NGER register, while <span class="num">1,063</span> federal EPBC environmental referrals (<span class="num">2023</span>&ndash;<span class="num">2026</span>) split across <span class="num">370</span> renewable energy and grid projects, <span class="num">199</span> housing projects, <span class="num">199</span> transport projects, and <span class="num">186</span> mining and fossil-fuel proposals. By contrast, household water security and pricing remain published only at basin and utility level, not per electorate.
+            At the national scale, <span class="num" data-src="equity_survival:nger_emissions.summary.corporations_reported" data-fmt="num0" data-label="NGER reporting corporations">398</span> major corporate emitters report <span class="num" data-stat="water_env.nger_scope1_plus_2_mt">363.5 Mt</span> CO<sub>2</sub>-e of Scope 1 + 2 emissions (<span class="num" data-stat="water_env.nger_scope1_mt">294.6</span> Mt Scope 1 + <span class="num" data-stat="water_env.nger_scope2_mt">68.8</span> Mt Scope 2) under the Clean Energy Regulator&rsquo;s NGER register, while <span class="num" data-src="health_env_integrity:national_summary.epbc_referrals_mapped" data-fmt="num0" data-label="EPBC referrals mapped (2023-26)">1,063</span> federal EPBC environmental referrals (<span class="num" data-literal="true">2023</span>&ndash;<span class="num" data-literal="true">2026</span>) split across <span class="num" data-src="health_env_integrity:national_summary.epbc_by_category['Renewable Energy / Grid']" data-fmt="num0" data-label="EPBC renewable energy &amp; grid referrals">370</span> renewable energy and grid projects, <span class="num" data-src="health_env_integrity:national_summary.epbc_by_category['Housing / Urban Development']" data-fmt="num0" data-label="EPBC housing &amp; urban referrals">199</span> housing projects, <span class="num" data-src="health_env_integrity:national_summary.epbc_by_category['Transport / Infrastructure']" data-fmt="num0" data-label="EPBC transport &amp; infrastructure referrals">199</span> transport projects, and <span class="num" data-src="health_env_integrity:national_summary.epbc_by_category['Mining / Fossil Fuels']" data-fmt="num0" data-label="EPBC mining &amp; fossil-fuel referrals">186</span> mining and fossil-fuel proposals. By contrast, household water security and pricing remain published only at basin and utility level, not per electorate.
           </p>
 
           <div class="topic-kpi-grid" role="list" aria-label="Key water and environment indicators">
             <div class="chapter-stat" role="listitem">
               <span class="chapter-stat-label">NPI facilities mapped</span>
-              <strong class="chapter-stat-val is-ochre">7,964</strong>
-              <span class="chapter-stat-sub">Peaks at <span class="num">92.3</span> sites / <span class="num">100</span> km&sup2; in Fraser</span>
+              <strong class="chapter-stat-val is-ochre" data-src="health_env_integrity:national_summary.npi_facilities_mapped" data-fmt="num0" data-label="NPI reporting facilities mapped">7,964</strong>
+              <span class="chapter-stat-sub">Peaks at <span class="num" data-stat="water_env.fraser_npi_density">92.3</span> / <span class="num" data-literal="true">100</span> km&sup2; in Fraser (<span class="num" data-stat="water_env.fraser_vs_bradfield_npi_ratio">97&times;</span> Bradfield)</span>
             </div>
             <div class="chapter-stat" role="listitem">
-              <span class="chapter-stat-label">NGER corporate Scope 1</span>
-              <strong class="chapter-stat-val is-warn">363.5 Mt</strong>
-              <span class="chapter-stat-sub">CO<sub>2</sub>-e across <span class="num">398</span> major emitters (CER)</span>
+              <span class="chapter-stat-label">NGER Scope 1 + 2</span>
+              <strong class="chapter-stat-val is-warn" data-stat="water_env.nger_scope1_plus_2_mt">363.5 Mt</strong>
+              <span class="chapter-stat-sub">CO<sub>2</sub>-e across <span class="num" data-src="equity_survival:nger_emissions.summary.corporations_reported" data-fmt="num0" data-label="NGER reporting corporations">398</span> corporations (<span class="num" data-stat="water_env.nger_scope1_mt">294.6</span> S1 + <span class="num" data-stat="water_env.nger_scope2_mt">68.8</span> S2)</span>
             </div>
             <div class="chapter-stat" role="listitem">
               <span class="chapter-stat-label">EPBC referrals (2023&ndash;26)</span>
-              <strong class="chapter-stat-val is-accent">1,063</strong>
-              <span class="chapter-stat-sub"><span class="num">370</span> clean energy vs. <span class="num">186</span> mining/fossil</span>
+              <strong class="chapter-stat-val is-accent" data-src="health_env_integrity:national_summary.epbc_referrals_mapped" data-fmt="num0" data-label="EPBC referrals mapped (2023-26)">1,063</strong>
+              <span class="chapter-stat-sub"><span class="num" data-src="health_env_integrity:national_summary.epbc_by_category['Renewable Energy / Grid']" data-fmt="num0" data-label="EPBC renewable energy &amp; grid referrals">370</span> clean energy vs. <span class="num" data-src="health_env_integrity:national_summary.epbc_by_category['Mining / Fossil Fuels']" data-fmt="num0" data-label="EPBC mining &amp; fossil-fuel referrals">186</span> mining/fossil</span>
             </div>
             <div class="chapter-stat" role="listitem">
               <span class="chapter-stat-label">Electorate water data</span>
@@ -119,13 +120,13 @@
         <div class="section-body">
           <h2>Urban industrial exposure, EPBC project mix, and emissions accounting</h2>
           <p>
-            National emissions headlines often quote net figures that include modelled land-use carbon sinks (LULUCF). Pairing net figures against direct corporate reporting under the Clean Energy Regulator&rsquo;s NGER register (<span class="num">363.5</span> Mt CO<sub>2</sub>-e across <span class="num">398</span> major emitters) and site-level NPI coordinates shows where industrial emissions physically sit. In federal environmental assessments under the EPBC Act (<span class="num">1,063</span> mapped referrals across <span class="num">121</span> divisions), renewable energy and grid projects (<span class="num">370</span>) now represent the single largest category ahead of housing (<span class="num">199</span>), transport (<span class="num">199</span>), and mining and fossil fuels (<span class="num">186</span>).
+            National emissions headlines often quote net figures that include modelled land-use carbon sinks (LULUCF). Pairing net figures against direct corporate reporting under the Clean Energy Regulator&rsquo;s NGER register (<span class="num" data-stat="water_env.nger_scope1_plus_2_mt">363.5 Mt</span> CO<sub>2</sub>-e Scope 1 + 2 across <span class="num" data-src="equity_survival:nger_emissions.summary.corporations_reported" data-fmt="num0" data-label="NGER reporting corporations">398</span> major emitters: <span class="num" data-stat="water_env.nger_scope1_mt">294.6</span> Mt Scope 1 and <span class="num" data-stat="water_env.nger_scope2_mt">68.8</span> Mt Scope 2) and site-level NPI coordinates shows where industrial emissions physically sit. In federal environmental assessments under the EPBC Act (<span class="num" data-src="health_env_integrity:national_summary.epbc_referrals_mapped" data-fmt="num0" data-label="EPBC referrals mapped">1,063</span> mapped referrals across <span class="num" data-src="health_env_integrity:national_summary.divisions_with_epbc_referrals" data-fmt="num0" data-label="Divisions with EPBC referrals">121</span> divisions), renewable energy and grid projects (<span class="num" data-src="health_env_integrity:national_summary.epbc_by_category['Renewable Energy / Grid']" data-fmt="num0" data-label="EPBC renewable energy &amp; grid referrals">370</span>) now represent the single largest category ahead of housing (<span class="num" data-src="health_env_integrity:national_summary.epbc_by_category['Housing / Urban Development']" data-fmt="num0" data-label="EPBC housing &amp; urban referrals">199</span>), transport (<span class="num" data-src="health_env_integrity:national_summary.epbc_by_category['Transport / Infrastructure']" data-fmt="num0" data-label="EPBC transport &amp; infrastructure referrals">199</span>), and mining and fossil fuels (<span class="num" data-src="health_env_integrity:national_summary.epbc_by_category['Mining / Fossil Fuels']" data-fmt="num0" data-label="EPBC mining &amp; fossil-fuel referrals">186</span>).
           </p>
 
           <figure class="compact-figure" id="figure-env-npi">
             <figcaption>
               <p class="compact-figure-title">Figure 1. Urban industrial pollutant density (NPI sites / 100 km&sup2;) and EPBC referral breakdown</p>
-              <p class="compact-figure-sub">DCCEEW National Pollutant Inventory (7,964 facilities) and federal EPBC Act referrals (2023&ndash;2026, 1,063 mapped).</p>
+              <p class="compact-figure-sub">DCCEEW National Pollutant Inventory (<span data-src="health_env_integrity:national_summary.npi_facilities_mapped" data-fmt="num0" data-label="NPI reporting facilities mapped">7,964</span> facilities) and federal EPBC Act referrals (2023&ndash;2026, <span data-src="health_env_integrity:national_summary.epbc_referrals_mapped" data-fmt="num0" data-label="EPBC referrals mapped">1,063</span> mapped).</p>
             </figcaption>
 
             <div class="mini-compare-grid">
@@ -136,29 +137,29 @@
                 </div>
                 <div class="mini-bars">
                   <div class="mini-bar-row">
-                    <span class="mini-bar-label">Fraser <small>90 sites</small></span>
+                    <span class="mini-bar-label">Fraser <small><span data-src="health_env_integrity:by_division_key.fraser.npi_facilities.facility_count" data-fmt="num0" data-label="Fraser NPI facilities">90</span> sites</small></span>
                     <div class="mini-bar-track"><div class="mini-bar-fill fill-warn" style="width: 100%"></div></div>
-                    <span class="mini-bar-val is-warn num">92.3</span>
+                    <span class="mini-bar-val is-warn num" data-stat="water_env.fraser_npi_density">92.3</span>
                   </div>
                   <div class="mini-bar-row">
-                    <span class="mini-bar-label">Melbourne <small>32 sites</small></span>
+                    <span class="mini-bar-label">Melbourne <small><span data-src="health_env_integrity:by_division_key.melbourne.npi_facilities.facility_count" data-fmt="num0" data-label="Melbourne NPI facilities">32</span> sites</small></span>
                     <div class="mini-bar-track"><div class="mini-bar-fill fill-warn" style="width: 87.5%"></div></div>
-                    <span class="mini-bar-val num">80.8</span>
+                    <span class="mini-bar-val num" data-stat="water_env.melbourne_npi_density">80.8</span>
                   </div>
                   <div class="mini-bar-row">
-                    <span class="mini-bar-label">Kingsford Smith <small>41 sites</small></span>
+                    <span class="mini-bar-label">Kingsford Smith <small><span data-src="health_env_integrity:by_division_key.kingsfordsmith.npi_facilities.facility_count" data-fmt="num0" data-label="Kingsford Smith NPI facilities">41</span> sites</small></span>
                     <div class="mini-bar-track"><div class="mini-bar-fill fill-ochre" style="width: 72.8%"></div></div>
-                    <span class="mini-bar-val num">67.2</span>
+                    <span class="mini-bar-val num" data-stat="water_env.kingsfordsmith_npi_density">67.2</span>
                   </div>
                   <div class="mini-bar-row">
-                    <span class="mini-bar-label">Isaacs <small>106 sites</small></span>
+                    <span class="mini-bar-label">Isaacs <small><span data-src="health_env_integrity:by_division_key.isaacs.npi_facilities.facility_count" data-fmt="num0" data-label="Isaacs NPI facilities">106</span> sites</small></span>
                     <div class="mini-bar-track"><div class="mini-bar-fill fill-ochre" style="width: 72.6%"></div></div>
-                    <span class="mini-bar-val num">67.0</span>
+                    <span class="mini-bar-val num" data-stat="water_env.isaacs_npi_density">67.0</span>
                   </div>
                   <div class="mini-bar-row">
-                    <span class="mini-bar-label">Hotham <small>53 sites</small></span>
+                    <span class="mini-bar-label">Hotham <small><span data-src="health_env_integrity:by_division_key.hotham.npi_facilities.facility_count" data-fmt="num0" data-label="Hotham NPI facilities">53</span> sites</small></span>
                     <div class="mini-bar-track"><div class="mini-bar-fill fill-ochre" style="width: 71.2%"></div></div>
-                    <span class="mini-bar-val num">65.7</span>
+                    <span class="mini-bar-val num" data-stat="water_env.hotham_npi_density">65.7</span>
                   </div>
                 </div>
               </div>
@@ -166,33 +167,33 @@
               <div class="mini-panel">
                 <div class="mini-panel-head">
                   <h3 class="mini-panel-title">EPBC federal referrals (2023&ndash;26)</h3>
-                  <span class="mini-panel-tag">1,063 mapped</span>
+                  <span class="mini-panel-tag"><span data-src="health_env_integrity:national_summary.epbc_referrals_mapped" data-fmt="num0" data-label="EPBC referrals mapped">1,063</span> mapped</span>
                 </div>
                 <div class="mini-bars">
                   <div class="mini-bar-row">
                     <span class="mini-bar-label">Renewable / Grid</span>
                     <div class="mini-bar-track"><div class="mini-bar-fill fill-good" style="width: 100%"></div></div>
-                    <span class="mini-bar-val is-good num">370</span>
+                    <span class="mini-bar-val is-good num" data-src="health_env_integrity:national_summary.epbc_by_category['Renewable Energy / Grid']" data-fmt="num0" data-label="EPBC renewable energy &amp; grid referrals">370</span>
                   </div>
                   <div class="mini-bar-row">
                     <span class="mini-bar-label">Housing / Urban</span>
                     <div class="mini-bar-track"><div class="mini-bar-fill" style="width: 53.8%"></div></div>
-                    <span class="mini-bar-val num">199</span>
+                    <span class="mini-bar-val num" data-src="health_env_integrity:national_summary.epbc_by_category['Housing / Urban Development']" data-fmt="num0" data-label="EPBC housing &amp; urban referrals">199</span>
                   </div>
                   <div class="mini-bar-row">
                     <span class="mini-bar-label">Transport / Infra</span>
                     <div class="mini-bar-track"><div class="mini-bar-fill" style="width: 53.8%"></div></div>
-                    <span class="mini-bar-val num">199</span>
+                    <span class="mini-bar-val num" data-src="health_env_integrity:national_summary.epbc_by_category['Transport / Infrastructure']" data-fmt="num0" data-label="EPBC transport &amp; infrastructure referrals">199</span>
                   </div>
                   <div class="mini-bar-row">
                     <span class="mini-bar-label">Mining / Fossil</span>
                     <div class="mini-bar-track"><div class="mini-bar-fill fill-warn" style="width: 50.3%"></div></div>
-                    <span class="mini-bar-val is-warn num">186</span>
+                    <span class="mini-bar-val is-warn num" data-src="health_env_integrity:national_summary.epbc_by_category['Mining / Fossil Fuels']" data-fmt="num0" data-label="EPBC mining &amp; fossil-fuel referrals">186</span>
                   </div>
                   <div class="mini-bar-row">
                     <span class="mini-bar-label">Other referrals</span>
                     <div class="mini-bar-track"><div class="mini-bar-fill fill-muted" style="width: 29.5%"></div></div>
-                    <span class="mini-bar-val num">109</span>
+                    <span class="mini-bar-val num" data-src="health_env_integrity:national_summary.epbc_by_category.Other" data-fmt="num0" data-label="EPBC other referrals">109</span>
                   </div>
                 </div>
               </div>
@@ -201,7 +202,7 @@
 
           <h3>90 industrial sites in Fraser vs. 1 in Bradfield</h3>
           <p>
-            Comparing two suburban electorates of almost identical physical size shows how unevenly industrial pollution exposure sits across Australian cities. In Melbourne&rsquo;s inner-west electorate of Fraser (<span class="num">97.5</span> km<sup>2</sup>), <span class="num">90</span> NPI-reporting facilities sit inside the division (<span class="num">92.3</span> sites per <span class="num">100</span> km<sup>2</sup>, Australia&rsquo;s highest density). In Sydney&rsquo;s north-shore seat of Bradfield (<span class="num">104.7</span> km<sup>2</sup>), just <span class="num">1</span> NPI facility operates (<span class="num">1.0</span> site per <span class="num">100</span> km<sup>2</sup>, a <span class="num">92</span>&times; contrast). Alongside industrial air exposure, Bureau of Meteorology catchment storage is still published only at river-basin level without electorate-level water-tariff comparison, and rental housing registers do not measure winter or heatwave thermal safety.
+            Comparing two suburban electorates of almost identical physical size shows how unevenly industrial pollution exposure sits across Australian cities. In Melbourne&rsquo;s inner-west electorate of Fraser (<span class="num" data-src="divisions_dataset:divisions.fraser.area_sqkm" data-fmt="num1" data-label="Fraser land area (km&sup2;)">97.5</span> km<sup>2</sup>), <span class="num" data-src="health_env_integrity:by_division_key.fraser.npi_facilities.facility_count" data-fmt="num0" data-label="Fraser NPI facilities">90</span> NPI-reporting facilities sit inside the division (<span class="num" data-stat="water_env.fraser_npi_density">92.3</span> sites per <span class="num" data-literal="true">100</span> km<sup>2</sup>, Australia&rsquo;s highest density). In Sydney&rsquo;s north-shore seat of Bradfield (<span class="num" data-src="divisions_dataset:divisions.bradfield.area_sqkm" data-fmt="num1" data-label="Bradfield land area (km&sup2;)">104.7</span> km<sup>2</sup>), just <span class="num" data-src="health_env_integrity:by_division_key.bradfield.npi_facilities.facility_count" data-fmt="num0" data-label="Bradfield NPI facilities">1</span> NPI facility operates (<span class="num" data-stat="water_env.bradfield_npi_density">0.96</span> sites per <span class="num" data-literal="true">100</span> km<sup>2</sup>, a <span class="num" data-stat="water_env.fraser_vs_bradfield_npi_ratio">97&times;</span> contrast). Alongside industrial air exposure, Bureau of Meteorology catchment storage is still published only at river-basin level without electorate-level water-tariff comparison, and rental housing registers do not measure winter or heatwave thermal safety.
           </p>
 
           <div class="topic-map-slot">
@@ -213,7 +214,7 @@
               data-title-a="Fraser, VIC"
               data-title-b="Bradfield, NSW"
               data-title="Fraser (90 sites) vs. Bradfield (1 site)"
-              data-caption="Two metro seats of nearly equal size (97.5 vs. 104.7 km&sup2;) with a 92x gap in NPI site density"
+              data-caption="Two metro seats of nearly equal size (97.5 vs. 104.7 km&sup2;) with a 97x gap in NPI site density"
             ></div>
           </div>
 
@@ -224,10 +225,10 @@
               <div class="explainer-card">
                 <h4>What triggers National Pollutant Inventory (NPI) reporting and an EPBC referral?</h4>
                 <p>
-                  Under the federal <strong>National Pollutant Inventory (NPI)</strong>, any industrial facility (factories, metal coaters, fuel depots, power stations, quarries, or large hospitals) that uses or emits more than a statutory threshold of <span class="num">93</span> listed toxic substances to air, water, or land must report its site coordinates and annual emissions publicly.
+                  Under the federal <strong>National Pollutant Inventory (NPI)</strong>, any industrial facility (factories, metal coaters, fuel depots, power stations, quarries, or large hospitals) that uses or emits more than a statutory threshold of <span class="num" data-literal="true">93</span> listed toxic substances to air, water, or land must report its site coordinates and annual emissions publicly.
                 </p>
                 <p>
-                  An <strong>EPBC Act referral</strong> is triggered whenever <strong>any</strong> major project may affect a matter of national environmental significance (such as threatened species habitats, wetlands, or water resources). That includes <strong>both</strong> renewable wind, solar, and transmission projects (<span class="num">370</span> referrals) and coal, gas, or mineral mines (<span class="num">186</span> referrals), which is why referral counts show total federal assessment workload, not fossil approvals alone.
+                  An <strong>EPBC Act referral</strong> is triggered whenever <strong>any</strong> major project may affect a matter of national environmental significance (such as threatened species habitats, wetlands, or water resources). That includes <strong>both</strong> renewable wind, solar, and transmission projects (<span class="num" data-src="health_env_integrity:national_summary.epbc_by_category['Renewable Energy / Grid']" data-fmt="num0" data-label="EPBC renewable energy &amp; grid referrals">370</span> referrals) and coal, gas, or mineral mines (<span class="num" data-src="health_env_integrity:national_summary.epbc_by_category['Mining / Fossil Fuels']" data-fmt="num0" data-label="EPBC mining &amp; fossil-fuel referrals">186</span> referrals), which is why referral counts show total federal assessment workload, not fossil approvals alone.
                 </p>
               </div>
 
@@ -285,5 +286,6 @@
       </div>
     </div>
   </footer>
+  <script defer src="/live-stats.js"></script>
 </body>
 </html>

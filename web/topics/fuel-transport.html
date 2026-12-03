@@ -14,6 +14,7 @@
     href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%230f5c52'/%3E%3Crect x='7' y='18' width='5' height='8' fill='%23faf9f5'/%3E%3Crect x='14' y='12' width='5' height='14' fill='%23faf9f5'/%3E%3Crect x='21' y='7' width='5' height='19' fill='%23faf9f5'/%3E%3C/svg%3E"
   />
   <link rel="stylesheet" href="/guide.css" />
+  <link rel="stylesheet" href="/live-stats.css" />
   <link rel="stylesheet" href="/static-map.css" />
   <link rel="stylesheet" href="/glossary.css" />
   <script src="/glossary.js" defer></script>
@@ -44,7 +45,7 @@
           <span class="crumb-sep" aria-hidden="true">&rsaquo;</span>
           <span aria-current="page">Fuel &amp; Transport</span>
         </nav>
-        <p class="kicker">Topic Report 06 &middot; Live across 4,739 stations &amp; 150 seats</p>
+        <p class="kicker">Topic Report 06 &middot; Live across <span data-src="fuel_and_excise:coverage_summary.total_ulp_stations" data-fmt="num0" data-label="Open-feed petrol stations">4,739</span> stations &amp; 150 seats</p>
         <h1>Fuel &amp; Transport</h1>
         <p class="topic-standfirst">
           Where every cent of a litre of petrol actually goes, how fuel excise and Fuel Tax Credits reconcile against public road spending, and which electorates are locked into car commuting.
@@ -66,34 +67,34 @@
           <span class="section-tag">Executive Summary</span>
         </div>
         <div class="section-body">
-          <h2>Petrol taxes fall $12.02B short of total public road spending</h2>
+          <h2>Petrol taxes fall <span data-stat="fuel.net_road_funding_gap_bn">-$12.02B</span> short of total public road spending</h2>
           <p>
-            Across <span class="num">4,739</span> open-feed petrol stations in WA, Queensland, NSW, and the ACT, observed median unleaded petrol sits at <span class="num">199.9</span> c/L: <span class="num">113.4</span> c/L wholesale ex-tax (<span class="num">56.7%</span>), <span class="num">53.7</span> c/L federal excise (<span class="num">26.9%</span>), <span class="num">18.2</span> c/L GST (<span class="num">9.1%</span>), and <span class="num">14.6</span> c/L gross retail margin ex-GST above the AIP Terminal Gate Price (<span class="num">7.3%</span>).
+            Across <span class="num" data-src="fuel_and_excise:coverage_summary.total_ulp_stations" data-fmt="num0" data-label="Open-feed petrol stations">4,739</span> open-feed petrol stations in WA, Queensland, NSW, and the ACT, observed median unleaded petrol sits at <span class="num" data-src="fuel_and_excise:bowser_breakdown_national.observed_median_retail_ulp_cpl" data-fmt="num1" data-label="Observed median retail ULP (c/L)">199.9</span> c/L: <span class="num" data-src="fuel_and_excise:bowser_breakdown_national.wholesale_ex_tax_cpl" data-fmt="num1" data-label="Wholesale ex-tax petrol price (c/L)">113.4</span> c/L wholesale ex-tax (<span class="num" data-stat="fuel.bowser_wholesale_share_pct">56.7%</span>), <span class="num" data-stat="fuel.statutory_excise_cpl">53.7 c/L</span> federal excise (<span class="num" data-stat="fuel.bowser_excise_share_pct">26.9%</span>), <span class="num" data-src="fuel_and_excise:bowser_breakdown_national.gst_cpl" data-fmt="num1" data-label="GST component of retail ULP (c/L)">18.2</span> c/L GST (<span class="num" data-stat="fuel.bowser_gst_share_pct">9.1%</span>), and <span class="num" data-src="fuel_and_excise:bowser_breakdown_national.gross_retail_margin_ex_gst_cpl" data-fmt="num1" data-label="Gross retail margin ex-GST (c/L)">14.6</span> c/L gross retail margin ex-GST above the AIP Terminal Gate Price (<span class="num" data-stat="fuel.bowser_margin_share_pct">7.3%</span>).
           </p>
           <p>
-            On the budget side, ATO FY <span class="num">2024</span>&ndash;<span class="num">25</span> accounts show <span class="num">$25.88B</span> in gross petroleum excise minus <span class="num">$9.81B</span> in Fuel Tax Credits (<span class="num">47.3%</span> to Mining), leaving <span class="num">$16.07B</span> net. Against that, BITRE records <span class="num">$43.81B</span> in total public road spending across all three tiers of government (an all-government net funding shortfall of <span class="num">-$12.02B</span> after state rego and road taxes). Nationally, only <span class="num">11.4%</span> of commuters walk, cycle, or take public transport.
+            On the budget side, ATO FY <span class="num" data-literal="true">2024</span>&ndash;<span class="num" data-literal="true">25</span> accounts show <span class="num" data-stat="fuel.gross_excise_bn">$25.88B</span> in gross petroleum excise minus <span class="num" data-stat="fuel.ftc_paid_bn">$9.80B</span> in Fuel Tax Credits (<span class="num" data-stat="fuel.ftc_mining_share_pct">47.3%</span> to Mining), leaving <span class="num" data-stat="fuel.net_excise_bn">$16.07B</span> net. Against that, BITRE records <span class="num" data-src="fuel_and_excise:excise_and_roads.bitre_fy2023_24_roads_reconciliation.expenditure_by_tier_aud_m.total_public_road_spend" data-scale="0.001" data-fmt="aud_bn2" data-label="Total public road spend (all tiers)">$43.81B</span> in total public road spending across all three tiers of government (an all-government net funding shortfall of <span class="num" data-stat="fuel.net_road_funding_gap_bn">-$12.02B</span> after state rego and road taxes). Nationally, only <span class="num" data-src="mobility_waits:national_summary.commute.transit_and_active_pct" data-fmt="pct1" data-label="Public transit &amp; active commuters">11.4%</span> of commuters walk, cycle, or take public transport.
           </p>
 
           <div class="topic-kpi-grid" role="list" aria-label="Key fuel and transport indicators">
             <div class="chapter-stat" role="listitem">
               <span class="chapter-stat-label">Median retail ULP</span>
-              <strong class="chapter-stat-val is-ochre">199.9 c/L</strong>
-              <span class="chapter-stat-sub"><span class="num">36.0%</span> tax share; <span class="num">14.6</span> c/L retail margin</span>
+              <strong class="chapter-stat-val is-ochre" data-src="fuel_and_excise:bowser_breakdown_national.observed_median_retail_ulp_cpl" data-fmt="cpl1" data-label="Observed median retail ULP">199.9 c/L</strong>
+              <span class="chapter-stat-sub"><span class="num" data-src="fuel_and_excise:bowser_breakdown_national.total_tax_share_pct" data-fmt="pct1" data-label="Total tax share of retail ULP">36.0%</span> tax share; <span class="num" data-src="fuel_and_excise:bowser_breakdown_national.gross_retail_margin_ex_gst_cpl" data-fmt="num1" data-label="Gross retail margin ex-GST (c/L)">14.6</span> c/L retail margin</span>
             </div>
             <div class="chapter-stat" role="listitem">
               <span class="chapter-stat-label">Net federal fuel excise</span>
-              <strong class="chapter-stat-val">$16.07B</strong>
-              <span class="chapter-stat-sub"><span class="num">$25.88B</span> gross less <span class="num">$9.81B</span> FTC (<span class="num">47.3%</span> Mining)</span>
+              <strong class="chapter-stat-val" data-stat="fuel.net_excise_bn">$16.07B</strong>
+              <span class="chapter-stat-sub"><span class="num" data-stat="fuel.gross_excise_bn">$25.88B</span> gross less <span class="num" data-stat="fuel.ftc_paid_bn">$9.80B</span> FTC (<span class="num" data-stat="fuel.ftc_mining_share_pct">47.3%</span> Mining)</span>
             </div>
             <div class="chapter-stat" role="listitem">
               <span class="chapter-stat-label">Public road net balance</span>
-              <strong class="chapter-stat-val is-warn">-$12.02B</strong>
-              <span class="chapter-stat-sub"><span class="num">$31.79B</span> public road taxes vs. <span class="num">$43.81B</span> spend</span>
+              <strong class="chapter-stat-val is-warn" data-stat="fuel.net_road_funding_gap_bn">-$12.02B</strong>
+              <span class="chapter-stat-sub"><span class="num" data-src="fuel_and_excise:excise_and_roads.bitre_fy2023_24_roads_reconciliation.taxes_and_charges_aud_m.total_public_road_taxes" data-scale="0.001" data-fmt="aud_bn2" data-label="Total public road taxes (BITRE)">$31.79B</span> public road taxes vs. <span class="num" data-src="fuel_and_excise:excise_and_roads.bitre_fy2023_24_roads_reconciliation.expenditure_by_tier_aud_m.total_public_road_spend" data-scale="0.001" data-fmt="aud_bn2" data-label="Total public road spend (BITRE)">$43.81B</span> spend</span>
             </div>
             <div class="chapter-stat" role="listitem">
-              <span class="chapter-stat-label">Car-locked commute gap</span>
-              <strong class="chapter-stat-val is-warn">5&times; gap</strong>
-              <span class="chapter-stat-sub"><span class="num">87.6%</span> in Hinkler vs. <span class="num">17.3%</span> in Sydney</span>
+              <span class="chapter-stat-label">Car-commuter ratio</span>
+              <strong class="chapter-stat-val is-warn" data-stat="fuel.hinkler_vs_sydney_car_ratio">2.2&times;</strong>
+              <span class="chapter-stat-sub">Commuters by car: Hinkler <span class="num" data-src="mobility_waits:by_division_key.hinkler.commute.car_pct" data-fmt="pct1" data-label="Hinkler car commuters">94.2%</span> vs. Sydney <span class="num" data-src="mobility_waits:by_division_key.sydney.commute.car_pct" data-fmt="pct1" data-label="Sydney car commuters">42.0%</span></span>
             </div>
           </div>
 
@@ -120,31 +121,31 @@
         <div class="section-body">
           <h2>Where a litre of petrol goes, and how road funding adds up</h2>
           <p>
-            Public debate around fuel excise often mixes up federal general revenue with state and council road budgets. Separating ATO FY <span class="num">2024</span>&ndash;<span class="num">25</span> petroleum excise from BITRE&rsquo;s FY <span class="num">2023</span>&ndash;<span class="num">24</span> all-government road reconciliation shows both sides clearly: Canberra collects <span class="num">+$5.67B</span> more in road-related fuel excise than it spends directly on roads, while states and local councils carry <span class="num">$34.09B</span> of the <span class="num">$43.81B</span> road bill, leaving an all-government net public shortfall of <span class="num">-$12.02B</span>.
+            Public debate around fuel excise often mixes up federal general revenue with state and council road budgets. Separating ATO FY <span class="num" data-literal="true">2024</span>&ndash;<span class="num" data-literal="true">25</span> petroleum excise from BITRE&rsquo;s FY <span class="num" data-literal="true">2023</span>&ndash;<span class="num" data-literal="true">24</span> all-government road reconciliation shows both sides clearly: Canberra collects <span class="num" data-src="fuel_and_excise:excise_and_roads.bitre_fy2023_24_roads_reconciliation.reconciliation_aud_m.commonwealth_net_excise_minus_cth_road_spend" data-scale="0.001" data-fmt="aud_bn2" data-prefix="+" data-label="Federal excise surplus over Commonwealth road spend">+$5.67B</span> more in road-related fuel excise than it spends directly on roads, while states and local councils carry <span class="num" data-stat="fuel.state_local_road_spend_bn">$34.10B</span> of the <span class="num" data-src="fuel_and_excise:excise_and_roads.bitre_fy2023_24_roads_reconciliation.expenditure_by_tier_aud_m.total_public_road_spend" data-scale="0.001" data-fmt="aud_bn2" data-label="Total public road spend (all tiers)">$43.81B</span> road bill, leaving an all-government net public shortfall of <span class="num" data-stat="fuel.net_road_funding_gap_bn">-$12.02B</span>.
           </p>
 
           <figure class="compact-figure" id="figure-fuel-bowser">
             <figcaption>
               <p class="compact-figure-title">Figure 1. Bowser breakdown, fuel excise, and public road spending</p>
-              <p class="compact-figure-sub">Observed median ULP (4,739 stations vs. AIP TGP), ATO FY 2024&ndash;25 excise &amp; Fuel Tax Credits, and BITRE Yearbook 2025 road reconciliation (FY 2023&ndash;24).</p>
+              <p class="compact-figure-sub">Observed median ULP (<span data-src="fuel_and_excise:coverage_summary.total_ulp_stations" data-fmt="num0" data-label="Open-feed petrol stations">4,739</span> stations vs. AIP TGP), ATO FY 2024&ndash;25 excise &amp; Fuel Tax Credits, and BITRE Yearbook 2025 road reconciliation (FY 2023&ndash;24).</p>
             </figcaption>
 
             <div class="stacked-bar-wrap">
               <div class="stacked-bar-head">
-                <h3 class="mini-panel-title">Where a 199.9 c/L litre of unleaded petrol goes</h3>
-                <span class="mini-panel-tag">36.0% total tax share</span>
+                <h3 class="mini-panel-title">Where a <span data-src="fuel_and_excise:bowser_breakdown_national.observed_median_retail_ulp_cpl" data-fmt="cpl1" data-label="Observed median retail ULP">199.9 c/L</span> litre of unleaded petrol goes</h3>
+                <span class="mini-panel-tag"><span data-src="fuel_and_excise:bowser_breakdown_national.total_tax_share_pct" data-fmt="pct1" data-label="Total tax share of retail ULP">36.0%</span> total tax share</span>
               </div>
               <div class="stacked-bar" role="img" aria-label="199.9 cents per litre: 113.4c wholesale ex-tax, 53.7c federal excise, 18.2c GST, and 14.6c gross retail margin">
-                <div class="stacked-seg stacked-seg-wholesale" style="width: 56.7%">113.4c</div>
-                <div class="stacked-seg stacked-seg-excise" style="width: 26.9%">53.7c</div>
-                <div class="stacked-seg stacked-seg-gst" style="width: 9.1%">18.2c</div>
-                <div class="stacked-seg stacked-seg-margin" style="width: 7.3%">14.6c</div>
+                <div class="stacked-seg stacked-seg-wholesale" style="width: 56.7%" data-src="fuel_and_excise:bowser_breakdown_national.wholesale_ex_tax_cpl" data-fmt="num1" data-suffix="c" data-label="Wholesale ex-tax petrol price">113.4c</div>
+                <div class="stacked-seg stacked-seg-excise" style="width: 26.9%" data-src="fuel_and_excise:bowser_breakdown_national.federal_excise_cpl" data-fmt="num1" data-suffix="c" data-label="Federal fuel excise">53.7c</div>
+                <div class="stacked-seg stacked-seg-gst" style="width: 9.1%" data-src="fuel_and_excise:bowser_breakdown_national.gst_cpl" data-fmt="num1" data-suffix="c" data-label="GST on retail ULP">18.2c</div>
+                <div class="stacked-seg stacked-seg-margin" style="width: 7.3%" data-src="fuel_and_excise:bowser_breakdown_national.gross_retail_margin_ex_gst_cpl" data-fmt="num1" data-suffix="c" data-label="Gross retail margin ex-GST">14.6c</div>
               </div>
               <div class="stacked-legend">
-                <span class="stacked-legend-item"><span class="swatch stacked-seg-wholesale"></span>Wholesale ex-tax <strong class="num">113.4c</strong></span>
-                <span class="stacked-legend-item"><span class="swatch stacked-seg-excise"></span>Federal excise <strong class="num">53.7c</strong></span>
-                <span class="stacked-legend-item"><span class="swatch stacked-seg-gst"></span>GST <strong class="num">18.2c</strong></span>
-                <span class="stacked-legend-item"><span class="swatch stacked-seg-margin"></span>Retail margin ex-GST <strong class="num">14.6c</strong></span>
+                <span class="stacked-legend-item"><span class="swatch stacked-seg-wholesale"></span>Wholesale ex-tax <strong class="num" data-src="fuel_and_excise:bowser_breakdown_national.wholesale_ex_tax_cpl" data-fmt="num1" data-suffix="c" data-label="Wholesale ex-tax petrol price">113.4c</strong></span>
+                <span class="stacked-legend-item"><span class="swatch stacked-seg-excise"></span>Federal excise <strong class="num" data-src="fuel_and_excise:bowser_breakdown_national.federal_excise_cpl" data-fmt="num1" data-suffix="c" data-label="Federal fuel excise">53.7c</strong></span>
+                <span class="stacked-legend-item"><span class="swatch stacked-seg-gst"></span>GST <strong class="num" data-src="fuel_and_excise:bowser_breakdown_national.gst_cpl" data-fmt="num1" data-suffix="c" data-label="GST on retail ULP">18.2c</strong></span>
+                <span class="stacked-legend-item"><span class="swatch stacked-seg-margin"></span>Retail margin ex-GST <strong class="num" data-src="fuel_and_excise:bowser_breakdown_national.gross_retail_margin_ex_gst_cpl" data-fmt="num1" data-suffix="c" data-label="Gross retail margin ex-GST">14.6c</strong></span>
               </div>
             </div>
 
@@ -165,17 +166,17 @@
                 </thead>
                 <tbody>
                   <tr>
-                    <td>Gross petroleum excise collected (<span class="num">53.7c/L</span>)</td>
-                    <td class="num-col ledger-in">+$25.88B</td>
-                    <td class="num-col">$25.88B</td>
+                    <td>Gross petroleum excise collected (<span class="num" data-stat="fuel.statutory_excise_cpl">53.7 c/L</span>)</td>
+                    <td class="num-col ledger-in"><span data-src="fuel_and_excise:excise_and_roads.ato_fy2024_25_excise.gross_petroleum_excise_aud_m" data-scale="0.001" data-fmt="aud_bn2" data-prefix="+" data-label="Gross petroleum excise (FY 2024-25)">+$25.88B</span></td>
+                    <td class="num-col"><span data-stat="fuel.gross_excise_bn">$25.88B</span></td>
                   </tr>
                   <tr class="ledger-subtotal">
                     <td>
-                      Less: Fuel Tax Credits refunded (<span class="num">37.9%</span>)
-                      <small>Mining $4.64B, Transport $1.80B, Agriculture $1.18B, Construction &amp; Other $2.18B. Net balance enters Consolidated Revenue.</small>
+                      Less: Fuel Tax Credits refunded (<span class="num" data-src="fuel_and_excise:excise_and_roads.ato_fy2024_25_excise.ftc_share_of_gross_pct" data-fmt="pct1" data-label="Fuel Tax Credits share of gross excise">37.9%</span>)
+                      <small>Mining <span data-src="fuel_and_excise:excise_and_roads.ato_fy2024_25_ftc_by_industry[industry=Mining].aud_m" data-scale="0.001" data-fmt="aud_bn2" data-label="Mining Fuel Tax Credits">$4.64B</span>, Transport <span data-src="fuel_and_excise:excise_and_roads.ato_fy2024_25_ftc_by_industry[industry=Transport, Postal and Warehousing].aud_m" data-scale="0.001" data-fmt="aud_bn2" data-label="Transport Fuel Tax Credits">$1.80B</span>, Agriculture <span data-src="fuel_and_excise:excise_and_roads.ato_fy2024_25_ftc_by_industry[industry=Agriculture, Forestry and Fishing].aud_m" data-scale="0.001" data-fmt="aud_bn2" data-label="Agriculture Fuel Tax Credits">$1.18B</span>, Construction &amp; Other <span data-stat="fuel.ftc_other_industries_bn">$2.18B</span>. Net balance enters Consolidated Revenue.</small>
                     </td>
-                    <td class="num-col ledger-out">&minus;$9.81B</td>
-                    <td class="num-col">$16.07B</td>
+                    <td class="num-col ledger-out"><span data-src="fuel_and_excise:excise_and_roads.ato_fy2024_25_excise.total_ftc_paid_aud_m" data-scale="-0.001" data-fmt="aud_bn2" data-label="Total Fuel Tax Credits refunded">-$9.80B</span></td>
+                    <td class="num-col"><span data-stat="fuel.net_excise_bn">$16.07B</span></td>
                   </tr>
                 </tbody>
               </table>
@@ -192,42 +193,42 @@
                 <tbody>
                   <tr>
                     <td>Net road-related fuel excise</td>
-                    <td class="num-col ledger-in">+$15.38B</td>
-                    <td class="num-col">+$15.38B</td>
+                    <td class="num-col ledger-in"><span data-src="fuel_and_excise:excise_and_roads.bitre_fy2023_24_roads_reconciliation.taxes_and_charges_aud_m.commonwealth_net_road_petroleum_excise" data-scale="0.001" data-fmt="aud_bn2" data-prefix="+" data-label="Commonwealth net road petroleum excise">+$15.38B</span></td>
+                    <td class="num-col"><span data-src="fuel_and_excise:excise_and_roads.bitre_fy2023_24_roads_reconciliation.taxes_and_charges_aud_m.commonwealth_net_road_petroleum_excise" data-scale="0.001" data-fmt="aud_bn2" data-prefix="+" data-label="Running balance after net road fuel excise">+$15.38B</span></td>
                   </tr>
                   <tr class="ledger-subtotal">
                     <td>
                       Less: Commonwealth direct road spend
                       <small>Federal fuel excise surplus over direct Commonwealth road outlays.</small>
                     </td>
-                    <td class="num-col ledger-out">&minus;$9.71B</td>
-                    <td class="num-col ledger-in">+$5.67B</td>
+                    <td class="num-col ledger-out"><span data-src="fuel_and_excise:excise_and_roads.bitre_fy2023_24_roads_reconciliation.expenditure_by_tier_aud_m.commonwealth" data-scale="-0.001" data-fmt="aud_bn2" data-label="Commonwealth direct road spend">-$9.71B</span></td>
+                    <td class="num-col ledger-in"><span data-src="fuel_and_excise:excise_and_roads.bitre_fy2023_24_roads_reconciliation.reconciliation_aud_m.commonwealth_net_excise_minus_cth_road_spend" data-scale="0.001" data-fmt="aud_bn2" data-prefix="+" data-label="Federal excise minus direct road spend">+$5.67B</span></td>
                   </tr>
                   <tr>
                     <td>
                       Plus: State &amp; other road taxes
-                      <small>State rego ($10.34B), vehicle stamp duty ($4.65B), licences/parking ($1.02B), PMV customs ($0.39B).</small>
+                      <small>State rego (<span data-src="fuel_and_excise:excise_and_roads.bitre_fy2023_24_roads_reconciliation.taxes_and_charges_aud_m.state_vehicle_registration_fees" data-scale="0.001" data-fmt="aud_bn2" data-label="State vehicle registration fees">$10.34B</span>), vehicle stamp duty (<span data-src="fuel_and_excise:excise_and_roads.bitre_fy2023_24_roads_reconciliation.taxes_and_charges_aud_m.state_vehicle_stamp_duty" data-scale="0.001" data-fmt="aud_bn2" data-label="State vehicle stamp duty">$4.65B</span>), licences/parking (<span data-stat="fuel.state_licences_parking_bn">$1.02B</span>), PMV customs (<span data-src="fuel_and_excise:excise_and_roads.bitre_fy2023_24_roads_reconciliation.taxes_and_charges_aud_m.commonwealth_pmv_customs_duty" data-scale="0.001" data-fmt="aud_bn2" data-label="Passenger motor vehicle customs duty">$0.39B</span>).</small>
                     </td>
-                    <td class="num-col ledger-in">+$16.41B</td>
-                    <td class="num-col">+$22.08B</td>
+                    <td class="num-col ledger-in"><span data-stat="fuel.state_other_road_taxes_bn">+$16.41B</span></td>
+                    <td class="num-col"><span data-stat="fuel.road_running_after_taxes_bn">+$22.08B</span></td>
                   </tr>
                   <tr>
                     <td>Less: State &amp; Territory road spend</td>
-                    <td class="num-col ledger-out">&minus;$27.36B</td>
-                    <td class="num-col ledger-out">&minus;$5.29B</td>
+                    <td class="num-col ledger-out"><span data-src="fuel_and_excise:excise_and_roads.bitre_fy2023_24_roads_reconciliation.expenditure_by_tier_aud_m.state_territory" data-scale="-0.001" data-fmt="aud_bn2" data-label="State &amp; territory road spend">-$27.36B</span></td>
+                    <td class="num-col ledger-out"><span data-stat="fuel.road_running_after_state_spend_bn">-$5.29B</span></td>
                   </tr>
                   <tr class="ledger-subtotal">
                     <td>
                       Less: Local council road spend
                       <small>All-government net public road funding shortfall.</small>
                     </td>
-                    <td class="num-col ledger-out">&minus;$6.73B</td>
-                    <td class="num-col ledger-out">&minus;$12.02B</td>
+                    <td class="num-col ledger-out"><span data-src="fuel_and_excise:excise_and_roads.bitre_fy2023_24_roads_reconciliation.expenditure_by_tier_aud_m.local_government" data-scale="-0.001" data-fmt="aud_bn2" data-label="Local government road spend">-$6.73B</span></td>
+                    <td class="num-col ledger-out"><span data-stat="fuel.net_road_funding_gap_bn">-$12.02B</span></td>
                   </tr>
                   <tr class="ledger-memo">
                     <td>Memo: Private road tolls collected separately (not public revenue)</td>
-                    <td class="num-col">+$4.25B</td>
-                    <td class="num-col">&minus;$7.77B if included</td>
+                    <td class="num-col"><span data-src="fuel_and_excise:excise_and_roads.bitre_fy2023_24_roads_reconciliation.taxes_and_charges_aud_m.road_tolls_public_and_private" data-scale="0.001" data-fmt="aud_bn2" data-prefix="+" data-label="Public &amp; private road tolls">+$4.25B</span></td>
+                    <td class="num-col"><span data-src="fuel_and_excise:excise_and_roads.bitre_fy2023_24_roads_reconciliation.reconciliation_aud_m.all_gov_road_spend_minus_taxes_and_tolls" data-scale="-0.001" data-fmt="aud_bn2" data-label="Road funding balance if tolls included">-$7.77B</span> if included</td>
                   </tr>
                 </tbody>
               </table>
@@ -235,24 +236,24 @@
 
             <div class="mini-panel" data-map-layer="car_locked_pct">
               <div class="mini-panel-head">
-                <h3 class="mini-panel-title">5&times; car-commute gap</h3>
+                <h3 class="mini-panel-title"><span data-stat="fuel.hinkler_vs_sydney_car_locked_ratio">5&times;</span> car-commute gap</h3>
                 <span class="mini-panel-tag">ABS Census</span>
               </div>
               <div class="mini-bars">
                 <div class="mini-bar-row">
                   <span class="mini-bar-label">Hinkler <small>Highest car reliance</small></span>
                   <div class="mini-bar-track"><div class="mini-bar-fill fill-warn" style="width: 87.6%"></div></div>
-                  <span class="mini-bar-val is-warn num">87.6%</span>
+                  <span class="mini-bar-val is-warn num" data-stat="fuel.hinkler_car_locked_pct">87.6%</span>
                 </div>
                 <div class="mini-bar-row">
-                  <span class="mini-bar-label">National avg <small>All 149 CEDs</small></span>
+                  <span class="mini-bar-label">National avg <small>Commuters by car</small></span>
                   <div class="mini-bar-track"><div class="mini-bar-fill fill-ochre" style="width: 86.8%"></div></div>
-                  <span class="mini-bar-val num">86.8%</span>
+                  <span class="mini-bar-val num" data-src="mobility_waits:national_summary.commute.car_pct" data-fmt="pct1" data-label="National car share of commuters">86.8%</span>
                 </div>
                 <div class="mini-bar-row">
                   <span class="mini-bar-label">Sydney <small>Lowest car reliance</small></span>
                   <div class="mini-bar-track"><div class="mini-bar-fill fill-good" style="width: 17.3%"></div></div>
-                  <span class="mini-bar-val is-good num">17.3%</span>
+                  <span class="mini-bar-val is-good num" data-stat="fuel.sydney_car_locked_pct">17.3%</span>
                 </div>
               </div>
             </div>
@@ -270,9 +271,9 @@
             ></div>
           </div>
 
-          <h3>Same Brisbane wholesale price, 20 c/L apart: Longman vs. Moreton</h3>
+          <h3>Same Brisbane wholesale price, <span data-stat="fuel.longman_vs_moreton_margin_cpl">+20.0 c/L</span> apart: Longman vs. Moreton</h3>
           <p>
-            Even on the exact same Brisbane wholesale Terminal Gate Price (<span class="num">183.9</span> c/L), retail petrol margins diverge sharply between neighbouring South East Queensland electorates. In outer-north Longman (<span class="num">43</span> stations), median unleaded sits at <span class="num">205.9</span> c/L (<span class="num">+22.0</span> c/L margin above wholesale, with a <span class="num">26.6</span> c/L local spread). Across the river in southern Brisbane seat Moreton (<span class="num">60</span> stations), stronger independent competition pulls median unleaded down to <span class="num">185.9</span> c/L (just <span class="num">+2.0</span> c/L above wholesale, Australia&rsquo;s tightest metro margin). <span data-map-layer="car_locked_pct">In car-locked regional seats like Hinkler (<span class="num">87.6%</span> car commuters vs. <span class="num">17.3%</span> in Sydney), households have few practical transit alternatives when bowser margins widen.</span>
+            Even on the exact same Brisbane wholesale Terminal Gate Price (<span class="num" data-src="fuel_and_excise:by_division_key.longman.state_tgp_ulp_cpl" data-fmt="num1" data-label="Brisbane wholesale Terminal Gate Price (c/L)">183.9</span> c/L), retail petrol margins diverge sharply between neighbouring South East Queensland electorates. In outer-north Longman (<span class="num" data-src="fuel_and_excise:by_division_key.longman.station_count" data-fmt="num0" data-label="Longman open-feed stations">43</span> stations), median unleaded sits at <span class="num" data-src="fuel_and_excise:by_division_key.longman.ulp_median_cpl" data-fmt="num1" data-label="Longman median ULP (c/L)">205.9</span> c/L (<span class="num" data-src="fuel_and_excise:by_division_key.longman.ulp_margin_above_tgp_cpl" data-fmt="scpl1" data-label="Longman ULP margin above TGP">+22.0 c/L</span> margin above wholesale, with a <span class="num" data-src="fuel_and_excise:by_division_key.longman.ulp_spread_cpl" data-fmt="num1" data-label="Longman local ULP price spread (c/L)">26.6</span> c/L local spread). Across the river in southern Brisbane seat Moreton (<span class="num" data-src="fuel_and_excise:by_division_key.moreton.station_count" data-fmt="num0" data-label="Moreton open-feed stations">60</span> stations), stronger independent competition pulls median unleaded down to <span class="num" data-src="fuel_and_excise:by_division_key.moreton.ulp_median_cpl" data-fmt="num1" data-label="Moreton median ULP (c/L)">185.9</span> c/L (just <span class="num" data-src="fuel_and_excise:by_division_key.moreton.ulp_margin_above_tgp_cpl" data-fmt="scpl1" data-label="Moreton ULP margin above TGP">+2.0 c/L</span> above wholesale, Australia&rsquo;s tightest metro margin). <span data-map-layer="car_locked_pct">In car-locked regional seats like Hinkler (<span class="num" data-stat="fuel.hinkler_car_locked_pct">87.6%</span> car commuters vs. <span class="num" data-stat="fuel.sydney_car_locked_pct">17.3%</span> in Sydney), households have few practical transit alternatives when bowser margins widen.</span>
           </p>
 
           <div class="topic-map-slot">
@@ -291,7 +292,7 @@
 
           <h3>Where state feeds and federal legislation stall</h3>
           <p>
-            Four jurisdictions (Victoria, South Australia, Tasmania, and the Northern Territory) still do not publish open, live station-by-station price feeds for independent public tools, leaving <span class="num">55</span> of <span class="num">150</span> federal divisions without open station margin coverage. In Parliament during June <span class="num">2026</span>, a crossbench amendment to cap the corporate Fuel Tax Credit Scheme at <span class="num">$50</span> million per consolidated entity (exempting farmers and small businesses) was defeated <span class="num">11</span> Ayes to <span class="num">74</span> Noes (<span class="num">52</span> sat out).
+            Four jurisdictions (Victoria, South Australia, Tasmania, and the Northern Territory) still do not publish open, live station-by-station price feeds for independent public tools, leaving <span class="num" data-src="fuel_and_excise:coverage_summary.tgp_only_divisions" data-fmt="num0" data-label="Divisions without open station fuel feeds">55</span> of <span class="num" data-literal="true">150</span> federal divisions without open station margin coverage. In Parliament during June <span class="num" data-literal="true">2026</span>, a crossbench amendment to cap the corporate Fuel Tax Credit Scheme at <span class="num" data-literal="true">$50</span> million per consolidated entity (exempting farmers and small businesses) was defeated <span class="num" data-src="bills_spotlight:spotlight_bills[id=fuel_tax_credit_50m_corporate_cap].totals.aye" data-fmt="num0" data-label="Fuel Tax Credit cap Ayes">11</span> Ayes to <span class="num" data-src="bills_spotlight:spotlight_bills[id=fuel_tax_credit_50m_corporate_cap].totals.no" data-fmt="num0" data-label="Fuel Tax Credit cap Noes">74</span> Noes (<span class="num" data-src="bills_spotlight:spotlight_bills[id=fuel_tax_credit_50m_corporate_cap].totals.sat_out" data-fmt="num0" data-label="Fuel Tax Credit cap MPs who sat out">52</span> sat out).
           </p>
 
           <aside class="explainer-box" id="how-it-works" aria-label="How fuel excise, rebates, and wholesale fuel pricing work">
@@ -299,25 +300,25 @@
             <h3>Fuel Tax Credits and Terminal Gate Prices explained</h3>
             <div class="explainer-grid">
               <div class="explainer-card">
-                <h4>What is the Fuel Tax Credit rebate, and why does mining get $4.64B?</h4>
+                <h4>What is the Fuel Tax Credit rebate, and why does mining get <span data-src="fuel_and_excise:excise_and_roads.ato_fy2024_25_ftc_by_industry[industry=Mining].aud_m" data-scale="0.001" data-fmt="aud_bn2" data-label="Mining Fuel Tax Credits (FY 2024-25)">$4.64B</span>?</h4>
                 <p>
-                  Every litre of petrol or diesel sold in Australia carries <span class="num">53.7c</span> of federal fuel excise, indexed twice a year to inflation (CPI). Under the Fuel Tax Credit Scheme, businesses that burn fuel <strong>off public roads</strong> (mine haul trucks, farm tractors, generators, trains, and marine vessels) can claim a <strong><span class="num">100%</span> refund (<span class="num">53.7c/L</span>)</strong>. Heavy trucks driving on public highways claim a partial <span class="num">21.3c/L</span> credit and pay the remaining <span class="num">32.4c/L</span> as a Road User Charge.
+                  Every litre of petrol or diesel sold in Australia carries <span class="num" data-src="fuel_and_excise:excise_and_roads.statutory_rates_2026_27.petrol_diesel_excise_cpl" data-fmt="num1" data-suffix="c" data-label="Statutory petrol/diesel excise rate">53.7c</span> of federal fuel excise, indexed twice a year to inflation (CPI). Under the Fuel Tax Credit Scheme, businesses that burn fuel <strong>off public roads</strong> (mine haul trucks, farm tractors, generators, trains, and marine vessels) can claim a <strong><span class="num" data-literal="true">100%</span> refund (<span class="num" data-src="fuel_and_excise:excise_and_roads.statutory_rates_2026_27.ftc_off_road_business_cpl" data-fmt="cpl1" data-label="Off-road business FTC rate">53.7 c/L</span>)</strong>. Heavy trucks driving on public highways claim a partial <span class="num" data-src="fuel_and_excise:excise_and_roads.statutory_rates_2026_27.ftc_heavy_vehicles_public_roads_cpl" data-fmt="cpl1" data-label="Heavy vehicle road FTC rate">21.3 c/L</span> credit and pay the remaining <span class="num" data-src="fuel_and_excise:excise_and_roads.statutory_rates_2026_27.heavy_vehicle_road_user_charge_cpl" data-fmt="cpl1" data-label="Heavy vehicle road user charge">32.4 c/L</span> as a Road User Charge.
                 </p>
                 <p>
-                  Mining receives <span class="num">$4.64B</span> (<span class="num">47.3%</span> of the <span class="num">$9.81B</span> total) because large iron-ore, coal, and LNG operations burn billions of litres of diesel every year on private mine sites and private rail lines without using public highways.
+                  Mining receives <span class="num" data-src="fuel_and_excise:excise_and_roads.ato_fy2024_25_ftc_by_industry[industry=Mining].aud_m" data-scale="0.001" data-fmt="aud_bn2" data-label="Mining Fuel Tax Credits (FY 2024-25)">$4.64B</span> (<span class="num" data-stat="fuel.ftc_mining_share_pct">47.3%</span> of the <span class="num" data-stat="fuel.ftc_paid_bn">$9.80B</span> total) because large iron-ore, coal, and LNG operations burn billions of litres of diesel every year on private mine sites and private rail lines without using public highways.
                 </p>
                 <p class="explainer-debate">
-                  <strong>Why it is contested:</strong> Supporters argue off-road fuel does not wear down public roads, under the same rule that exempts family farms. Critics point out that fuel excise flows into federal Consolidated Revenue instead of a ring-fenced road fund, that full diesel refunds slow mine electrification, and that a <span class="num">$50M/yr</span> corporate cap (defeated in the House in June <span class="num">2026</span>) would still exempt every farm and small business.
+                  <strong>Why it is contested:</strong> Supporters argue off-road fuel does not wear down public roads, under the same rule that exempts family farms. Critics point out that fuel excise flows into federal Consolidated Revenue instead of a ring-fenced road fund, that full diesel refunds slow mine electrification, and that a <span class="num" data-literal="true">$50M/yr</span> corporate cap (defeated in the House in June <span class="num" data-literal="true">2026</span>) would still exempt every farm and small business.
                 </p>
               </div>
 
               <div class="explainer-card">
                 <h4>What is the Terminal Gate Price (TGP), and why do petrol prices spike in cycles?</h4>
                 <p>
-                  The <strong>Terminal Gate Price (TGP)</strong> published daily by the Australian Institute of Petroleum is the wholesale spot cost of fuel leaving the import terminal or refinery, and it already includes federal fuel excise (<span class="num">53.7c/L</span>) and <span class="num">10%</span> GST. Subtracting TGP from a station&rsquo;s pump price gives the retailer&rsquo;s gross margin (which covers tanker freight, rent, staff, and profit).
+                  The <strong>Terminal Gate Price (TGP)</strong> published daily by the Australian Institute of Petroleum is the wholesale spot cost of fuel leaving the import terminal or refinery, and it already includes federal fuel excise (<span class="num" data-stat="fuel.statutory_excise_cpl">53.7 c/L</span>) and <span class="num" data-literal="true">10%</span> GST. Subtracting TGP from a station&rsquo;s pump price gives the retailer&rsquo;s gross margin (which covers tanker freight, rent, staff, and profit).
                 </p>
                 <p>
-                  In Australia&rsquo;s biggest cities, major chains periodically jump pump prices <span class="num">30c</span> to <span class="num">45c/L</span> overnight and then slowly discount down over <span class="num">3</span> to <span class="num">5</span> weeks until margins approach TGP, creating predictable multi-week price cycles even when world oil prices barely move.
+                  In Australia&rsquo;s biggest cities, major chains periodically jump pump prices <span class="num" data-literal="true">30c</span> to <span class="num" data-literal="true">45c/L</span> overnight and then slowly discount down over <span class="num" data-literal="true">3</span> to <span class="num" data-literal="true">5</span> weeks until margins approach TGP, creating predictable multi-week price cycles even when world oil prices barely move.
                 </p>
               </div>
             </div>
@@ -367,5 +368,6 @@
       </div>
     </div>
   </footer>
+  <script defer src="/live-stats.js"></script>
 </body>
 </html>
