@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Food &amp; Groceries | openabundance.au</title>
+  <meta
+    name="description"
+    content="Australian food and groceries baseline report: 5-year Food CPI by staple vs. wages, ABARES farm-gate vs. retail shelf divergence, NT remote healthy food basket (+40.4%), and missing open unit-pricing feeds."
+  />
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%230f5c52'/%3E%3Crect x='7' y='18' width='5' height='8' fill='%23faf9f5'/%3E%3Crect x='14' y='12' width='5' height='14' fill='%23faf9f5'/%3E%3Crect x='21' y='7' width='5' height='19' fill='%23faf9f5'/%3E%3C/svg%3E"
+  />
+  <link rel="stylesheet" href="/guide.css" />
+  <link rel="stylesheet" href="/static-map.css" />
+  <link rel="stylesheet" href="/glossary.css" />
+  <script src="/glossary.js" defer></script>
+  <script src="/guide-links.js" defer></script>
+  <script src="/static-map.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand-link" href="/">openabundance.au</a>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a class="nav-link active" href="/" aria-current="page">The Guide</a>
+        <a class="nav-link nav-map" href="/map">Live Map</a>
+        <a class="nav-link" href="/save">Save on Bills</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" data-map-layer="food_vs_wage_gap_pp">
+    <header class="topic-header">
+      <div class="container">
+        <nav class="topic-breadcrumb" aria-label="Breadcrumb">
+          <a href="/">The Guide</a>
+          <span class="crumb-sep" aria-hidden="true">&rsaquo;</span>
+          <a href="/#topics-directory">Topic Reports</a>
+          <span class="crumb-sep" aria-hidden="true">&rsaquo;</span>
+          <span aria-current="page">Food &amp; Groceries</span>
+        </nav>
+        <p class="kicker">Topic Report 07 &middot; ABS Food CPI, ABARES &amp; NT Market Basket</p>
+        <h1>Food &amp; Groceries</h1>
+        <p class="topic-standfirst">
+          Why everyday grocery staples climbed faster than wages over five years, why falling farm-gate prices rarely show up at the checkout, and what remote communities pay for a basic healthy basket.
+        </p>
+        <div class="topic-part-nav">
+          <a href="#summary">Part 1: Executive Summary</a>
+          <a href="#details">Part 2: Detailed Analysis &amp; Local Spotlight</a>
+          <a class="is-primary" href="/map?cat=living_costs">Explore Living Costs on Live Map &rarr;</a>
+          <a href="/save#groceries">Compare all 8 capitals on Save on Bills</a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Part 1: Executive Summary -->
+    <section class="essay-section" id="summary">
+      <div class="container section-grid">
+        <div class="section-margin">
+          <span class="section-num">Part 01</span>
+          <span class="section-tag">Executive Summary</span>
+        </div>
+        <div class="section-body">
+          <h2>How Australia is tracking on grocery prices and farm-to-shelf pass-through</h2>
+          <p>
+            Over five years (<span class="num">2021-Q3</span> to <span class="num">2026-Q3</span>), ABS Food CPI rose <span class="num">+25.5%</span> against <span class="num">+19.0%</span> for the Wage Price Index (<span class="num">+6.5</span> percentage points faster than pay). Everyday staples led the rise: oils and fats climbed <span class="num">+44.3%</span>, eggs <span class="num">+41.8%</span>, milk <span class="num">+35.0%</span>, fruit <span class="num">+32.4%</span>, and dairy products <span class="num">+31.4%</span>.
+          </p>
+          <p>
+            Meanwhile, ABARES December <span class="num">2026</span> farm-gate figures show asymmetric pass-through between paddocks and supermarkets: farm-gate wheat fell <span class="num">-11.8%</span> over four financial years while retail bread rose <span class="num">+26.3%</span>, and remote Northern Territory communities pay <span class="num">+40.4%</span> more than urban supermarkets for a healthy family food basket.
+          </p>
+
+          <div class="topic-kpi-grid" role="list" aria-label="Key food and grocery indicators">
+            <div class="chapter-stat" role="listitem">
+              <span class="chapter-stat-label">5-yr Food CPI vs. wages</span>
+              <strong class="chapter-stat-val is-warn">+25.5%</strong>
+              <span class="chapter-stat-sub"><span class="num">+6.5</span> pp ahead of <span class="num">+19.0%</span> WPI wages</span>
+            </div>
+            <div class="chapter-stat" role="listitem">
+              <span class="chapter-stat-label">Wheat vs. bread gap</span>
+              <strong class="chapter-stat-val is-warn">38.1 pp</strong>
+              <span class="chapter-stat-sub">Wheat <span class="num">-11.8%</span> at farm vs. bread <span class="num">+26.3%</span></span>
+            </div>
+            <div class="chapter-stat" role="listitem">
+              <span class="chapter-stat-label">NT remote basket gap</span>
+              <strong class="chapter-stat-val is-ochre">+40.4%</strong>
+              <span class="chapter-stat-sub"><span class="num">$1,017</span> remote vs. <span class="num">$724</span> urban (family of <span class="num">6</span>)</span>
+            </div>
+            <div class="chapter-stat" role="listitem">
+              <span class="chapter-stat-label">Open supermarket API</span>
+              <strong class="chapter-stat-val is-warn">None</strong>
+              <span class="chapter-stat-sub"><span class="num">0</span> of <span class="num">199</span> House votes on supermarket pricing</span>
+            </div>
+          </div>
+
+          <div class="topic-map-slot">
+            <div
+              class="static-map-card"
+              data-layer="food_vs_wage_gap_pp"
+              data-cat="living_costs"
+              data-title="5-year Food CPI minus state Wage Price Index gap (percentage points)"
+              data-caption="Click anywhere to open the full interactive Food &amp; Living Costs map"
+            ></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Part 2: Detailed Analysis, Infographics & Local Spotlight -->
+    <section class="essay-section" id="details">
+      <div class="container section-grid">
+        <div class="section-margin">
+          <span class="section-num">Part 02</span>
+          <span class="section-tag">Detailed Analysis</span>
+        </div>
+        <div class="section-body">
+          <h2>Staple inflation vs. wages, and asymmetric farm-to-shelf pricing</h2>
+          <p>
+            Comparing ABARES farm-gate prices (<span class="num">2021</span>&ndash;<span class="num">22</span> to <span class="num">2025</span>&ndash;<span class="num">26</span>) against matching ABS CPI categories shows that checkout prices climb quickly when farm costs rise but stay sticky when farm prices fall. When saleyard cattle prices fell <span class="num">-29.8%</span> in <span class="num">2023</span>&ndash;<span class="num">24</span>, retail beef moved just <span class="num">-0.5%</span>; when lamb saleyard prices dropped <span class="num">-30.6%</span>, retail lamb fell <span class="num">-11.3%</span>. At the same time, farmers&rsquo; own terms of trade fell <span class="num">-12.5%</span> over four years as farm insurance (<span class="num">+41.5%</span>), electricity (<span class="num">+27.4%</span>), labour (<span class="num">+19.0%</span>), and water (<span class="num">+16.8%</span>) climbed.
+          </p>
+
+          <figure class="compact-figure" id="figure-food-divergence">
+            <figcaption>
+              <p class="compact-figure-title">Figure 1. 5-year Food CPI by staple vs. wages and ABARES farm-gate vs. shelf divergence</p>
+              <p class="compact-figure-sub">ABS CPI Food sub-groups (2021-Q3 to 2026-Q3) paired with ABARES December 2026 Table 1 &amp; Table 6 farm-gate values.</p>
+            </figcaption>
+
+            <div class="mini-compare-grid">
+              <div class="mini-panel">
+                <div class="mini-panel-head">
+                  <h3 class="mini-panel-title">5-year staple rises vs. wages</h3>
+                  <span class="mini-panel-tag">ABS CPI &amp; WPI</span>
+                </div>
+                <div class="mini-bars">
+                  <div class="mini-bar-row">
+                    <span class="mini-bar-label">Oils &amp; fats</span>
+                    <div class="mini-bar-track"><div class="mini-bar-fill fill-warn" style="width: 100%"></div></div>
+                    <span class="mini-bar-val is-warn num">+44.3%</span>
+                  </div>
+                  <div class="mini-bar-row">
+                    <span class="mini-bar-label">Eggs</span>
+                    <div class="mini-bar-track"><div class="mini-bar-fill fill-warn" style="width: 94.4%"></div></div>
+                    <span class="mini-bar-val is-warn num">+41.8%</span>
+                  </div>
+                  <div class="mini-bar-row">
+                    <span class="mini-bar-label">Milk</span>
+                    <div class="mini-bar-track"><div class="mini-bar-fill fill-ochre" style="width: 79.0%"></div></div>
+                    <span class="mini-bar-val num">+35.0%</span>
+                  </div>
+                  <div class="mini-bar-row">
+                    <span class="mini-bar-label">Fruit</span>
+                    <div class="mini-bar-track"><div class="mini-bar-fill fill-ochre" style="width: 73.1%"></div></div>
+                    <span class="mini-bar-val num">+32.4%</span>
+                  </div>
+                  <div class="mini-bar-row">
+                    <span class="mini-bar-label">All food CPI</span>
+                    <div class="mini-bar-track"><div class="mini-bar-fill fill-ochre" style="width: 57.6%"></div></div>
+                    <span class="mini-bar-val num">+25.5%</span>
+                  </div>
+                  <div class="mini-bar-row">
+                    <span class="mini-bar-label">Wages (WPI ref)</span>
+                    <div class="mini-bar-track"><div class="mini-bar-fill" style="width: 42.9%"></div></div>
+                    <span class="mini-bar-val num">+19.0%</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="mini-panel">
+                <div class="mini-panel-head">
+                  <h3 class="mini-panel-title">Farm-gate vs. retail shelf</h3>
+                  <span class="mini-panel-tag">ABARES &amp; ABS</span>
+                </div>
+                <div class="divergence-list">
+                  <div class="divergence-item">
+                    <div class="divergence-head">
+                      <span>Wheat vs. Bread (4-year change)</span>
+                      <span class="divergence-gap">38.1 pp gap</span>
+                    </div>
+                    <div class="divergence-pair">
+                      <div class="div-side is-down"><span>Farm-gate wheat</span><strong class="num">-11.8%</strong></div>
+                      <div class="div-side is-up"><span>Retail bread (CPI)</span><strong class="num">+26.3%</strong></div>
+                    </div>
+                  </div>
+                  <div class="divergence-item">
+                    <div class="divergence-head">
+                      <span>Cattle vs. Beef (2023&ndash;24 trough)</span>
+                      <span class="divergence-gap">29.3 pp gap</span>
+                    </div>
+                    <div class="divergence-pair">
+                      <div class="div-side is-down"><span>Saleyard cattle</span><strong class="num">-29.8%</strong></div>
+                      <div class="div-side"><span>Retail beef (CPI)</span><strong class="num">-0.5%</strong></div>
+                    </div>
+                  </div>
+                  <div class="divergence-item">
+                    <div class="divergence-head">
+                      <span>NT Remote Healthy Basket</span>
+                      <span class="divergence-gap">+40.4% markup</span>
+                    </div>
+                    <div class="divergence-pair">
+                      <div class="div-side"><span>Urban supermarket</span><strong class="num">$724 / fn</strong></div>
+                      <div class="div-side is-up"><span>Remote store (Big Rivers +57.5%)</span><strong class="num">$1,017 / fn</strong></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </figure>
+
+          <h3>Local spotlight: remote food markups in Lingiari</h3>
+          <p>
+            Remote communities face the steepest grocery burden in the country. In Lingiari, which spans remote Northern Territory communities outside urban Darwin, NT Health&rsquo;s Market Basket Survey records a fortnightly healthy food basket for a reference family of six at <span class="num">$1,017</span> in remote stores compared with <span class="num">$724</span> in urban supermarkets (<span class="num">+40.4%</span> higher on average, peaking at <span class="num">$1,034</span> vs. <span class="num">$656</span>, or <span class="num">+57.5%</span>, in the Big Rivers district).
+          </p>
+
+          <div class="topic-map-slot">
+            <div
+              class="static-map-card"
+              data-layer="food_vs_wage_gap_pp"
+              data-division="lingiari"
+              data-title="Zoomed view: Lingiari (NT remote healthy food basket +40.4% above urban supermarkets)"
+              data-caption="Click to explore grocery inflation vs. wages on the full interactive map"
+            ></div>
+          </div>
+
+          <h3>The missing open supermarket pricing feed</h3>
+          <p>
+            Unlike retail petrol in WA, Queensland, NSW, and the ACT, or residential energy plans under the federal Consumer Data Right, Australia has no mandatory open supermarket unit-pricing API allowing households or independent researchers to compare basket prices across chains and regions. In Parliament during <span class="num">2026</span>, <span class="num">0</span> of <span class="num">199</span> recorded House divisions brought supermarket pricing transparency to a floor vote.
+          </p>
+
+          <div class="chapter-links">
+            <a href="/map?cat=living_costs">Living Costs category grade (0&ndash;100) &rarr;</a>
+            <a href="/map?layer=food_vs_wage_gap_pp">Grocery inflation vs. wages map &rarr;</a>
+            <a href="/save#groceries">All 8 Capitals grocery inflation table &rarr;</a>
+          </div>
+
+          <nav class="topic-pager" aria-label="Topic report navigation">
+            <a class="topic-pager-link" href="/topics/fuel-transport">
+              <span class="pager-dir">&larr; Previous topic</span>
+              <span class="pager-name">06. Fuel &amp; Transport</span>
+            </a>
+            <a class="topic-pager-link is-center" href="/#topics-directory">
+              <span class="pager-dir">Overview</span>
+              <span class="pager-name">All 10 Topic Reports</span>
+            </a>
+            <a class="topic-pager-link is-next" href="/topics/insurance">
+              <span class="pager-dir">Next topic &rarr;</span>
+              <span class="pager-name">08. Insurance</span>
+            </a>
+          </nav>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <div class="footer-brand">openabundance.au</div>
+        <p class="footer-meta">
+          Universal baseline abundance &middot; Open-source civic project (<a href="https://github.com/atikayda/baseline-abundance" target="_blank" rel="noopener">MIT-licensed code on GitHub &#8599;</a>). All records link directly to primary Australian public sources.
+        </p>
+      </div>
+      <div class="footer-links">
+        <a href="/">The Guide</a>
+        <a href="/map">Live Australia Map</a>
+        <a href="/save">Save on Bills</a>
+        <a href="https://github.com/atikayda/baseline-abundance" target="_blank" rel="noopener">Source Code (GitHub) &#8599;</a>
+        <a href="#top">Back to top &uarr;</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

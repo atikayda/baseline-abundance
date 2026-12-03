@@ -10,9 +10,11 @@ The project pairs an impartial Australian guide to universal baseline abundance 
 
 ## Features
 
-- **Explainer Homepage (`/`):** Impartial overview of universal baseline abundance featuring a unified **9-chapter National Baseline Report** (housing & planning, medical & health, education & childcare, employment & safety net, electrical & energy including the 1 July 2026 opt-in Solar Sharer Offer, fuel & transport with a 2-part running-total fuel excise & road spend ledger, food & groceries, insurance, and water & environment) with quick-jump navigation and embedded light civic-print infographics, a dedicated **2026 Parliamentary Bills Spotlight** (10 Hansard-verified substantive divisions with proportional `Aye / No / Sat out* / Absent` vote bars plus floor-absence callouts), an **Up Next in Parliament** live tracker (official APH 2027 sitting calendar `.ics`, 121 active bills before Parliament, and 29 open Senate committee inquiries), observed bottlenecks, short-term cycles vs. multi-decade horizons, international reference baselines, and non-partisan FAQs — with automatic deep-linking on all 150 federal electorate mentions and every figure linked directly to `/map` and `/save`.
-- **58-Layer Live Australia Map (`/map`):**
-  - Opens to an overall **"How Are We Doing?" Physical Baseline Index (0–100)** across all 150 electorates (combining Housing, Clean Energy, Health, Economic/Social Floor, and Mobility/Environment with live user-adjustable weights).
+- **Explainer Homepage (`/`) & 10 Stand-Alone Topic Reports (`/topics/*`):**
+  - `/` serves a fast-reading impartial overview of universal baseline abundance with a clickable whole-Australia baseline map card (`overall_index`), a 10-card Topic Reports directory, observed bottlenecks, short-term cycles vs. multi-decade horizons, international reference baselines, a 2026 Parliamentary teaser, and calm FAQs.
+  - **10 Dedicated Topic Pages (`/topics/housing`, `/topics/medical`, `/topics/education`, `/topics/employment`, `/topics/energy`, `/topics/fuel-transport`, `/topics/food`, `/topics/insurance`, `/topics/water-environment`, `/topics/parliament`):** Each page pairs a concise **Executive Summary** (3–4 KPI cards + Whole-Australia clickable static SVG map card) with **Detailed Analysis, Infographics & Local Spotlight** (migrated & expanded charts/tables, 1–2 zoomed-division static map cards including sub-division views, 1 July 2026 opt-in Solar Sharer Offer, 2-part running-total Fuel Excise & Road Spend ledger, 10-bill 2026 Parliamentary Bills Spotlight, and live-hydrated Up Next in Parliament tracker).
+- **Hierarchical 58-Layer Live Australia Map (`/map`):**
+  - Opens to an overall **"How Are We Doing?" Abundance Index (0–100)** across all 150 electorates with breadcrumb drill-down (`Abundance › Category › Sub-Report`) across **6 graded categories** (`housing`, `income`, `medical`, `education`, `living_costs`, `parliament`) and live cascading scoring weight sliders at both category and sub-report levels.
   - Backed by **28 official Australian datasets** (ABS, ACARA, Productivity Commission RoGS, DoHDA NHWDS, AIHW, RBA, ATO, CER, DSS, DEWR/JSA SALM, Fair Work Commission, Services Australia, DCCEEW, WGEA, OAIC, AEC, AusTender, APH Handbook / Sitting Calendar / Bills before Parliament / Senate Inquiries, OpenAustralia / 2026 Bills Spotlight, WA FuelWatch / QLD FPP / NSW FuelCheck, AIP TGP, BITRE, ABARES, APRA / PrivateHealth.gov.au, AER CDR Energy, AEMO NEMWeb, CDR Open Banking, ACCC MBA, and open state/council rental-bond & DA portals).
   - **2026 Bills Spotlight & Per-Bill 5-Category Map Mode:** Switch to `spotlight_bills_aye_pct` or deep-link to any single verified bill (`/map?layer=spotlight_bills_aye_pct&bill=<id>`) to colour all 150 electorates by how each MP voted (`Aye`, `No`, `Sat out*`, `Absent`, or `Speaker — Section 40`).
   - **Clipped Sub-Division Local Heat-Map:** Selecting any electorate overlays a smooth Inverse-Distance-Weighted (IDW) local gradient clipped strictly inside the electorate border across **2,454 SA2s, 2,635 postcodes, 331 SA3s, 9,755 schools, and 4,739 fuel stations**, paired with a **Local Spread** card in the drawer so internal pockets of disadvantage are not masked by a seat average.
@@ -107,8 +109,10 @@ baseline-abundance/
 ├── server/
 │   └── app.py                      # Threading HTTP server, static routes & local FTS5 / API proxy
 └── web/
-    ├── guide.html, guide.css, guide-links.js  # Explainer homepage & 2026 Bills Spotlight (/)
-    ├── index.html, style.css, app.js          # 58-layer Live Australia Map & local heat-map (/map)
+    ├── guide.html, guide.css, guide-links.js  # Explainer overview homepage (/)
+    ├── topics/*.html                          # 10 stand-alone illustrated topic reports (/topics/<slug>)
+    ├── static-map.js, static-map.css          # Pure-SVG non-zoomable clickable static map cards
+    ├── index.html, style.css, app.js          # 58-layer hierarchical Live Australia Map (/map)
     ├── save.html, save.css, save.js           # Independent Save on Bills household calculators (/save)
     └── glossary.js, glossary.css              # Interactive hover/tap abbreviation glossary
 ```

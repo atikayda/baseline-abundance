@@ -3326,3 +3326,417 @@ a:hover {
     display: none !important;
   }
 }
+
+/* ==========================================================================
+   Wave 7B: Main Page Topic Directory & Stand-Alone Topic Pages (/topics/*)
+   ========================================================================== */
+.topics-directory-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 22px;
+}
+
+.topic-dir-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 18px 20px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--accent);
+  border-radius: 3px;
+  text-decoration: none;
+  color: inherit;
+  min-width: 0;
+  transition: border-color 0.14s ease, background-color 0.14s ease;
+}
+
+.topic-dir-card:hover,
+.topic-dir-card:focus-visible {
+  border-color: var(--accent);
+  background: #ffffff;
+  outline: none;
+}
+
+.topic-dir-card.is-gap {
+  border-top-color: var(--ochre);
+}
+
+.topic-dir-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.topic-dir-num {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.topic-dir-card.is-gap .topic-dir-num {
+  color: var(--ochre);
+}
+
+.topic-dir-metric {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--ink);
+  background: var(--panel);
+  padding: 2px 7px;
+  border-radius: 2px;
+  font-variant-numeric: tabular-nums;
+}
+
+.topic-dir-card h3 {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.28;
+}
+
+.topic-dir-summary {
+  margin: 0;
+  font-size: 0.89rem;
+  line-height: 1.54;
+  color: var(--muted);
+}
+
+.topic-dir-cta {
+  margin-top: auto;
+  padding-top: 8px;
+  border-top: 1px solid var(--panel);
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.topic-dir-card:hover .topic-dir-cta {
+  text-decoration: underline;
+}
+
+/* Main Page Parliamentary Teaser Box */
+.parliament-teaser-box {
+  margin-top: 18px;
+  padding: 20px 22px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+  border-radius: 3px;
+}
+
+.parliament-teaser-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin: 14px 0 16px;
+}
+
+.parliament-teaser-tile {
+  padding: 12px 13px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  min-width: 0;
+}
+
+.parliament-teaser-num {
+  display: block;
+  font-family: var(--font-serif);
+  font-size: 1.24rem;
+  font-weight: 700;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+}
+
+.parliament-teaser-num.is-warn { color: var(--brick); }
+.parliament-teaser-num.is-accent { color: var(--accent); }
+
+.parliament-teaser-lbl {
+  display: block;
+  margin-top: 3px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.parliament-teaser-note {
+  display: block;
+  margin-top: 3px;
+  font-size: 0.76rem;
+  line-height: 1.44;
+  color: var(--muted);
+}
+
+/* Stand-Alone Topic Page Header & Breadcrumb */
+.topic-header {
+  padding: 36px 0 32px;
+  border-bottom: 1px solid var(--border);
+}
+
+.topic-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
+  margin: 0 0 14px;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+.topic-breadcrumb a {
+  color: var(--accent);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.topic-breadcrumb a:hover,
+.topic-breadcrumb a:focus-visible {
+  text-decoration: underline;
+}
+
+.topic-breadcrumb .crumb-sep {
+  color: var(--border-strong);
+}
+
+.topic-header h1 {
+  margin: 0 0 14px;
+  font-family: var(--font-serif);
+  font-size: clamp(1.85rem, 3.4vw, 2.55rem);
+  font-weight: 700;
+  line-height: 1.18;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+  max-width: 780px;
+}
+
+.topic-standfirst {
+  margin: 0 0 22px;
+  font-size: 1.08rem;
+  line-height: 1.62;
+  color: var(--muted);
+  max-width: 720px;
+}
+
+.topic-part-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+  font-size: 0.85rem;
+}
+
+.topic-part-nav a {
+  color: var(--ink);
+  font-weight: 600;
+  text-decoration: none;
+  padding: 4px 10px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 2px;
+}
+
+.topic-part-nav a:hover,
+.topic-part-nav a:focus-visible {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--accent-tint);
+  outline: none;
+}
+
+.topic-part-nav a.is-primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+}
+
+.topic-part-nav a.is-primary:hover {
+  background: var(--accent-hover);
+  color: #ffffff;
+}
+
+.topic-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin: 18px 0 20px;
+}
+
+.topic-kpi-grid.three-col {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.topic-map-slot {
+  margin: 20px 0;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.topic-map-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin: 20px 0;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.topic-map-pair > * {
+  min-width: 0;
+}
+
+/* Crisp Civic-Print Data Table for Topic Pages */
+.topic-table-wrap {
+  margin: 18px 0;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  padding: 13px 14px;
+  max-width: 100%;
+  min-width: 0;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.topic-data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.83rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.topic-data-table th {
+  text-align: left;
+  padding: 7px 9px;
+  background: var(--panel);
+  border-bottom: 1px solid var(--border);
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+}
+
+.topic-data-table td {
+  padding: 8px 9px;
+  border-bottom: 1px solid var(--panel);
+  color: var(--ink);
+  vertical-align: top;
+  line-height: 1.42;
+}
+
+.topic-data-table tr:last-child td {
+  border-bottom: none;
+}
+
+.topic-data-table th.num-col,
+.topic-data-table td.num-col {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.topic-data-table tr.is-highlight td {
+  background: var(--accent-tint);
+  font-weight: 600;
+}
+
+/* Prev / Next Topic Pager */
+.topic-pager {
+  margin-top: 28px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  align-items: stretch;
+}
+
+.topic-pager-link {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 12px 14px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  text-decoration: none;
+  color: var(--ink);
+  min-width: 0;
+}
+
+.topic-pager-link:hover,
+.topic-pager-link:focus-visible {
+  border-color: var(--accent);
+  background: var(--accent-tint);
+  outline: none;
+}
+
+.topic-pager-link.is-center {
+  text-align: center;
+  justify-content: center;
+}
+
+.topic-pager-link.is-next {
+  text-align: right;
+}
+
+.pager-dir {
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+}
+
+.pager-name {
+  font-family: var(--font-serif);
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+@media (max-width: 820px) {
+  .topics-directory-grid,
+  .parliament-teaser-grid,
+  .topic-kpi-grid,
+  .topic-kpi-grid.three-col,
+  .topic-map-pair,
+  .topic-pager {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .topic-pager-link.is-next,
+  .topic-pager-link.is-center {
+    text-align: left;
+  }
+}
+
+@media (max-width: 520px) {
+  .topic-table-wrap {
+    padding: 10px 10px;
+  }
+
+  .topic-data-table {
+    font-size: 0.75rem;
+  }
+
+  .topic-data-table th,
+  .topic-data-table td {
+    padding: 6px 5px;
+  }
+
+  .topic-data-table th.num-col {
+    white-space: normal;
+  }
+}

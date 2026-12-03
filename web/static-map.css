@@ -1,0 +1,294 @@
+/* Reusable Static Clickable Map Component (openabundance.au)
+   Light civic-print aesthetic, pure SVG, non-zoomable, non-scrollable. */
+
+.static-map-card {
+  display: block;
+  margin: 1.25rem 0;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.static-map-link {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+  background: #ffffff;
+  border: 1px solid #d6d3cb;
+  border-radius: 6px;
+  overflow: hidden;
+  transition: border-color 140ms ease, box-shadow 140ms ease;
+  box-sizing: border-box;
+}
+
+.static-map-link:hover,
+.static-map-link:focus-visible {
+  border-color: #0f5c52;
+  box-shadow: 0 3px 12px rgba(15, 92, 82, 0.11);
+  outline: none;
+}
+
+.static-map-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  padding: 0.75rem 0.95rem 0.6rem;
+  border-bottom: 1px solid #ebe8df;
+  background: #ffffff;
+}
+
+.static-map-title {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: #1c1b18;
+  margin: 0;
+}
+
+.static-map-badge {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #0f5c52;
+  background: #eaf4f2;
+  border: 1px solid #c3e0db;
+  border-radius: 999px;
+  padding: 0.16rem 0.55rem;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.static-map-stage {
+  position: relative;
+  width: 100%;
+  background: #f5f3ec;
+  overflow: hidden;
+  line-height: 0;
+}
+
+.static-map-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.static-map-loading {
+  padding: 3.25rem 1rem;
+  text-align: center;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 0.85rem;
+  color: #6b675f;
+  line-height: 1.4;
+}
+
+.static-map-callout {
+  position: absolute;
+  top: 0.65rem;
+  left: 0.65rem;
+  max-width: calc(100% - 1.3rem);
+  background: rgba(255, 255, 255, 0.94);
+  border: 1px solid #d6d3cb;
+  border-radius: 5px;
+  padding: 0.38rem 0.62rem;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.3;
+  pointer-events: none;
+}
+
+.static-map-callout-name {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #1c1b18;
+}
+
+.static-map-callout-val {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #0f5c52;
+  font-variant-numeric: tabular-nums;
+}
+
+.static-map-callout-sub {
+  font-size: 0.7rem;
+  color: #5b574f;
+  font-variant-numeric: tabular-nums;
+}
+
+.static-map-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  padding: 0.62rem 0.95rem 0.72rem;
+  border-top: 1px solid #ebe8df;
+  background: #faf9f5;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+.static-map-legend {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  min-width: 170px;
+  flex: 1 1 210px;
+}
+
+.static-map-legend-bar {
+  height: 9px;
+  border-radius: 999px;
+  border: 1px solid rgba(28, 27, 24, 0.14);
+}
+
+.static-map-legend-bar.scale-index {
+  background: linear-gradient(90deg, #b91c1c 0%, #d97706 33%, #0284c7 67%, #15803d 100%);
+}
+
+.static-map-legend-bar.scale-abundance {
+  background: linear-gradient(90deg, #e8dfc9 0%, #5ba395 50%, #0f5c52 100%);
+}
+
+.static-map-legend-bar.scale-pressure {
+  background: linear-gradient(90deg, #e6f2f0 0%, #d97706 55%, #b91c1c 100%);
+}
+
+.static-map-legend-bar.scale-neutral {
+  background: linear-gradient(90deg, #e2e8f0 0%, #64748b 50%, #312e81 100%);
+}
+
+.static-map-legend-bar.scale-diverging {
+  background: linear-gradient(90deg, #b45309 0%, #f3f1ea 50%, #3730a3 100%);
+}
+
+.static-map-legend-ticks {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-size: 0.72rem;
+  color: #5b574f;
+  font-variant-numeric: tabular-nums;
+}
+
+.static-map-cat-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 0.75rem;
+  align-items: center;
+  font-size: 0.73rem;
+  color: #3f3d37;
+  font-variant-numeric: tabular-nums;
+}
+
+.static-map-cat-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  white-space: nowrap;
+}
+
+.static-map-cat-swatch {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  border: 1px solid rgba(28, 27, 24, 0.18);
+  flex-shrink: 0;
+}
+
+.static-map-cta-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.18rem;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.static-map-cta {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #0f5c52;
+  white-space: normal;
+  overflow-wrap: break-word;
+  max-width: 100%;
+}
+
+.static-map-link:hover .static-map-cta {
+  text-decoration: underline;
+}
+
+.static-map-caption {
+  font-size: 0.72rem;
+  color: #6b675f;
+  text-align: right;
+  line-height: 1.3;
+  white-space: normal;
+  overflow-wrap: break-word;
+  max-width: 100%;
+}
+
+/* Optional 2-column grid helper when placing zoomed division maps side by side */
+.static-map-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 1.25rem 0;
+}
+
+.static-map-grid .static-map-card {
+  margin: 0;
+}
+
+.static-map-grid .static-map-footer {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.5rem;
+}
+
+.static-map-grid .static-map-legend {
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.static-map-grid .static-map-cta-wrap {
+  align-items: flex-start;
+  width: 100%;
+}
+
+.static-map-grid .static-map-caption {
+  text-align: left;
+}
+
+@media (max-width: 720px) {
+  .static-map-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .static-map-header {
+    padding: 0.65rem 0.75rem 0.55rem;
+  }
+  .static-map-title {
+    font-size: 0.94rem;
+  }
+  .static-map-footer {
+    padding: 0.55rem 0.75rem 0.65rem;
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .static-map-cta-wrap {
+    align-items: flex-start;
+  }
+  .static-map-caption {
+    text-align: left;
+  }
+  .static-map-callout {
+    top: 0.45rem;
+    left: 0.45rem;
+    padding: 0.3rem 0.5rem;
+  }
+}

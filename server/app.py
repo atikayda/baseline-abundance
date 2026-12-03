@@ -232,6 +232,16 @@ class BaselineAbundanceHandler(SimpleHTTPRequestHandler):
             return self._serve_html_file(WEB_DIR / "index.html")
         if path in ("/save", "/save/", "/save.html"):
             return self._serve_html_file(WEB_DIR / "save.html")
+        if path.startswith("/topics/"):
+            slug = path[len("/topics/"):].strip("/")
+            if slug.endswith(".html"):
+                slug = slug[:-5]
+            if re.fullmatch(r"[a-z0-9-]+", slug):
+                topic_file = WEB_DIR / "topics" / f"{slug}.html"
+                if topic_file.is_file():
+                    return self._serve_html_file(topic_file)
+            self.send_error(404, "Topic page not found")
+            return
         if path == "/data/divisions_dataset.json":
             return self._serve_data_file(DATA_DIR / "divisions_dataset.json")
         if path == "/data/electorates.geojson":

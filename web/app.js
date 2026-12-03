@@ -90,21 +90,147 @@ const TOPIC_LABELS = {
   other: "Other",
 };
 
-const DEFAULT_INDEX_WEIGHTS = {
-  housing: 25,
-  energy: 20,
-  health: 20,
-  floor: 20,
-  mobility: 15,
+const ABUNDANCE_CATEGORIES = [
+  {
+    id: "housing",
+    label: "Housing & Planning",
+    short: "Housing",
+    topicUrl: "/topics/housing",
+    sources: "ABS BA_SA2 + Bonds + Census",
+    summary: "Rent and mortgage affordability, dwelling supply approvals, density, crowding, and social housing across all 150 seats.",
+    scoredLayers: [
+      "rungs_affordable_30pct",
+      "min_wage_rent_share_pct",
+      "jobseeker_solo_rent_share_pct",
+      "local_rent_to_local_wage_pct",
+      "bond_vs_cpi_rent_gap_pp",
+      "rent_to_mortgage_pct",
+      "high_rent_pct",
+      "high_mortgage_pct",
+      "social_housing_pct",
+      "housing_approvals_rate",
+      "approvals_per_1k_residents",
+      "new_residents_per_approved_home",
+      "higher_density_share",
+      "people_per_occupied_dwelling",
+      "unoccupied_dwelling_pct",
+    ],
+    contextLayers: [],
+  },
+  {
+    id: "income",
+    label: "Income, Work & Safety Net",
+    short: "Income",
+    topicUrl: "/topics/employment",
+    sources: "ATO + JSA SALM + DSS + SEIFA",
+    summary: "Taxable incomes, headline vs. JobSeeker unemployment, working-age support, concession cards, and SEIFA economic floor.",
+    scoredLayers: [
+      "median_taxable_income_aud",
+      "mean_to_median_income_ratio",
+      "unemployment_rate_pct",
+      "unemployment_payment_rate_pct",
+      "jobseeker_to_unemployed_ratio",
+      "working_age_support_pct_residents",
+      "concession_cards_per_100_residents",
+      "dss_rent_assistance",
+      "net_rent_loss_share_pct",
+      "seifa_irsad",
+    ],
+    contextLayers: ["seifa_ieo_minus_ier"],
+  },
+  {
+    id: "medical",
+    label: "Medical & Health",
+    short: "Medical",
+    topicUrl: "/topics/medical",
+    sources: "AIHW MORT + Medicare + NHWDS",
+    summary: "Age-adjusted potentially avoidable deaths, clinical GP supply, GP workload, and Medicare GP and specialist gap fees.",
+    scoredLayers: [
+      "pad_asr_per_100k",
+      "gp_fte_per_100k",
+      "gp_visits_per_gp_fte_per_week",
+      "gp_avg_oop_aud",
+      "specialist_avg_oop_aud",
+    ],
+    contextLayers: ["gp_services_per_person", "avg_age_est_years", "disability_assistance_pct"],
+  },
+  {
+    id: "education",
+    label: "Education & Childcare",
+    short: "Education",
+    topicUrl: "/topics/education",
+    sources: "ACARA 2025 + ABS + ATO HELP",
+    summary: "School socio-educational advantage (ICSEA), public vs. private school gap, staffing ratios, adult attainment, and HELP debt.",
+    scoredLayers: [
+      "weighted_mean_icsea",
+      "icsea_sector_gap",
+      "student_teacher_ratio_all",
+      "student_teacher_ratio_govt",
+      "bottom_sea_quarter_pct",
+      "year12_completion_pct",
+      "bachelor_plus_pct",
+      "help_debt_holders_pct",
+    ],
+    contextLayers: ["govt_enrolment_share_pct"],
+  },
+  {
+    id: "living_costs",
+    label: "Energy, Fuel, Food & Transport",
+    short: "Energy & Costs",
+    topicUrl: "/topics/energy",
+    sources: "CER + Fuel + ABS CPI + Commute",
+    summary: "Rooftop solar and battery access, retail petrol prices and margins, grocery and insurance inflation, and car-locked commuting.",
+    scoredLayers: [
+      "solar_per_dwelling",
+      "battery_per_dwelling",
+      "ulp_median_cpl",
+      "ulp_margin_above_tgp_cpl",
+      "food_vs_wage_gap_pp",
+      "insurance_cpi_5y_pct",
+      "car_locked_pct",
+      "commute_active_public",
+    ],
+    contextLayers: ["home_insurance_claims_ratio_pct"],
+  },
+  {
+    id: "parliament",
+    label: "Environment & Parliament",
+    short: "Env & Parliament",
+    topicUrl: "/topics/parliament",
+    sources: "DCCEEW NPI + APH Hansard XML",
+    summary: "Industrial pollutant density (NPI per 100 km²) alongside 2026 House roll-call participation, sat-out counts, and Bills Spotlight.",
+    scoredLayers: [
+      "npi_per_100sqkm",
+      "spotlight_bills_aye_pct",
+      "vote_participation_pct",
+      "same_day_non_votes",
+    ],
+    contextLayers: ["epbc_referrals_count"],
+  },
+];
+
+const DEFAULT_CAT_WEIGHTS = {
+  housing: 3,
+  income: 3,
+  medical: 3,
+  education: 3,
+  living_costs: 3,
+  parliament: 3,
 };
 
-const INDEX_PILLARS = [
-  { id: "housing", label: "Housing Supply & Affordability", short: "Housing", sources: "ABS Census + BA_SA2" },
-  { id: "energy", label: "Clean Energy & Storage", short: "Energy", sources: "CER + ABS" },
-  { id: "health", label: "Health & Hospital Access", short: "Health", sources: "AIHW MyHospitals" },
-  { id: "floor", label: "Economic & Social Floor", short: "Floor", sources: "ABS SEIFA + DSS" },
-  { id: "mobility", label: "Mobility & Environment", short: "Mobility", sources: "ABS G62 + NPI" },
-];
+function makeDefaultSubWeights() {
+  const out = {};
+  for (const cat of ABUNDANCE_CATEGORIES) {
+    out[cat.id] = {};
+    for (const lid of cat.scoredLayers) {
+      out[cat.id][lid] = 2;
+    }
+  }
+  return out;
+}
+
+const DEFAULT_INDEX_WEIGHTS = DEFAULT_CAT_WEIGHTS;
+const INDEX_PILLARS = ABUNDANCE_CATEGORIES;
 
 const RENT_SOURCE_LABELS = {
   nsw_fair_trading_2026_10: "NSW Fair Trading Bonds (Oct 2026)",
@@ -172,10 +298,17 @@ const state = {
   localHeatmapCanvas: null,
   localHeatmapPoints: [],
   localHeatmapMeta: null,
-  indexWeights: { ...DEFAULT_INDEX_WEIGHTS },
+  catWeights: { ...DEFAULT_CAT_WEIGHTS },
+  subWeights: makeDefaultSubWeights(),
+  normalizedSubScores: {},
+  categoryScores: {},
+  indexWeights: { ...DEFAULT_CAT_WEIGHTS },
   indexPillarsByKey: {},
   weightsExpanded: false,
+  navLevel: "root",          // "root" | "category" | "leaf"
+  activeCategoryId: null,
   activeLayerId: "overall_index",
+  reportFilterQuery: "",
   activeDomain: { min: 0, mid: 50, max: 100 },
   basemap: "svg",            // "svg" (Pure Vector SVG) | "osm" (OpenStreetMap ODbL)
   selectedKey: null,
@@ -397,143 +530,90 @@ function normalizeMetricMap(rawByKey, invert = false) {
   return out;
 }
 
-function buildIndexPillars() {
+function buildNormalizedSubScores() {
   const keys = Object.keys(state.dataset?.divisions || {});
   if (!keys.length) return;
 
-  const raw = {
-    highRent: {},
-    highMortgage: {},
-    approvalsPer1k: {},
-    approvalsRaw: {},
-    socialHousing: {},
-    solarPerDw: {},
-    solarMw: {},
-    battPerDw: {},
-    battMwh: {},
-    ed4hr: {},
-    electiveWait: {},
-    hospPresence: {},
-    seifaIrsad: {},
-    dssPerDw: {},
-    dssRaw: {},
-    commutePct: {},
-    npiLog: {},
-  };
+  const layerById = new Map(MAP_LAYERS.map((l) => [l.id, l]));
+  const normByLayer = {};
 
-  for (const k of keys) {
-    const h = state.physicalHousing?.by_division_key?.[k];
-    const ba = state.buildingApprovals?.by_division_key?.[k];
-    const e = state.physicalEnergy?.by_division_key?.[k];
-    const hei = state.healthEnvIntegrity?.by_division_key?.[k];
-    const dss = state.equitySurvival?.dss_by_division?.by_division_key?.[k];
-    const mob = state.mobilityWaits?.by_division_key?.[k];
-
-    const hasDw = h && h.census_2021_available !== false && Number(h.total_dwellings) > 0;
-    const dw = hasDw ? Number(h.total_dwellings) : null;
-
-    if (hasDw) {
-      if (h.high_rent_pct != null) raw.highRent[k] = Number(h.high_rent_pct);
-      if (h.high_mortgage_pct != null) raw.highMortgage[k] = Number(h.high_mortgage_pct);
-      if (h.social_housing_pct != null) raw.socialHousing[k] = Number(h.social_housing_pct);
+  for (const cat of ABUNDANCE_CATEGORIES) {
+    for (const lid of cat.scoredLayers) {
+      const layer = layerById.get(lid);
+      if (!layer) continue;
+      const rawMap = {};
+      for (const k of keys) {
+        const v = layer.getValue(k);
+        if (v === null || v === undefined || !Number.isFinite(Number(v))) continue;
+        const num = Number(v);
+        rawMap[k] = lid === "npi_per_100sqkm" ? Math.log1p(Math.max(0, num)) : num;
+      }
+      const invert = layer.scale === "pressure";
+      normByLayer[lid] = normalizeMetricMap(rawMap, invert);
     }
-    if (ba?.approvals_per_1000_dwellings != null) raw.approvalsPer1k[k] = Number(ba.approvals_per_1000_dwellings);
-    if (ba?.dwellings_approved_12m != null) raw.approvalsRaw[k] = Number(ba.dwellings_approved_12m);
+  }
+  state.normalizedSubScores = normByLayer;
+}
 
-    if (e?.solar_kw_total != null) {
-      raw.solarMw[k] = Number(e.solar_kw_total) / 1000;
-      if (dw) raw.solarPerDw[k] = Number(e.solar_kw_total) / dw;
-    }
-    if (e?.battery_kwh_total != null) {
-      raw.battMwh[k] = Number(e.battery_kwh_total) / 1000;
-      if (dw) raw.battPerDw[k] = (Number(e.battery_kwh_total) * 1000) / dw;
-    }
+function recomputeCascadingScores() {
+  const keys = Object.keys(state.dataset?.divisions || {});
+  if (!keys.length) return;
+  if (!Object.keys(state.normalizedSubScores || {}).length) {
+    buildNormalizedSubScores();
+  }
 
-    const hosp = hei?.hospitals;
-    if (hosp && Number(hosp.count) > 0) {
-      if (hosp.ed_4hr_pct_avg != null) raw.ed4hr[k] = Number(hosp.ed_4hr_pct_avg);
-      if (hosp.elective_median_wait_days_avg != null) raw.electiveWait[k] = Number(hosp.elective_median_wait_days_avg);
-      raw.hospPresence[k] = Math.log1p(Number(hosp.count));
-    }
+  // Keep state.indexWeights synced with state.catWeights
+  state.indexWeights = state.catWeights;
 
-    const irsad = mob?.seifa?.irsad_score ?? mob?.seifa?.irsad ?? mob?.seifa?.irsad_mean;
-    if (irsad != null) raw.seifaIrsad[k] = Number(irsad);
+  const catScores = {};
+  const pillarsByKey = {};
+  for (const k of keys) pillarsByKey[k] = {};
 
-    if (dss && (dss.jobseeker != null || dss.rent_assistance != null)) {
-      const stressCount = Number(dss.jobseeker || 0) + Number(dss.rent_assistance || 0);
-      raw.dssRaw[k] = stressCount;
-      if (dw) raw.dssPerDw[k] = stressCount / dw;
-    }
+  for (const cat of ABUNDANCE_CATEGORIES) {
+    catScores[cat.id] = {};
+    const subW = state.subWeights?.[cat.id] || {};
+    const anyPos = cat.scoredLayers.some((lid) => Number(subW[lid] ?? 2) > 0);
 
-    if (mob?.commute?.transit_and_active_pct != null) {
-      raw.commutePct[k] = Number(mob.commute.transit_and_active_pct);
-    }
-    const npiDens = getNpiPer100SqKm(k);
-    if (npiDens !== null) {
-      raw.npiLog[k] = Math.log1p(npiDens);
+    for (const k of keys) {
+      let wSum = 0;
+      let totalW = 0;
+      let avail = 0;
+
+      for (const lid of cat.scoredLayers) {
+        const s = state.normalizedSubScores?.[lid]?.[k];
+        if (s === undefined || s === null || !Number.isFinite(s)) continue;
+        avail += 1;
+        const w = anyPos ? Number(subW[lid] ?? 2) : 1;
+        if (w > 0) {
+          wSum += s * w;
+          totalW += w;
+        }
+      }
+
+      // If all available sub-reports for this division were zeroed out, average available ones equally
+      if (totalW === 0 && avail > 0) {
+        for (const lid of cat.scoredLayers) {
+          const s = state.normalizedSubScores?.[lid]?.[k];
+          if (s !== undefined && s !== null && Number.isFinite(s)) {
+            wSum += s;
+            totalW += 1;
+          }
+        }
+      }
+
+      const grade = totalW > 0 ? Math.round((wSum / totalW) * 10) / 10 : null;
+      catScores[cat.id][k] = grade;
+      pillarsByKey[k][cat.id] = grade;
     }
   }
 
-  const n = {
-    highRent: normalizeMetricMap(raw.highRent, true),
-    highMortgage: normalizeMetricMap(raw.highMortgage, true),
-    approvalsPer1k: normalizeMetricMap(raw.approvalsPer1k, false),
-    approvalsRaw: normalizeMetricMap(raw.approvalsRaw, false),
-    socialHousing: normalizeMetricMap(raw.socialHousing, false),
-    solarPerDw: normalizeMetricMap(raw.solarPerDw, false),
-    solarMw: normalizeMetricMap(raw.solarMw, false),
-    battPerDw: normalizeMetricMap(raw.battPerDw, false),
-    battMwh: normalizeMetricMap(raw.battMwh, false),
-    ed4hr: normalizeMetricMap(raw.ed4hr, false),
-    electiveWait: normalizeMetricMap(raw.electiveWait, true),
-    hospPresence: normalizeMetricMap(raw.hospPresence, false),
-    seifaIrsad: normalizeMetricMap(raw.seifaIrsad, false),
-    dssPerDw: normalizeMetricMap(raw.dssPerDw, true),
-    dssRaw: normalizeMetricMap(raw.dssRaw, true),
-    commutePct: normalizeMetricMap(raw.commutePct, false),
-    npiLog: normalizeMetricMap(raw.npiLog, true),
-  };
+  state.categoryScores = catScores;
+  state.indexPillarsByKey = pillarsByKey;
+}
 
-  const avg = (arr) => {
-    const valid = arr.filter((x) => x !== undefined && x !== null && Number.isFinite(x));
-    return valid.length ? valid.reduce((a, b) => a + b, 0) / valid.length : null;
-  };
-
-  const byKey = {};
-  for (const k of keys) {
-    const housingScore = avg([
-      n.highRent[k],
-      n.highMortgage[k],
-      n.approvalsPer1k[k] !== undefined ? n.approvalsPer1k[k] : n.approvalsRaw[k],
-      n.socialHousing[k],
-    ]);
-    const energyScore = avg([
-      n.solarPerDw[k] !== undefined ? n.solarPerDw[k] : n.solarMw[k],
-      n.battPerDw[k] !== undefined ? n.battPerDw[k] : n.battMwh[k],
-    ]);
-    const healthScore = avg([
-      n.ed4hr[k],
-      n.electiveWait[k],
-      n.hospPresence[k],
-    ]);
-    const floorScore = avg([
-      n.seifaIrsad[k],
-      n.dssPerDw[k] !== undefined ? n.dssPerDw[k] : n.dssRaw[k],
-    ]);
-    const mobilityScore = avg([
-      n.commutePct[k],
-      n.npiLog[k],
-    ]);
-
-    byKey[k] = {
-      housing: housingScore !== null ? Math.round(housingScore * 10) / 10 : null,
-      energy: energyScore !== null ? Math.round(energyScore * 10) / 10 : null,
-      health: healthScore !== null ? Math.round(healthScore * 10) / 10 : null,
-      floor: floorScore !== null ? Math.round(floorScore * 10) / 10 : null,
-      mobility: mobilityScore !== null ? Math.round(mobilityScore * 10) / 10 : null,
-    };
-  }
-  state.indexPillarsByKey = byKey;
+function buildIndexPillars() {
+  buildNormalizedSubScores();
+  recomputeCascadingScores();
 }
 
 function computeOverallIndex(key) {
@@ -543,23 +623,23 @@ function computeOverallIndex(key) {
   let wSum = 0;
   let totalW = 0;
   let avail = 0;
-  const anyWeightPos = INDEX_PILLARS.some((pl) => Number(state.indexWeights[pl.id] || 0) > 0);
+  const anyWeightPos = ABUNDANCE_CATEGORIES.some((cat) => Number(state.catWeights[cat.id] ?? 0) > 0);
 
-  for (const pl of INDEX_PILLARS) {
-    const val = p[pl.id];
+  for (const cat of ABUNDANCE_CATEGORIES) {
+    const val = p[cat.id];
     if (val === null || val === undefined || !Number.isFinite(val)) continue;
     avail += 1;
-    const w = anyWeightPos ? Number(state.indexWeights[pl.id] || 0) : 1;
+    const w = anyWeightPos ? Number(state.catWeights[cat.id] ?? 0) : 1;
     if (w > 0) {
       wSum += val * w;
       totalW += w;
     }
   }
 
-  // If user zeroed out all available pillars for this division, average available pillars equally
+  // If user zeroed out all available categories for this division, average available categories equally
   if (totalW === 0 && avail > 0) {
-    for (const pl of INDEX_PILLARS) {
-      const val = p[pl.id];
+    for (const cat of ABUNDANCE_CATEGORIES) {
+      const val = p[cat.id];
       if (val !== null && val !== undefined && Number.isFinite(val)) {
         wSum += val;
         totalW += 1;
@@ -2033,20 +2113,145 @@ function getActiveSpotlightBill() {
   return getSpotlightBillById(state.activeSpotlightBillId);
 }
 
-function selectSpotlightBill(billId, opts = {}) {
-  const matched = billId ? getSpotlightBillById(billId) : null;
-  state.activeLayerId = "spotlight_bills_aye_pct";
-  state.activeSpotlightBillId = matched ? matched.id : null;
+function resolveCategoryId(raw) {
+  const norm = String(raw || "").trim().toLowerCase().replace(/[^a-z0-9_]/g, "");
+  if (!norm) return null;
+  if (ABUNDANCE_CATEGORIES.some((c) => c.id === norm)) return norm;
+  const aliases = {
+    employment: "income",
+    work: "income",
+    safety_net: "income",
+    health: "medical",
+    schools: "education",
+    energy: "living_costs",
+    fuel: "living_costs",
+    fueltransport: "living_costs",
+    transport: "living_costs",
+    food: "living_costs",
+    insurance: "living_costs",
+    cost_of_living: "living_costs",
+    environment: "parliament",
+    water: "parliament",
+    waterenvironment: "parliament",
+  };
+  return aliases[norm] || null;
+}
+
+function getCategoryById(catId) {
+  const id = resolveCategoryId(catId);
+  return ABUNDANCE_CATEGORIES.find((c) => c.id === id) || null;
+}
+
+function getCategoryForLayer(layerId) {
+  const id = resolveLayerId(layerId);
+  for (const cat of ABUNDANCE_CATEGORIES) {
+    if (cat.scoredLayers.includes(id) || cat.contextLayers.includes(id)) return cat;
+  }
+  return null;
+}
+
+function makeCategoryVirtualLayer(cat) {
+  return {
+    id: `cat:${cat.id}`,
+    isCategoryLayer: true,
+    categoryId: cat.id,
+    group: "Category Grade",
+    name: `${cat.label} Grade (0–100)`,
+    shortName: `${cat.short} (0–100)`,
+    scale: "index",
+    fixedDomain: { min: 0, mid: 50, max: 100 },
+    swatch: "#0f5c52",
+    sourceLabel: cat.sources,
+    sourceUrl: cat.topicUrl,
+    description: cat.summary,
+    getUnit: () => "0–100 grade",
+    getValue(key) {
+      const v = state.categoryScores?.[cat.id]?.[key];
+      return v !== undefined && v !== null && Number.isFinite(v) ? v : null;
+    },
+    formatValue(val) {
+      return val === null || val === undefined ? "—" : `${fmtNum(val, 1)} / 100`;
+    },
+    formatTick(val) {
+      return `${fmtNum(val, 0)}`;
+    },
+  };
+}
+
+function computeScoreExtremes(getValFn) {
+  const divs = state.dataset?.divisions || {};
+  let best = null;
+  let worst = null;
+  const vals = [];
+  for (const [k, d] of Object.entries(divs)) {
+    const v = getValFn(k);
+    if (v === null || v === undefined || !Number.isFinite(Number(v))) continue;
+    const num = Number(v);
+    vals.push(num);
+    if (!best || num > best.val) best = { key: k, name: d.division, state: d.state, val: num };
+    if (!worst || num < worst.val) worst = { key: k, name: d.division, state: d.state, val: num };
+  }
+  vals.sort((a, b) => a - b);
+  const median = vals.length ? vals[Math.floor((vals.length - 1) * 0.5)] : null;
+  return { median, best, worst, count: vals.length };
+}
+
+function navigateToRoot(opts = {}) {
+  state.navLevel = "root";
+  state.activeCategoryId = null;
+  state.activeLayerId = "overall_index";
+  state.activeSpotlightBillId = null;
   refreshAll();
-  if (!opts.silent) {
-    syncUrlState();
+  if (!opts.silent) syncUrlState();
+  if (opts.closeMobileSidebar && isMobileViewport()) closeMobileSidebar();
+}
+
+function navigateToCategory(catId, opts = {}) {
+  const cat = getCategoryById(catId);
+  if (!cat) return navigateToRoot(opts);
+  state.navLevel = "category";
+  state.activeCategoryId = cat.id;
+  state.activeLayerId = `cat:${cat.id}`;
+  state.activeSpotlightBillId = null;
+  refreshAll();
+  if (!opts.silent) syncUrlState();
+  if (opts.closeMobileSidebar && isMobileViewport()) closeMobileSidebar();
+}
+
+function navigateToLeaf(layerId, opts = {}) {
+  const resolved = resolveLayerId(layerId);
+  if (resolved === "overall_index") return navigateToRoot(opts);
+  const layer = MAP_LAYERS.find((l) => l.id === resolved);
+  if (!layer) return navigateToRoot(opts);
+  const cat = getCategoryForLayer(layer.id);
+  state.navLevel = "leaf";
+  state.activeCategoryId = cat ? cat.id : null;
+  state.activeLayerId = layer.id;
+  if (layer.id !== "spotlight_bills_aye_pct") {
+    state.activeSpotlightBillId = null;
+  } else if (opts.billId !== undefined) {
+    const matched = opts.billId ? getSpotlightBillById(opts.billId) : null;
+    state.activeSpotlightBillId = matched ? matched.id : null;
   }
-  if (opts.closeMobileDrawer && isMobileViewport()) {
-    closeMobileDrawer();
-  }
+  refreshAll();
+  if (!opts.silent) syncUrlState();
+  if (opts.closeMobileSidebar && isMobileViewport()) closeMobileSidebar();
+  if (opts.closeMobileDrawer && isMobileViewport()) closeMobileDrawer();
+}
+
+function selectSpotlightBill(billId, opts = {}) {
+  navigateToLeaf("spotlight_bills_aye_pct", {
+    billId: billId || null,
+    silent: opts.silent,
+    closeMobileDrawer: opts.closeMobileDrawer,
+  });
 }
 
 function getActiveLayer() {
+  if (state.navLevel === "category" && state.activeCategoryId) {
+    const cat = getCategoryById(state.activeCategoryId);
+    if (cat) return makeCategoryVirtualLayer(cat);
+  }
   const id = resolveLayerId(state.activeLayerId);
   return MAP_LAYERS.find((l) => l.id === id) || MAP_LAYERS[0];
 }
@@ -2167,54 +2372,444 @@ function matchAecPartyKey(partyName, byPartyObj) {
   return keys.find((k) => low.includes(k.toLowerCase()) || k.toLowerCase().includes(low)) || null;
 }
 
-/* ==================== SIDEBAR RENDERING ==================== */
-function renderLayerSelector() {
-  const selectEl = document.getElementById("metric-select");
-  const activeId = getActiveLayer().id;
+/* ==================== SIDEBAR HIERARCHICAL BREADCRUMB EXPLORER ==================== */
+function renderBreadcrumbs() {
+  const bcEl = document.getElementById("map-breadcrumbs");
+  if (!bcEl) return;
+  const cat = state.activeCategoryId ? getCategoryById(state.activeCategoryId) : null;
+  const activeLayer = getActiveLayer();
 
-  if (selectEl) {
-    const groupsHtml = LAYER_GROUPS.map((grp) => {
-      const items = MAP_LAYERS.filter((l) => l.group === grp);
-      if (!items.length) return "";
-      const opts = items
-        .map((layer) => {
-          const dom = computeLayerDomain(layer);
-          const med = dom.median !== null ? ` [med ${layer.formatTick(dom.median)}]` : "";
-          return `<option value="${escapeHtml(layer.id)}" ${layer.id === activeId ? "selected" : ""}>${escapeHtml(layer.name)}${escapeHtml(med)}</option>`;
-        })
-        .join("");
-      return `<optgroup label="${escapeHtml(grp)}">${opts}</optgroup>`;
-    }).join("");
-    selectEl.innerHTML = groupsHtml;
-    selectEl.value = activeId;
-    if (!selectEl.dataset.bound) {
-      selectEl.dataset.bound = "true";
-      selectEl.addEventListener("change", (e) => {
-        state.activeLayerId = resolveLayerId(e.target.value);
-        refreshAll();
-        syncUrlState();
-        if (isMobileViewport()) closeMobileSidebar();
+  if (state.navLevel === "root") {
+    bcEl.innerHTML = `<span class="crumb-current">Abundance</span>`;
+    return;
+  }
+  if (state.navLevel === "category" && cat) {
+    bcEl.innerHTML = `
+      <button type="button" class="crumb-btn" data-crumb-root="true">Abundance</button>
+      <span class="crumb-sep" aria-hidden="true">›</span>
+      <span class="crumb-current">${escapeHtml(cat.label)}</span>
+    `;
+  } else {
+    bcEl.innerHTML = `
+      <button type="button" class="crumb-btn" data-crumb-root="true">Abundance</button>
+      ${cat ? `<span class="crumb-sep" aria-hidden="true">›</span><button type="button" class="crumb-btn" data-crumb-cat="${escapeHtml(cat.id)}">${escapeHtml(cat.label)}</button>` : ""}
+      <span class="crumb-sep" aria-hidden="true">›</span>
+      <span class="crumb-current">${escapeHtml(activeLayer.shortName)}</span>
+    `;
+  }
+
+  bcEl.querySelector("[data-crumb-root]")?.addEventListener("click", () => navigateToRoot());
+  bcEl.querySelector("[data-crumb-cat]")?.addEventListener("click", (e) => {
+    navigateToCategory(e.currentTarget.dataset.crumbCat);
+  });
+}
+
+function renderReportFilterResults() {
+  const resEl = document.getElementById("report-filter-results");
+  if (!resEl) return;
+  const q = String(state.reportFilterQuery || "").trim().toLowerCase();
+  if (!q) {
+    resEl.classList.add("hidden");
+    resEl.innerHTML = "";
+    return;
+  }
+
+  const hits = [];
+  // Match root Abundance
+  if ("abundance how are we doing overall index".includes(q)) {
+    hits.push({ kind: "root", id: "overall_index", label: "How Are We Doing? (Overall 0–100)", path: "Abundance" });
+  }
+  // Match 6 categories
+  for (const cat of ABUNDANCE_CATEGORIES) {
+    const hay = `${cat.label} ${cat.short} ${cat.summary}`.toLowerCase();
+    if (hay.includes(q)) {
+      hits.push({ kind: "category", id: cat.id, label: `${cat.label} (0–100 Grade)`, path: `Abundance › ${cat.short}` });
+    }
+  }
+  // Match all 57 leaf layers
+  for (const l of MAP_LAYERS) {
+    if (l.id === "overall_index") continue;
+    const cat = getCategoryForLayer(l.id);
+    const hay = `${l.name} ${l.shortName} ${l.id} ${l.description || ""} ${cat?.label || ""}`.toLowerCase();
+    if (hay.includes(q)) {
+      hits.push({
+        kind: "leaf",
+        id: l.id,
+        label: l.name,
+        path: `Abundance › ${cat ? cat.short : l.group}`,
       });
     }
   }
 
-  const quickEl = document.getElementById("layer-list");
-  if (quickEl) {
-    quickEl.innerHTML = QUICK_PICK_LAYERS.map((q) => {
-      const isAct = activeId === q.id;
-      return `<button type="button" class="chip ${isAct ? "active" : ""}" data-layer="${escapeHtml(q.id)}">${escapeHtml(q.label)}</button>`;
-    }).join("");
-
-    quickEl.querySelectorAll("[data-layer]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        state.activeLayerId = resolveLayerId(btn.dataset.layer);
-        refreshAll();
-        syncUrlState();
-        if (isMobileViewport()) closeMobileSidebar();
-      });
-    });
+  resEl.classList.remove("hidden");
+  if (!hits.length) {
+    resEl.innerHTML = `<div class="muted" style="padding:6px 8px;font-size:11.5px">No reports matched "${escapeHtml(state.reportFilterQuery)}".</div>`;
+    return;
   }
 
+  resEl.innerHTML = hits
+    .slice(0, 18)
+    .map(
+      (h) => `
+      <button type="button" class="filter-hit-btn" data-hit-kind="${escapeHtml(h.kind)}" data-hit-id="${escapeHtml(h.id)}">
+        <span><strong>${escapeHtml(h.label)}</strong><span class="filter-hit-path">${escapeHtml(h.path)}</span></span>
+        <span aria-hidden="true">›</span>
+      </button>`
+    )
+    .join("");
+
+  resEl.querySelectorAll(".filter-hit-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const kind = btn.dataset.hitKind;
+      const id = btn.dataset.hitId;
+      state.reportFilterQuery = "";
+      const inp = document.getElementById("report-filter-input");
+      if (inp) inp.value = "";
+      resEl.classList.add("hidden");
+      if (kind === "root") navigateToRoot({ closeMobileSidebar: true });
+      else if (kind === "category") navigateToCategory(id, { closeMobileSidebar: true });
+      else navigateToLeaf(id, { closeMobileSidebar: true });
+    });
+  });
+}
+
+function updateLiveWeightCascades() {
+  recomputeCascadingScores();
+  updateLegendAndStats();
+  updateMapStyles();
+
+  // Update root/category summary pills in place without tearing down active slider DOM
+  const overallEx = computeScoreExtremes((k) => computeOverallIndex(k).score);
+  const rootMedEl = document.getElementById("explorer-root-median-pill");
+  if (rootMedEl && overallEx.median !== null) {
+    rootMedEl.textContent = `${fmtNum(overallEx.median, 1)} / 100`;
+    rootMedEl.style.background = pillarScoreColor(overallEx.median);
+  }
+  const rootExtEl = document.getElementById("explorer-root-extremes");
+  if (rootExtEl && overallEx.best && overallEx.worst) {
+    rootExtEl.innerHTML = `<span>Highest: <strong>${escapeHtml(overallEx.best.name)}</strong> (${fmtNum(overallEx.best.val, 1)})</span><span>Lowest: <strong>${escapeHtml(overallEx.worst.name)}</strong> (${fmtNum(overallEx.worst.val, 1)})</span>`;
+    linkDivisionMentionsInEl(rootExtEl);
+  }
+
+  for (const cat of ABUNDANCE_CATEGORIES) {
+    const catEx = computeScoreExtremes((k) => state.categoryScores?.[cat.id]?.[k]);
+    const pill = document.getElementById(`cat-grade-pill-${cat.id}`);
+    if (pill && catEx.median !== null) {
+      pill.textContent = `${fmtNum(catEx.median, 1)}`;
+      pill.style.background = pillarScoreColor(catEx.median);
+    }
+  }
+
+  if (state.navLevel === "category" && state.activeCategoryId) {
+    const cat = getCategoryById(state.activeCategoryId);
+    if (cat) {
+      const catEx = computeScoreExtremes((k) => state.categoryScores?.[cat.id]?.[k]);
+      const catPill = document.getElementById("explorer-cat-median-pill");
+      if (catPill && catEx.median !== null) {
+        catPill.textContent = `${fmtNum(catEx.median, 1)} / 100`;
+        catPill.style.background = pillarScoreColor(catEx.median);
+      }
+      const catExtEl = document.getElementById("explorer-cat-extremes");
+      if (catExtEl && catEx.best && catEx.worst) {
+        catExtEl.innerHTML = `<span>Highest: <strong>${escapeHtml(catEx.best.name)}</strong> (${fmtNum(catEx.best.val, 1)})</span><span>Lowest: <strong>${escapeHtml(catEx.worst.name)}</strong> (${fmtNum(catEx.worst.val, 1)})</span>`;
+        linkDivisionMentionsInEl(catExtEl);
+      }
+    }
+  }
+
+  if (state.selectedKey && state.dataset?.divisions?.[state.selectedKey]) {
+    renderPhysicalTab(state.dataset.divisions[state.selectedKey]);
+  }
+  syncUrlState();
+}
+
+function renderRootExplorer(viewEl) {
+  const overallEx = computeScoreExtremes((k) => computeOverallIndex(k).score);
+  const wSum = ABUNDANCE_CATEGORIES.reduce((acc, c) => acc + Number(state.catWeights[c.id] ?? 0), 0);
+
+  const cardsHtml = ABUNDANCE_CATEGORIES.map((cat) => {
+    const catEx = computeScoreExtremes((k) => state.categoryScores?.[cat.id]?.[k]);
+    const med = catEx.median;
+    const col = pillarScoreColor(med);
+    const w = Number(state.catWeights[cat.id] ?? 3);
+    const pct = wSum > 0 ? Math.round((w / wSum) * 100) : Math.round(100 / ABUNDANCE_CATEGORIES.length);
+    const countTxt = cat.contextLayers.length
+      ? `${cat.scoredLayers.length} scored · ${cat.contextLayers.length} context`
+      : `${cat.scoredLayers.length} scored reports`;
+
+    return `
+      <div class="cat-card">
+        <div class="cat-card-top">
+          <button type="button" class="cat-card-title-btn" data-open-cat="${escapeHtml(cat.id)}">${escapeHtml(cat.label)}</button>
+          <span class="cat-card-right">
+            <span class="grade-pill" id="cat-grade-pill-${escapeHtml(cat.id)}" style="background:${col}" title="National median ${escapeHtml(cat.short)} grade (0–100)">${med !== null ? fmtNum(med, 1) : "—"}</span>
+            <button type="button" class="cat-explore-btn" data-open-cat="${escapeHtml(cat.id)}">Explore ›</button>
+          </span>
+        </div>
+        <p class="cat-card-desc">${escapeHtml(cat.summary)} <span class="muted">(${escapeHtml(countTxt)})</span></p>
+        <div class="inline-weight-row">
+          <label for="cat-w-${escapeHtml(cat.id)}">Weight</label>
+          <input id="cat-w-${escapeHtml(cat.id)}" type="range" min="0" max="5" step="1" value="${w}" data-cat-weight="${escapeHtml(cat.id)}" aria-label="Weight for ${escapeHtml(cat.label)}" />
+          <span class="inline-weight-val" id="cat-w-val-${escapeHtml(cat.id)}">${pct}%</span>
+        </div>
+      </div>
+    `;
+  }).join("");
+
+  viewEl.innerHTML = `
+    <div class="explorer-summary-card">
+      <div class="explorer-summary-head">
+        <span class="explorer-summary-title">How Are We Doing? (Abundance)</span>
+        <span class="grade-pill" id="explorer-root-median-pill" style="background:${pillarScoreColor(overallEx.median)}">${overallEx.median !== null ? `${fmtNum(overallEx.median, 1)} / 100` : "—"}</span>
+      </div>
+      <p class="explorer-summary-desc">
+        Composite 0–100 baseline across 6 everyday categories (58 direct public-data reports). Drill into any category to inspect its 0–100 grade and tune sub-report sliders.
+      </p>
+      <div class="explorer-extremes" id="explorer-root-extremes">
+        ${overallEx.best ? `<span>Highest: <strong>${escapeHtml(overallEx.best.name)}</strong> (${fmtNum(overallEx.best.val, 1)})</span>` : ""}
+        ${overallEx.worst ? `<span>Lowest: <strong>${escapeHtml(overallEx.worst.name)}</strong> (${fmtNum(overallEx.worst.val, 1)})</span>` : ""}
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+        <button type="button" class="share-anchor-btn" id="copy-root-link-btn"># Copy link</button>
+        <button type="button" class="link-btn" id="reset-all-weights-btn">Reset all weights</button>
+      </div>
+    </div>
+    <div class="explorer-list-head">
+      <span class="section-label">6 Abundance Categories (0–100 Grades)</span>
+      <span class="muted" style="font-size:10.5px">Median / 100</span>
+    </div>
+    <div class="cat-cards-list">${cardsHtml}</div>
+  `;
+
+  linkDivisionMentionsInEl(document.getElementById("explorer-root-extremes"));
+
+  viewEl.querySelectorAll("[data-open-cat]").forEach((btn) => {
+    btn.addEventListener("click", () => navigateToCategory(btn.dataset.openCat));
+  });
+
+  viewEl.querySelectorAll("[data-cat-weight]").forEach((slider) => {
+    slider.addEventListener("input", (e) => {
+      const cid = e.target.dataset.catWeight;
+      state.catWeights[cid] = Number(e.target.value);
+      const tot = ABUNDANCE_CATEGORIES.reduce((acc, c) => acc + Number(state.catWeights[c.id] ?? 0), 0);
+      for (const c of ABUNDANCE_CATEGORIES) {
+        const vEl = document.getElementById(`cat-w-val-${c.id}`);
+        if (vEl) {
+          const p = tot > 0 ? Math.round((Number(state.catWeights[c.id] ?? 0) / tot) * 100) : Math.round(100 / ABUNDANCE_CATEGORIES.length);
+          vEl.textContent = `${p}%`;
+        }
+      }
+      updateLiveWeightCascades();
+    });
+  });
+
+  document.getElementById("reset-all-weights-btn")?.addEventListener("click", () => {
+    state.catWeights = { ...DEFAULT_CAT_WEIGHTS };
+    state.subWeights = makeDefaultSubWeights();
+    recomputeCascadingScores();
+    refreshAll();
+    syncUrlState();
+  });
+
+  const copyRootBtn = document.getElementById("copy-root-link-btn");
+  if (copyRootBtn) {
+    copyRootBtn.addEventListener("click", () => {
+      copyTextWithFeedback(copyRootBtn, buildShareUrl({ layer: "overall_index", includeView: true }), "# Copy link");
+    });
+  }
+}
+
+function renderCategoryExplorer(viewEl, cat) {
+  const layerById = new Map(MAP_LAYERS.map((l) => [l.id, l]));
+  const catEx = computeScoreExtremes((k) => state.categoryScores?.[cat.id]?.[k]);
+  const subW = state.subWeights[cat.id] || {};
+  const subSum = cat.scoredLayers.reduce((acc, lid) => acc + Number(subW[lid] ?? 2), 0);
+
+  const scoredHtml = cat.scoredLayers
+    .map((lid) => {
+      const l = layerById.get(lid);
+      if (!l) return "";
+      const dom = computeLayerDomain(l);
+      const medTxt = dom.median !== null ? l.formatTick(dom.median) : "—";
+      const w = Number(subW[lid] ?? 2);
+      const pct = subSum > 0 ? Math.round((w / subSum) * 100) : Math.round(100 / cat.scoredLayers.length);
+      return `
+        <div class="subreport-row">
+          <div class="subreport-top">
+            <button type="button" class="subreport-open-btn" data-open-leaf="${escapeHtml(l.id)}">
+              <span>${escapeHtml(l.shortName)}</span>
+              <span class="subreport-med">${escapeHtml(medTxt)} ›</span>
+            </button>
+          </div>
+          <div class="inline-weight-row">
+            <label for="sub-w-${escapeHtml(l.id)}">Score weight</label>
+            <input id="sub-w-${escapeHtml(l.id)}" type="range" min="0" max="5" step="1" value="${w}" data-sub-cat="${escapeHtml(cat.id)}" data-sub-layer="${escapeHtml(l.id)}" aria-label="Weight for ${escapeHtml(l.name)}" />
+            <span class="inline-weight-val" id="sub-w-val-${escapeHtml(l.id)}">${pct}%</span>
+          </div>
+        </div>
+      `;
+    })
+    .join("");
+
+  const contextHtml = cat.contextLayers.length
+    ? `
+      <div class="explorer-list-head">
+        <span class="section-label">Descriptive Context (Unscored)</span>
+      </div>
+      <div class="subreport-list">
+        ${cat.contextLayers
+          .map((lid) => {
+            const l = layerById.get(lid);
+            if (!l) return "";
+            const dom = computeLayerDomain(l);
+            const medTxt = dom.median !== null ? l.formatTick(dom.median) : "—";
+            return `
+              <div class="subreport-row subreport-context-row">
+                <button type="button" class="subreport-open-btn" data-open-leaf="${escapeHtml(l.id)}">
+                  <span>${escapeHtml(l.shortName)}</span>
+                  <span class="subreport-med">${escapeHtml(medTxt)} ›</span>
+                </button>
+              </div>
+            `;
+          })
+          .join("")}
+      </div>
+    `
+    : "";
+
+  viewEl.innerHTML = `
+    <div class="explorer-summary-card">
+      <div class="explorer-summary-head">
+        <span class="explorer-summary-title">${escapeHtml(cat.label)}</span>
+        <span class="grade-pill" id="explorer-cat-median-pill" style="background:${pillarScoreColor(catEx.median)}">${catEx.median !== null ? `${fmtNum(catEx.median, 1)} / 100` : "—"}</span>
+      </div>
+      <p class="explorer-summary-desc">${escapeHtml(cat.summary)} Adjust sub-report sliders below to tune this category's 0–100 grade and cascade changes up into Abundance.</p>
+      <div class="explorer-extremes" id="explorer-cat-extremes">
+        ${catEx.best ? `<span>Highest: <strong>${escapeHtml(catEx.best.name)}</strong> (${fmtNum(catEx.best.val, 1)})</span>` : ""}
+        ${catEx.worst ? `<span>Lowest: <strong>${escapeHtml(catEx.worst.name)}</strong> (${fmtNum(catEx.worst.val, 1)})</span>` : ""}
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+        <a class="explorer-topic-link" href="${escapeHtml(cat.topicUrl)}">Read full ${escapeHtml(cat.short)} report →</a>
+        <button type="button" class="share-anchor-btn" id="copy-cat-link-btn"># Copy link</button>
+      </div>
+    </div>
+
+    <div class="explorer-list-head">
+      <span class="section-label">Scored Sub-Reports (${cat.scoredLayers.length})</span>
+      <button type="button" class="link-btn" id="reset-cat-weights-btn">Reset category weights</button>
+    </div>
+    <div class="subreport-list">${scoredHtml}</div>
+    ${contextHtml}
+  `;
+
+  linkDivisionMentionsInEl(document.getElementById("explorer-cat-extremes"));
+
+  viewEl.querySelectorAll("[data-open-leaf]").forEach((btn) => {
+    btn.addEventListener("click", () => navigateToLeaf(btn.dataset.openLeaf, { closeMobileSidebar: true }));
+  });
+
+  viewEl.querySelectorAll("[data-sub-layer]").forEach((slider) => {
+    slider.addEventListener("input", (e) => {
+      const cid = e.target.dataset.subCat;
+      const lid = e.target.dataset.subLayer;
+      if (!state.subWeights[cid]) state.subWeights[cid] = {};
+      state.subWeights[cid][lid] = Number(e.target.value);
+      const tot = cat.scoredLayers.reduce((acc, id) => acc + Number(state.subWeights[cid][id] ?? 2), 0);
+      for (const id of cat.scoredLayers) {
+        const vEl = document.getElementById(`sub-w-val-${id}`);
+        if (vEl) {
+          const p = tot > 0 ? Math.round((Number(state.subWeights[cid][id] ?? 2) / tot) * 100) : Math.round(100 / cat.scoredLayers.length);
+          vEl.textContent = `${p}%`;
+        }
+      }
+      updateLiveWeightCascades();
+    });
+  });
+
+  document.getElementById("reset-cat-weights-btn")?.addEventListener("click", () => {
+    state.subWeights[cat.id] = {};
+    for (const lid of cat.scoredLayers) state.subWeights[cat.id][lid] = 2;
+    recomputeCascadingScores();
+    refreshAll();
+    syncUrlState();
+  });
+
+  const copyCatBtn = document.getElementById("copy-cat-link-btn");
+  if (copyCatBtn) {
+    copyCatBtn.addEventListener("click", () => {
+      copyTextWithFeedback(copyCatBtn, buildShareUrl({ cat: cat.id, includeView: true }), "# Copy link");
+    });
+  }
+}
+
+function renderLeafExplorer(viewEl, layer, cat) {
+  const layerById = new Map(MAP_LAYERS.map((l) => [l.id, l]));
+  const siblings = cat ? [...cat.scoredLayers, ...cat.contextLayers] : [];
+  const pillsHtml = siblings
+    .map((lid) => {
+      const l = layerById.get(lid);
+      if (!l) return "";
+      const isAct = l.id === layer.id;
+      return `<button type="button" class="chip ${isAct ? "active" : ""}" data-open-leaf="${escapeHtml(l.id)}">${escapeHtml(l.shortName)}</button>`;
+    })
+    .join("");
+
+  viewEl.innerHTML = `
+    <div class="leaf-nav-bar">
+      ${
+        cat
+          ? `<button type="button" class="back-cat-btn" data-back-cat="${escapeHtml(cat.id)}">← Back to ${escapeHtml(cat.short)} (0–100 grade)</button>`
+          : `<button type="button" class="back-cat-btn" data-back-root="true">← Back to Abundance</button>`
+      }
+    </div>
+    ${pillsHtml ? `<div class="sibling-pills">${pillsHtml}</div>` : ""}
+  `;
+
+  viewEl.querySelector("[data-back-cat]")?.addEventListener("click", (e) => {
+    navigateToCategory(e.currentTarget.dataset.backCat);
+  });
+  viewEl.querySelector("[data-back-root]")?.addEventListener("click", () => navigateToRoot());
+  viewEl.querySelectorAll("[data-open-leaf]").forEach((btn) => {
+    btn.addEventListener("click", () => navigateToLeaf(btn.dataset.openLeaf, { closeMobileSidebar: true }));
+  });
+}
+
+function renderLayerSelector() {
+  renderBreadcrumbs();
+
+  const filterInp = document.getElementById("report-filter-input");
+  if (filterInp && !filterInp.dataset.bound) {
+    filterInp.dataset.bound = "true";
+    filterInp.addEventListener("input", (e) => {
+      state.reportFilterQuery = e.target.value;
+      renderReportFilterResults();
+    });
+  }
+  renderReportFilterResults();
+
+  const viewEl = document.getElementById("explorer-view");
+  const infoCard = document.getElementById("layer-info-card");
+  if (!viewEl) return;
+
+  if (state.navLevel === "root") {
+    infoCard?.classList.add("hidden");
+    renderRootExplorer(viewEl);
+    return;
+  }
+
+  if (state.navLevel === "category") {
+    const cat = getCategoryById(state.activeCategoryId);
+    if (cat) {
+      infoCard?.classList.add("hidden");
+      renderCategoryExplorer(viewEl, cat);
+      return;
+    }
+  }
+
+  const layer = getActiveLayer();
+  const cat = getCategoryForLayer(layer.id);
+  renderLeafExplorer(viewEl, layer, cat);
+  infoCard?.classList.remove("hidden");
   renderLayerInfoCard();
 }
 
@@ -3064,19 +3659,22 @@ function slugifyAnchor(str) {
 }
 
 function isCustomWeights() {
-  return INDEX_PILLARS.some(
-    (pl) => Number(state.indexWeights[pl.id]) !== Number(DEFAULT_INDEX_WEIGHTS[pl.id])
+  return ABUNDANCE_CATEGORIES.some(
+    (cat) => Number(state.catWeights[cat.id]) !== Number(DEFAULT_CAT_WEIGHTS[cat.id])
   );
 }
 
 function buildShareUrl(opts = {}) {
   const params = new URLSearchParams();
+  const catOpt = opts.cat !== undefined ? opts.cat : (state.navLevel === "category" ? state.activeCategoryId : null);
   const layerId = opts.layer !== undefined ? opts.layer : state.activeLayerId;
   const divKey = opts.division !== undefined ? opts.division : state.selectedKey;
   const tab = opts.tab !== undefined ? opts.tab : state.activeTab;
   const modal = opts.modal !== undefined ? opts.modal : (state.licensesOpen ? "licenses" : null);
 
-  if (layerId && layerId !== "overall_index") {
+  if (catOpt && (opts.layer === undefined || String(layerId).startsWith("cat:"))) {
+    params.set("cat", catOpt);
+  } else if (layerId && layerId !== "overall_index" && !String(layerId).startsWith("cat:")) {
     params.set("layer", layerId);
   }
   const billId = opts.bill !== undefined ? opts.bill : state.activeSpotlightBillId;
@@ -3084,7 +3682,7 @@ function buildShareUrl(opts = {}) {
     params.set("bill", billId);
   }
   if (isCustomWeights()) {
-    params.set("w", INDEX_PILLARS.map((pl) => Number(state.indexWeights[pl.id] ?? 0)).join(","));
+    params.set("w", ABUNDANCE_CATEGORIES.map((cat) => Number(state.catWeights[cat.id] ?? 3)).join(","));
   }
   if (state.basemap && state.basemap !== "svg") {
     params.set("basemap", state.basemap);
@@ -3258,33 +3856,56 @@ function applyUrlState() {
 
   state.suppressUrlSync = true;
   try {
-    // 1. Custom index weights (e.g. ?w=40,20,15,15,10)
+    // 1. Custom category weights (e.g. ?w=5,3,3,3,3,2)
     const wParam = params.get("w");
     if (wParam) {
       const parts = wParam.split(",").map((x) => Number(x));
-      if (parts.length === INDEX_PILLARS.length && parts.every((n) => Number.isFinite(n) && n >= 0 && n <= 50)) {
-        INDEX_PILLARS.forEach((pl, i) => {
-          state.indexWeights[pl.id] = parts[i];
+      if (parts.length === ABUNDANCE_CATEGORIES.length && parts.every((n) => Number.isFinite(n) && n >= 0 && n <= 50)) {
+        ABUNDANCE_CATEGORIES.forEach((cat, i) => {
+          state.catWeights[cat.id] = parts[i];
         });
-        state.weightsExpanded = true;
+        recomputeCascadingScores();
       }
     }
 
-    // 2. Active map layer (with legacy alias resolution) + report shortcuts (?report=votes / ?open=votes)
+    // 2. Active map view: ?cat=<catId>, ?layer=<layerId>, ?bill=<billId>, or ?report=votes
     const reportParam = (params.get("report") || params.get("open") || "").trim().toLowerCase();
     const drawerParam = (params.get("drawer") || "").trim().toLowerCase();
+    const catParam = params.get("cat");
     const layerParam = params.get("layer");
     const billParam = params.get("bill");
+
     if (layerParam) {
       const resolved = resolveLayerId(layerParam);
-      if (MAP_LAYERS.some((l) => l.id === resolved)) {
+      if (resolved === "overall_index") {
+        state.navLevel = "root";
+        state.activeCategoryId = null;
+        state.activeLayerId = "overall_index";
+      } else if (MAP_LAYERS.some((l) => l.id === resolved)) {
+        const parentCat = getCategoryForLayer(resolved);
+        state.navLevel = "leaf";
+        state.activeCategoryId = parentCat ? parentCat.id : null;
         state.activeLayerId = resolved;
       }
     } else if (billParam && getSpotlightBillById(billParam)) {
+      state.navLevel = "leaf";
+      state.activeCategoryId = "parliament";
       state.activeLayerId = "spotlight_bills_aye_pct";
+    } else if (catParam && getCategoryById(catParam)) {
+      const matchedCat = getCategoryById(catParam);
+      state.navLevel = "category";
+      state.activeCategoryId = matchedCat.id;
+      state.activeLayerId = `cat:${matchedCat.id}`;
     } else if (reportParam === "votes" || reportParam === "attention" || reportParam === "parliament") {
+      state.navLevel = "leaf";
+      state.activeCategoryId = "parliament";
       state.activeLayerId = "vote_participation_pct";
+    } else {
+      state.navLevel = "root";
+      state.activeCategoryId = null;
+      state.activeLayerId = "overall_index";
     }
+
     if (billParam) {
       const matchedBill = getSpotlightBillById(billParam);
       state.activeSpotlightBillId = matchedBill ? matchedBill.id : null;
@@ -3885,14 +4506,33 @@ function showHoverCard(div) {
   if (layer.id === "overall_index") {
     const idx = computeOverallIndex(div.key);
     if (idx.score !== null) {
-      metricText = `<span style="color:${pillarScoreColor(idx.score)}">How Are We Doing? ${fmtNum(idx.score, 1)} / 100</span> <span class="muted" style="font-weight:400;font-size:11px">(${idx.availablePillars}/5 pillars)</span>`;
-      const parts = INDEX_PILLARS.map((pl) => {
-        const pv = idx.pillars[pl.id];
-        return `${pl.short} ${pv !== null && pv !== undefined ? Math.round(pv) : "—"}`;
+      metricText = `<span style="color:${pillarScoreColor(idx.score)}">Abundance ${fmtNum(idx.score, 1)} / 100</span> <span class="muted" style="font-weight:400;font-size:11px">(${idx.availablePillars}/${ABUNDANCE_CATEGORIES.length} categories)</span>`;
+      const parts = ABUNDANCE_CATEGORIES.map((cat) => {
+        const pv = idx.pillars[cat.id];
+        return `${cat.short} ${pv !== null && pv !== undefined ? Math.round(pv) : "—"}`;
       });
       extraHoverHtml = `<div class="hover-pillars">${escapeHtml(parts.join(" · "))}</div>`;
     } else {
       metricText = `<span class="muted">Insufficient physical metrics</span>`;
+    }
+  } else if (layer.isCategoryLayer && layer.categoryId) {
+    const cat = getCategoryById(layer.categoryId);
+    if (val !== null && val !== undefined && cat) {
+      metricText = `<span style="color:${pillarScoreColor(val)}">${escapeHtml(cat.short)} Grade ${fmtNum(val, 1)} / 100</span>`;
+      const layerById = new Map(MAP_LAYERS.map((l) => [l.id, l]));
+      const subParts = cat.scoredLayers
+        .slice(0, 3)
+        .map((lid) => {
+          const sl = layerById.get(lid);
+          const sv = sl ? sl.getValue(div.key) : null;
+          return sl && sv !== null && sv !== undefined ? `${sl.shortName}: ${sl.formatValue(sv)}` : null;
+        })
+        .filter(Boolean);
+      if (subParts.length) {
+        extraHoverHtml = `<div class="hover-pillars">${escapeHtml(subParts.join(" · "))}</div>`;
+      }
+    } else {
+      metricText = `<span class="muted">No category grade available</span>`;
     }
   } else if (layer.id === "spotlight_bills_aye_pct") {
     const activeBill = getActiveSpotlightBill();
@@ -3978,7 +4618,11 @@ function updateMobileChrome() {
 
   const fabName = document.getElementById("mobile-layers-fab-name");
   const activeSpotlightBill = layer.id === "spotlight_bills_aye_pct" ? getActiveSpotlightBill() : null;
-  if (fabName) fabName.textContent = activeSpotlightBill ? activeSpotlightBill.bill_title : layer.shortName;
+  if (fabName) {
+    if (state.navLevel === "root") fabName.textContent = "Abundance";
+    else if (activeSpotlightBill) fabName.textContent = activeSpotlightBill.bill_title;
+    else fabName.textContent = layer.shortName;
+  }
 
   const sidebar = document.getElementById("sidebar");
   const fabBtn = document.getElementById("mobile-layers-fab");
@@ -4422,7 +5066,7 @@ function renderPhysicalTab(div) {
       <div class="physical-section-card" id="physical-scorecard" style="border-left:3px solid ${pillarScoreColor(idx.score)}">
         <div class="physical-section-head">
           <span class="physical-section-title">"How Are We Doing?" Scorecard</span>
-          <span class="tag tag-cat">${idx.availablePillars}/5 pillars</span>
+          <span class="tag tag-cat">${idx.availablePillars}/${ABUNDANCE_CATEGORIES.length} categories</span>
         </div>
         <div class="scorecard-hero">
           <div>

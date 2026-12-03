@@ -80,16 +80,24 @@
           </div>
         </section>
 
-        <!-- Direct-from-Source Map Layers -->
-        <section class="panel">
-          <div class="section-header">
-            <label class="section-label" for="metric-select">Map Layers (58 Direct KPIs)</label>
+        <!-- Hierarchical Breadcrumb Explorer (Abundance > Category > Sub-Report) -->
+        <section class="panel explorer-panel" id="explorer-panel">
+          <nav id="map-breadcrumbs" class="map-breadcrumbs" aria-label="Map report hierarchy"></nav>
+          <div class="report-filter-wrap">
+            <input
+              id="report-filter-input"
+              class="report-filter-input"
+              type="search"
+              placeholder="Filter 58 reports..."
+              autocomplete="off"
+              aria-label="Filter 58 map reports"
+            />
           </div>
-          <select id="metric-select" class="metric-select" aria-label="Choose a direct-from-source map layer"></select>
-          <div id="layer-list" class="layer-quick-picks"></div>
+          <div id="report-filter-results" class="report-filter-results hidden"></div>
+          <div id="explorer-view" class="explorer-view"></div>
 
-          <!-- Active Layer Context & Citation Card -->
-          <div id="layer-info-card" class="evidence-card"></div>
+          <!-- Active Leaf Layer Context & Citation Card -->
+          <div id="layer-info-card" class="evidence-card hidden"></div>
         </section>
 
         <!-- National Physical Totals Strip -->
