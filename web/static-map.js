@@ -66,6 +66,15 @@
     });
   }
 
+  const PROXY_HEATMAP_LAYERS = new Set(["solar_per_dwelling", "battery_per_dwelling", "housing_approvals_rate"]);
+  let clipIdCounter = 0;
+
+  function formatTitleUnits(str) {
+    return String(str == null ? "" : str)
+      .replace(/\b(c|kW|kWh|MWh|GW|GWh|km|kg|mL|L)\/(L|yr|wk|mo|hr|day|100k|1k|dwelling|km2|km²)\b/g, "$1\u2060/\u2060$2")
+      .replace(/(\d)\s+(c\u2060\/\u2060L|pp|%|km|kW|kWh)\b/g, "$1\u00A0$2");
+  }
+
   function lerpRgbTuple(a, b, t) {
     const f = Math.max(0, Math.min(1, t));
     return [
@@ -75,37 +84,99 @@
     ];
   }
 
-  function colorForScaleValue(val, scale, domain) {
-    if (val === null || val === undefined || !Number.isFinite(Number(val))) return "#cbd5e1";
+  function rgbForScaleValue(val, scale, domain) {
+    if (val === null || val === undefined || !Number.isFinite(Number(val))) return [203, 213, 225];
     const v = Number(val);
     const span = (domain.max - domain.min) || 1;
     const t = Math.max(0, Math.min(1, (v - domain.min) / span));
-    let rgb;
     if (scale === "index") {
       const s = Math.max(0, Math.min(100, t * 100));
-      if (s <= 33) rgb = lerpRgbTuple([185, 28, 28], [217, 119, 6], s / 33);
-      else if (s <= 67) rgb = lerpRgbTuple([217, 119, 6], [2, 132, 199], (s - 33) / 34);
-      else rgb = lerpRgbTuple([2, 132, 199], [21, 128, 61], (s - 67) / 33);
-    } else if (scale === "neutral") {
-      rgb = t < 0.5
+      if (s <= 33) return lerpRgbTuple([185, 28, 28], [217, 119, 6], s / 33);
+      if (s <= 67) return lerpRgbTuple([217, 119, 6], [2, 132, 199], (s - 33) / 34);
+      return lerpRgbTuple([2, 132, 199], [21, 128, 61], (s - 67) / 33);
+    }
+    if (scale === "neutral") {
+      return t < 0.5
         ? lerpRgbTuple([226, 232, 240], [100, 116, 139], t / 0.5)
         : lerpRgbTuple([100, 116, 139], [49, 46, 129], (t - 0.5) / 0.5);
-    } else if (scale === "diverging") {
+    }
+    if (scale === "diverging") {
       const maxAbs = Math.max(Math.abs(domain.min), Math.abs(domain.max), 1e-6);
       const u = Math.max(-1, Math.min(1, v / maxAbs));
-      rgb = u < 0
+      return u < 0
         ? lerpRgbTuple([243, 241, 234], [180, 83, 9], -u)
         : lerpRgbTuple([243, 241, 234], [55, 48, 163], u);
-    } else if (scale === "pressure") {
-      rgb = t < 0.55
+    }
+    if (scale === "pressure") {
+      return t < 0.55
         ? lerpRgbTuple([230, 242, 240], [217, 119, 6], t / 0.55)
         : lerpRgbTuple([217, 119, 6], [185, 28, 28], (t - 0.55) / 0.45);
-    } else {
-      rgb = t < 0.5
-        ? lerpRgbTuple([232, 223, 201], [91, 163, 149], t / 0.5)
-        : lerpRgbTuple([91, 163, 149], [15, 92, 82], (t - 0.5) / 0.5);
     }
-    return `rgb(${rgb[0]},${rgb[1]},${rgb[2]})`;
+    return t < 0.5
+      ? lerpRgbTuple([232, 223, 201], [91, 163, 149], t / 0.5)
+      : lerpRgbTuple([91, 163, 149], [15, 92, 82], (t - 0.5) / 0.5);
+  }
+
+  function colorForScaleValue(val, scale, domain) {
+    if (val === null || val === undefined || !Number.isFinite(Number(val))) return "#cbd5e1";
+    const [r, g, b] = rgbForScaleValue(val, scale, domain);
+    return `rgb(${r},${g},${b})`;
+  }
+
+  function renderIdwDataUrl(pts, proj, imgX, imgY, imgW, imgH, scaleType, heatDomain) {
+    if (!pts || pts.length < 2 || imgW < 4 || imgH < 4) return null;
+    if (typeof document === "undefined" || typeof document.createElement !== "function") return null;
+    try {
+      const canvas = document.createElement("canvas");
+      if (!canvas || typeof canvas.getContext !== "function") return null;
+      const aspect = imgW / Math.max(imgH, 1);
+      const gridW = Math.max(32, Math.min(140, Math.round(aspect >= 140 / 110 ? 140 : 110 * aspect)));
+      const gridH = Math.max(32, Math.min(110, Math.round(aspect >= 140 / 110 ? 140 / aspect : 110)));
+      canvas.width = gridW;
+      canvas.height = gridH;
+      const ctx = canvas.getContext("2d");
+      if (!ctx || typeof ctx.createImageData !== "function") return null;
+
+      const sx = gridW / imgW;
+      const sy = gridH / imgH;
+      const gPts = pts.map((pt) => {
+        const [px, py] = proj(pt.lon, pt.lat);
+        return { gx: (px - imgX) * sx, gy: (py - imgY) * sy, val: pt.val };
+      });
+
+      const img = ctx.createImageData(gridW, gridH);
+      const data = img.data;
+      const diag = Math.hypot(gridW, gridH);
+      const epsSq = Math.max(3, (diag * 0.032) ** 2);
+      const nPts = gPts.length;
+
+      for (let y = 0; y < gridH; y++) {
+        const rowOff = y * gridW * 4;
+        for (let x = 0; x < gridW; x++) {
+          let num = 0;
+          let den = 0;
+          for (let i = 0; i < nPts; i++) {
+            const dx = x - gPts[i].gx;
+            const dy = y - gPts[i].gy;
+            const d2 = dx * dx + dy * dy + epsSq;
+            const w = 1 / (d2 * Math.pow(d2, 0.1)); // power = 2.2 on distance
+            num += gPts[i].val * w;
+            den += w;
+          }
+          const interp = den > 0 ? num / den : gPts[0].val;
+          const [r, g, b] = rgbForScaleValue(interp, scaleType, heatDomain);
+          const idx = rowOff + x * 4;
+          data[idx] = r;
+          data[idx + 1] = g;
+          data[idx + 2] = b;
+          data[idx + 3] = 240;
+        }
+      }
+      ctx.putImageData(img, 0, 0);
+      return typeof canvas.toDataURL === "function" ? canvas.toDataURL("image/png") : null;
+    } catch {
+      return null;
+    }
   }
 
   function normalizeMetricMap(rawMap, invert) {
@@ -722,15 +793,16 @@
     const pad = isZoomed ? 24 : 18;
 
     let bbox;
+    let targetBbox = null;
     if (targetFeat) {
-      bbox = computeBbox([targetFeat], true);
-      const dx = Math.max(bbox.maxX - bbox.minX, 0.04);
-      const dy = Math.max(bbox.maxY - bbox.minY, 0.04);
+      targetBbox = computeBbox([targetFeat], true);
+      const dx = Math.max(targetBbox.maxX - targetBbox.minX, 0.04);
+      const dy = Math.max(targetBbox.maxY - targetBbox.minY, 0.04);
       bbox = {
-        minX: bbox.minX - dx * 0.32,
-        maxX: bbox.maxX + dx * 0.32,
-        minY: bbox.minY - dy * 0.32,
-        maxY: bbox.maxY + dy * 0.32,
+        minX: targetBbox.minX - dx * 0.32,
+        maxX: targetBbox.maxX + dx * 0.32,
+        minY: targetBbox.minY - dy * 0.32,
+        maxY: targetBbox.maxY + dy * 0.32,
       };
     } else {
       bbox = computeBbox(features, true);
@@ -751,6 +823,7 @@
 
     // Build SVG paths
     const bgPaths = [];
+    let targetDStr = "";
     let targetPathMarkup = "";
     for (const feat of features) {
       const k = feat.properties?.key;
@@ -767,20 +840,22 @@
         const dStr = ringsToPath(polys, proj);
         if (!dStr) continue;
         if (k === divKey) {
+          targetDStr = dStr;
           const fill = fillForDivision(k);
-          targetPathMarkup = `<path d="${dStr}" fill="${fill}" fill-opacity="0.88" stroke="#1c1b18" stroke-width="2" stroke-linejoin="round" />`;
+          targetPathMarkup = `<path d="${dStr}" fill="${fill}" fill-rule="evenodd" fill-opacity="0.88" stroke="#181a1b" stroke-width="2" stroke-linejoin="round" />`;
         } else {
-          bgPaths.push(`<path d="${dStr}" fill="#ece9e0" stroke="#d1cdc2" stroke-width="0.9" stroke-linejoin="round" />`);
+          bgPaths.push(`<path d="${dStr}" fill="#ece9e0" fill-rule="evenodd" stroke="#d1cdc2" stroke-width="0.9" stroke-linejoin="round" />`);
         }
       } else {
         const dStr = ringsToPath(polys, proj);
         if (!dStr) continue;
         const fill = fillForDivision(k);
-        bgPaths.push(`<path d="${dStr}" fill="${fill}" stroke="#ffffff" stroke-width="0.55" stroke-linejoin="round" />`);
+        bgPaths.push(`<path d="${dStr}" fill="${fill}" fill-rule="evenodd" stroke="#ffffff" stroke-width="0.55" stroke-linejoin="round" />`);
       }
     }
 
-    // Optional sub-division overlay dots inside zoomed division
+    // Optional clipped IDW heat-map gradient + sub-division anchor dots inside zoomed division
+    let defsMarkup = "";
     let subDotsMarkup = "";
     let subSummaryText = "";
     if (targetFeat && subdivData && !billObj) {
@@ -796,11 +871,42 @@
           pts.push({ lat: Number(item.lat), lon: Number(item.lon), val: Number(val), name: item.name || "" });
         }
         if (pts.length) {
-          const dotR = pts.length > 60 ? 3.2 : pts.length > 25 ? 4.2 : 5.2;
+          let heatDomain = domain;
+          if (PROXY_HEATMAP_LAYERS.has(layerId) || !heatDomain || !Number.isFinite(heatDomain.min)) {
+            const pVals = pts.map((p) => p.val);
+            const pMin = Math.min(...pVals);
+            const pMax = Math.max(...pVals);
+            heatDomain = { min: pMin, mid: (pMin + pMax) / 2, max: pMax > pMin ? pMax : pMin + 1 };
+          }
+
+          let hasIdwGradient = false;
+          if (pts.length >= 2 && targetDStr && targetBbox) {
+            const svgMinX = offX + (targetBbox.minX - bbox.minX) * scale;
+            const svgMaxX = offX + (targetBbox.maxX - bbox.minX) * scale;
+            const svgMinY = offY + (bbox.maxY - targetBbox.maxY) * scale;
+            const svgMaxY = offY + (bbox.maxY - targetBbox.minY) * scale;
+            const imgX = Math.max(0, svgMinX - 2);
+            const imgY = Math.max(0, svgMinY - 2);
+            const imgW = Math.min(W - imgX, (svgMaxX - svgMinX) + 4);
+            const imgH = Math.min(H - imgY, (svgMaxY - svgMinY) + 4);
+            const idwUrl = renderIdwDataUrl(pts, proj, imgX, imgY, imgW, imgH, spec.scale, heatDomain);
+            if (idwUrl) {
+              const safeSlug = String(divKey || "div").replace(/[^a-z0-9_-]/gi, "");
+              const clipId = `sm-clip-${safeSlug}-${++clipIdCounter}`;
+              defsMarkup = `<defs><clipPath id="${clipId}" clipPathUnits="userSpaceOnUse"><path d="${targetDStr}" clip-rule="evenodd" /></clipPath></defs>`;
+              targetPathMarkup =
+                `<image href="${idwUrl}" x="${imgX.toFixed(1)}" y="${imgY.toFixed(1)}" width="${imgW.toFixed(1)}" height="${imgH.toFixed(1)}" preserveAspectRatio="none" clip-path="url(#${clipId})" />` +
+                `<path d="${targetDStr}" fill="none" stroke="#181a1b" stroke-width="2" stroke-linejoin="round" />`;
+              hasIdwGradient = true;
+            }
+          }
+
+          const dotR = hasIdwGradient ? 2.6 : (pts.length > 60 ? 3.2 : pts.length > 25 ? 4.2 : 5.2);
+          const dotStrokeW = hasIdwGradient ? 1.0 : 1.15;
           const circles = pts.map((pt) => {
             const [cx, cy] = proj(pt.lon, pt.lat);
-            const c = colorForScaleValue(pt.val, spec.scale, domain);
-            return `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${dotR}" fill="${c}" stroke="#ffffff" stroke-width="1.15" />`;
+            const c = colorForScaleValue(pt.val, spec.scale, heatDomain);
+            return `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${dotR}" fill="${c}" stroke="#ffffff" stroke-width="${dotStrokeW}" />`;
           });
           subDotsMarkup = `<g class="static-map-subdots">${circles.join("")}</g>`;
           const sp = subdivData.spreads?.[layerId];
@@ -840,6 +946,7 @@
     }
 
     const title = el.getAttribute("data-title") || (targetFeat ? `${targetFeat.properties?.division}: ${spec.name}` : spec.name);
+    const displayTitle = formatTitleUnits(title);
     const caption = el.getAttribute("data-caption") || "Click anywhere to open the full interactive map";
     const badgeText = targetFeat
       ? `Zoomed: ${targetFeat.properties?.division}`
@@ -854,11 +961,12 @@
     el.innerHTML = `
       <a class="static-map-link" href="${escapeHtml(href)}" aria-label="${escapeHtml(title)} - open interactive map">
         <div class="static-map-header">
-          <h4 class="static-map-title">${escapeHtml(title)}</h4>
+          <h4 class="static-map-title">${escapeHtml(displayTitle)}</h4>
           <span class="static-map-badge">${escapeHtml(badgeText)}</span>
         </div>
         <div class="static-map-stage">
           <svg class="static-map-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="${escapeHtml(title)}" preserveAspectRatio="xMidYMid meet">
+            ${defsMarkup}
             <rect x="0" y="0" width="${W}" height="${H}" fill="#f5f3ec" />
             <g>${bgPaths.join("")}</g>
             ${targetPathMarkup}
