@@ -184,9 +184,14 @@ def _parse_debate_xml(
             div_date = (el.attrib.get("divdate") or sitting_date).strip()
             heading = _combine_heading(current_major, current_minor)
 
-            # Include bill names if present inside <division><bills><bill>
+            # Include bill ID & bill names if present inside <division><bills><bill>
+            bill_id = ""
             bill_titles: List[str] = []
             for bill_el in el.findall(".//bill"):
+                if not bill_id:
+                    bid_cand = (bill_el.attrib.get("id") or "").strip()
+                    if bid_cand:
+                        bill_id = bid_cand
                 bt = _clean_text("".join(bill_el.itertext()))
                 if bt and bt not in bill_titles:
                     bill_titles.append(bt)
@@ -194,6 +199,30 @@ def _parse_debate_xml(
                 joined_bills = "; ".join(bill_titles)
                 if joined_bills.lower() not in heading.lower():
                     heading = f"{heading} ({joined_bills})" if heading else joined_bills
+
+            divnumber = (el.attrib.get("divnumber") or "").strip()
+            raw_hansard_url = (el.attrib.get("url") or "").strip()
+            if raw_hansard_url.startswith("http://"):
+                hansard_url = "https://" + raw_hansard_url[len("http://"):]
+            elif raw_hansard_url.startswith("https://"):
+                hansard_url = raw_hansard_url
+            else:
+                parts = div_date.split("-")
+                if len(parts) == 3:
+                    hansard_url = (
+                        "https://parlinfo.aph.gov.au/parlInfo/search/display/display.w3p;"
+                        "adv=yes;orderBy=_fragment_number,doc_date-rev;page=0;"
+                        f"query=Dataset%3Ahansardr,hansardr80%20Date%3A{parts[2]}%2F{parts[1]}%2F{parts[0]};"
+                        "rec=0;resCount=Default"
+                    )
+                else:
+                    hansard_url = "https://parlinfo.aph.gov.au/"
+
+            aph_bill_url = (
+                f"https://www.aph.gov.au/Parliamentary_Business/Bills_Legislation/Bills_Search_Results/Result?bId={bill_id}"
+                if bill_id
+                else ""
+            )
 
             count_el = el.find("divisioncount")
             aye_count = 0
@@ -224,8 +253,12 @@ def _parse_debate_xml(
                     sname = _clean_text("".join(m_el.itertext()))
                     division_votes.append((gid, pid, sname, vote))
 
-            oa_url = f"{OPENAUST_DEBATE_WEB}{_short_debate_id(gid)}"
-            divisions.append((gid, div_date, heading, aye_count, no_count, oa_url))
+            # Use verified HTTP 200 APH Bill Homepage (when bill_id exists) or official ParlInfo Hansard URL
+            # (never broken www.openaustralia.org.au/debates/?id=<division_gid>)
+            primary_div_url = aph_bill_url or hansard_url
+            divisions.append(
+                (gid, div_date, heading, aye_count, no_count, primary_div_url, divnumber, bill_id, aph_bill_url, hansard_url)
+            )
 
     return speeches, divisions, division_votes
 
@@ -288,7 +321,11 @@ def _write_sqlite_atomic(
                     heading TEXT,
                     aye_count INT,
                     no_count INT,
-                    openaustralia_url TEXT
+                    openaustralia_url TEXT,
+                    divnumber TEXT,
+                    bill_id TEXT,
+                    aph_bill_url TEXT,
+                    hansard_url TEXT
                 );
 
                 CREATE TABLE division_votes (
@@ -322,8 +359,8 @@ def _write_sqlite_atomic(
             conn.executemany(
                 """
                 INSERT OR REPLACE INTO divisions
-                    (gid, date, heading, aye_count, no_count, openaustralia_url)
-                VALUES (?, ?, ?, ?, ?, ?)
+                    (gid, date, heading, aye_count, no_count, openaustralia_url, divnumber, bill_id, aph_bill_url, hansard_url)
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
                 """,
                 divisions,
             )
@@ -358,15 +395,43 @@ def _write_sqlite_atomic(
         raise
 
 
-def build_hansard_fts(days: int = 20, force: bool = False) -> Dict[str, Any]:
-    """Download latest `days` Hansard debate XMLs and build SQLite FTS5 database."""
+def _list_cached_debate_files(days: int) -> List[str]:
+    """List already-cached YYYY-MM-DD.xml files under data/cache/parliament/debates_xml/."""
+    cache_dir = get_cache_path("parliament", "debates_xml", "_placeholder").parent
+    cached = sorted(p.name for p in cache_dir.glob("*.xml") if re.match(r"^\d{4}-\d{2}-\d{2}\.xml$", p.name))
+    if not cached:
+        raise RuntimeError(f"No cached debate XML files found in {cache_dir}")
+    return cached[-days:] if days > 0 else cached
+
+
+def build_hansard_fts(days: int = 20, force: bool = False, from_cache: bool = False) -> Dict[str, Any]:
+    """Download latest `days` Hansard debate XMLs (or rebuild from local cache) into SQLite FTS5."""
     print(f"[hansard] Loading member_id -> person_id mapping from OpenAustralia XML...")
-    member_to_person = _load_member_to_person_map(force=force)
+    if from_cache:
+        people_cache = get_cache_path("parliament", "people.xml")
+        member_to_person = {}
+        root = ET.fromstring(people_cache.read_bytes())
+        for person in root.findall("person"):
+            pid = _extract_numeric_id(person.attrib.get("id", ""))
+            if not pid:
+                continue
+            for office in person.findall("office"):
+                oid = office.attrib.get("id", "")
+                if "/member/" in oid:
+                    mid = _extract_numeric_id(oid)
+                    if mid:
+                        member_to_person[mid] = pid
+    else:
+        member_to_person = _load_member_to_person_map(force=force)
     print(f"[hansard] Loaded {len(member_to_person)} member_id -> person_id mappings.")
 
-    print(f"[hansard] Listing {DEBATES_INDEX_URL} for latest {days} sitting days...")
-    target_files = _list_latest_debate_files(days)
-    print(f"[hansard] Selected {len(target_files)} sitting days: {target_files[0]} .. {target_files[-1]}")
+    if from_cache:
+        target_files = _list_cached_debate_files(days)
+        print(f"[hansard] Rebuilding offline from {len(target_files)} cached XMLs: {target_files[0]} .. {target_files[-1]}")
+    else:
+        print(f"[hansard] Listing {DEBATES_INDEX_URL} for latest {days} sitting days...")
+        target_files = _list_latest_debate_files(days)
+        print(f"[hansard] Selected {len(target_files)} sitting days: {target_files[0]} .. {target_files[-1]}")
 
     all_speeches: List[Tuple[Any, ...]] = []
     all_divisions: List[Tuple[Any, ...]] = []
@@ -377,13 +442,17 @@ def build_hansard_fts(days: int = 20, force: bool = False) -> Dict[str, Any]:
         sitting_date = filename[:-4]  # strip .xml
         sitting_dates.append(sitting_date)
         cache_path = get_cache_path("parliament", "debates_xml", filename)
-        was_cached = cache_path.exists() and not force
-        xml_bytes = fetch_cached_bytes(
-            f"{DEBATES_INDEX_URL}{filename}",
-            cache_path,
-            force=force,
-            timeout=45,
-        )
+        if from_cache:
+            was_cached = True
+            xml_bytes = cache_path.read_bytes()
+        else:
+            was_cached = cache_path.exists() and not force
+            xml_bytes = fetch_cached_bytes(
+                f"{DEBATES_INDEX_URL}{filename}",
+                cache_path,
+                force=force,
+                timeout=45,
+            )
         speeches, divisions, div_votes = _parse_debate_xml(xml_bytes, sitting_date, member_to_person)
         all_speeches.extend(speeches)
         all_divisions.extend(divisions)
@@ -416,6 +485,7 @@ def build_hansard_fts(days: int = 20, force: bool = False) -> Dict[str, Any]:
         all_division_votes,
         meta_items,
     )
+    os.chmod(OUTPUT_DB_PATH, 0o644)
     print(f"[hansard] Built {OUTPUT_DB_PATH} ({OUTPUT_DB_PATH.stat().st_size:,} bytes)")
     print(f"[hansard] Meta: {json.dumps(meta_items)}")
     return meta_items
@@ -423,10 +493,11 @@ def build_hansard_fts(days: int = 20, force: bool = False) -> Dict[str, Any]:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Ingest OpenAustralia Hansard XML debates into SQLite FTS5.")
-    parser.add_argument("--days", type=int, default=20, help="Number of most recent sitting-day XML files to index.")
+    parser.add_argument("--days", type=int, default=40, help="Number of most recent sitting-day XML files to index.")
     parser.add_argument("--force", action="store_true", help="Ignore local cache and re-download debate XMLs.")
+    parser.add_argument("--from-cache", action="store_true", help="Rebuild SQLite strictly from local cached XMLs.")
     args = parser.parse_args()
-    build_hansard_fts(days=args.days, force=args.force)
+    build_hansard_fts(days=args.days, force=args.force, from_cache=args.from_cache)
 
 
 if __name__ == "__main__":

@@ -256,6 +256,24 @@ input[type="range"] {
   border-radius: 4px;
   padding: 9px 10px;
 }
+.savings-item-btn {
+  display: block;
+  width: 100%;
+  text-align: left;
+  font-family: var(--sans);
+  cursor: pointer;
+  transition: border-color 0.12s ease, background-color 0.12s ease;
+}
+.savings-item-btn:hover,
+.savings-item-btn:focus-visible {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  outline: none;
+}
+.savings-item-btn.is-active-tab {
+  border-color: var(--accent);
+  box-shadow: inset 0 -2px 0 var(--accent);
+}
 .savings-total {
   background: var(--accent-soft);
   border-color: #99d5cc;
@@ -278,32 +296,62 @@ input[type="range"] {
   font-size: 19px;
 }
 
-.jump-pills {
+/* Crisp 6-Tab Tool Bar */
+.save-tabs-bar {
+  position: sticky;
+  top: 54px;
+  z-index: 150;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+.save-tabs {
   display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  margin-top: 12px;
+  align-items: stretch;
+  gap: 2px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  max-width: 100%;
 }
-.jump-pills a {
-  padding: 4px 10px;
-  border-radius: 3px;
-  border: 1px solid var(--border);
-  background: var(--bg);
+.save-tabs::-webkit-scrollbar {
+  display: none;
+}
+.save-tab {
+  flex: 0 0 auto;
+  appearance: none;
+  border: none;
+  border-bottom: 3px solid transparent;
+  background: transparent;
+  color: var(--muted);
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 700;
+  padding: 12px 14px 10px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color 0.12s ease, border-color 0.12s ease, background-color 0.12s ease;
+}
+.save-tab:hover {
   color: var(--text);
-  font-size: 12px;
-  font-weight: 600;
-  text-decoration: none;
+  background: var(--bg);
 }
-.jump-pills a:hover {
-  border-color: var(--accent);
+.save-tab:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+.save-tab.active {
   color: var(--accent);
-  background: var(--accent-soft);
+  border-bottom-color: var(--accent);
+  background: var(--bg);
 }
 
-/* Calculator Sections */
+/* Calculator Sections (Tab Panels) */
 .calc-section {
-  padding: 28px 0;
+  padding: 24px 0 32px;
   border-bottom: 1px solid var(--border);
+}
+.calc-section[hidden] {
+  display: none !important;
 }
 .section-head {
   display: flex;
@@ -875,6 +923,7 @@ table.ledger-table tr.ledger-memo td {
 
 @media (max-width: 640px) {
   .container { padding: 0 14px; }
+  .site-header { position: static; }
   .header-inner {
     flex-wrap: wrap;
     gap: 8px;
@@ -888,6 +937,17 @@ table.ledger-table tr.ledger-memo td {
   }
   .site-nav-link { padding: 5px 10px; font-size: 12px; }
   .source-pill { white-space: normal; max-width: 100%; }
+  .save-tabs-bar {
+    position: sticky;
+    top: 0;
+  }
+  .save-tabs-bar .container {
+    padding: 0 10px;
+  }
+  .save-tab {
+    font-size: 12.5px;
+    padding: 10px 11px 8px;
+  }
 }
 
 @media (max-width: 560px) {

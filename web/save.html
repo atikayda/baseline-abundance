@@ -79,43 +79,47 @@
 
           <!-- Live Estimated Annual Savings Summary -->
           <div class="savings-summary" id="savings-summary" aria-live="polite">
-            <div class="savings-item">
+            <button type="button" class="savings-item savings-item-btn" data-jump-tab="electricity" title="Open Electricity &amp; Solar calculator">
               <span class="savings-lbl">Electricity (ToU / Solar Sponge)</span>
               <strong class="savings-val" id="sum-elec">$0/yr</strong>
-            </div>
-            <div class="savings-item">
+            </button>
+            <button type="button" class="savings-item savings-item-btn" data-jump-tab="mortgage" title="Open Mortgage &amp; Savings calculator">
               <span class="savings-lbl">Mortgage Loyalty Tax</span>
               <strong class="savings-val" id="sum-mortgage">$0/yr</strong>
-            </div>
-            <div class="savings-item">
+            </button>
+            <button type="button" class="savings-item savings-item-btn" data-jump-tab="mortgage" title="Open Mortgage &amp; Savings calculator">
               <span class="savings-lbl">Savings Interest Boost</span>
               <strong class="savings-val" id="sum-savings">$0/yr</strong>
-            </div>
-            <div class="savings-item">
+            </button>
+            <button type="button" class="savings-item savings-item-btn" data-jump-tab="fuel" title="Open Petrol &amp; Road Tax calculator">
               <span class="savings-lbl">Local Cheapest Fuel</span>
               <strong class="savings-val" id="sum-fuel">$0/yr</strong>
-            </div>
+            </button>
             <div class="savings-item savings-total">
               <span class="savings-lbl">Estimated Combined Saving</span>
               <strong class="savings-val" id="sum-total">$0/yr</strong>
             </div>
           </div>
-
-          <!-- Section Quick Jumps -->
-          <nav class="jump-pills" aria-label="Calculator sections">
-            <a href="#electricity">1. Electricity</a>
-            <a href="#mortgage">2. Mortgage &amp; Savings</a>
-            <a href="#fuel">3. Fuel &amp; Excise</a>
-            <a href="#broadband">4. NBN Speed</a>
-            <a href="#insurance">5. Insurance</a>
-            <a href="#rebates">6. Food &amp; Rebates</a>
-          </nav>
         </div>
       </div>
     </section>
 
+    <!-- Crisp 6-Tab Tool Navigation -->
+    <div class="save-tabs-bar" id="save-tabs-bar">
+      <div class="container">
+        <div class="save-tabs" role="tablist" aria-label="Bill-saving tools">
+          <button type="button" class="save-tab active" role="tab" id="tab-electricity" aria-controls="electricity" aria-selected="true" tabindex="0" data-tab="electricity">Electricity &amp; Solar</button>
+          <button type="button" class="save-tab" role="tab" id="tab-mortgage" aria-controls="mortgage" aria-selected="false" tabindex="-1" data-tab="mortgage">Mortgage &amp; Savings</button>
+          <button type="button" class="save-tab" role="tab" id="tab-fuel" aria-controls="fuel" aria-selected="false" tabindex="-1" data-tab="fuel">Petrol &amp; Road Tax</button>
+          <button type="button" class="save-tab" role="tab" id="tab-broadband" aria-controls="broadband" aria-selected="false" tabindex="-1" data-tab="broadband">Internet (NBN)</button>
+          <button type="button" class="save-tab" role="tab" id="tab-insurance" aria-controls="insurance" aria-selected="false" tabindex="-1" data-tab="insurance">Health &amp; Life Insurance</button>
+          <button type="button" class="save-tab" role="tab" id="tab-rebates" aria-controls="rebates" aria-selected="false" tabindex="-1" data-tab="rebates">Groceries &amp; Rebates</button>
+        </div>
+      </div>
+    </div>
+
     <!-- 1. Electricity Time-of-Use & Solar-Sponge Calculator -->
-    <section class="calc-section" id="electricity">
+    <section class="calc-section" id="electricity" role="tabpanel" aria-labelledby="tab-electricity">
       <div class="container">
         <div class="section-head">
           <div>
@@ -198,7 +202,7 @@
     </section>
 
     <!-- 2. Mortgage & Savings Loyalty Tax Calculator -->
-    <section class="calc-section" id="mortgage">
+    <section class="calc-section" id="mortgage" role="tabpanel" aria-labelledby="tab-mortgage" hidden>
       <div class="container">
         <div class="section-head">
           <div>
@@ -256,7 +260,7 @@
     </section>
 
     <!-- 3. Cheapest Local Fuel, Wholesale Margin & Excise Truth Finder -->
-    <section class="calc-section" id="fuel">
+    <section class="calc-section" id="fuel" role="tabpanel" aria-labelledby="tab-fuel" hidden>
       <div class="container">
         <div class="section-head">
           <div>
@@ -294,7 +298,7 @@
     </section>
 
     <!-- 4. NBN Speed-for-Dollar ISP Checker -->
-    <section class="calc-section" id="broadband">
+    <section class="calc-section" id="broadband" role="tabpanel" aria-labelledby="tab-broadband" hidden>
       <div class="container">
         <div class="section-head">
           <div>
@@ -341,7 +345,7 @@
     </section>
 
     <!-- 5. Insurance Payout Ratios, Policy Finder & APRA Insurer Tables -->
-    <section class="calc-section" id="insurance">
+    <section class="calc-section" id="insurance" role="tabpanel" aria-labelledby="tab-insurance" hidden>
       <div class="container">
         <div class="section-head">
           <div>
@@ -476,7 +480,7 @@
     </section>
 
     <!-- 6. Grocery Inflation, State Rebates & 60-Day PBS Script Checklist -->
-    <section class="calc-section" id="rebates">
+    <section class="calc-section" id="rebates" role="tabpanel" aria-labelledby="tab-rebates" hidden>
       <div class="container">
         <div id="groceries"></div>
         <div class="section-head">

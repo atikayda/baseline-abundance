@@ -473,6 +473,27 @@ class BaselineAbundanceHandler(SimpleHTTPRequestHandler):
                     "life_insurers_apra": {},
                 },
             )
+        if path in ("/api/pay-gaps", "/data/pay_gaps.json"):
+            return self._serve_optional_json(
+                DATA_DIR / "pay_gaps.json",
+                fallback={
+                    "available": False,
+                    "headline": {},
+                    "pillar_1_gender": {},
+                    "pillar_2_ethnicity_background": {},
+                    "pillar_3_class_capital_area": {},
+                    "by_division_key": {},
+                },
+            )
+        if path in ("/api/pay-gaps/directory", "/data/pay_gaps_directory.json"):
+            return self._serve_optional_json(
+                DATA_DIR / "pay_gaps_directory.json",
+                fallback={
+                    "available": False,
+                    "wgea_employers": [],
+                    "ato_occupations": [],
+                },
+            )
         if path.startswith("/api/subdivision/"):
             div_key = urllib.parse.unquote(path[len("/api/subdivision/"):]).strip().lower().strip("/")
             return self._handle_subdivision(div_key)
@@ -511,6 +532,8 @@ class BaselineAbundanceHandler(SimpleHTTPRequestHandler):
                 "bills_spotlight": (DATA_DIR / "bills_spotlight.json").exists(),
                 "upcoming_parliament": (DATA_DIR / "upcoming_parliament.json").exists(),
                 "insurance_providers": (DATA_DIR / "insurance_providers.json").exists(),
+                "pay_gaps": (DATA_DIR / "pay_gaps.json").exists(),
+                "pay_gaps_directory": (DATA_DIR / "pay_gaps_directory.json").exists(),
             }
             return self.send_json({
                 "ok": True,

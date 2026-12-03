@@ -360,6 +360,7 @@
     food_prices: "/api/food-prices",
     insurance: "/api/insurance",
     bills_spotlight: "/api/bills-spotlight",
+    pay_gaps: "/api/pay-gaps",
   };
 
   function divStateCode(feat) {
@@ -642,7 +643,7 @@
       tick: (v) => `${fmtNum(v, 1)}`,
     },
     spotlight_bills_aye_pct: {
-      name: "2026 Spotlight Bills — Aye Vote Share (%)",
+      name: "2026 Spotlight Bills: Aye Vote Share (%)",
       scale: "abundance",
       fixedDomain: { min: 0, mid: 50, max: 100 },
       needs: ["bills_spotlight"],
@@ -653,6 +654,38 @@
       },
       fmt: (v) => `${fmtNum(v, 0)}% Aye`,
       tick: (v) => `${fmtNum(v, 0)}%`,
+    },
+    gender_income_gap_pct: {
+      name: "Gender Income Gap (%)",
+      scale: "pressure",
+      needs: ["pay_gaps"],
+      getValue: (k, f, d) => d.pay_gaps?.by_division_key?.[k]?.gender_income_gap_pct ?? null,
+      fmt: (v) => `${fmtNum(v, 1)}%`,
+      tick: (v) => `${fmtNum(v, 0)}%`,
+    },
+    income_gini_2024: {
+      name: "Income Inequality (Gini)",
+      scale: "pressure",
+      needs: ["pay_gaps"],
+      getValue: (k, f, d) => d.pay_gaps?.by_division_key?.[k]?.income_gini_2024 ?? null,
+      fmt: (v) => fmtNum(v, 3),
+      tick: (v) => fmtNum(v, 2),
+    },
+    capital_income_share_pct: {
+      name: "Capital vs. Wage Income Share (%)",
+      scale: "neutral",
+      needs: ["pay_gaps"],
+      getValue: (k, f, d) => d.pay_gaps?.by_division_key?.[k]?.capital_income_share_pct ?? null,
+      fmt: (v) => `${fmtNum(v, 1)}%`,
+      tick: (v) => `${fmtNum(v, 0)}%`,
+    },
+    seifa_irsad_score: {
+      name: "Socio-Economic Advantage (SEIFA IRSAD)",
+      scale: "abundance",
+      needs: ["pay_gaps"],
+      getValue: (k, f, d) => d.pay_gaps?.by_division_key?.[k]?.seifa_irsad_score ?? null,
+      fmt: (v) => fmtNum(v, 0),
+      tick: (v) => fmtNum(v, 0),
     },
   };
 
@@ -815,9 +848,14 @@
     return null;
   }
 
+  function resolveSubdivLayerKey(layerId) {
+    return layerId === "seifa_irsad_score" ? "seifa_irsad" : layerId;
+  }
+
   function extractSubdivPointsForLayer(subdivData, layerId) {
     if (!subdivData || !layerId) return [];
-    const grainInfo = subdivData.metric_grain_map?.[layerId];
+    const lookupKey = resolveSubdivLayerKey(layerId);
+    const grainInfo = subdivData.metric_grain_map?.[layerId] || subdivData.metric_grain_map?.[lookupKey];
     if (!grainInfo) return [];
     const arrKey = grainInfo.grain === "school" ? "schools" : grainInfo.grain;
     const arr = subdivData[arrKey] || [];
@@ -936,7 +974,7 @@
           `<g clip-path="url(#${divClipId})">${baseFillMarkup}${idwImgMarkup}${subDotsMarkup}</g>` +
           `<path d="${targetDStr}" fill="none" stroke="#181a1b" stroke-width="1.7" stroke-linejoin="round" />`;
 
-        const sp = subdivData.spreads?.[layerId];
+        const sp = subdivData.spreads?.[layerId] || subdivData.spreads?.[resolveSubdivLayerKey(layerId)];
         if (sp && sp.min && sp.max) {
           subSummary = `${pts.length} local pts: ${spec.fmt(sp.min.val)} to ${spec.fmt(sp.max.val)}`;
         } else {
@@ -1779,7 +1817,8 @@
     let subDotsMarkup = "";
     let subSummaryText = "";
     if (targetFeat && subdivData && !billObj && targetDStr && !PROXY_HEATMAP_LAYERS.has(layerId)) {
-      const grainInfo = subdivData.metric_grain_map?.[layerId];
+      const lookupKey = resolveSubdivLayerKey(layerId);
+      const grainInfo = subdivData.metric_grain_map?.[layerId] || subdivData.metric_grain_map?.[lookupKey];
       if (grainInfo) {
         const arrKey = grainInfo.grain === "school" ? "schools" : grainInfo.grain;
         const arr = subdivData[arrKey] || [];
@@ -1831,7 +1870,7 @@
             `<path d="${targetDStr}" fill="none" stroke="#181a1b" stroke-width="2" stroke-linejoin="round" />`;
           subDotsMarkup = "";
 
-          const sp = subdivData.spreads?.[layerId];
+          const sp = subdivData.spreads?.[layerId] || subdivData.spreads?.[resolveSubdivLayerKey(layerId)];
           if (sp && sp.min && sp.max) {
             subSummaryText = `${pts.length} local points: ${spec.fmt(sp.min.val)} to ${spec.fmt(sp.max.val)}`;
           } else {

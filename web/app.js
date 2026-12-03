@@ -135,8 +135,10 @@ const ABUNDANCE_CATEGORIES = [
       "dss_rent_assistance",
       "net_rent_loss_share_pct",
       "seifa_irsad",
+      "gender_income_gap_pct",
+      "income_gini_2024",
     ],
-    contextLayers: ["seifa_ieo_minus_ier"],
+    contextLayers: ["seifa_ieo_minus_ier", "capital_income_share_pct", "seifa_irsad_score"],
   },
   {
     id: "medical",
@@ -198,7 +200,7 @@ const ABUNDANCE_CATEGORIES = [
     short: "Env & Parliament",
     topicUrl: "/topics/parliament",
     sources: "DCCEEW NPI + APH Hansard XML",
-    summary: "Industrial pollutant density (NPI per 100 km²) alongside 2026 House roll-call participation, sat-out counts, and Bills Spotlight.",
+    summary: "Industrial pollutant density (NPI per 100 km²) alongside 2026 House roll-call participation, sat-out counts, and Parliamentary Votes.",
     scoredLayers: [
       "npi_per_100sqkm",
       "spotlight_bills_aye_pct",
@@ -278,6 +280,7 @@ const state = {
   physicalHousing: null,
   directVotes: null,
   billsSpotlight: null,
+  payGaps: null,
   activeSpotlightBillId: null,
   buildingApprovals: null,
   nationalDirectDas: null,
@@ -1322,6 +1325,101 @@ const MAP_LAYERS = [
       return `${val > 0 ? "+" : ""}${fmtNum(val, 0)}`;
     },
   },
+  {
+    id: "gender_income_gap_pct",
+    group: "Income, Tax & Labour",
+    name: "Gender Income Gap (%)",
+    shortName: "Gender Income Gap",
+    scale: "pressure",
+    swatch: "#b91c1c",
+    sourceLabel: "ABS Census 2021 C21_G17_CED (CC BY 4.0)",
+    sourceUrl: "https://data.api.abs.gov.au/",
+    description:
+      "Percentage difference between male and female median weekly personal income across all 150 federal divisions, computed as (Male median - Female median) / Male median.",
+    getUnit: () => "% gap (lower is narrower)",
+    getValue(key) {
+      const pg = state.payGaps?.by_division_key?.[key];
+      return pg && pg.gender_income_gap_pct != null ? Number(pg.gender_income_gap_pct) : null;
+    },
+    formatValue(val) {
+      return val === null || val === undefined ? "—" : `${fmtNum(val, 1)}%`;
+    },
+    formatTick(val) {
+      return `${fmtNum(val, 0)}%`;
+    },
+  },
+  {
+    id: "income_gini_2024",
+    group: "Income, Tax & Labour",
+    name: "Income Inequality (Gini)",
+    shortName: "Income Gini",
+    scale: "pressure",
+    swatch: "#c2410c",
+    sourceLabel: "ABS Personal Income in Australia 2023-24 (CC BY 4.0)",
+    sourceUrl: "https://www.abs.gov.au/statistics/labour/earnings-and-working-conditions/personal-income-australia",
+    description:
+      "Gini coefficient of total personal income (0 = complete equality, 1 = maximum concentration) weighted from SA2 to all 150 divisions from ABS Personal Income 2023-24.",
+    getUnit: () => "Gini index (0 to 1)",
+    getValue(key) {
+      const pg = state.payGaps?.by_division_key?.[key];
+      return pg && pg.income_gini_2024 != null ? Number(pg.income_gini_2024) : null;
+    },
+    formatValue(val) {
+      return val === null || val === undefined ? "—" : fmtNum(val, 3);
+    },
+    formatTick(val) {
+      return fmtNum(val, 2);
+    },
+  },
+  {
+    id: "capital_income_share_pct",
+    group: "Income, Tax & Labour",
+    name: "Capital vs. Wage Income Share (%)",
+    shortName: "Capital Income Share",
+    scale: "neutral",
+    swatch: "#312e81",
+    sourceLabel: "ABS Personal Income in Australia 2023-24 (CC BY 4.0)",
+    sourceUrl: "https://www.abs.gov.au/statistics/labour/earnings-and-working-conditions/personal-income-australia",
+    description:
+      "Investment income (dividends, interest, net rent, and capital distributions) as a share of total personal income across all 150 divisions.",
+    getUnit: () => "% of total income",
+    getValue(key) {
+      const pg = state.payGaps?.by_division_key?.[key];
+      return pg && pg.capital_income_share_pct != null ? Number(pg.capital_income_share_pct) : null;
+    },
+    formatValue(val) {
+      return val === null || val === undefined ? "—" : `${fmtNum(val, 1)}%`;
+    },
+    formatTick(val) {
+      return `${fmtNum(val, 0)}%`;
+    },
+  },
+  {
+    id: "seifa_irsad_score",
+    group: "Income, Tax & Labour",
+    name: "Socio-Economic Advantage (SEIFA IRSAD)",
+    shortName: "SEIFA IRSAD Score",
+    scale: "abundance",
+    swatch: "#0f5c52",
+    sourceLabel: "ABS SEIFA 2021 CED & SA2 (CC BY 4.0)",
+    sourceUrl: "https://www.abs.gov.au/statistics/people/people-and-communities/socio-economic-indexes-areas-seifa-australia",
+    description:
+      "ABS Index of Relative Socio-economic Advantage and Disadvantage across all 150 electorates (national mean = 1,000; higher indicates greater relative advantage).",
+    getUnit: () => "IRSAD score (mean 1000)",
+    getValue(key) {
+      const pg = state.payGaps?.by_division_key?.[key];
+      if (pg && pg.seifa_irsad_score != null) return Number(pg.seifa_irsad_score);
+      const sf = state.mobilityWaits?.by_division_key?.[key]?.seifa;
+      const v = sf?.irsad_score ?? sf?.irsad ?? sf?.irsad_mean;
+      return v != null ? Number(v) : null;
+    },
+    formatValue(val) {
+      return val === null || val === undefined ? "—" : fmtNum(val, 0);
+    },
+    formatTick(val) {
+      return fmtNum(val, 0);
+    },
+  },
 
   // ---- Group 5: Clean Energy & Environment ----
   {
@@ -2001,8 +2099,8 @@ const MAP_LAYERS = [
   {
     id: "spotlight_bills_aye_pct",
     group: "Mobility, Health & Parliament",
-    name: "2026 Bills Spotlight: Recorded Aye %",
-    shortName: "2026 Bills Spotlight",
+    name: "Parliamentary Votes: Recorded Aye %",
+    shortName: "Parliamentary Votes",
     scale: "abundance",
     fixedDomain: { min: 0, mid: 50, max: 100 },
     swatch: "#15803d",
@@ -2328,6 +2426,30 @@ function colorForLayerValue(val, layer = getActiveLayer(), domain = state.active
   if (val === null || val === undefined || !Number.isFinite(val)) return "#cbd5e1";
   const [r, g, b] = rgbForLayerValue(val, layer, domain);
   return `rgb(${r}, ${g}, ${b})`;
+}
+
+function buildParlInfoDayUrl(isoDate) {
+  const m = String(isoDate || "").match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  if (!m) return "https://parlinfo.aph.gov.au/";
+  return `https://parlinfo.aph.gov.au/parlInfo/search/display/display.w3p;adv=yes;orderBy=_fragment_number,doc_date-rev;page=0;query=Dataset%3Ahansardr,hansardr80%20Date%3A${m[3]}%2F${m[2]}%2F${m[1]};rec=0;resCount=Default`;
+}
+
+function resolveParliamentVoteUrl(primary, secondary) {
+  const p = primary || {};
+  const s = secondary || {};
+  const candidate =
+    p.aph_bill_url ||
+    s.aph_bill_url ||
+    p.hansard_url ||
+    s.hansard_url ||
+    p.openaustralia_url ||
+    s.openaustralia_url ||
+    "";
+  if (candidate && !/openaustralia\.org\.au\/debates\/\?id=/i.test(candidate)) {
+    return candidate;
+  }
+  const dt = p.date || s.date || "";
+  return dt ? buildParlInfoDayUrl(dt) : "https://parlinfo.aph.gov.au/";
 }
 
 function getParliamentDirect(div) {
@@ -3030,7 +3152,7 @@ function renderLayerInfoCard() {
             <span>·</span>
             <span style="color:#475569">${fmtNum(t.speaker, 0)} Speaker</span>
           </div>
-          ${activeBill.openaustralia_url ? `<div style="margin-top:5px"><a href="${escapeHtml(activeBill.openaustralia_url)}" target="_blank" rel="noopener">Read verbatim Hansard division ↗</a></div>` : ""}
+          <div style="margin-top:5px"><a href="${escapeHtml(resolveParliamentVoteUrl(activeBill))}" target="_blank" rel="noopener">Bill &amp; Hansard (APH) ↗</a></div>
         </div>
       `;
     }
@@ -4077,6 +4199,14 @@ function getSubdivisionMetricSpec(layerId, subData) {
       unit: "%",
     };
   }
+  if (layerId === "seifa_irsad_score") {
+    return subData?.metric_grain_map?.seifa_irsad || {
+      grain: "sa2",
+      field: "seifa_irsad",
+      label: "SA2 SEIFA Advantage/Disadvantage (IRSAD)",
+      unit: "score",
+    };
+  }
   return null;
 }
 
@@ -4558,6 +4688,18 @@ function showHoverCard(div) {
     }
   } else if (val !== null && val !== undefined) {
     metricText = `<span style="color:var(--accent)">${escapeHtml(layer.formatValue(val))}</span> · ${escapeHtml(layer.shortName)}`;
+    const pg = state.payGaps?.by_division_key?.[div.key];
+    if (pg) {
+      if (layer.id === "gender_income_gap_pct" && pg.male_median_weekly_aud != null && pg.female_median_weekly_aud != null) {
+        extraHoverHtml = `<div class="hover-pillars">Male $${fmtNum(pg.male_median_weekly_aud, 0)}/wk vs. Female $${fmtNum(pg.female_median_weekly_aud, 0)}/wk ($${fmtNum(pg.gender_income_gap_weekly_aud, 0)}/wk gap)</div>`;
+      } else if (layer.id === "income_gini_2024" && pg.top10_income_share_pct != null) {
+        extraHoverHtml = `<div class="hover-pillars">Top 10% share ${fmtNum(pg.top10_income_share_pct, 1)}% · Top 1% ${fmtNum(pg.top1_income_share_pct, 1)}% · P80/P20 ${fmtNum(pg.p80_p20_ratio, 2)}x</div>`;
+      } else if (layer.id === "capital_income_share_pct" && pg.investment_income_per_earner_2024 != null) {
+        extraHoverHtml = `<div class="hover-pillars">Investment income $${fmtNum(pg.investment_income_per_earner_2024, 0)}/earner</div>`;
+      } else if (layer.id === "seifa_irsad_score" && pg.seifa_irsad_decile != null) {
+        extraHoverHtml = `<div class="hover-pillars">SEIFA Decile ${fmtNum(pg.seifa_irsad_decile, 0)} / 10</div>`;
+      }
+    }
   } else if (layer.id === "housing_approvals_rate" && ba?.dwellings_approved_12m != null) {
     metricText = `<span class="muted">${fmtNum(ba.dwellings_approved_12m, 0)} dwellings approved (12m, no 2021 Census denominator)</span>`;
   } else if ((layer.id === "solar_per_dwelling" || layer.id === "battery_per_dwelling") && e?.solar_kw_total) {
@@ -4923,9 +5065,9 @@ function buildMarkdownCitations(div) {
     const bsMp = state.billsSpotlight?.by_division_key?.[div.key];
     if (bsMp) {
       if (bsMp.is_speaker) {
-        lines.push(`- **2026 Bills Spotlight (${bsMp.spotlight_total || 10} verbatim-verified bills):** Speaker of the House (presides in Chair under Section 40; does not vote in ordinary divisions)`);
+        lines.push(`- **Parliamentary Votes (${bsMp.spotlight_total || 10} verbatim-verified bills):** Speaker of the House (presides in Chair under Section 40; does not vote in ordinary divisions)`);
       } else {
-        lines.push(`- **2026 Bills Spotlight (${bsMp.spotlight_total || 10} verbatim-verified bills):** Voted Aye on ${bsMp.aye_count}/${bsMp.spotlight_total || 10} (${fmtNum(bsMp.aye_pct, 1)}%) | Did not vote Aye on ${bsMp.did_not_vote_aye_count}/${bsMp.spotlight_total || 10} (${bsMp.no_count} No, ${bsMp.sat_out_count} Sat out*, ${bsMp.absent_count} Absent)`);
+        lines.push(`- **Parliamentary Votes (${bsMp.spotlight_total || 10} verbatim-verified bills):** Voted Aye on ${bsMp.aye_count}/${bsMp.spotlight_total || 10} (${fmtNum(bsMp.aye_pct, 1)}%) | Did not vote Aye on ${bsMp.did_not_vote_aye_count}/${bsMp.spotlight_total || 10} (${bsMp.no_count} No, ${bsMp.sat_out_count} Sat out*, ${bsMp.absent_count} Absent)`);
       }
     }
     const sameDay = v.same_day_non_votes ?? 0;
@@ -6316,7 +6458,7 @@ function renderDirectVotesTab(div, activeTopic = "all") {
           const isAye = String(v.vote || "").toLowerCase().startsWith("aye");
           const pillClass = isAye ? "vote-pill-aye" : "vote-pill-no";
           const voteLabel = isAye ? "Aye" : (v.vote ? String(v.vote).charAt(0).toUpperCase() + String(v.vote).slice(1) : "Recorded");
-          const oaUrl = v.openaustralia_url || (v.date ? `https://www.openaustralia.org.au/debates/?d=${v.date}` : "https://www.openaustralia.org.au/");
+          const voteUrl = resolveParliamentVoteUrl(v);
           return `
             <div class="vote-card">
               <div class="vote-card-top">
@@ -6325,7 +6467,7 @@ function renderDirectVotesTab(div, activeTopic = "all") {
               </div>
               <div class="vote-meta">
                 <span>${escapeHtml(v.date || "")} · <span class="tag">${escapeHtml(TOPIC_LABELS[v.topic] || v.topic || "Other")}</span> · House Ayes: ${v.aye_count ?? "—"} / Noes: ${v.no_count ?? "—"}</span>
-                <a href="${escapeHtml(oaUrl)}" target="_blank" rel="noopener">OpenAustralia division ↗</a>
+                <a href="${escapeHtml(voteUrl)}" target="_blank" rel="noopener">Hansard (APH) ↗</a>
               </div>
             </div>
           `;
@@ -6448,7 +6590,7 @@ function renderDirectVotesTab(div, activeTopic = "all") {
         <div class="vote-abstain-list">
           ${sameDayExamples
             .map((ex) => {
-              const exUrl = ex.openaustralia_url || (ex.date ? `https://www.openaustralia.org.au/debates/?d=${ex.date}` : "https://www.openaustralia.org.au/");
+              const exUrl = resolveParliamentVoteUrl(ex);
               return `
                 <div class="vote-abstain-item">
                   <div class="vote-abstain-top">
@@ -6457,7 +6599,7 @@ function renderDirectVotesTab(div, activeTopic = "all") {
                   </div>
                   <div class="vote-meta">
                     <span>${escapeHtml(ex.date || "")} · House Aye: ${ex.ayes ?? "—"} / No: ${ex.noes ?? "—"}</span>
-                    <a href="${escapeHtml(exUrl)}" target="_blank" rel="noopener">OpenAustralia ↗</a>
+                    <a href="${escapeHtml(exUrl)}" target="_blank" rel="noopener">Hansard (APH) ↗</a>
                   </div>
                 </div>
               `;
@@ -6563,7 +6705,7 @@ function renderDirectVotesTab(div, activeTopic = "all") {
         const meta = SPOTLIGHT_VOTE_META[item.vote] || SPOTLIGHT_VOTE_META.absent;
         const full = billLookup.get(item.id) || {};
         const qPlain = full.question_plain || "";
-        const oaUrl = item.openaustralia_url || full.openaustralia_url || "https://www.openaustralia.org.au/";
+        const billUrl = resolveParliamentVoteUrl(item, full);
         return `
           <div class="spotlight-bill-row">
             <div class="spotlight-bill-row-top">
@@ -6575,7 +6717,7 @@ function renderDirectVotesTab(div, activeTopic = "all") {
               <span class="spotlight-bill-meta">${escapeHtml(item.date || "")} · ${escapeHtml(item.outcome || full.outcome || "")}</span>
               <span class="spotlight-bill-links">
                 <button type="button" class="spotlight-map-btn" data-map-spotlight-bill="${escapeHtml(item.id)}">Map this bill</button>
-                <a href="${escapeHtml(oaUrl)}" target="_blank" rel="noopener">Hansard ↗</a>
+                <a href="${escapeHtml(billUrl)}" target="_blank" rel="noopener">Bill &amp; Hansard (APH) ↗</a>
               </span>
             </div>
           </div>
@@ -6586,7 +6728,7 @@ function renderDirectVotesTab(div, activeTopic = "all") {
     spotlightCardHtml = `
       <div class="physical-section-card spotlight-scorecard" id="card-bills-spotlight">
         <div class="physical-section-head">
-          <span class="physical-section-title">2026 Bills Spotlight Scorecard</span>
+          <span class="physical-section-title">Parliamentary Votes</span>
           <span class="tag tag-cat">${escapeHtml(headerTag)}</span>
         </div>
         ${summaryHtml}
@@ -7670,12 +7812,13 @@ async function boot() {
     fetchJsonWithRetry("/data/parliament_attention.json"),
   ]);
 
-  // Wave 4: Wave 5 fuel/excise, food prices, insurance & Wave 6 bills spotlight (4 compact requests)
-  const [fuelData, foodData, insData, billsSpotlightData] = await Promise.all([
+  // Wave 4: Wave 5 fuel/excise, food prices, insurance, Wave 6 bills spotlight & Wave 8 pay gaps (5 compact requests)
+  const [fuelData, foodData, insData, billsSpotlightData, payGapsData] = await Promise.all([
     fetchJsonWithRetry("/api/fuel-excise"),
     fetchJsonWithRetry("/api/food-prices"),
     fetchJsonWithRetry("/api/insurance"),
     fetchJsonWithRetry("/api/bills-spotlight"),
+    fetchJsonWithRetry("/api/pay-gaps"),
   ]);
 
   state.dataset = dsData;
@@ -7692,6 +7835,7 @@ async function boot() {
   state.foodPrices = foodData;
   state.insurance = insData;
   state.billsSpotlight = billsSpotlightData;
+  state.payGaps = payGapsData;
   state.parliamentDirect = pdData;
   state.moneyData = moneyData;
   state.directVotes = votesData;

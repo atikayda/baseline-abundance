@@ -221,12 +221,10 @@ def build_direct_votes() -> Dict[str, Any]:
     conn.row_factory = sqlite3.Row
     try:
         meta = dict(conn.execute("SELECT key, value FROM meta").fetchall())
-        raw_divisions = conn.execute(
-            """
-            SELECT gid, date, heading, aye_count, no_count, openaustralia_url
-            FROM divisions
-            """
-        ).fetchall()
+        div_cols = {r[1] for r in conn.execute("PRAGMA table_info(divisions)").fetchall()}
+        extra_cols = [c for c in ("divnumber", "bill_id", "aph_bill_url", "hansard_url") if c in div_cols]
+        select_cols = ["gid", "date", "heading", "aye_count", "no_count", "openaustralia_url"] + extra_cols
+        raw_divisions = conn.execute(f"SELECT {', '.join(select_cols)} FROM divisions").fetchall()
         raw_votes = conn.execute(
             """
             SELECT division_gid, person_id, speaker_name, vote
@@ -248,18 +246,36 @@ def build_direct_votes() -> Dict[str, Any]:
     )
 
     for r in sorted_divs:
-        topic = classify_heading(r["heading"])
+        r_dict = dict(r)
+        topic = classify_heading(r_dict["heading"])
         topic_counts[topic] = topic_counts.get(topic, 0) + 1
+        aph_bill_url = (r_dict.get("aph_bill_url") or "").strip() or None
+        hansard_url = (r_dict.get("hansard_url") or "").strip() or None
+        if not hansard_url and r_dict.get("date"):
+            dp = r_dict["date"].split("-")
+            if len(dp) == 3:
+                hansard_url = (
+                    "https://parlinfo.aph.gov.au/parlInfo/search/display/display.w3p;"
+                    "adv=yes;orderBy=_fragment_number,doc_date-rev;page=0;"
+                    f"query=Dataset%3Ahansardr,hansardr80%20Date%3A{dp[2]}%2F{dp[1]}%2F{dp[0]};"
+                    "rec=0;resCount=Default"
+                )
+        primary_url = aph_bill_url or hansard_url or r_dict["openaustralia_url"]
         entry = {
-            "gid": r["gid"],
-            "date": r["date"],
-            "heading": r["heading"],
+            "gid": r_dict["gid"],
+            "date": r_dict["date"],
+            "heading": r_dict["heading"],
             "topic": topic,
-            "aye_count": int(r["aye_count"] or 0),
-            "no_count": int(r["no_count"] or 0),
-            "openaustralia_url": r["openaustralia_url"],
+            "aye_count": int(r_dict["aye_count"] or 0),
+            "no_count": int(r_dict["no_count"] or 0),
+            "divnumber": (r_dict.get("divnumber") or "").strip() or None,
+            "bill_id": (r_dict.get("bill_id") or "").strip() or None,
+            "aph_bill_url": aph_bill_url,
+            "hansard_url": hansard_url,
+            "source_url": primary_url,
+            "openaustralia_url": primary_url,
         }
-        div_by_gid[r["gid"]] = entry
+        div_by_gid[r_dict["gid"]] = entry
         catalog.append(entry)
 
     total_divisions = len(catalog)

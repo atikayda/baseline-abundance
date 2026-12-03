@@ -189,9 +189,10 @@ def build_bills_spotlight() -> Dict[str, Any]:
     conn.row_factory = sqlite3.Row
     try:
         meta = dict(conn.execute("SELECT key, value FROM meta").fetchall())
-        all_divisions = conn.execute(
-            "SELECT gid, date, heading, aye_count, no_count, openaustralia_url FROM divisions"
-        ).fetchall()
+        div_cols = {r[1] for r in conn.execute("PRAGMA table_info(divisions)").fetchall()}
+        extra_cols = [c for c in ("divnumber", "bill_id", "aph_bill_url", "hansard_url") if c in div_cols]
+        select_cols = ["gid", "date", "heading", "aye_count", "no_count", "openaustralia_url"] + extra_cols
+        all_divisions = conn.execute(f"SELECT {', '.join(select_cols)} FROM divisions").fetchall()
         all_votes = conn.execute(
             "SELECT division_gid, person_id, vote FROM division_votes"
         ).fetchall()
@@ -315,10 +316,31 @@ def build_bills_spotlight() -> Dict[str, Any]:
 
         outcome = "Passed" if db_div["aye_count"] > db_div["no_count"] else "Defeated"
 
+        bill_id = (db_div.get("bill_id") or "").strip() or None
+        divnumber = (db_div.get("divnumber") or "").strip() or None
+        aph_bill_url = (db_div.get("aph_bill_url") or "").strip() or (
+            f"https://www.aph.gov.au/Parliamentary_Business/Bills_Legislation/Bills_Search_Results/Result?bId={bill_id}"
+            if bill_id
+            else None
+        )
+        hansard_url = (db_div.get("hansard_url") or "").strip() or None
+        if not hansard_url and div_date:
+            dp = div_date.split("-")
+            if len(dp) == 3:
+                hansard_url = (
+                    "https://parlinfo.aph.gov.au/parlInfo/search/display/display.w3p;"
+                    "adv=yes;orderBy=_fragment_number,doc_date-rev;page=0;"
+                    f"query=Dataset%3Ahansardr,hansardr80%20Date%3A{dp[2]}%2F{dp[1]}%2F{dp[0]};"
+                    "rec=0;resCount=Default"
+                )
+        primary_url = aph_bill_url or hansard_url
+
         bill_obj: Dict[str, Any] = {
             "id": spec["id"],
             "gid": gid,
             "date": div_date,
+            "bill_id": bill_id,
+            "divnumber": divnumber,
             "bill_title": _clean_no_emdash(spec["bill_title"]),
             "stage": _clean_no_emdash(spec["stage"]),
             "domain": spec["domain"],
@@ -328,7 +350,10 @@ def build_bills_spotlight() -> Dict[str, Any]:
             "outcome": outcome,
             "hansard_recorded_ayes": int(db_div["aye_count"]),
             "hansard_recorded_noes": int(db_div["no_count"]),
-            "openaustralia_url": db_div["openaustralia_url"],
+            "aph_bill_url": aph_bill_url,
+            "hansard_url": hansard_url,
+            "source_url": primary_url,
+            "openaustralia_url": primary_url,
             "totals": totals,
             "by_party": dict(sorted(by_party.items(), key=lambda kv: (-sum(kv[1].values()), kv[0]))),
             "votes_by_division_key": votes_by_division_key,
@@ -340,12 +365,14 @@ def build_bills_spotlight() -> Dict[str, Any]:
                 {
                     "id": bill_obj["id"],
                     "date": bill_obj["date"],
+                    "bill_id": bill_id,
                     "bill_title": bill_obj["bill_title"],
                     "stage": bill_obj["stage"],
                     "domain": bill_obj["domain"],
                     "vote": votes_by_division_key[dk],
                     "outcome": bill_obj["outcome"],
-                    "openaustralia_url": bill_obj["openaustralia_url"],
+                    "aph_bill_url": aph_bill_url,
+                    "openaustralia_url": primary_url,
                 }
             )
 

@@ -5,6 +5,26 @@
  */
 
 const SAVED_DIVISION_STORAGE_KEY = "openabundance_my_division";
+const SAVE_TAB_ORDER = ["electricity", "mortgage", "fuel", "broadband", "insurance", "rebates"];
+const SAVE_TAB_ALIASES = {
+  electricity: "electricity",
+  solar: "electricity",
+  energy: "electricity",
+  mortgage: "mortgage",
+  banking: "mortgage",
+  savings: "mortgage",
+  fuel: "fuel",
+  petrol: "fuel",
+  excise: "fuel",
+  broadband: "broadband",
+  internet: "broadband",
+  nbn: "broadband",
+  insurance: "insurance",
+  health: "insurance",
+  rebates: "rebates",
+  groceries: "rebates",
+  food: "rebates",
+};
 
 const SAVE_STATE = {
   divisions: null,
@@ -14,6 +34,7 @@ const SAVE_STATE = {
   insurance: null,
   insuranceProviders: null,
   geojsonCache: null,
+  activeTab: "electricity",
   selectedDivKey: null,
   selectedDistributor: "",
   dailyKwh: 19,
@@ -1684,7 +1705,105 @@ function bindEvents() {
   });
 }
 
+function resolveSaveTab(raw) {
+  const clean = String(raw || "")
+    .replace(/^#/, "")
+    .trim()
+    .toLowerCase();
+  return SAVE_TAB_ALIASES[clean] || "electricity";
+}
+
+function activateSaveTab(rawTabId, opts = {}) {
+  const tabId = resolveSaveTab(rawTabId);
+  SAVE_STATE.activeTab = tabId;
+
+  let activeBtn = null;
+  document.querySelectorAll(".save-tab[data-tab]").forEach((btn) => {
+    const isAct = btn.dataset.tab === tabId;
+    btn.classList.toggle("active", isAct);
+    btn.setAttribute("aria-selected", isAct ? "true" : "false");
+    btn.setAttribute("tabindex", isAct ? "0" : "-1");
+    if (isAct) activeBtn = btn;
+  });
+
+  document.querySelectorAll('.calc-section[role="tabpanel"]').forEach((sec) => {
+    const isAct = sec.id === tabId;
+    sec.hidden = !isAct;
+  });
+
+  document.querySelectorAll(".savings-item-btn[data-jump-tab]").forEach((btn) => {
+    btn.classList.toggle("is-active-tab", btn.dataset.jumpTab === tabId);
+  });
+
+  if (opts.updateHash !== false) {
+    const nextUrl = `/save${window.location.search}#${tabId}`;
+    if (`${window.location.pathname}${window.location.search}${window.location.hash}` !== nextUrl) {
+      history.replaceState(null, "", nextUrl);
+    }
+  }
+
+  if (opts.focusTab && activeBtn?.focus) {
+    activeBtn.focus();
+  }
+  if (activeBtn?.scrollIntoView && opts.scrollTabIntoView !== false) {
+    try {
+      activeBtn.scrollIntoView({ block: "nearest", inline: "nearest" });
+    } catch (_err) {
+      // Ignore in non-DOM test environments
+    }
+  }
+  if (opts.scrollToBar) {
+    const bar = document.getElementById("save-tabs-bar");
+    if (bar?.scrollIntoView) {
+      try {
+        bar.scrollIntoView({ behavior: "smooth", block: "start" });
+      } catch (_err) {
+        // Ignore
+      }
+    }
+  }
+}
+
+function bindTabEvents() {
+  const tablist = document.querySelector('.save-tabs[role="tablist"]');
+  document.querySelectorAll(".save-tab[data-tab]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      activateSaveTab(btn.dataset.tab, { updateHash: true });
+    });
+  });
+
+  document.querySelectorAll(".savings-item-btn[data-jump-tab]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      activateSaveTab(btn.dataset.jumpTab, { updateHash: true, scrollToBar: true });
+    });
+  });
+
+  tablist?.addEventListener("keydown", (e) => {
+    const curIdx = SAVE_TAB_ORDER.indexOf(SAVE_STATE.activeTab);
+    if (curIdx === -1) return;
+    let nextIdx = null;
+    if (e.key === "ArrowRight") nextIdx = (curIdx + 1) % SAVE_TAB_ORDER.length;
+    else if (e.key === "ArrowLeft") nextIdx = (curIdx - 1 + SAVE_TAB_ORDER.length) % SAVE_TAB_ORDER.length;
+    else if (e.key === "Home") nextIdx = 0;
+    else if (e.key === "End") nextIdx = SAVE_TAB_ORDER.length - 1;
+    if (nextIdx !== null) {
+      e.preventDefault();
+      activateSaveTab(SAVE_TAB_ORDER[nextIdx], { updateHash: true, focusTab: true });
+    }
+  });
+
+  window.addEventListener("hashchange", () => {
+    if (window.location.hash) {
+      activateSaveTab(window.location.hash, { updateHash: false });
+    }
+  });
+}
+
 async function bootSave() {
+  // Activate URL hash tab immediately (supports #electricity, #mortgage, #banking, #fuel, #broadband, #internet, #nbn, #insurance, #rebates, #groceries)
+  activateSaveTab(resolveSaveTab(window.location.hash), { updateHash: false, scrollTabIntoView: false });
+  bindTabEvents();
+
   const [divs, bs, fe, food, ins, insProv] = await Promise.all([
     fetch("/data/divisions_dataset.json").then((r) => (r.ok ? r.json() : null)),
     fetch("/api/bill-savers").then((r) => (r.ok ? r.json() : null)),
