@@ -322,7 +322,39 @@
   font-weight: 700;
   color: #1c1b18;
   line-height: 1.2;
-  margin-bottom: 0.28rem;
+  margin-bottom: 0.24rem;
+}
+
+.static-map-vs-badge-val {
+  font-size: 0.94rem;
+  font-weight: 800;
+  color: #181a1b;
+  line-height: 1.15;
+  font-variant-numeric: tabular-nums;
+}
+
+.static-map-vs-badge-sub {
+  margin-top: 0.16rem;
+  font-size: 0.68rem;
+  color: #5b574f;
+  line-height: 1.25;
+  font-variant-numeric: tabular-nums;
+}
+
+.static-map-vs-badge-val + .static-map-vs-bar,
+.static-map-vs-badge-sub + .static-map-vs-bar {
+  margin-top: 0.26rem;
+}
+
+.static-map-vs-shared-legend {
+  width: 100%;
+  padding-bottom: 0.28rem;
+  border-bottom: 1px solid #ece9e0;
+}
+
+.static-map-vs-shared-legend .static-map-legend {
+  min-width: 0;
+  width: 100%;
 }
 
 .static-map-vs-bar {
@@ -451,9 +483,97 @@
   }
 }
 
+/* Whole-Australia map pan & zoom controls (never rendered on divisional maps) */
+.static-map-header-link,
+.static-map-footer-link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.static-map-footer-link:hover .static-map-cta,
+.static-map-header-link:hover .static-map-title {
+  text-decoration: underline;
+}
+
+.static-map-stage-zoomable {
+  cursor: pointer;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.static-map-stage-zoomable.is-zoomed {
+  cursor: grab;
+  touch-action: none;
+}
+
+.static-map-stage-zoomable.is-panning {
+  cursor: grabbing;
+}
+
+.static-map-zoom-controls {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  background: rgba(255, 255, 255, 0.96);
+  border: 1px solid #d6d3cb;
+  border-radius: 7px;
+  box-shadow: 0 2px 8px rgba(28, 27, 24, 0.1);
+  overflow: hidden;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+.static-map-zoom-btn {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  border-bottom: 1px solid #e6e3da;
+  background: transparent;
+  color: #1c1b18;
+  font-size: 0.95rem;
+  font-weight: 700;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.12s ease, color 0.12s ease;
+}
+
+.static-map-zoom-btn:last-child {
+  border-bottom: 0;
+}
+
+.static-map-zoom-reset {
+  font-size: 0.72rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.static-map-zoom-btn:hover:not(:disabled) {
+  background: #f0f9f7;
+  color: #0f5c52;
+}
+
+.static-map-zoom-btn:focus-visible {
+  outline: 2px solid #0f5c52;
+  outline-offset: -2px;
+}
+
+.static-map-zoom-btn:disabled {
+  color: #b4b0a7;
+  cursor: default;
+}
+
 @media (max-width: 640px) {
   .static-map-vs-badge {
-    max-width: 54%;
+    max-width: 56%;
     padding: 0.28rem 0.46rem 0.42rem;
   }
   .static-map-vs-badge-a {
@@ -466,7 +586,14 @@
   }
   .static-map-vs-badge-title {
     font-size: 11px;
-    margin-bottom: 0.18rem;
+    margin-bottom: 0.14rem;
+  }
+  .static-map-vs-badge-val {
+    font-size: 12.5px;
+  }
+  .static-map-vs-badge-sub {
+    font-size: 9.5px;
+    margin-top: 0.1rem;
   }
   .static-map-vs-bar {
     height: 5px;
@@ -481,5 +608,17 @@
   }
   .static-map-slash-icon {
     font-size: 0.62rem;
+  }
+  .static-map-zoom-controls {
+    top: 8px;
+    right: 8px;
+  }
+  .static-map-zoom-btn {
+    width: 28px;
+    height: 28px;
+    font-size: 0.88rem;
+  }
+  .static-map-zoom-reset {
+    font-size: 0.68rem;
   }
 }

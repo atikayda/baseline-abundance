@@ -799,94 +799,589 @@
     return { valuesByKey, domain };
   }
 
-  function renderVsCard(el, geojson, areaMap, dataMap) {
-    const layerIdA = (el.getAttribute("data-layer") || "overall_index").trim();
-    const layerIdB = (el.getAttribute("data-vs-layer") || "overall_index").trim();
-    const divKey = (el.getAttribute("data-division") || "").trim().toLowerCase() || null;
-    const catId = (el.getAttribute("data-cat") || "").trim() || null;
-    const rawSplit = parseFloat(el.getAttribute("data-split"));
-    const initSplit = Number.isFinite(rawSplit) ? Math.max(0.12, Math.min(0.88, rawSplit)) : 0.5;
-
-    const specA = LAYER_SPECS[layerIdA] || LAYER_SPECS.overall_index;
-    const specB = LAYER_SPECS[layerIdB] || LAYER_SPECS.overall_index;
-
-    const features = geojson.features || [];
-    const keys = features.map((f) => f.properties?.key).filter(Boolean);
-
-    const resA = computeValuesAndDomain(specA, features, keys, dataMap, areaMap);
-    const resB = computeValuesAndDomain(specB, features, keys, dataMap, areaMap);
-
-    const isZoomed = Boolean(divKey);
-    const targetFeat = isZoomed ? features.find((f) => f.properties?.key === divKey) : null;
-    const W = 720;
-    const H = isZoomed ? 400 : 440;
-    const pad = isZoomed ? 24 : 18;
-    const skew = H * 0.24; // ~64 deg forward slash /
-
-    let bbox;
-    if (targetFeat) {
-      const tb = computeBbox([targetFeat], true);
-      const dx = Math.max(tb.maxX - tb.minX, 0.04);
-      const dy = Math.max(tb.maxY - tb.minY, 0.04);
-      bbox = {
-        minX: tb.minX - dx * 0.32,
-        maxX: tb.maxX + dx * 0.32,
-        minY: tb.minY - dy * 0.32,
-        maxY: tb.maxY + dy * 0.32,
-      };
-    } else {
-      bbox = computeBbox(features, true);
+  function resolveSubdivData(subdivArg, divKey) {
+    if (!subdivArg || !divKey) return null;
+    const direct = subdivArg[divKey];
+    if (direct && (direct.division || direct.sa2 || direct.fuel || direct.schools || direct.poa)) {
+      return direct;
     }
+    if (subdivArg.division && String(subdivArg.division).toLowerCase() === divKey) {
+      return subdivArg;
+    }
+    if (subdivArg.sa2 || subdivArg.fuel || subdivArg.schools || subdivArg.poa) {
+      return subdivArg;
+    }
+    return null;
+  }
 
-    const spanX = Math.max(bbox.maxX - bbox.minX, 1e-4);
-    const spanY = Math.max(bbox.maxY - bbox.minY, 1e-4);
-    const scale = Math.min((W - pad * 2) / spanX, (H - pad * 2) / spanY);
+  function extractSubdivPointsForLayer(subdivData, layerId) {
+    if (!subdivData || !layerId) return [];
+    const grainInfo = subdivData.metric_grain_map?.[layerId];
+    if (!grainInfo) return [];
+    const arrKey = grainInfo.grain === "school" ? "schools" : grainInfo.grain;
+    const arr = subdivData[arrKey] || [];
+    const pts = [];
+    for (const item of arr) {
+      const val = item?.m?.[grainInfo.field];
+      if (val === null || val === undefined || !Number.isFinite(Number(val))) continue;
+      if (item.lat == null || item.lon == null) continue;
+      pts.push({ lat: Number(item.lat), lon: Number(item.lon), val: Number(val), name: item.name || "" });
+    }
+    return pts;
+  }
+
+  function buildZoomedSideMarkup({
+    side,
+    uid,
+    divKey,
+    targetFeat,
+    features,
+    layerId,
+    spec,
+    res,
+    subdivData,
+    wantSub,
+    box,
+    W,
+    H,
+  }) {
+    if (!targetFeat) {
+      return { defs: "", groupMarkup: "", subSummary: "" };
+    }
+    const tb = computeBbox([targetFeat], true);
+    const spanX = Math.max(tb.maxX - tb.minX, 0.015);
+    const spanY = Math.max(tb.maxY - tb.minY, 0.015);
+    const boxW = box.x1 - box.x0;
+    const boxH = box.y1 - box.y0;
+    const scale = Math.min(boxW / spanX, boxH / spanY);
     const drawW = spanX * scale;
     const drawH = spanY * scale;
-    const offX = (W - drawW) / 2;
-    const offY = (H - drawH) / 2;
+    const offX = box.x0 + (boxW - drawW) / 2;
+    const offY = box.y0 + (boxH - drawH) / 2;
 
     const proj = (lon, lat) => [
-      offX + (mercX(lon) - bbox.minX) * scale,
-      offY + (bbox.maxY - mercY(lat)) * scale,
+      offX + (mercX(lon) - tb.minX) * scale,
+      offY + (tb.maxY - mercY(lat)) * scale,
     ];
 
-    const pathsA = [];
-    const pathsB = [];
-    let targetPathA = "";
-    let targetPathB = "";
+    // Full SVG viewport bounds in Mercator coordinates so neighbours fill the entire visible side
+    const visMinX = tb.minX - offX / scale;
+    const visMaxX = tb.minX + (W - offX) / scale;
+    const visMaxY = tb.maxY + offY / scale;
+    const visMinY = tb.maxY - (H - offY) / scale;
 
+    const bgPaths = [];
+    let targetDStr = "";
     for (const feat of features) {
       const k = feat.properties?.key;
       if (!k) continue;
       const polys = getFeaturePolygons(feat, true);
       if (!polys.length) continue;
+      const fb = computeBbox([feat], true);
+      if (fb.maxX < visMinX || fb.minX > visMaxX || fb.maxY < visMinY || fb.minY > visMaxY) {
+        continue;
+      }
+      const dStr = ringsToPath(polys, proj);
+      if (!dStr) continue;
+      if (k === divKey) {
+        targetDStr = dStr;
+      } else {
+        bgPaths.push(`<path d="${dStr}" fill="#efede6" fill-rule="evenodd" stroke="#d6d3cb" stroke-width="0.9" stroke-linejoin="round" />`);
+      }
+    }
 
-      if (targetFeat) {
-        const fb = computeBbox([feat], true);
-        if (fb.maxX < bbox.minX || fb.minX > bbox.maxX || fb.maxY < bbox.minY || fb.minY > bbox.maxY) {
-          continue;
+    const fill = colorForScaleValue(res.valuesByKey[divKey], spec.scale, res.domain);
+    let defs = "";
+    let targetMarkup = targetDStr
+      ? `<path d="${targetDStr}" fill="${fill}" fill-rule="evenodd" fill-opacity="0.9" stroke="#181a1b" stroke-width="1.7" stroke-linejoin="round" />`
+      : "";
+    let subSummary = "";
+
+    // Never rescale proxy-unit layers locally; keep the honest shared-domain choropleth fill
+    if (wantSub && subdivData && targetDStr && !PROXY_HEATMAP_LAYERS.has(layerId)) {
+      const pts = extractSubdivPointsForLayer(subdivData, layerId);
+      if (pts.length && res.domain && Number.isFinite(res.domain.min)) {
+        const heatDomain = res.domain;
+        const divClipId = `sm-divclip-${side}-${uid}`;
+        defs = `<clipPath id="${divClipId}" clipPathUnits="userSpaceOnUse"><path d="${targetDStr}" clip-rule="evenodd" /></clipPath>`;
+
+        let hasIdw = false;
+        let idwImgMarkup = "";
+        if (pts.length >= 2) {
+          const imgX = Math.max(0, offX - 2);
+          const imgY = Math.max(0, offY - 2);
+          const imgW = Math.min(W - imgX, drawW + 4);
+          const imgH = Math.min(H - imgY, drawH + 4);
+          const idwUrl = renderIdwDataUrl(pts, proj, imgX, imgY, imgW, imgH, spec.scale, heatDomain);
+          if (idwUrl) {
+            idwImgMarkup = `<image href="${idwUrl}" x="${imgX.toFixed(1)}" y="${imgY.toFixed(1)}" width="${imgW.toFixed(1)}" height="${imgH.toFixed(1)}" preserveAspectRatio="none" />`;
+            hasIdw = true;
+          }
         }
-        const dStr = ringsToPath(polys, proj);
-        if (!dStr) continue;
-        if (k === divKey) {
+
+        const dotR = hasIdw ? 2.4 : (pts.length > 50 ? 2.8 : 3.6);
+        const dotSw = hasIdw ? 0.9 : 1.05;
+        const circles = pts.map((pt) => {
+          const [cx, cy] = proj(pt.lon, pt.lat);
+          const c = colorForScaleValue(pt.val, spec.scale, heatDomain);
+          return `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${dotR}" fill="${c}" stroke="#ffffff" stroke-width="${dotSw}" />`;
+        });
+        const subDotsMarkup = `<g class="static-map-subdots">${circles.join("")}</g>`;
+        const baseFillMarkup = hasIdw
+          ? ""
+          : `<path d="${targetDStr}" fill="${fill}" fill-rule="evenodd" fill-opacity="0.9" />`;
+
+        targetMarkup =
+          `<g clip-path="url(#${divClipId})">${baseFillMarkup}${idwImgMarkup}${subDotsMarkup}</g>` +
+          `<path d="${targetDStr}" fill="none" stroke="#181a1b" stroke-width="1.7" stroke-linejoin="round" />`;
+
+        const sp = subdivData.spreads?.[layerId];
+        if (sp && sp.min && sp.max) {
+          subSummary = `${pts.length} local pts: ${spec.fmt(sp.min.val)} to ${spec.fmt(sp.max.val)}`;
+        } else {
+          subSummary = `${pts.length} local points`;
+        }
+      }
+    }
+
+    return {
+      defs,
+      groupMarkup: `${bgPaths.join("")}${targetMarkup}`,
+      subSummary,
+    };
+  }
+
+  function buildZoomControlsHtml() {
+    return `
+      <div class="static-map-zoom-controls" role="group" aria-label="Map zoom controls">
+        <button type="button" class="static-map-zoom-btn" data-zoom="in" aria-label="Zoom in" title="Zoom in">+</button>
+        <button type="button" class="static-map-zoom-btn" data-zoom="out" aria-label="Zoom out" title="Zoom out" disabled>&minus;</button>
+        <button type="button" class="static-map-zoom-btn static-map-zoom-reset" data-zoom="reset" aria-label="Reset view" title="Reset view" disabled>1&times;</button>
+      </div>
+    `;
+  }
+
+  function attachPanZoomController({ stage, svg, W, H, getTargetHref, isIgnoredTarget }) {
+    if (!stage || !svg || typeof stage.addEventListener !== "function") return null;
+    const groups = Array.from(svg.querySelectorAll(".static-map-panzoom"));
+    if (!groups.length) return null;
+
+    const controls = stage.querySelector(".static-map-zoom-controls");
+    const btnIn = controls ? controls.querySelector('[data-zoom="in"]') : null;
+    const btnOut = controls ? controls.querySelector('[data-zoom="out"]') : null;
+    const btnReset = controls ? controls.querySelector('[data-zoom="reset"]') : null;
+
+    let k = 1;
+    let tx = 0;
+    let ty = 0;
+    let clickNavTimer = null;
+
+    function cancelPendingNav() {
+      if (clickNavTimer !== null) {
+        clearTimeout(clickNavTimer);
+        clickNavTimer = null;
+      }
+    }
+
+    function clientToSvg(clientX, clientY) {
+      const rect = svg.getBoundingClientRect();
+      if (!rect || rect.width <= 0 || rect.height <= 0) return { x: W / 2, y: H / 2 };
+      return {
+        x: ((clientX - rect.left) / rect.width) * W,
+        y: ((clientY - rect.top) / rect.height) * H,
+      };
+    }
+
+    function applyTransform(nextK, nextTx, nextTy) {
+      const clampedK = Math.max(1, Math.min(10, nextK));
+      if (clampedK <= 1.001) {
+        k = 1;
+        tx = 0;
+        ty = 0;
+      } else {
+        k = clampedK;
+        const minTx = W * (1 - k);
+        const minTy = H * (1 - k);
+        tx = Math.max(minTx, Math.min(0, nextTx));
+        ty = Math.max(minTy, Math.min(0, nextTy));
+      }
+
+      const tf = k > 1 ? `translate(${tx.toFixed(2)}, ${ty.toFixed(2)}) scale(${k.toFixed(4)})` : "";
+      for (const g of groups) {
+        if (tf) g.setAttribute("transform", tf);
+        else g.removeAttribute("transform");
+      }
+
+      stage.classList.toggle("is-zoomed", k > 1);
+      if (btnIn) btnIn.disabled = k >= 9.99;
+      if (btnOut) btnOut.disabled = k <= 1.001;
+      if (btnReset) {
+        btnReset.disabled = k <= 1.001;
+        btnReset.textContent = k > 1.001 ? "\u21BA" : "1\u00D7";
+      }
+    }
+
+    function zoomAt(factor, fx, fy) {
+      const newK = Math.max(1, Math.min(10, k * factor));
+      const ratio = newK / k;
+      const newTx = fx - (fx - tx) * ratio;
+      const newTy = fy - (fy - ty) * ratio;
+      applyTransform(newK, newTx, newTy);
+    }
+
+    function isIgnored(target) {
+      if (controls && target && (target === controls || (controls.contains && controls.contains(target)))) {
+        return true;
+      }
+      return typeof isIgnoredTarget === "function" ? Boolean(isIgnoredTarget(target)) : false;
+    }
+
+    if (controls) {
+      controls.addEventListener("pointerdown", (e) => {
+        e.stopPropagation();
+        cancelPendingNav();
+      });
+      controls.addEventListener("click", (e) => {
+        e.stopPropagation();
+      });
+      controls.addEventListener("dblclick", (e) => {
+        e.stopPropagation();
+      });
+    }
+    if (btnIn) {
+      btnIn.addEventListener("click", (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        cancelPendingNav();
+        zoomAt(1.6, W / 2, H / 2);
+      });
+    }
+    if (btnOut) {
+      btnOut.addEventListener("click", (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        cancelPendingNav();
+        zoomAt(1 / 1.6, W / 2, H / 2);
+      });
+    }
+    if (btnReset) {
+      btnReset.addEventListener("click", (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        cancelPendingNav();
+        applyTransform(1, 0, 0);
+      });
+    }
+
+    // Trackpad pinch ONLY (ctrlKey === true) — never hijack normal vertical page scroll
+    stage.addEventListener(
+      "wheel",
+      (e) => {
+        if (!e.ctrlKey) return;
+        e.preventDefault();
+        cancelPendingNav();
+        const pt = clientToSvg(e.clientX, e.clientY);
+        const factor = Math.exp(-e.deltaY * 0.01);
+        zoomAt(factor, pt.x, pt.y);
+      },
+      { passive: false }
+    );
+
+    // Double-click zooms in 1.8x toward cursor without navigating
+    stage.addEventListener("dblclick", (e) => {
+      if (isIgnored(e.target)) return;
+      e.preventDefault();
+      cancelPendingNav();
+      const pt = clientToSvg(e.clientX, e.clientY);
+      zoomAt(1.8, pt.x, pt.y);
+    });
+
+    // Pointer panning (when k > 1) + two-finger touch pinch zoom + click-without-drag navigation
+    const activePointers = new Map();
+    let singleDown = null;
+    let isPanning = false;
+    let didPinch = false;
+    let pinchPrevDist = 0;
+    let pinchPrevMid = null;
+
+    function getPinchState() {
+      const pts = Array.from(activePointers.values());
+      if (pts.length < 2) return null;
+      const dist = Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y);
+      const mid = clientToSvg((pts[0].x + pts[1].x) / 2, (pts[0].y + pts[1].y) / 2);
+      return { dist: Math.max(dist, 1), mid };
+    }
+
+    stage.addEventListener("pointerdown", (e) => {
+      if (isIgnored(e.target)) return;
+      if (e.pointerType === "mouse" && e.button !== 0) return;
+      cancelPendingNav();
+      activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+
+      if (activePointers.size === 1) {
+        isPanning = false;
+        didPinch = false;
+        const svgPt = clientToSvg(e.clientX, e.clientY);
+        singleDown = {
+          id: e.pointerId,
+          clientX: e.clientX,
+          clientY: e.clientY,
+          svgX: svgPt.x,
+          svgY: svgPt.y,
+          startTx: tx,
+          startTy: ty,
+        };
+        if (k > 1 && typeof stage.setPointerCapture === "function") {
+          try { stage.setPointerCapture(e.pointerId); } catch {}
+        }
+      } else if (activePointers.size === 2) {
+        didPinch = true;
+        isPanning = false;
+        singleDown = null;
+        stage.classList.remove("is-panning");
+        const ps = getPinchState();
+        pinchPrevDist = ps ? ps.dist : 1;
+        pinchPrevMid = ps ? ps.mid : { x: W / 2, y: H / 2 };
+      }
+    });
+
+    stage.addEventListener("pointermove", (e) => {
+      if (!activePointers.has(e.pointerId)) return;
+      activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+
+      if (activePointers.size >= 2) {
+        e.preventDefault();
+        const ps = getPinchState();
+        if (ps && pinchPrevMid && pinchPrevDist > 0) {
+          const factor = ps.dist / pinchPrevDist;
+          const dx = ps.mid.x - pinchPrevMid.x;
+          const dy = ps.mid.y - pinchPrevMid.y;
+          const newK = Math.max(1, Math.min(10, k * factor));
+          const ratio = newK / k;
+          const newTx = ps.mid.x - (ps.mid.x - tx) * ratio + dx;
+          const newTy = ps.mid.y - (ps.mid.y - ty) * ratio + dy;
+          applyTransform(newK, newTx, newTy);
+          pinchPrevDist = ps.dist;
+          pinchPrevMid = ps.mid;
+        }
+        return;
+      }
+
+      if (singleDown && singleDown.id === e.pointerId && k > 1) {
+        const moveDist = Math.hypot(e.clientX - singleDown.clientX, e.clientY - singleDown.clientY);
+        if (!isPanning && moveDist >= 4) {
+          isPanning = true;
+          stage.classList.add("is-panning");
+        }
+        if (isPanning) {
+          e.preventDefault();
+          const svgPt = clientToSvg(e.clientX, e.clientY);
+          applyTransform(k, singleDown.startTx + (svgPt.x - singleDown.svgX), singleDown.startTy + (svgPt.y - singleDown.svgY));
+        }
+      }
+    });
+
+    function finishPointer(e, isCancel) {
+      if (!activePointers.has(e.pointerId)) return;
+      activePointers.delete(e.pointerId);
+      if (typeof stage.releasePointerCapture === "function") {
+        try { stage.releasePointerCapture(e.pointerId); } catch {}
+      }
+
+      if (activePointers.size < 2) {
+        pinchPrevDist = 0;
+        pinchPrevMid = null;
+      }
+
+      if (!isCancel && singleDown && singleDown.id === e.pointerId) {
+        const moveDist = Math.hypot(e.clientX - singleDown.clientX, e.clientY - singleDown.clientY);
+        const wasPanning = isPanning;
+        const wasPinch = didPinch;
+        singleDown = null;
+        isPanning = false;
+        stage.classList.remove("is-panning");
+
+        if (!wasPanning && !wasPinch && moveDist < 6 && (e.detail || 1) <= 1 && typeof getTargetHref === "function") {
+          const svgPt = clientToSvg(e.clientX, e.clientY);
+          const href = getTargetHref(svgPt);
+          if (href && typeof window !== "undefined" && window.location) {
+            cancelPendingNav();
+            clickNavTimer = setTimeout(() => {
+              clickNavTimer = null;
+              window.location.href = href;
+            }, 240);
+          }
+        }
+      } else if (activePointers.size === 0) {
+        singleDown = null;
+        isPanning = false;
+        didPinch = false;
+        stage.classList.remove("is-panning");
+      }
+    }
+
+    stage.addEventListener("pointerup", (e) => finishPointer(e, false));
+    stage.addEventListener("pointercancel", (e) => finishPointer(e, true));
+
+    return {
+      getState: () => ({ k, tx, ty }),
+      reset: () => applyTransform(1, 0, 0),
+      zoomAt,
+      cancelPendingNav,
+    };
+  }
+
+  function renderVsCard(el, geojson, areaMap, dataMap, subdivArg) {
+    const layerIdA = (el.getAttribute("data-layer") || "overall_index").trim();
+    const layerIdB = (el.getAttribute("data-vs-layer") || layerIdA).trim();
+    const divKeyA = (el.getAttribute("data-division") || "").trim().toLowerCase() || null;
+    const divKeyB = (el.getAttribute("data-vs-division") || divKeyA || "").trim().toLowerCase() || null;
+    const catId = (el.getAttribute("data-cat") || "").trim() || null;
+    const rawSplit = parseFloat(el.getAttribute("data-split"));
+    const initSplit = Number.isFinite(rawSplit) ? Math.max(0.12, Math.min(0.88, rawSplit)) : 0.5;
+
+    const wantSub = (el.getAttribute("data-subdivision") || "").toLowerCase() === "true";
+    const wantSubA = (el.getAttribute("data-subdivision-a") || "").toLowerCase() === "true" || wantSub;
+    const wantSubB = (el.getAttribute("data-subdivision-b") || "").toLowerCase() === "true" || wantSub;
+
+    const isTwoDiv = Boolean(divKeyA && divKeyB && divKeyA !== divKeyB);
+    const isSameMetric = layerIdA === layerIdB;
+    const enablePanZoom = !divKeyA && !divKeyB;
+
+    const specA = LAYER_SPECS[layerIdA] || LAYER_SPECS.overall_index;
+    const specB = isSameMetric ? specA : (LAYER_SPECS[layerIdB] || LAYER_SPECS.overall_index);
+
+    const features = geojson.features || [];
+    const keys = features.map((f) => f.properties?.key).filter(Boolean);
+
+    const resA = computeValuesAndDomain(specA, features, keys, dataMap, areaMap);
+    const resB = isSameMetric ? resA : computeValuesAndDomain(specB, features, keys, dataMap, areaMap);
+
+    const featA = divKeyA ? features.find((f) => f.properties?.key === divKeyA) : null;
+    const featB = divKeyB ? features.find((f) => f.properties?.key === divKeyB) : null;
+    const isSingleZoomed = Boolean(!isTwoDiv && featA);
+
+    const W = 720;
+    const H = (isTwoDiv || isSingleZoomed) ? 400 : 440;
+    const pad = isSingleZoomed ? 24 : 18;
+    const skew = H * 0.24; // ~64 deg forward slash /
+
+    const uid = ++clipIdCounter;
+    const clipIdA = `sm-vs-a-${uid}`;
+    const clipIdB = `sm-vs-b-${uid}`;
+
+    let extraDefs = "";
+    let sideAMarkup = "";
+    let sideBMarkup = "";
+    let subSummaryA = "";
+    let subSummaryB = "";
+
+    if (isTwoDiv) {
+      const subA = resolveSubdivData(subdivArg, divKeyA);
+      const subB = resolveSubdivData(subdivArg, divKeyB);
+      const builtA = buildZoomedSideMarkup({
+        side: "a",
+        uid,
+        divKey: divKeyA,
+        targetFeat: featA,
+        features,
+        layerId: layerIdA,
+        spec: specA,
+        res: resA,
+        subdivData: subA,
+        wantSub: wantSubA,
+        box: { x0: 34, x1: 400, y0: 76, y1: 368 },
+        W,
+        H,
+      });
+      const builtB = buildZoomedSideMarkup({
+        side: "b",
+        uid,
+        divKey: divKeyB,
+        targetFeat: featB,
+        features,
+        layerId: layerIdB,
+        spec: specB,
+        res: resB,
+        subdivData: subB,
+        wantSub: wantSubB,
+        box: { x0: 320, x1: 686, y0: 32, y1: 324 },
+        W,
+        H,
+      });
+      extraDefs = `${builtA.defs}${builtB.defs}`;
+      sideAMarkup = builtA.groupMarkup;
+      sideBMarkup = builtB.groupMarkup;
+      subSummaryA = builtA.subSummary;
+      subSummaryB = builtB.subSummary;
+    } else {
+      let bbox;
+      if (featA) {
+        const tb = computeBbox([featA], true);
+        const dx = Math.max(tb.maxX - tb.minX, 0.04);
+        const dy = Math.max(tb.maxY - tb.minY, 0.04);
+        bbox = {
+          minX: tb.minX - dx * 0.32,
+          maxX: tb.maxX + dx * 0.32,
+          minY: tb.minY - dy * 0.32,
+          maxY: tb.maxY + dy * 0.32,
+        };
+      } else {
+        bbox = computeBbox(features, true);
+      }
+
+      const spanX = Math.max(bbox.maxX - bbox.minX, 1e-4);
+      const spanY = Math.max(bbox.maxY - bbox.minY, 1e-4);
+      const scale = Math.min((W - pad * 2) / spanX, (H - pad * 2) / spanY);
+      const drawW = spanX * scale;
+      const drawH = spanY * scale;
+      const offX = (W - drawW) / 2;
+      const offY = (H - drawH) / 2;
+
+      const proj = (lon, lat) => [
+        offX + (mercX(lon) - bbox.minX) * scale,
+        offY + (bbox.maxY - mercY(lat)) * scale,
+      ];
+
+      const pathsA = [];
+      const pathsB = [];
+      let targetPathA = "";
+      let targetPathB = "";
+
+      for (const feat of features) {
+        const k = feat.properties?.key;
+        if (!k) continue;
+        const polys = getFeaturePolygons(feat, true);
+        if (!polys.length) continue;
+
+        if (featA) {
+          const fb = computeBbox([feat], true);
+          if (fb.maxX < bbox.minX || fb.minX > bbox.maxX || fb.maxY < bbox.minY || fb.minY > bbox.maxY) {
+            continue;
+          }
+          const dStr = ringsToPath(polys, proj);
+          if (!dStr) continue;
+          if (k === divKeyA) {
+            const fillA = colorForScaleValue(resA.valuesByKey[k], specA.scale, resA.domain);
+            const fillB = colorForScaleValue(resB.valuesByKey[k], specB.scale, resB.domain);
+            targetPathA = `<path d="${dStr}" fill="${fillA}" fill-rule="evenodd" fill-opacity="0.9" stroke="#181a1b" stroke-width="2" stroke-linejoin="round" />`;
+            targetPathB = `<path d="${dStr}" fill="${fillB}" fill-rule="evenodd" fill-opacity="0.9" stroke="#181a1b" stroke-width="2" stroke-linejoin="round" />`;
+          } else {
+            const bg = `<path d="${dStr}" fill="#ece9e0" fill-rule="evenodd" stroke="#d1cdc2" stroke-width="0.9" stroke-linejoin="round" />`;
+            pathsA.push(bg);
+            pathsB.push(bg);
+          }
+        } else {
+          const dStr = ringsToPath(polys, proj);
+          if (!dStr) continue;
           const fillA = colorForScaleValue(resA.valuesByKey[k], specA.scale, resA.domain);
           const fillB = colorForScaleValue(resB.valuesByKey[k], specB.scale, resB.domain);
-          targetPathA = `<path d="${dStr}" fill="${fillA}" fill-rule="evenodd" fill-opacity="0.9" stroke="#181a1b" stroke-width="2" stroke-linejoin="round" />`;
-          targetPathB = `<path d="${dStr}" fill="${fillB}" fill-rule="evenodd" fill-opacity="0.9" stroke="#181a1b" stroke-width="2" stroke-linejoin="round" />`;
-        } else {
-          const bg = `<path d="${dStr}" fill="#ece9e0" fill-rule="evenodd" stroke="#d1cdc2" stroke-width="0.9" stroke-linejoin="round" />`;
-          pathsA.push(bg);
-          pathsB.push(bg);
+          pathsA.push(`<path d="${dStr}" fill="${fillA}" fill-rule="evenodd" stroke="#ffffff" stroke-width="0.55" stroke-linejoin="round" vector-effect="non-scaling-stroke" />`);
+          pathsB.push(`<path d="${dStr}" fill="${fillB}" fill-rule="evenodd" stroke="#ffffff" stroke-width="0.55" stroke-linejoin="round" vector-effect="non-scaling-stroke" />`);
         }
-      } else {
-        const dStr = ringsToPath(polys, proj);
-        if (!dStr) continue;
-        const fillA = colorForScaleValue(resA.valuesByKey[k], specA.scale, resA.domain);
-        const fillB = colorForScaleValue(resB.valuesByKey[k], specB.scale, resB.domain);
-        pathsA.push(`<path d="${dStr}" fill="${fillA}" fill-rule="evenodd" stroke="#ffffff" stroke-width="0.55" stroke-linejoin="round" />`);
-        pathsB.push(`<path d="${dStr}" fill="${fillB}" fill-rule="evenodd" stroke="#ffffff" stroke-width="0.55" stroke-linejoin="round" />`);
       }
+      sideAMarkup = `${pathsA.join("")}${targetPathA}`;
+      sideBMarkup = `${pathsB.join("")}${targetPathB}`;
     }
 
     function computeSlash(t) {
@@ -904,18 +1399,27 @@
       };
     }
 
-    const uid = ++clipIdCounter;
-    const clipIdA = `sm-vs-a-${uid}`;
-    const clipIdB = `sm-vs-b-${uid}`;
     const slash = computeSlash(initSplit);
 
-    const titleA = (el.getAttribute("data-title-a") || specA.name).trim();
-    const titleB = (el.getAttribute("data-title-b") || specB.name).trim();
-    const title = (el.getAttribute("data-title") || `${titleA} vs. ${titleB}`).trim();
-    const caption = (el.getAttribute("data-caption") || "Drag the / handle to compare · click either side to open interactive map").trim();
+    const defaultTitleA = featA
+      ? `${featA.properties?.division || divKeyA} (${divStateCode(featA)})`
+      : specA.name;
+    const defaultTitleB = featB
+      ? `${featB.properties?.division || divKeyB} (${divStateCode(featB)})`
+      : specB.name;
+    const titleA = (el.getAttribute("data-title-a") || defaultTitleA).trim();
+    const titleB = (el.getAttribute("data-title-b") || defaultTitleB).trim();
+    const defaultTitle = isTwoDiv && isSameMetric
+      ? `${titleA} vs. ${titleB}: ${specA.name}`
+      : `${titleA} vs. ${titleB}`;
+    const title = (el.getAttribute("data-title") || defaultTitle).trim();
+    const caption = (
+      el.getAttribute("data-caption") ||
+      "Drag the / handle to compare · click either side to open interactive map"
+    ).trim();
 
-    const hrefA = buildMapHref({ layer: layerIdA, division: divKey, cat: catId });
-    const hrefB = buildMapHref({ layer: layerIdB, division: divKey, cat: catId });
+    const hrefA = buildMapHref({ layer: layerIdA, division: divKeyA, cat: catId });
+    const hrefB = buildMapHref({ layer: layerIdB, division: divKeyB, cat: catId });
 
     const fmtTickA = specA.tick || ((v) => fmtNum(v, 1));
     const fmtTickB = specB.tick || ((v) => fmtNum(v, 1));
@@ -925,13 +1429,63 @@
     const maxLabelB = resB.domain.count ? fmtTickB(resB.domain.max) : "High";
     const initPct = Math.round(slash.t * 100);
 
+    const rawValA = divKeyA ? resA.valuesByKey[divKeyA] : null;
+    const rawValB = divKeyB ? resB.valuesByKey[divKeyB] : null;
+    const valTextA = rawValA !== null && rawValA !== undefined ? specA.fmt(rawValA) : "N/A";
+    const valTextB = rawValB !== null && rawValB !== undefined ? specB.fmt(rawValB) : "N/A";
+
+    const badgeABody = isSameMetric && isTwoDiv
+      ? `
+          <div class="static-map-vs-badge-title">${escapeHtml(formatTitleUnits(titleA))}</div>
+          <div class="static-map-vs-badge-val">${escapeHtml(formatTitleUnits(valTextA))}</div>
+          ${subSummaryA ? `<div class="static-map-vs-badge-sub">${escapeHtml(formatTitleUnits(subSummaryA))}</div>` : ""}
+        `
+      : `
+          <div class="static-map-vs-badge-title">${escapeHtml(formatTitleUnits(titleA))}</div>
+          ${isTwoDiv ? `<div class="static-map-vs-badge-val">${escapeHtml(formatTitleUnits(valTextA))}</div>` : ""}
+          ${subSummaryA ? `<div class="static-map-vs-badge-sub">${escapeHtml(formatTitleUnits(subSummaryA))}</div>` : ""}
+          <div class="static-map-vs-bar scale-${escapeHtml(specA.scale)}"></div>
+          <div class="static-map-vs-ticks"><span>${escapeHtml(minLabelA)}</span><span>${escapeHtml(maxLabelA)}</span></div>
+        `;
+
+    const badgeBBody = isSameMetric && isTwoDiv
+      ? `
+          <div class="static-map-vs-badge-title">${escapeHtml(formatTitleUnits(titleB))}</div>
+          <div class="static-map-vs-badge-val">${escapeHtml(formatTitleUnits(valTextB))}</div>
+          ${subSummaryB ? `<div class="static-map-vs-badge-sub">${escapeHtml(formatTitleUnits(subSummaryB))}</div>` : ""}
+        `
+      : `
+          <div class="static-map-vs-badge-title">${escapeHtml(formatTitleUnits(titleB))}</div>
+          ${isTwoDiv ? `<div class="static-map-vs-badge-val">${escapeHtml(formatTitleUnits(valTextB))}</div>` : ""}
+          ${subSummaryB ? `<div class="static-map-vs-badge-sub">${escapeHtml(formatTitleUnits(subSummaryB))}</div>` : ""}
+          <div class="static-map-vs-bar scale-${escapeHtml(specB.scale)}"></div>
+          <div class="static-map-vs-ticks"><span>${escapeHtml(minLabelB)}</span><span>${escapeHtml(maxLabelB)}</span></div>
+        `;
+
+    const sharedLegendHtml = isSameMetric && isTwoDiv
+      ? `<div class="static-map-vs-shared-legend">${buildLegendHtml(specA, resA.domain, null)}</div>`
+      : "";
+
+    const linkVerb = isTwoDiv ? "Inspect" : "Explore";
+    const headerBadge = isSingleZoomed
+      ? escapeHtml(`${featA.properties?.division || divKeyA}, ${divStateCode(featA)}`)
+      : "Drag / to compare";
+
+    const sideAContent = enablePanZoom
+      ? `<g class="static-map-panzoom" data-side="a">${sideAMarkup}</g>`
+      : sideAMarkup;
+    const sideBContent = enablePanZoom
+      ? `<g class="static-map-panzoom" data-side="b">${sideBMarkup}</g>`
+      : sideBMarkup;
+    const zoomControlsMarkup = enablePanZoom ? buildZoomControlsHtml() : "";
+
     el.innerHTML = `
       <div class="static-map-vs-shell">
         <div class="static-map-header">
           <h4 class="static-map-title">${escapeHtml(formatTitleUnits(title))}</h4>
-          <span class="static-map-badge">${targetFeat ? `Zoomed: ${escapeHtml(targetFeat.properties?.division || divKey)}` : "Drag / to compare"}</span>
+          <span class="static-map-badge">${headerBadge}</span>
         </div>
-        <div class="static-map-stage static-map-stage-vs">
+        <div class="static-map-stage static-map-stage-vs${enablePanZoom ? " static-map-stage-zoomable" : ""}">
           <svg class="static-map-svg static-map-svg-vs" viewBox="0 0 ${W} ${H}" role="img" aria-label="${escapeHtml(title)}" preserveAspectRatio="xMidYMid meet">
             <defs>
               <clipPath id="${clipIdA}" clipPathUnits="userSpaceOnUse">
@@ -940,32 +1494,27 @@
               <clipPath id="${clipIdB}" clipPathUnits="userSpaceOnUse">
                 <polygon class="sm-vs-poly-b" points="${slash.polyB}" />
               </clipPath>
+              ${extraDefs}
             </defs>
             <rect x="0" y="0" width="${W}" height="${H}" fill="#f5f3ec" />
-            <g clip-path="url(#${clipIdA})">${pathsA.join("")}${targetPathA}</g>
-            <g clip-path="url(#${clipIdB})">${pathsB.join("")}${targetPathB}</g>
+            <g clip-path="url(#${clipIdA})">${sideAContent}</g>
+            <g clip-path="url(#${clipIdB})">${sideBContent}</g>
             <line class="sm-slash-halo" x1="${slash.xTop.toFixed(1)}" y1="0" x2="${slash.xBot.toFixed(1)}" y2="${H}" stroke="rgba(255,255,255,0.92)" stroke-width="4.5" stroke-linecap="round" />
             <line class="sm-slash-ink" x1="${slash.xTop.toFixed(1)}" y1="0" x2="${slash.xBot.toFixed(1)}" y2="${H}" stroke="#181a1b" stroke-width="1.8" stroke-linecap="round" />
             <line class="sm-slash-hit" x1="${slash.xTop.toFixed(1)}" y1="0" x2="${slash.xBot.toFixed(1)}" y2="${H}" stroke="transparent" stroke-width="28" />
           </svg>
-          <div class="static-map-vs-badge static-map-vs-badge-a">
-            <div class="static-map-vs-badge-title">${escapeHtml(formatTitleUnits(titleA))}</div>
-            <div class="static-map-vs-bar scale-${escapeHtml(specA.scale)}"></div>
-            <div class="static-map-vs-ticks"><span>${escapeHtml(minLabelA)}</span><span>${escapeHtml(maxLabelA)}</span></div>
-          </div>
-          <div class="static-map-vs-badge static-map-vs-badge-b">
-            <div class="static-map-vs-badge-title">${escapeHtml(formatTitleUnits(titleB))}</div>
-            <div class="static-map-vs-bar scale-${escapeHtml(specB.scale)}"></div>
-            <div class="static-map-vs-ticks"><span>${escapeHtml(minLabelB)}</span><span>${escapeHtml(maxLabelB)}</span></div>
-          </div>
+          <div class="static-map-vs-badge static-map-vs-badge-a">${badgeABody}</div>
+          <div class="static-map-vs-badge static-map-vs-badge-b">${badgeBBody}</div>
+          ${zoomControlsMarkup}
           <button class="static-map-slash-handle" type="button" role="slider" aria-label="Drag diagonal comparison divider" aria-valuemin="12" aria-valuemax="88" aria-valuenow="${initPct}" style="left: ${(slash.t * 100).toFixed(2)}%; top: 50%;">
             <span class="static-map-slash-icon" aria-hidden="true">&#9664;&#8201;/&#8201;&#9654;</span>
           </button>
         </div>
         <div class="static-map-footer static-map-footer-vs">
+          ${sharedLegendHtml}
           <div class="static-map-vs-links">
-            <a class="static-map-vs-link static-map-vs-link-a" href="${escapeHtml(hrefA)}">Explore ${escapeHtml(formatTitleUnits(titleA))} on map &rarr;</a>
-            <a class="static-map-vs-link static-map-vs-link-b" href="${escapeHtml(hrefB)}">Explore ${escapeHtml(formatTitleUnits(titleB))} on map &rarr;</a>
+            <a class="static-map-vs-link static-map-vs-link-a" href="${escapeHtml(hrefA)}">${linkVerb} ${escapeHtml(formatTitleUnits(titleA))} on map &rarr;</a>
+            <a class="static-map-vs-link static-map-vs-link-b" href="${escapeHtml(hrefB)}">${linkVerb} ${escapeHtml(formatTitleUnits(titleB))} on map &rarr;</a>
           </div>
           <span class="static-map-vs-hint">${escapeHtml(caption)}</span>
         </div>
@@ -986,6 +1535,7 @@
 
     let currentSlash = slash;
     let dragging = false;
+    let panZoomCtrl = null;
 
     function applySplit(nextT) {
       currentSlash = computeSlash(nextT);
@@ -1012,6 +1562,7 @@
     function startDrag(e, compensateY) {
       e.preventDefault();
       e.stopPropagation();
+      if (panZoomCtrl) panZoomCtrl.cancelPendingNav();
       dragging = true;
       stage.classList.add("is-dragging");
       const targetEl = e.currentTarget;
@@ -1060,41 +1611,61 @@
       }
     });
 
-    let stageDown = null;
-    stage.addEventListener("pointerdown", (e) => {
-      if (dragging || e.target === handle || (handle.contains && handle.contains(e.target)) || e.target === hitEl) {
+    if (enablePanZoom) {
+      panZoomCtrl = attachPanZoomController({
+        stage,
+        svg,
+        W,
+        H,
+        getTargetHref: (pt) => {
+          const xAtY = currentSlash.cx + skew * (1 - (2 * pt.y) / H);
+          return pt.x < xAtY ? hrefA : hrefB;
+        },
+        isIgnoredTarget: (target) =>
+          dragging ||
+          target === handle ||
+          (handle.contains && handle.contains(target)) ||
+          target === hitEl,
+      });
+    } else {
+      let stageDown = null;
+      stage.addEventListener("pointerdown", (e) => {
+        if (dragging || e.target === handle || (handle.contains && handle.contains(e.target)) || e.target === hitEl) {
+          stageDown = null;
+          return;
+        }
+        stageDown = { x: e.clientX, y: e.clientY };
+      });
+      stage.addEventListener("pointerup", (e) => {
+        if (!stageDown || dragging) {
+          stageDown = null;
+          return;
+        }
+        const dist = Math.hypot(e.clientX - stageDown.x, e.clientY - stageDown.y);
         stageDown = null;
-        return;
-      }
-      stageDown = { x: e.clientX, y: e.clientY };
-    });
-    stage.addEventListener("pointerup", (e) => {
-      if (!stageDown || dragging) {
-        stageDown = null;
-        return;
-      }
-      const dist = Math.hypot(e.clientX - stageDown.x, e.clientY - stageDown.y);
-      stageDown = null;
-      if (dist >= 6) return;
-      const pt = clientToSvg(e.clientX, e.clientY);
-      const xAtY = currentSlash.cx + skew * (1 - (2 * pt.y) / H);
-      const targetHref = pt.x < xAtY ? hrefA : hrefB;
-      if (typeof window !== "undefined" && window.location) {
-        window.location.href = targetHref;
-      }
-    });
+        if (dist >= 6) return;
+        const pt = clientToSvg(e.clientX, e.clientY);
+        const xAtY = currentSlash.cx + skew * (1 - (2 * pt.y) / H);
+        const targetHref = pt.x < xAtY ? hrefA : hrefB;
+        if (typeof window !== "undefined" && window.location) {
+          window.location.href = targetHref;
+        }
+      });
+    }
   }
 
-  function renderCard(el, geojson, areaMap, dataMap, subdivData) {
+  function renderCard(el, geojson, areaMap, dataMap, subdivArg) {
     const vsLayerId = (el.getAttribute("data-vs-layer") || "").trim();
-    if (vsLayerId) {
-      renderVsCard(el, geojson, areaMap, dataMap);
+    const vsDivKey = (el.getAttribute("data-vs-division") || "").trim().toLowerCase();
+    if (vsLayerId || vsDivKey) {
+      renderVsCard(el, geojson, areaMap, dataMap, subdivArg);
       return;
     }
 
     const layerId = (el.getAttribute("data-layer") || "overall_index").trim();
     const billId = (el.getAttribute("data-bill") || "").trim() || null;
     const divKey = (el.getAttribute("data-division") || "").trim().toLowerCase() || null;
+    const subdivData = resolveSubdivData(subdivArg, divKey);
     const catId = (el.getAttribute("data-cat") || "").trim() || null;
     const spec = LAYER_SPECS[layerId] || LAYER_SPECS.overall_index;
 
@@ -1198,7 +1769,7 @@
         const dStr = ringsToPath(polys, proj);
         if (!dStr) continue;
         const fill = fillForDivision(k);
-        bgPaths.push(`<path d="${dStr}" fill="${fill}" fill-rule="evenodd" stroke="#ffffff" stroke-width="0.55" stroke-linejoin="round" />`);
+        bgPaths.push(`<path d="${dStr}" fill="${fill}" fill-rule="evenodd" stroke="#ffffff" stroke-width="0.55" stroke-linejoin="round" vector-effect="non-scaling-stroke" />`);
       }
     }
 
@@ -1206,7 +1777,7 @@
     let defsMarkup = "";
     let subDotsMarkup = "";
     let subSummaryText = "";
-    if (targetFeat && subdivData && !billObj) {
+    if (targetFeat && subdivData && !billObj && targetDStr && !PROXY_HEATMAP_LAYERS.has(layerId)) {
       const grainInfo = subdivData.metric_grain_map?.[layerId];
       if (grainInfo) {
         const arrKey = grainInfo.grain === "school" ? "schools" : grainInfo.grain;
@@ -1218,17 +1789,15 @@
           if (item.lat == null || item.lon == null) continue;
           pts.push({ lat: Number(item.lat), lon: Number(item.lon), val: Number(val), name: item.name || "" });
         }
-        if (pts.length) {
-          let heatDomain = domain;
-          if (PROXY_HEATMAP_LAYERS.has(layerId) || !heatDomain || !Number.isFinite(heatDomain.min)) {
-            const pVals = pts.map((p) => p.val);
-            const pMin = Math.min(...pVals);
-            const pMax = Math.max(...pVals);
-            heatDomain = { min: pMin, mid: (pMin + pMax) / 2, max: pMax > pMin ? pMax : pMin + 1 };
-          }
+        if (pts.length && domain && Number.isFinite(domain.min)) {
+          const heatDomain = domain;
+          const safeSlug = String(divKey || "div").replace(/[^a-z0-9_-]/gi, "");
+          const clipId = `sm-clip-${safeSlug}-${++clipIdCounter}`;
+          defsMarkup = `<defs><clipPath id="${clipId}" clipPathUnits="userSpaceOnUse"><path d="${targetDStr}" clip-rule="evenodd" /></clipPath></defs>`;
 
           let hasIdwGradient = false;
-          if (pts.length >= 2 && targetDStr && targetBbox) {
+          let idwImgMarkup = "";
+          if (pts.length >= 2 && targetBbox) {
             const svgMinX = offX + (targetBbox.minX - bbox.minX) * scale;
             const svgMaxX = offX + (targetBbox.maxX - bbox.minX) * scale;
             const svgMinY = offY + (bbox.maxY - targetBbox.maxY) * scale;
@@ -1239,12 +1808,7 @@
             const imgH = Math.min(H - imgY, (svgMaxY - svgMinY) + 4);
             const idwUrl = renderIdwDataUrl(pts, proj, imgX, imgY, imgW, imgH, spec.scale, heatDomain);
             if (idwUrl) {
-              const safeSlug = String(divKey || "div").replace(/[^a-z0-9_-]/gi, "");
-              const clipId = `sm-clip-${safeSlug}-${++clipIdCounter}`;
-              defsMarkup = `<defs><clipPath id="${clipId}" clipPathUnits="userSpaceOnUse"><path d="${targetDStr}" clip-rule="evenodd" /></clipPath></defs>`;
-              targetPathMarkup =
-                `<image href="${idwUrl}" x="${imgX.toFixed(1)}" y="${imgY.toFixed(1)}" width="${imgW.toFixed(1)}" height="${imgH.toFixed(1)}" preserveAspectRatio="none" clip-path="url(#${clipId})" />` +
-                `<path d="${targetDStr}" fill="none" stroke="#181a1b" stroke-width="2" stroke-linejoin="round" />`;
+              idwImgMarkup = `<image href="${idwUrl}" x="${imgX.toFixed(1)}" y="${imgY.toFixed(1)}" width="${imgW.toFixed(1)}" height="${imgH.toFixed(1)}" preserveAspectRatio="none" />`;
               hasIdwGradient = true;
             }
           }
@@ -1256,7 +1820,16 @@
             const c = colorForScaleValue(pt.val, spec.scale, heatDomain);
             return `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${dotR}" fill="${c}" stroke="#ffffff" stroke-width="${dotStrokeW}" />`;
           });
-          subDotsMarkup = `<g class="static-map-subdots">${circles.join("")}</g>`;
+          const clippedDots = `<g class="static-map-subdots">${circles.join("")}</g>`;
+          const baseFill = hasIdwGradient
+            ? ""
+            : `<path d="${targetDStr}" fill="${fillForDivision(divKey)}" fill-rule="evenodd" fill-opacity="0.88" />`;
+
+          targetPathMarkup =
+            `<g clip-path="url(#${clipId})">${baseFill}${idwImgMarkup}${clippedDots}</g>` +
+            `<path d="${targetDStr}" fill="none" stroke="#181a1b" stroke-width="2" stroke-linejoin="round" />`;
+          subDotsMarkup = "";
+
           const sp = subdivData.spreads?.[layerId];
           if (sp && sp.min && sp.max) {
             subSummaryText = `${pts.length} local points: ${spec.fmt(sp.min.val)} to ${spec.fmt(sp.max.val)}`;
@@ -1297,7 +1870,7 @@
     const displayTitle = formatTitleUnits(title);
     const caption = el.getAttribute("data-caption") || "Click anywhere to open the full interactive map";
     const badgeText = targetFeat
-      ? `Zoomed: ${targetFeat.properties?.division}`
+      ? `${targetFeat.properties?.division}, ${divStateCode(targetFeat)}`
       : billObj
       ? "2026 House roll call"
       : domain.median !== null
@@ -1305,6 +1878,48 @@
       : "150 divisions";
     const href = buildMapHref({ layer: layerId, bill: billId, division: divKey, cat: catId });
     const legendHtml = buildLegendHtml(spec, domain, billObj);
+    const enablePanZoom = !divKey;
+
+    if (enablePanZoom) {
+      el.innerHTML = `
+        <div class="static-map-link static-map-link-interactive">
+          <a class="static-map-header static-map-header-link" href="${escapeHtml(href)}" aria-label="${escapeHtml(title)} - open interactive map">
+            <h4 class="static-map-title">${escapeHtml(displayTitle)}</h4>
+            <span class="static-map-badge">${escapeHtml(badgeText)}</span>
+          </a>
+          <div class="static-map-stage static-map-stage-zoomable">
+            <svg class="static-map-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="${escapeHtml(title)}" preserveAspectRatio="xMidYMid meet">
+              ${defsMarkup}
+              <rect x="0" y="0" width="${W}" height="${H}" fill="#f5f3ec" />
+              <g class="static-map-panzoom">${bgPaths.join("")}</g>
+              ${targetPathMarkup}
+              ${subDotsMarkup}
+            </svg>
+            ${buildZoomControlsHtml()}
+          </div>
+          <a class="static-map-footer static-map-footer-link" href="${escapeHtml(href)}">
+            ${legendHtml}
+            <div class="static-map-cta-wrap">
+              <span class="static-map-cta">Explore full interactive map &rarr;</span>
+              <span class="static-map-caption">${escapeHtml(caption)}</span>
+            </div>
+          </a>
+        </div>
+      `;
+
+      if (typeof el.querySelector === "function") {
+        const stage = el.querySelector(".static-map-stage");
+        const svg = el.querySelector(".static-map-svg");
+        attachPanZoomController({
+          stage,
+          svg,
+          W,
+          H,
+          getTargetHref: () => href,
+        });
+      }
+      return;
+    }
 
     el.innerHTML = `
       <a class="static-map-link" href="${escapeHtml(href)}" aria-label="${escapeHtml(title)} - open interactive map">
@@ -1345,7 +1960,10 @@
       const vsLayerId = (el.getAttribute("data-vs-layer") || "").trim();
       const billId = (el.getAttribute("data-bill") || "").trim();
       const divKey = (el.getAttribute("data-division") || "").trim().toLowerCase();
+      const vsDivKey = (el.getAttribute("data-vs-division") || "").trim().toLowerCase();
       const wantSub = (el.getAttribute("data-subdivision") || "").toLowerCase() === "true";
+      const wantSubA = (el.getAttribute("data-subdivision-a") || "").toLowerCase() === "true" || wantSub;
+      const wantSubB = (el.getAttribute("data-subdivision-b") || "").toLowerCase() === "true" || wantSub;
 
       if (!el.innerHTML.trim()) {
         el.innerHTML = `<div class="static-map-link"><div class="static-map-loading">Loading map preview...</div></div>`;
@@ -1360,8 +1978,11 @@
           for (const k of vsSpec.needs || []) neededKeys.add(k);
         }
       }
-      if (divKey && wantSub && !billId && !vsLayerId) {
+      if (divKey && wantSubA && !billId) {
         neededSubdivs.add(divKey);
+      }
+      if (vsDivKey && wantSubB && !billId) {
+        neededSubdivs.add(vsDivKey);
       }
     }
 
@@ -1400,8 +2021,7 @@
     }
 
     for (const el of cards) {
-      const divKey = (el.getAttribute("data-division") || "").trim().toLowerCase() || null;
-      renderCard(el, geojson, areaMap, dataMap, divKey ? subdivMap[divKey] || null : null);
+      renderCard(el, geojson, areaMap, dataMap, subdivMap);
     }
   }
 
