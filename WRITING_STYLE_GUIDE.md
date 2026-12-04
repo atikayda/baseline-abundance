@@ -43,7 +43,7 @@ Not every reader has a university degree or works in policy. Keep copy simple, c
 
 - **Numbers first, short plain sentences.** Put the verified figure, place, and source up front. Aim for under 18 words per sentence and vary sentence length naturally.
 - **No corporate-poster slogans in headings.** Avoid motivational or PR-poster phrasing like *"Judge leadership on the facts"* or *"Empowering informed citizens"*. State plainly what the reader can check or do (e.g. *"Check how Australia is actually being run"*).
-- **Impartial facts, zero preaching.** State what the official record shows and explain how the system works. Never tell readers how to feel, what to vote for, or which side is right.
+- **Impartial facts, zero preaching or moralising labels.** State what the official record shows and describe concrete material effects (`expands access`, `lowers costs`, `restricts supply`, `pro-abundance outcome`, `anti-abundance outcome`). Never label bills or outcomes as `"good"` or `"bad"`, and never tell readers how to feel or how to vote.
 - **Australian English.** Use `-ise` / `-yse` (`normalised`, `standardised`, `subsidised`, `analysed`, `prioritised`, `organisations`), `labour`, `centre`, `programme` (or `program` for software/statutory titles), `public transport`, and `fuel` or `petrol`.
 - **No political labels or ideology debates.** Never discuss or defend against political varieties (`socialism`, `communism`, `capitalism`, `ideology`, `left-wing`, `right-wing`, `party platform`). Judge measurable public outcomes equally across all governments.
 - **No internal engineering jargon.** Never mention `keyless`, `WAF`, `paywall`, `API`, or scraping mechanics in reader-facing copy. State the official public agency and publication name instead.

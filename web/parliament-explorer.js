@@ -20,14 +20,14 @@
     PRO_ABUNDANCE: {
       cls: "is-pro",
       filterLabel: "Pro-Abundance",
-      subLabel: "Good for everyday Australians",
+      subLabel: "Expands access or lowers costs",
       defaultPill: "Pro-abundance",
       order: 1,
     },
     ANTI_ABUNDANCE: {
       cls: "is-anti",
       filterLabel: "Anti-Abundance",
-      subLabel: "Hurts everyday Australians",
+      subLabel: "Restricts access or adds costs",
       defaultPill: "Anti-abundance",
       order: 2,
     },
@@ -222,7 +222,7 @@
       const noHint =
         b.verdict === "PRO_ABUNDANCE" && String(b.outcome_display || "").toLowerCase().includes("stalled")
           ? "(voting No opposed stalling this bill)"
-          : "(voting against this measure protected everyday Australians)";
+          : "(voting No opposed an anti-abundance measure)";
       polarityHtml = `<div class="bill-polarity-note"><span class="bill-polarity-dot"></span>Pro-abundance vote: <strong>No</strong> <span class="bill-polarity-hint">${esc(noHint)}</span></div>`;
     }
     const contextNote = cleanText(b.vote_context_note || "");
