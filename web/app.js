@@ -199,7 +199,7 @@ const ABUNDANCE_CATEGORIES = [
     label: "Environment & Parliament",
     short: "Env & Parliament",
     topicUrl: "/topics/parliament",
-    sources: "DCCEEW NPI + APH Hansard XML",
+    sources: "National Pollutant Inventory + Official Parliament Votes",
     summary: "Industrial pollutant density (NPI per 100 km²) alongside 2026 House roll-call participation, sat-out counts, and Parliamentary Votes.",
     scoredLayers: [
       "npi_per_100sqkm",
@@ -2105,10 +2105,10 @@ const MAP_LAYERS = [
     scale: "abundance",
     fixedDomain: { min: 0, mid: 50, max: 100 },
     swatch: "#15803d",
-    sourceLabel: "Verbatim-Verified 2026 APH / OpenAustralia Hansard XML (CC BY-NC-ND 3.0 AU)",
+    sourceLabel: "Official 2026 Parliament Vote Records (APH / OpenAustralia, CC BY-NC-ND 3.0 AU)",
     sourceUrl: "https://data.openaustralia.org/scrapedxml/representatives_debates/",
     description:
-      "How every House MP voted across 10 verbatim-verified substantive 2026 bills and legislative amendments touching everyday affordability, health, energy, and transparency. Pick an individual bill below to map all 150 seats by Aye, No, Sat out*, Absent, or Speaker.",
+      "How every House MP voted across 10 key 2026 bills and amendments touching everyday living costs, health, energy, and integrity. Pick a bill below to map all 150 seats by Aye, No, Sat out*, Absent, or Speaker.",
     getUnit: () => (getActiveSpotlightBill() ? "5-category roll-call vote" : "% Aye across 10 bills"),
     getValue(key) {
       const mp = state.billsSpotlight?.by_division_key?.[key];
@@ -2131,10 +2131,10 @@ const MAP_LAYERS = [
     scale: "abundance",
     fixedDomain: { min: 0, mid: 50, max: 100 },
     swatch: "#6d28d9",
-    sourceLabel: "Raw APH / OpenAustralia ParlParse XML (CC BY-NC-ND 3.0 AU)",
+    sourceLabel: "Official 2026 Parliament Vote Records (APH / OpenAustralia, CC BY-NC-ND 3.0 AU)",
     sourceUrl: "https://data.openaustralia.org/scrapedxml/representatives_debates/",
     description:
-      "Share of 2026 House of Representatives roll-call divisions in which the sitting MP's Aye or No vote is recorded in Hansard XML.",
+      "Share of 2026 House of Representatives votes in which the sitting MP's Aye or No vote is recorded in official Parliament records.",
     getUnit: () => "% of 2026 divisions",
     getValue(key) {
       const v = state.directVotes?.by_division_key?.[key];
@@ -2975,7 +2975,7 @@ function renderLayerInfoCard() {
     const w = state.directVotes.window;
     const sum = state.directVotes.national_vote_breakdown_summary || {};
     if (layer.id === "same_day_non_votes") {
-      extraNote = `Across **${state.directVotes.total_divisions || 199}** divisions (${w.sitting_days_with_divisions || 34} sitting days), non-Speaker MPs sat out **${fmtNum(sum.total_same_day_non_votes || 4397)}** divisions on sitting days they otherwise voted (median **${fmtNum(sum.median_same_day_non_votes ?? 23, 0)}** per MP). House Standing Orders have no formal abstain vote and do not publish whip pairs in Hansard XML.`;
+      extraNote = `Across **${state.directVotes.total_divisions || 199}** recorded votes (${w.sitting_days_with_divisions || 34} sitting days), non-Speaker MPs sat out **${fmtNum(sum.total_same_day_non_votes || 4397)}** votes on sitting days they otherwise voted (median **${fmtNum(sum.median_same_day_non_votes ?? 23, 0)}** per MP). House rules have no formal abstain vote and do not publish whip pairs in official vote records.`;
     } else {
       const paWin = state.parliamentAttention?.window;
       const attnPart = paWin?.total_speeches
@@ -6620,7 +6620,7 @@ function renderDirectVotesTab(div, activeTopic = "all") {
   }
   const standingNote =
     dv.standing_orders_note ||
-    "Under House of Representatives Standing Orders, divisions only record Aye and No. There is no formal abstain vote, and informal whip pairs are not published in Hansard XML. Sat out* counts divisions on sitting days when the MP voted on other divisions that same day; Absent counts full sitting days with no votes recorded; Speaker counts divisions presided over from the Chair (votes only to break a tie).";
+    "Under House rules, recorded votes only list Aye and No. There is no formal abstain vote, and informal whip pairs are not published in official vote records. Sat out* counts votes on sitting days when the MP voted on other bills that same day; Absent counts full sitting days with no votes recorded; Speaker counts votes chaired by the Speaker (who only votes to break a tie).";
 
   const sameDayExamples = Array.isArray(record.same_day_non_vote_examples) ? record.same_day_non_vote_examples : [];
   const sameDayDrilldownHtml = sameDayCnt > 0 && sameDayExamples.length
@@ -6737,7 +6737,7 @@ function renderDirectVotesTab(div, activeTopic = "all") {
            </div>
          </div>
          <p class="spotlight-rule-note">
-           On substantive easing-the-burden bills and legislative amendments, only a recorded <strong>Aye</strong> advances the measure. Procedural gag and delay motions are excluded.
+           On these key cost-of-living and integrity bills, only a recorded <strong>Aye</strong> moves the bill forward. Routine debate-rule and gag motions are excluded.
          </p>`;
 
     const billRowsHtml = bsMp.bills
