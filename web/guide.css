@@ -5223,8 +5223,7 @@ a.topic-dir-cta:focus-visible,
 .bill-card-v2 {
   background: #ffffff;
   border: 1px solid var(--border);
-  border-left: 4px solid #64748b;
-  border-radius: 6px;
+  border-radius: 7px;
   padding: 15px 17px;
   min-width: 0;
   max-width: 100%;
@@ -5234,25 +5233,30 @@ a.topic-dir-cta:focus-visible,
 .bill-card-v2.is-pro {
   background: #f3faf5;
   border-color: #bbf7d0;
-  border-left: 4px solid #15803d;
 }
 
 .bill-card-v2.is-anti {
   background: #fdf4f4;
   border-color: #fecaca;
-  border-left: 4px solid #b91c1c;
 }
 
 .bill-card-v2.is-mixed {
   background: #fefaf0;
   border-color: #fde68a;
-  border-left: 4px solid #b45309;
 }
 
 .bill-card-v2.is-neutral {
   background: #f8fafc;
-  border-color: #e2e8f0;
-  border-left: 4px solid #64748b;
+  border-color: #cbd5e1;
+}
+
+/* Solid 3px outer border encodes the actual result for everyday Australians */
+.bill-card-v2.result-good {
+  border: 3px solid #15803d;
+}
+
+.bill-card-v2.result-bad {
+  border: 3px solid #b91c1c;
 }
 
 .bill-card-v2-top {

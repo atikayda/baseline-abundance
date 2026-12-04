@@ -235,9 +235,19 @@
     }
 
     const mapHref = `/map?layer=spotlight_bills_aye_pct&bill=${encodeURIComponent(b.id)}`;
+    const outKey = outcomeFilterKey(b);
+    let resultClass = "";
+    let resultKey = "neutral";
+    if (b.pro_abundance_vote === "aye") {
+      resultClass = outKey === "passed" ? "result-good" : "result-bad";
+      resultKey = outKey === "passed" ? "good" : "bad";
+    } else if (b.pro_abundance_vote === "no") {
+      resultClass = outKey === "defeated" ? "result-good" : "result-bad";
+      resultKey = outKey === "defeated" ? "good" : "bad";
+    }
 
     return `
-      <article class="bill-card-v2 ${sm.cls}" id="bill-${esc(b.id)}" data-verdict="${esc(b.verdict || "")}" data-domain="${esc(b.domain || "")}" data-outcome="${esc(outcomeFilterKey(b))}">
+      <article class="bill-card-v2 ${sm.cls}${resultClass ? " " + resultClass : ""}" id="bill-${esc(b.id)}" data-verdict="${esc(b.verdict || "")}" data-domain="${esc(b.domain || "")}" data-outcome="${esc(outKey)}" data-result="${esc(resultKey)}">
         <div class="bill-card-v2-top">
           <div class="bill-card-v2-stance-wrap">
             <span class="stance-pill ${sm.cls}">${esc(stancePillText)}</span>
