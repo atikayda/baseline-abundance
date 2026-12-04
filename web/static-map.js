@@ -1062,9 +1062,13 @@
       }
 
       const tf = k > 1 ? `translate(${tx.toFixed(2)}, ${ty.toFixed(2)}) scale(${k.toFixed(4)})` : "";
+      const showBorders = k >= 2.2;
       for (const g of groups) {
         if (tf) g.setAttribute("transform", tf);
         else g.removeAttribute("transform");
+        if (g.classList && typeof g.classList.toggle === "function") {
+          g.classList.toggle("show-borders", showBorders);
+        }
       }
 
       stage.classList.toggle("is-zoomed", k > 1);
@@ -1316,9 +1320,10 @@
     const featB = divKeyB ? features.find((f) => f.properties?.key === divKeyB) : null;
     const isSingleZoomed = Boolean(!isTwoDiv && featA);
 
-    const W = 720;
-    const H = (isTwoDiv || isSingleZoomed) ? 400 : 440;
-    const pad = isSingleZoomed ? 24 : 18;
+    const isZoomedVs = isTwoDiv || isSingleZoomed;
+    const W = isZoomedVs ? 720 : 640;
+    const H = isZoomedVs ? 400 : 430;
+    const pad = isSingleZoomed ? 24 : (isTwoDiv ? 18 : 12);
     const skew = H * 0.24; // ~64 deg forward slash /
 
     const uid = ++clipIdCounter;
@@ -1431,8 +1436,8 @@
           if (!dStr) continue;
           const fillA = colorForScaleValue(resA.valuesByKey[k], specA.scale, resA.domain, specA.logScale);
           const fillB = colorForScaleValue(resB.valuesByKey[k], specB.scale, resB.domain, specB.logScale);
-          pathsA.push(`<path d="${dStr}" fill="${fillA}" fill-rule="evenodd" stroke="#ffffff" stroke-width="0.55" stroke-linejoin="round" vector-effect="non-scaling-stroke" />`);
-          pathsB.push(`<path d="${dStr}" fill="${fillB}" fill-rule="evenodd" stroke="#ffffff" stroke-width="0.55" stroke-linejoin="round" vector-effect="non-scaling-stroke" />`);
+          pathsA.push(`<path d="${dStr}" fill="${fillA}" fill-rule="evenodd" stroke="${fillA}" stroke-width="0.35" stroke-linejoin="round" vector-effect="non-scaling-stroke" />`);
+          pathsB.push(`<path d="${dStr}" fill="${fillB}" fill-rule="evenodd" stroke="${fillB}" stroke-width="0.35" stroke-linejoin="round" vector-effect="non-scaling-stroke" />`);
         }
       }
       sideAMarkup = `${pathsA.join("")}${targetPathA}`;
@@ -1541,7 +1546,7 @@
           <span class="static-map-badge">${headerBadge}</span>
         </div>
         <div class="static-map-stage static-map-stage-vs${enablePanZoom ? " static-map-stage-zoomable" : ""}">
-          <svg class="static-map-svg static-map-svg-vs" viewBox="0 0 ${W} ${H}" role="img" aria-label="${escapeHtml(title)}" preserveAspectRatio="xMidYMid meet">
+          <svg class="static-map-svg static-map-svg-vs" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" style="aspect-ratio: ${W} / ${H};" role="img" aria-label="${escapeHtml(title)}" preserveAspectRatio="xMidYMid meet">
             <defs>
               <clipPath id="${clipIdA}" clipPathUnits="userSpaceOnUse">
                 <polygon class="sm-vs-poly-a" points="${slash.polyA}" />
@@ -1763,8 +1768,8 @@
     const isZoomed = Boolean(divKey);
     const targetFeat = isZoomed ? features.find((f) => f.properties?.key === divKey) : null;
     const W = 640;
-    const H = isZoomed ? 360 : 440;
-    const pad = isZoomed ? 24 : 18;
+    const H = isZoomed ? 360 : 430;
+    const pad = isZoomed ? 24 : 12;
 
     let bbox;
     let targetBbox = null;
@@ -1824,7 +1829,7 @@
         const dStr = ringsToPath(polys, proj);
         if (!dStr) continue;
         const fill = fillForDivision(k);
-        bgPaths.push(`<path d="${dStr}" fill="${fill}" fill-rule="evenodd" stroke="#ffffff" stroke-width="0.55" stroke-linejoin="round" vector-effect="non-scaling-stroke" />`);
+        bgPaths.push(`<path d="${dStr}" fill="${fill}" fill-rule="evenodd" stroke="${fill}" stroke-width="0.35" stroke-linejoin="round" vector-effect="non-scaling-stroke" />`);
       }
     }
 
@@ -1944,7 +1949,7 @@
             <span class="static-map-badge">${escapeHtml(badgeText)}</span>
           </a>
           <div class="static-map-stage static-map-stage-zoomable">
-            <svg class="static-map-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="${escapeHtml(title)}" preserveAspectRatio="xMidYMid meet">
+            <svg class="static-map-svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" style="aspect-ratio: ${W} / ${H};" role="img" aria-label="${escapeHtml(title)}" preserveAspectRatio="xMidYMid meet">
               ${defsMarkup}
               <rect x="0" y="0" width="${W}" height="${H}" fill="#f5f3ec" />
               <g class="static-map-panzoom">${bgPaths.join("")}</g>
@@ -1984,7 +1989,7 @@
           <span class="static-map-badge">${escapeHtml(badgeText)}</span>
         </div>
         <div class="static-map-stage">
-          <svg class="static-map-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="${escapeHtml(title)}" preserveAspectRatio="xMidYMid meet">
+          <svg class="static-map-svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" style="aspect-ratio: ${W} / ${H};" role="img" aria-label="${escapeHtml(title)}" preserveAspectRatio="xMidYMid meet">
             ${defsMarkup}
             <rect x="0" y="0" width="${W}" height="${H}" fill="#f5f3ec" />
             <g>${bgPaths.join("")}</g>

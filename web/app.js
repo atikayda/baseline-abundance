@@ -4126,6 +4126,26 @@ function applyUrlState() {
 }
 
 /* ==================== MAP RENDERING ==================== */
+function getMapBorderTier(zoom) {
+  if (zoom <= 5) return 0;
+  if (zoom <= 7) return 1;
+  return 2;
+}
+
+function borderStyleForDivision(fillColor, isSelected) {
+  if (isSelected) {
+    return { color: "#181a1b", weight: 2.4, opacity: 1 };
+  }
+  const z = state.map ? state.map.getZoom() : 4;
+  if (z <= 5) {
+    return { color: fillColor, weight: 0.4, opacity: 0.9 };
+  }
+  if (state.basemap === "svg") {
+    return { color: "#ffffff", weight: z >= 8 ? 1.1 : 0.7, opacity: 0.85 };
+  }
+  return { color: "#475569", weight: z >= 8 ? 1.0 : 0.75, opacity: 0.85 };
+}
+
 function styleFeature(feature) {
   const key = feature.properties.key;
   const layer = getActiveLayer();
@@ -4134,24 +4154,26 @@ function styleFeature(feature) {
   if (activeBill) {
     const voteCode = activeBill.votes_by_division_key?.[key];
     const meta = SPOTLIGHT_VOTE_META[voteCode];
+    const fillColor = meta ? meta.color : "#cbd5e1";
+    const border = borderStyleForDivision(fillColor, isSelected);
     return {
-      fillColor: meta ? meta.color : "#cbd5e1",
+      fillColor,
       fillOpacity: meta ? (state.basemap === "svg" ? 0.84 : 0.60) : (state.basemap === "svg" ? 0.78 : 0.48),
-      color: isSelected ? "#181a1b" : (state.basemap === "svg" ? "#ffffff" : "#475569"),
-      weight: isSelected ? 2.4 : (state.basemap === "svg" ? 1.0 : 0.9),
+      ...border,
     };
   }
   const val = layer.getValue(key);
+  const fillColor = colorForLayerValue(val, layer, state.activeDomain);
   const fillOpacity =
     val === null
       ? (state.basemap === "svg" ? 0.78 : 0.48)
       : (state.basemap === "svg" ? 0.82 : 0.56);
+  const border = borderStyleForDivision(fillColor, isSelected);
 
   return {
-    fillColor: colorForLayerValue(val, layer, state.activeDomain),
+    fillColor,
     fillOpacity,
-    color: isSelected ? "#181a1b" : (state.basemap === "svg" ? "#ffffff" : "#475569"),
-    weight: isSelected ? 2.4 : (state.basemap === "svg" ? 1.0 : 0.9),
+    ...border,
   };
 }
 
@@ -7922,6 +7944,14 @@ async function boot() {
 
   // Keep clipped sub-division heat-map synced across pan/zoom and live pointer hover
   state.map.on("moveend zoomend", renderLocalHeatmap);
+  let lastBorderTier = getMapBorderTier(state.map.getZoom());
+  state.map.on("zoomend", () => {
+    const nextTier = getMapBorderTier(state.map.getZoom());
+    if (nextTier !== lastBorderTier) {
+      lastBorderTier = nextTier;
+      if (state.geoLayer) state.geoLayer.setStyle(styleFeature);
+    }
+  });
   state.map.on("mousemove", handleLocalHeatmapPointer);
   state.map.on("mouseout", hideLocalSuburbTip);
 
