@@ -195,7 +195,7 @@
     const stancePillText = cleanText(b.stance_label || sm.defaultPill);
     const outcomeText = formatOutcome(b);
     const domainText = getDomainLabel(b.domain);
-    const shortTitle = cleanText(b.short_title || b.title || "2026 Parliamentary Vote");
+    const shortTitle = cleanText(b.short_title || b.title || "Parliamentary Vote");
     const fullTitle = cleanText(b.title || "");
     const showFullTitle = fullTitle && fullTitle.toLowerCase() !== shortTitle.toLowerCase();
     const summary = cleanText(b.plain_summary || b.question_plain || "");
@@ -334,7 +334,7 @@
 
     const items = Array.isArray(payload?.spotlight_bills) ? payload.spotlight_bills : [];
     if (!items.length) {
-      mount.innerHTML = `<p class="bills-explorer-empty">Unable to load the 2026 parliamentary bills record right now. Please refresh or view the <a href="/map?layer=spotlight_bills_aye_pct">Live Parliament Map</a>.</p>`;
+      mount.innerHTML = `<p class="bills-explorer-empty">Unable to load the parliamentary bills record right now. Please refresh or view the <a href="/map?layer=spotlight_bills_aye_pct">Live Parliament Map</a>.</p>`;
       return;
     }
 
@@ -365,7 +365,7 @@
     };
 
     mount.innerHTML = `
-      <div class="bills-filter-bar" role="region" aria-label="Filter reviewed 2026 bills and motions">
+      <div class="bills-filter-bar" role="region" aria-label="Filter recent bills and policy motions">
         <div class="bills-stance-pills" role="group" aria-label="Filter by stance">
           <button type="button" class="stance-filter-btn is-active" data-filter-verdict="ALL" aria-pressed="true">
             All <span class="stance-filter-count">(${counts.ALL})</span>
@@ -467,7 +467,7 @@
         q.length > 0;
 
       if (countEl) {
-        countEl.textContent = `Showing ${filtered.length} of ${items.length} reviewed 2026 bills & motions`;
+        countEl.textContent = `Showing ${filtered.length} of ${items.length} recent bills & policy motions (last 12 months)`;
       }
       if (resetBtn) {
         resetBtn.classList.toggle("hidden", !hasFilter);

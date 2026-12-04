@@ -200,7 +200,7 @@ const ABUNDANCE_CATEGORIES = [
     short: "Env & Parliament",
     topicUrl: "/topics/parliament",
     sources: "National Pollutant Inventory + Official Parliament Votes",
-    summary: "Industrial pollutant density (NPI per 100 km²) alongside 2026 House roll-call participation, sat-out counts, and Parliamentary Votes.",
+    summary: "Industrial pollutant density (NPI per 100 km²) alongside House roll-call participation, sat-out counts, and Parliamentary Votes (rolling 12 months).",
     scoredLayers: [
       "npi_per_100sqkm",
       "spotlight_bills_aye_pct",
@@ -2108,7 +2108,7 @@ const MAP_LAYERS = [
     sourceLabel: "Official 2026 Parliament Vote Records (APH / OpenAustralia, CC BY-NC-ND 3.0 AU)",
     sourceUrl: "https://data.openaustralia.org/scrapedxml/representatives_debates/",
     description:
-      "How every House MP voted across 32 scored pro/anti-abundance 2026 bills and policy motions (out of 48 reviewed). Voting No on an Anti-Abundance bill counts positively. Pick any of the 48 bills or motions below to map all 150 seats.",
+      "How every House MP voted across 32 scored pro/anti-abundance bills and policy motions over the last 12 months (48 items total). Voting No on an Anti-Abundance bill counts positively. Pick any bill or motion below to map all 150 seats.",
     getUnit: () => (getActiveSpotlightBill() ? "5-category roll-call vote" : "% pro-abundance (32 scored votes)"),
     getValue(key) {
       const mp = state.billsSpotlight?.by_division_key?.[key];
@@ -2128,16 +2128,16 @@ const MAP_LAYERS = [
   {
     id: "vote_participation_pct",
     group: "Mobility, Health & Parliament",
-    name: "2026 House Roll-Call Participation (%)",
-    shortName: "2026 Roll-Call Votes",
+    name: "House Roll-Call Participation (%)",
+    shortName: "Roll-Call Votes",
     scale: "abundance",
     fixedDomain: { min: 0, mid: 50, max: 100 },
     swatch: "#6d28d9",
-    sourceLabel: "Official 2026 Parliament Vote Records (APH / OpenAustralia, CC BY-NC-ND 3.0 AU)",
+    sourceLabel: "Official Parliament Vote Records (APH / OpenAustralia, CC BY-NC-ND 3.0 AU)",
     sourceUrl: "https://data.openaustralia.org/scrapedxml/representatives_debates/",
     description:
-      "Share of 2026 House of Representatives votes in which the sitting MP's Aye or No vote is recorded in official Parliament records.",
-    getUnit: () => "% of 2026 divisions",
+      "Share of recent House of Representatives votes (rolling 12 months) in which the sitting MP's Aye or No vote is recorded in official Parliament records.",
+    getUnit: () => "% of recorded votes",
     getValue(key) {
       const v = state.directVotes?.by_division_key?.[key];
       if (!v || v.participation_pct === null || v.participation_pct === undefined) return null;
@@ -2153,14 +2153,14 @@ const MAP_LAYERS = [
   {
     id: "same_day_non_votes",
     group: "Mobility, Health & Parliament",
-    name: "MP Sat Out (Same-Day Non-Votes, 2026)",
+    name: "MP Sat Out (Same-Day Non-Votes)",
     shortName: "MP Sat Out",
     scale: "pressure",
     swatch: "#d97706",
-    sourceLabel: "Raw APH / OpenAustralia ParlParse XML (CC BY-NC-ND 3.0 AU)",
+    sourceLabel: "Official Parliament Vote Records (APH / OpenAustralia, CC BY-NC-ND 3.0 AU)",
     sourceUrl: "https://data.openaustralia.org/scrapedxml/representatives_debates/",
     description:
-      "Count of 2026 House divisions where the sitting MP recorded at least one vote on that sitting day but was not recorded on that division (Speaker left blank because the Speaker does not vote in ordinary divisions).",
+      "Count of recent House votes (rolling 12 months) where the sitting MP recorded at least one vote on that sitting day but was not recorded on that division (Speaker left blank because the Speaker does not vote in ordinary divisions).",
     getUnit: () => "divisions (same day)",
     getValue(key) {
       const v = state.directVotes?.by_division_key?.[key];
@@ -3068,7 +3068,7 @@ function renderLayerInfoCard() {
     } else {
       const paWin = state.parliamentAttention?.window;
       const attnPart = paWin?.total_speeches
-        ? ` Indexed alongside **${fmtNum(paWin.total_speeches)}** floor speeches across **${paWin.sitting_days || 40}** sitting days (click any electorate → **2026 Votes** tab for the 4-bucket breakdown and Attention chart).`
+        ? ` Indexed alongside **${fmtNum(paWin.total_speeches)}** floor speeches across **${paWin.sitting_days || 40}** sitting days (click any electorate → **MP Votes** tab for the 4-bucket breakdown and Attention chart).`
         : "";
       extraNote = `Direct roll-call window: ${w.earliest_date || "2026"} to ${w.latest_date || "2026"} (**${state.directVotes.total_divisions || 199}** House divisions).${attnPart}`;
     }
@@ -3220,7 +3220,7 @@ function renderLayerInfoCard() {
     const bs = state.billsSpotlight;
     const gaps = bs?.absent_from_floor_gaps || {};
     if (!getActiveSpotlightBill()) {
-      extraNote = gaps.note || `Across all **199** recorded House divisions in 2026, **0** divisions covered supermarket pricing, direct rent caps, or general home, car, or life insurance.`;
+      extraNote = gaps.note || `Across all **199** recorded House divisions over the last 12 months, **0** divisions covered supermarket pricing, direct rent caps, or general home, car, or life insurance.`;
     }
     methodNote = bs?.methodology_note || "";
   }
@@ -3278,8 +3278,8 @@ function renderLayerInfoCard() {
     }
     spotlightSelectorHtml = `
       <div class="spotlight-selector-wrap">
-        <label class="spotlight-selector-label" for="spotlight-bill-select">Inspect Any of the ${bills.length} Reviewed 2026 Bills &amp; Motions</label>
-        <select id="spotlight-bill-select" class="spotlight-bill-select" aria-label="Choose an individual 2026 reviewed bill or motion to map">${optsHtml}</select>
+        <label class="spotlight-selector-label" for="spotlight-bill-select">Inspect Any of the ${bills.length} Recent Bills &amp; Motions (Last 12 Months)</label>
+        <select id="spotlight-bill-select" class="spotlight-bill-select" aria-label="Choose an individual recent bill or motion to map">${optsHtml}</select>
         ${billBoxHtml}
       </div>
     `;
@@ -3573,7 +3573,7 @@ function renderNationalPhysicalSummary() {
     ${state.education?.national_summary?.schools_mapped ? `<div class="physical-mini-row"><span class="muted">Schools Mapped (ACARA 2025)</span><strong>${fmtNum(state.education.national_summary.schools_mapped, 0)} (${fmtNum(state.education.national_summary.govt_enrolment_share_pct, 1)}% public)</strong></div>` : ""}
     ${hospitals ? `<div class="physical-mini-row"><span class="muted">Public Hospitals (AIHW)</span><strong>${fmtNum(hospitals, 0)}</strong></div>` : ""}
     ${directDas ? `<div class="physical-mini-row"><span class="muted">Direct State/Council DAs</span><strong>${fmtNum(directDas, 0)}</strong></div>` : ""}
-    ${attnBadge ? `<div class="physical-mini-row" style="flex-direction:column;gap:2px"><span class="muted">2026 House Attention Audit</span><span style="font-size:10.5px;color:var(--accent)">${escapeHtml(String(attnBadge).slice(0, 120))}</span></div>` : ""}
+    ${attnBadge ? `<div class="physical-mini-row" style="flex-direction:column;gap:2px"><span class="muted">House Attention vs. Votes</span><span style="font-size:10.5px;color:var(--accent)">${escapeHtml(String(attnBadge).slice(0, 120))}</span></div>` : ""}
   `;
   linkDivisionMentionsInEl(el);
 }
@@ -6673,7 +6673,7 @@ function renderDirectVotesTab(div, activeTopic = "all") {
         mpAttnHtml = `
           <div style="margin-top:8px;padding-top:7px;border-top:1px solid var(--border-light)">
             <div style="font-size:11px;margin-bottom:4px">
-              <strong>${escapeHtml(mpAttn.speaker_name || record.speaker_name || "Sitting MP")} in 2026:</strong>
+              <strong>${escapeHtml(mpAttn.speaker_name || record.speaker_name || "Sitting MP")} (last 40 sitting days):</strong>
               ${fmtNum(mpAttn.speech_count)} floor speeches · <strong>${fmtNum(mpAttn.any_physical_kpi_pct, 1)}%</strong> mentioning physical KPIs
             </div>
             ${domChips ? `<div class="role-list">${domChips}</div>` : ""}
@@ -6691,7 +6691,7 @@ function renderDirectVotesTab(div, activeTopic = "all") {
     attentionHtml = `
       <div class="physical-section-card" style="margin-bottom:10px">
         <div class="physical-section-head">
-          <span class="physical-section-title">2026 House Attention vs. Bills</span>
+          <span class="physical-section-title">House Attention vs. Bills</span>
           <span class="tag tag-cat">${fmtNum(pa.window?.total_speeches)} speeches · ${fmtNum(pa.window?.total_divisions)} divisions</span>
         </div>
         <div class="attention-legend">
@@ -6767,7 +6767,7 @@ function renderDirectVotesTab(div, activeTopic = "all") {
   const breakdownHtml = `
     <div class="physical-section-card vote-breakdown-card" id="card-vote-breakdown">
       <div class="physical-section-head">
-        <span class="physical-section-title">2026 Roll-Call Breakdown (${fmtNum(totalDivs)} Divisions)</span>
+        <span class="physical-section-title">House Roll-Call Breakdown (${fmtNum(totalDivs)} Divisions)</span>
         <span class="tag tag-cat">${record.is_speaker ? "Speaker in Chair" : `${fmtNum(record.participation_pct, 1)}% voted`}</span>
       </div>
       <div class="vote-kpi-4 ${showSpeakerBox ? "vote-kpi-5" : ""}">
@@ -6845,16 +6845,16 @@ function renderDirectVotesTab(div, activeTopic = "all") {
            <div class="spotlight-summary-box">
              <div class="spotlight-summary-num" style="color:#15803d">${fmtNum(proCnt, 0)} of ${fmtNum(scoredTot, 0)}</div>
              <div class="spotlight-summary-lbl">Pro-abundance votes</div>
-             <div class="spotlight-summary-sub">${fmtNum(proPct, 1)}% aligned across scored 2026 votes</div>
+             <div class="spotlight-summary-sub">${fmtNum(proPct, 1)}% aligned across scored votes</div>
            </div>
            <div class="spotlight-summary-box">
-             <div class="spotlight-summary-num" style="color:#334155">${fmtNum(totSpot, 0)} reviewed</div>
-             <div class="spotlight-summary-lbl">All 2026 bills &amp; motions</div>
+             <div class="spotlight-summary-num" style="color:#334155">${fmtNum(totSpot, 0)} recent votes</div>
+             <div class="spotlight-summary-lbl">Bills &amp; motions (last 12 months)</div>
              <div class="spotlight-summary-sub">${fmtNum(bsMp.aye_count, 0)} Aye · ${fmtNum(bsMp.no_count, 0)} No · ${fmtNum(bsMp.sat_out_count, 0)} Sat out* · ${fmtNum(bsMp.absent_count, 0)} Absent</div>
            </div>
          </div>
          <p class="spotlight-rule-note">
-           Scored across <strong>${fmtNum(scoredTot, 0)}</strong> clear pro- or anti-abundance votes out of all <strong>${fmtNum(totSpot, 0)}</strong> reviewed 2026 bills and motions. Voting <strong>No</strong> on an Anti-Abundance bill counts positively.
+           Scored across <strong>${fmtNum(scoredTot, 0)}</strong> clear pro- or anti-abundance votes out of <strong>${fmtNum(totSpot, 0)}</strong> recent bills and motions (last 12 months). Voting <strong>No</strong> on an Anti-Abundance bill counts positively.
          </p>`;
 
     const billRowsHtml = bsMp.bills

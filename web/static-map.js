@@ -652,7 +652,7 @@
       tick: (v) => (v < 0.1 ? fmtNum(v, 2) : fmtNum(v, 1)),
     },
     spotlight_bills_aye_pct: {
-      name: "2026 Spotlight Bills: Aye Vote Share (%)",
+      name: "Parliamentary Votes: Pro-Abundance Share (%)",
       scale: "abundance",
       fixedDomain: { min: 0, mid: 50, max: 100 },
       needs: ["bills_spotlight"],
@@ -2075,7 +2075,7 @@
     const badgeText = targetFeat
       ? `${targetFeat.properties?.division}, ${divStateCode(targetFeat)}`
       : billObj
-      ? "2026 House roll call"
+      ? "House roll call"
       : domain.median !== null
       ? `National median: ${spec.fmt(domain.median)}`
       : "150 divisions";

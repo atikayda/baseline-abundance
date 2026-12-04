@@ -90,6 +90,13 @@ RULES: List[Tuple[str, re.Pattern[str]]] = [
     ("internal-jargon", re.compile(r"\bverified verbatim\b", re.IGNORECASE)),
     ("internal-jargon", re.compile(r"\bsqlite fts5\b", re.IGNORECASE)),
     ("internal-jargon", re.compile(r"\bqueued (?:bills|next)\b", re.IGNORECASE)),
+    (
+        "internal-process",
+        re.compile(
+            r"\b(?:trusting keyword|keyword filters?|simple keywords?|reading all voted|we read every|we audited|our audit|changelog)\b",
+            re.IGNORECASE,
+        ),
+    ),
     ("ai-cliche", re.compile(r"\bhit harder\b", re.IGNORECASE)),
     ("ai-filler", re.compile(r"\bmeanwhile,", re.IGNORECASE)),
     ("ai-filler", re.compile(r"\bcrucially,", re.IGNORECASE)),
