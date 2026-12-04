@@ -5259,6 +5259,14 @@ a.topic-dir-cta:focus-visible,
   border: 3px solid #b91c1c;
 }
 
+.bill-context-note {
+  margin: 0 0 8px;
+  font-size: 0.81rem;
+  line-height: 1.45;
+  color: #475569;
+  font-style: italic;
+}
+
 .bill-card-v2-top {
   display: flex;
   align-items: flex-start;

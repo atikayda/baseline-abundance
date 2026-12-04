@@ -74,6 +74,7 @@
   }
 
   function formatOutcome(item) {
+    if (item && item.outcome_display) return cleanText(item.outcome_display);
     const raw = String(item?.outcome || item?.outcome_label || "").trim().toLowerCase();
     if (raw === "passed") return "Passed";
     if (raw === "amended") return "Amended";
@@ -81,6 +82,9 @@
   }
 
   function outcomeFilterKey(item) {
+    const disp = String(item?.outcome_display || "").trim().toLowerCase();
+    if (disp.startsWith("became law") || disp.startsWith("passed")) return "passed";
+    if (disp.includes("voted down") || disp.includes("stalled") || disp.includes("deferred")) return "defeated";
     const raw = String(item?.outcome || item?.outcome_label || "").trim().toLowerCase();
     if (raw === "passed") return "passed";
     if (raw === "amended") return "amended";
@@ -215,8 +219,14 @@
     if (b.pro_abundance_vote === "aye") {
       polarityHtml = `<div class="bill-polarity-note"><span class="bill-polarity-dot"></span>Pro-abundance vote: <strong>Aye</strong></div>`;
     } else if (b.pro_abundance_vote === "no") {
-      polarityHtml = `<div class="bill-polarity-note"><span class="bill-polarity-dot"></span>Pro-abundance vote: <strong>No</strong> <span class="bill-polarity-hint">(voting against this bill protected everyday Australians)</span></div>`;
+      const noHint =
+        b.verdict === "PRO_ABUNDANCE" && String(b.outcome_display || "").toLowerCase().includes("stalled")
+          ? "(voting No opposed stalling this bill)"
+          : "(voting against this measure protected everyday Australians)";
+      polarityHtml = `<div class="bill-polarity-note"><span class="bill-polarity-dot"></span>Pro-abundance vote: <strong>No</strong> <span class="bill-polarity-hint">${esc(noHint)}</span></div>`;
     }
+    const contextNote = cleanText(b.vote_context_note || "");
+    const contextNoteHtml = contextNote ? `<p class="bill-context-note">${esc(contextNote)}</p>` : "";
 
     const c = b.citations || {};
     const citeLinks = [];
@@ -236,15 +246,16 @@
 
     const mapHref = `/map?layer=spotlight_bills_aye_pct&bill=${encodeURIComponent(b.id)}`;
     const outKey = outcomeFilterKey(b);
-    let resultClass = "";
-    let resultKey = "neutral";
-    if (b.pro_abundance_vote === "aye") {
-      resultClass = outKey === "passed" ? "result-good" : "result-bad";
-      resultKey = outKey === "passed" ? "good" : "bad";
-    } else if (b.pro_abundance_vote === "no") {
-      resultClass = outKey === "defeated" ? "result-good" : "result-bad";
-      resultKey = outKey === "defeated" ? "good" : "bad";
+    let resultKey = String(b.result_outcome || "").trim().toLowerCase();
+    if (resultKey !== "good" && resultKey !== "bad" && resultKey !== "mixed" && resultKey !== "neutral") {
+      resultKey = "neutral";
+      if (b.pro_abundance_vote === "aye") {
+        resultKey = outKey === "passed" ? "good" : "bad";
+      } else if (b.pro_abundance_vote === "no") {
+        resultKey = outKey === "defeated" ? "good" : "bad";
+      }
     }
+    const resultClass = resultKey === "good" ? "result-good" : resultKey === "bad" ? "result-bad" : "";
 
     return `
       <article class="bill-card-v2 ${sm.cls}${resultClass ? " " + resultClass : ""}" id="bill-${esc(b.id)}" data-verdict="${esc(b.verdict || "")}" data-domain="${esc(b.domain || "")}" data-outcome="${esc(outKey)}" data-result="${esc(resultKey)}">
@@ -265,6 +276,7 @@
         ${showFullTitle ? `<p class="bill-official-title">${esc(fullTitle)}</p>` : ""}
         ${summary ? `<p class="bill-summary">${esc(summary)}</p>` : ""}
         ${polarityHtml}
+        ${contextNoteHtml}
 
         <div class="bill-vote-wrap">
           <div class="bill-vote-bar" role="img" aria-label="House vote: ${aye} Aye, ${no} No, ${satOut} Sat out, ${absent} Absent${speaker ? `, ${speaker} Speaker` : ""}">

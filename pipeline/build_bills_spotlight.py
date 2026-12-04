@@ -360,6 +360,150 @@ def _trim_arguments(args_list: List[Dict[str, Any]], limit: int = 1) -> List[Dic
     return out
 
 
+LAW_STATUSES = {"Act", "Assent", "Passed Both Houses"}
+
+PRO_VOICES_SIDE_AMENDMENT_IDS = {"r7414", "r7522", "r7491", "r7406", "r7469", "r7544", "r7540"}
+
+FAILED_CROSSBENCH_AMENDMENT_IDS = {
+    "child_support_debt_collection_amendment",
+    "pbs_allowable_dollar_discount",
+    "domestic_gas_licence_10yr_cap",
+    "ndis_plan_sufficiency_safeguard",
+    "medical_costs_finder_gap_transparency",
+    "fuel_tax_credit_50m_corporate_cap",
+    "truth_in_political_advertising",
+    "r7497",
+    "r7520",
+    "r7528",
+}
+
+
+def _classify_bill_outcome(
+    item_id: str,
+    item_type: str,
+    bill_status: str,
+    verdict: str,
+    pro_vote: str,
+    raw_outcome: str,
+) -> Tuple[str, str, str, str]:
+    """Return (outcome_display, result_outcome, vote_context_note, adjusted_pro_vote).
+
+    result_outcome is strictly one of: "good" | "bad" | "mixed" | "neutral".
+    """
+    is_law = bill_status in LAW_STATUSES
+    div_passed = raw_outcome in ("passed", "amended")
+
+    # 1. s1518: 85 Aye / 40 No vote deferred debate on a PRO_ABUNDANCE veterans health bill
+    if item_id == "s1518":
+        return (
+            "Debate stalled",
+            "bad",
+            "85 MPs voted Aye to defer debate and stall this bill; 40 voted No to keep it moving.",
+            "no",
+        )
+
+    # 2. r7500: Statute Update Bill procedural scheduling deferral (Before Reps)
+    if item_id == "r7500":
+        return (
+            "Debate deferred",
+            "neutral",
+            "84 MPs voted Aye to defer Senate amendments to the next sitting day.",
+            pro_vote,
+        )
+
+    # 3. 7 PRO_ABUNDANCE bills that passed on the voices (or passed House) while a side amendment was voted on
+    if item_id in PRO_VOICES_SIDE_AMENDMENT_IDS:
+        if item_id == "r7469":
+            return (
+                "Passed House",
+                "good",
+                "Bill passed the House on the voices; the recorded roll call below was on a side amendment.",
+                pro_vote,
+            )
+        if item_id == "r7540":
+            return (
+                "Became law",
+                "good",
+                "Bill became law; MPs voted down an amendment to cut tobacco tax by 80%.",
+                pro_vote,
+            )
+        if item_id == "r7544":
+            return (
+                "Became law",
+                "good",
+                "Bill became law on the voices; the recorded roll call below was on a side amendment.",
+                "none",
+            )
+        if item_id == "r7406":
+            return (
+                "Became law",
+                "good",
+                "Bill became law on the voices; the recorded roll call below was on House reasons for a Senate amendment.",
+                pro_vote,
+            )
+        return (
+            "Became law",
+            "good",
+            "Bill became law on the voices; the recorded roll call below was on a side amendment.",
+            pro_vote,
+        )
+
+    # 4. Explicit failed crossbench amendment cards
+    if item_id in FAILED_CROSSBENCH_AMENDMENT_IDS:
+        if is_law:
+            note = "The main bill passed, but this amendment was voted down."
+        elif bill_status == "Not Proceeding":
+            note = "This bill did not proceed; a later rebate bill passed with a pensioner carve-out."
+        else:
+            note = ""
+        return ("Amendment voted down", "bad", note, pro_vote)
+
+    # 5. Remaining PRO_ABUNDANCE bills and motions
+    if verdict == "PRO_ABUNDANCE":
+        if is_law:
+            return ("Became law", "good", "", pro_vote)
+        if div_passed:
+            return ("Passed", "good", "", pro_vote)
+        return ("Voted down", "bad", "", pro_vote)
+
+    # 6. Remaining ANTI_ABUNDANCE bills and motions
+    if verdict == "ANTI_ABUNDANCE":
+        if div_passed:
+            if bill_status == "Before Senate":
+                return ("Passed House", "bad", "", pro_vote)
+            if is_law:
+                return ("Became law", "bad", "", pro_vote)
+            return ("Passed", "bad", "", pro_vote)
+        return ("Voted down", "good", "", pro_vote)
+
+    # 7. Remaining MIXED_TRADEOFF and PROCEDURAL_OR_NEUTRAL bills/motions
+    if item_id == "r7566":
+        return (
+            "Passed House",
+            "mixed",
+            "Bill passed the House; the recorded roll call below was on a side amendment.",
+            pro_vote,
+        )
+
+    if is_law:
+        if div_passed:
+            res = "good" if (verdict == "MIXED_TRADEOFF" and pro_vote == "aye") else (
+                "mixed" if verdict == "MIXED_TRADEOFF" else "neutral"
+            )
+            return ("Became law", res, "", pro_vote)
+        res = "mixed" if verdict == "MIXED_TRADEOFF" else "neutral"
+        return (
+            "Became law",
+            res,
+            "Bill became law; the recorded roll call below was on a side amendment.",
+            pro_vote,
+        )
+
+    res = "mixed" if verdict == "MIXED_TRADEOFF" else "neutral"
+    disp = "Passed" if div_passed else "Voted down"
+    return (disp, res, "", pro_vote)
+
+
 def build_bills_spotlight() -> Dict[str, Any]:
     for required in (SEMANTIC_REVIEW_PATH, HANSARD_DB_PATH, DIRECT_VOTES_PATH, PARLIAMENT_DIRECT_PATH):
         if not required.exists():
@@ -535,13 +679,27 @@ def build_bills_spotlight() -> Dict[str, Any]:
         q_low = (sel_dv.get("question") or "").lower()
         if passed and "as amended" in q_low:
             outcome = "amended"
-            outcome_label = "Passed (amended)"
         elif passed:
             outcome = "passed"
-            outcome_label = "Passed"
         else:
             outcome = "defeated"
-            outcome_label = "Defeated"
+
+        bill_status = str(item.get("status") or "").strip() if is_bill else "Motion"
+        if not bill_status:
+            bill_status = "Motion" if not is_bill else "Unknown"
+
+        verdict_val = str(item.get("verdict") or "PROCEDURAL_OR_NEUTRAL")
+        domain_val = str(item.get("domain") or "other_outside_scope")
+
+        outcome_display, result_outcome, vote_context_note, pro_vote = _classify_bill_outcome(
+            item_id=item_id,
+            item_type=item_type,
+            bill_status=bill_status,
+            verdict=verdict_val,
+            pro_vote=pro_vote,
+            raw_outcome=outcome,
+        )
+        outcome_label = outcome_display
 
         cit = item.get("citations") or {}
         aph_bill_url = str(cit.get("aph_bill_url") or db_div.get("aph_bill_url") or "").strip()
@@ -556,13 +714,12 @@ def build_bills_spotlight() -> Dict[str, Any]:
             p: {k: v for k, v in counts.items() if v > 0}
             for p, counts in sorted(party_breakdown.items(), key=lambda kv: (-sum(kv[1].values()), kv[0]))
         }
-        verdict_val = str(item.get("verdict") or "PROCEDURAL_OR_NEUTRAL")
-        domain_val = str(item.get("domain") or "other_outside_scope")
 
         bill_obj: Dict[str, Any] = {
             "id": item_id,
             "item_type": item_type,
             "bill_id": bill_id,
+            "bill_status": bill_status,
             "title": _clean_text(item["title"]),
             "short_title": _clean_text(short_title),
             "stage": stage,
@@ -575,6 +732,9 @@ def build_bills_spotlight() -> Dict[str, Any]:
             "pro_abundance_vote": pro_vote,
             "outcome": outcome,
             "outcome_label": outcome_label,
+            "outcome_display": outcome_display,
+            "result_outcome": result_outcome,
+            "vote_context_note": _clean_text(vote_context_note),
             "plain_summary": _clean_text(item.get("plain_summary") or ""),
             "question_plain": _clean_text(question_plain),
             "reasoning": _clean_text(item.get("reasoning") or ""),
@@ -656,10 +816,21 @@ def build_bills_spotlight() -> Dict[str, Any]:
             "bills": compact_bills,
         }
 
-    # Exact verdict counts across all 48 items
+    # Exact verdict and result_outcome counts across all 48 items
     vc = {"PRO_ABUNDANCE": 0, "ANTI_ABUNDANCE": 0, "MIXED_TRADEOFF": 0, "PROCEDURAL_OR_NEUTRAL": 0}
+    roc = {"good": 0, "bad": 0, "mixed": 0, "neutral": 0}
     for b in spotlight_bills:
         vc[b["verdict"]] = vc.get(b["verdict"], 0) + 1
+        roc[b["result_outcome"]] = roc.get(b["result_outcome"], 0) + 1
+
+    # Hard invariants (#559 Rule 8)
+    for b in spotlight_bills:
+        if b["verdict"] in ("PRO_ABUNDANCE", "ANTI_ABUNDANCE"):
+            assert b["result_outcome"] in ("good", "bad"), f"Missing good/bad border on {b['id']}: {b['result_outcome']}"
+        if b["bill_status"] in LAW_STATUSES:
+            assert b["outcome_display"] != "Voted down", f"Law bill displays plain Voted down: {b['id']}"
+        if b["id"] in ("s1518", "r7500"):
+            assert b["outcome_display"] != "Passed", f"Stalled/deferred bill displays Passed: {b['id']}"
 
     payload: Dict[str, Any] = {
         "generated_at": utc_now_iso(),
@@ -678,6 +849,7 @@ def build_bills_spotlight() -> Dict[str, Any]:
             "anti_abundance_count": vc["ANTI_ABUNDANCE"],
             "mixed_tradeoff_count": vc["MIXED_TRADEOFF"],
             "neutral_count": vc["PROCEDURAL_OR_NEUTRAL"],
+            "result_outcome_counts": roc,
         },
         "methodology_note": _clean_text(METHODOLOGY_NOTE),
         "absent_from_floor_gaps": absent_from_floor_gaps,
@@ -687,7 +859,7 @@ def build_bills_spotlight() -> Dict[str, Any]:
 
     # Verify zero em-dashes in our prose fields
     for b in spotlight_bills:
-        for fld in ("title", "short_title", "plain_summary", "question_plain", "reasoning"):
+        for fld in ("title", "short_title", "plain_summary", "question_plain", "reasoning", "outcome_display", "vote_context_note"):
             if "—" in b[fld] or "–" in b[fld]:
                 raise AssertionError(f"Dash found in {b['id']}.{fld}: {b[fld]}")
 
@@ -702,7 +874,7 @@ def build_bills_spotlight() -> Dict[str, Any]:
     print(
         f"[bills_spotlight] Items: {spotlight_total} (bills={payload['window']['reviewed_bills_count']}, "
         f"motions={payload['window']['reviewed_motions_count']}), scored={scored_total}, "
-        f"verdicts={vc}, divisions={len(by_division_key)}"
+        f"verdicts={vc}, result_outcomes={roc}, divisions={len(by_division_key)}"
     )
     return payload
 
