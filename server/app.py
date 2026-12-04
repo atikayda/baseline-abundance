@@ -504,6 +504,15 @@ class BaselineAbundanceHandler(SimpleHTTPRequestHandler):
                     "stats": {},
                 },
             )
+        if path in ("/api/parliament-semantic-review", "/data/parliament_semantic_review.json"):
+            return self._serve_optional_json(
+                DATA_DIR / "parliament_semantic_review.json",
+                fallback={
+                    "available": False,
+                    "bills": [],
+                    "substantive_non_bill_motions": [],
+                },
+            )
         if path.startswith("/api/subdivision/"):
             div_key = urllib.parse.unquote(path[len("/api/subdivision/"):]).strip().lower().strip("/")
             return self._handle_subdivision(div_key)
@@ -545,6 +554,7 @@ class BaselineAbundanceHandler(SimpleHTTPRequestHandler):
                 "pay_gaps": (DATA_DIR / "pay_gaps.json").exists(),
                 "pay_gaps_directory": (DATA_DIR / "pay_gaps_directory.json").exists(),
                 "stats_registry": (DATA_DIR / "stats_registry.json").exists(),
+                "parliament_semantic_review": (DATA_DIR / "parliament_semantic_review.json").exists(),
             }
             return self.send_json({
                 "ok": True,

@@ -5,12 +5,13 @@
     "total_substantive_non_bill_motions": 9,
     "total_items_reviewed": 48,
     "total_house_divisions_2026": 199,
-    "procedural_divisions_excluded": 52,
+    "procedural_divisions_excluded": 51,
     "substantive_divisions_reviewed": 148,
     "total_verbatim_quotes": 170,
     "aph_bill_urls_verified": 39,
     "explanatory_memorandum_urls_verified": 39,
-    "bills_digest_urls_verified": 32
+    "bills_digest_urls_verified": 32,
+    "reconciliation_note": "148 unique substantive divisions (139 on 39 voted bills + 9 substantive non-bill motions) + 51 procedural/gag/adjournment divisions = 199 total 2026 House divisions. Reconciled 2026-09-09 div 2 (r7414 Lindsay amendment), which raw pre-division lookback had counted as procedural."
   },
   "verdict_counts": {
     "all_items": {

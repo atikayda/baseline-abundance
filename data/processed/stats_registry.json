@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-04T01:40:56Z",
-  "stat_count": 173,
-  "dataset_count": 23,
+  "generated_at": "2026-12-04T06:24:30Z",
+  "stat_count": 182,
+  "dataset_count": 24,
   "datasets": {
     "housing_living_floor": {
       "api_url": "/api/housing-living-floor",
@@ -186,6 +186,14 @@
       "source_url": "https://www.abs.gov.au/census",
       "as_of": "2021 Census",
       "pipeline_script": "pipeline/ingest_physical_housing.py"
+    },
+    "parliament_semantic_review": {
+      "api_url": "/api/parliament-semantic-review",
+      "file": "parliament_semantic_review.json",
+      "source": "Parliament of Australia APH Bills Register, Explanatory Memoranda & Hansard Semantic Audit",
+      "source_url": "https://www.aph.gov.au/Parliamentary_Business/Bills_Legislation",
+      "as_of": "2026-12-04",
+      "pipeline_script": "pipeline/build_parliament_dossier.py"
     }
   },
   "stats": {
@@ -4286,24 +4294,24 @@
       "pipeline_script": "pipeline/ingest_health_env_integrity.py"
     },
     "parliament.spotlight_defeated_count": {
-      "label": "Spotlight cost-of-living and integrity votes defeated",
-      "value": 7,
-      "display": "7 of 10",
-      "formula": "Count of Spotlight House Divisions Recorded as Defeated (vs. Passed)",
-      "calculation": "7 defeated + 3 passed = 10 spotlight divisions",
+      "label": "2026 reviewed House bills and motions defeated on primary division",
+      "value": 31,
+      "display": "31 of 48",
+      "formula": "Count of Reviewed 2026 Primary Divisions Recorded as Defeated (vs. Passed)",
+      "calculation": "31 defeated + 17 passed = 48 reviewed 2026 bills and policy motions",
       "inputs": [
         {
-          "label": "Defeated spotlight divisions",
-          "value": "7",
+          "label": "Defeated primary divisions",
+          "value": "31",
           "dataset": "bills_spotlight.json"
         },
         {
-          "label": "Passed spotlight divisions",
-          "value": "3",
+          "label": "Passed primary divisions",
+          "value": "17",
           "dataset": "bills_spotlight.json"
         }
       ],
-      "scope_note": "Tracks 10 selected contested divisions in the current 40-sitting-day House of Representatives window; bills passing on the voices without a division are excluded.",
+      "scope_note": "Covers all 39 voted 2026 House bills and 9 substantive non-bill motions (48 items total) across the indexed 40-sitting-day window; bills passing on the voices without a division are excluded.",
       "source": "Parliament of Australia Hansard / OpenAustralia XML",
       "source_url": "https://www.aph.gov.au/Parliamentary_Business/Bills_Legislation",
       "as_of": "2026-05-27 to 2026-11-26",
@@ -4340,10 +4348,10 @@
     },
     "parliament.substantive_divisions": {
       "label": "Substantive bill and policy divisions in 2026 House window",
-      "value": 147,
-      "display": "147",
+      "value": 148,
+      "display": "148",
       "formula": "Total House Divisions - Procedural, Gag, Closure & Adjournment Divisions",
-      "calculation": "199 total House divisions - 52 procedural divisions = 147 unique substantive divisions (148 bill-level rows including 1 shared companion-bill vote)",
+      "calculation": "199 total House divisions - 51 procedural divisions = 148 unique substantive divisions (139 on 39 voted bills + 9 substantive non-bill motions)",
       "inputs": [
         {
           "label": "Total House divisions indexed",
@@ -4352,11 +4360,11 @@
         },
         {
           "label": "Procedural / gag / adjournment divisions excluded",
-          "value": "52",
+          "value": "51",
           "dataset": "parliament_semantic_review.json"
         },
         {
-          "label": "Bill-level substantive division rows audited",
+          "label": "Unique substantive divisions verified",
           "value": "148",
           "dataset": "parliament_semantic_review.json"
         }
@@ -4369,14 +4377,14 @@
     },
     "parliament.procedural_divisions": {
       "label": "Procedural, gag, closure, and adjournment divisions in 2026 House window",
-      "value": 52,
-      "display": "52",
+      "value": 51,
+      "display": "51",
       "formula": "Count of Pure Procedural, Gag, Closure, Business-Rearrangement & Adjournment Divisions",
-      "calculation": "52 procedural divisions out of 199 total House divisions (26.1%)",
+      "calculation": "51 procedural divisions out of 199 total House divisions (25.6%)",
       "inputs": [
         {
           "label": "Procedural / gag / adjournment divisions",
-          "value": "52",
+          "value": "51",
           "dataset": "parliament_semantic_review.json"
         },
         {
@@ -4388,6 +4396,222 @@
       "scope_note": "Includes closure ('question be now put'), gag ('member be no longer heard'), standing-order suspensions, business rearrangements, and pure adjournment votes.",
       "source": "Parliament of Australia Hansard / OpenAustralia XML",
       "source_url": "https://www.aph.gov.au/Parliamentary_Business/Hansard",
+      "as_of": "2026-05-27 to 2026-11-26",
+      "pipeline_script": "pipeline/build_parliament_dossier.py"
+    },
+    "parliament.reviewed_bills_count": {
+      "label": "Voted 2026 House bills semantically read and audited",
+      "value": 39,
+      "display": "39",
+      "formula": "Count of All 2026 House Bills With At Least One Recorded Division",
+      "calculation": "39 voted 2026 bills read from official APH summaries, Explanatory Memoranda, and Hansard speeches",
+      "inputs": [
+        {
+          "label": "Voted 2026 House bills reviewed",
+          "value": "39",
+          "dataset": "parliament_semantic_review.json"
+        }
+      ],
+      "scope_note": "Covers 100% of bills that reached a formal House division in the 40-sitting-day 2026 window.",
+      "source": "Parliament of Australia APH Bills Register & Hansard",
+      "source_url": "https://www.aph.gov.au/Parliamentary_Business/Bills_Legislation",
+      "as_of": "2026-05-27 to 2026-11-26",
+      "pipeline_script": "pipeline/build_parliament_dossier.py"
+    },
+    "parliament.reviewed_motions_count": {
+      "label": "Substantive 2026 non-bill policy motions read and audited",
+      "value": 9,
+      "display": "9",
+      "formula": "Count of Substantive Non-Bill House Motions (Censures, Disallowances, Committee & Senate Messages)",
+      "calculation": "9 substantive non-bill policy motions read verbatim from Hansard XML",
+      "inputs": [
+        {
+          "label": "Substantive non-bill motions reviewed",
+          "value": "9",
+          "dataset": "parliament_semantic_review.json"
+        }
+      ],
+      "scope_note": "Excludes pure procedural closure, gag, suspension, and adjournment divisions.",
+      "source": "Parliament of Australia Hansard / OpenAustralia XML",
+      "source_url": "https://www.aph.gov.au/Parliamentary_Business/Hansard",
+      "as_of": "2026-05-27 to 2026-11-26",
+      "pipeline_script": "pipeline/build_parliament_dossier.py"
+    },
+    "parliament.reviewed_items_total": {
+      "label": "Total 2026 House bills and policy motions read and audited",
+      "value": 48,
+      "display": "48",
+      "formula": "Reviewed Voted Bills + Reviewed Substantive Non-Bill Motions",
+      "calculation": "39 voted bills + 9 substantive motions = 48 items (148 unique substantive divisions)",
+      "inputs": [
+        {
+          "label": "Voted 2026 bills",
+          "value": "39",
+          "dataset": "parliament_semantic_review.json"
+        },
+        {
+          "label": "Substantive non-bill motions",
+          "value": "9",
+          "dataset": "parliament_semantic_review.json"
+        }
+      ],
+      "scope_note": "Represents 100% of substantive 2026 House of Representatives legislative and policy items that went to a formal roll-call vote.",
+      "source": "Parliament of Australia APH Bills Register & Hansard",
+      "source_url": "https://www.aph.gov.au/Parliamentary_Business/Bills_Legislation",
+      "as_of": "2026-05-27 to 2026-11-26",
+      "pipeline_script": "pipeline/build_parliament_dossier.py"
+    },
+    "parliament.pro_abundance_items_count": {
+      "label": "Reviewed 2026 bills and motions rated pro-abundance",
+      "value": 22,
+      "display": "22",
+      "formula": "Count of Reviewed 2026 Items Rated PRO_ABUNDANCE",
+      "calculation": "22 pro-abundance items out of 48 reviewed (45.8%)",
+      "inputs": [
+        {
+          "label": "Pro-abundance items",
+          "value": "22",
+          "dataset": "parliament_semantic_review.json"
+        },
+        {
+          "label": "Total items reviewed",
+          "value": "48",
+          "dataset": "parliament_semantic_review.json"
+        }
+      ],
+      "scope_note": "Measures that expand everyday living standards, fair taxes, public health, housing supply, or democratic oversight.",
+      "source": "Parliament of Australia APH Bills Register & Hansard",
+      "source_url": "https://www.aph.gov.au/Parliamentary_Business/Bills_Legislation",
+      "as_of": "2026-05-27 to 2026-11-26",
+      "pipeline_script": "pipeline/build_parliament_dossier.py"
+    },
+    "parliament.anti_abundance_items_count": {
+      "label": "Reviewed 2026 bills and motions rated anti-abundance",
+      "value": 5,
+      "display": "5",
+      "formula": "Count of Reviewed 2026 Items Rated ANTI_ABUNDANCE",
+      "calculation": "5 anti-abundance items out of 48 reviewed (10.4%)",
+      "inputs": [
+        {
+          "label": "Anti-abundance items",
+          "value": "5",
+          "dataset": "parliament_semantic_review.json"
+        },
+        {
+          "label": "Total items reviewed",
+          "value": "48",
+          "dataset": "parliament_semantic_review.json"
+        }
+      ],
+      "scope_note": "Measures that raise flat costs on everyday Australians, weaken anti-corruption or electoral oversight, or cancel environmental protections.",
+      "source": "Parliament of Australia APH Bills Register & Hansard",
+      "source_url": "https://www.aph.gov.au/Parliamentary_Business/Bills_Legislation",
+      "as_of": "2026-05-27 to 2026-11-26",
+      "pipeline_script": "pipeline/build_parliament_dossier.py"
+    },
+    "parliament.mixed_tradeoff_items_count": {
+      "label": "Reviewed 2026 bills and motions rated mixed trade-off",
+      "value": 15,
+      "display": "15",
+      "formula": "Count of Reviewed 2026 Items Rated MIXED_TRADEOFF",
+      "calculation": "15 mixed trade-off items out of 48 reviewed (31.2%)",
+      "inputs": [
+        {
+          "label": "Mixed trade-off items",
+          "value": "15",
+          "dataset": "parliament_semantic_review.json"
+        },
+        {
+          "label": "Total items reviewed",
+          "value": "48",
+          "dataset": "parliament_semantic_review.json"
+        }
+      ],
+      "scope_note": "Items bundling household benefits with notable carve-outs, corporate concessions, or rejected strengthening amendments.",
+      "source": "Parliament of Australia APH Bills Register & Hansard",
+      "source_url": "https://www.aph.gov.au/Parliamentary_Business/Bills_Legislation",
+      "as_of": "2026-05-27 to 2026-11-26",
+      "pipeline_script": "pipeline/build_parliament_dossier.py"
+    },
+    "parliament.neutral_items_count": {
+      "label": "Reviewed 2026 bills and motions rated neutral or outside scope",
+      "value": 6,
+      "display": "6",
+      "formula": "Count of Reviewed 2026 Items Rated PROCEDURAL_OR_NEUTRAL",
+      "calculation": "6 neutral or procedural items out of 48 reviewed (12.5%)",
+      "inputs": [
+        {
+          "label": "Neutral or outside-scope items",
+          "value": "6",
+          "dataset": "parliament_semantic_review.json"
+        },
+        {
+          "label": "Total items reviewed",
+          "value": "48",
+          "dataset": "parliament_semantic_review.json"
+        }
+      ],
+      "scope_note": "Technical statute cleanups, routine supply bills, or symbolic partisan motions with no direct policy change.",
+      "source": "Parliament of Australia APH Bills Register & Hansard",
+      "source_url": "https://www.aph.gov.au/Parliamentary_Business/Bills_Legislation",
+      "as_of": "2026-05-27 to 2026-11-26",
+      "pipeline_script": "pipeline/build_parliament_dossier.py"
+    },
+    "parliament.scored_abundance_items_count": {
+      "label": "2026 primary divisions with clear pro-abundance or anti-abundance alignment",
+      "value": 32,
+      "display": "32",
+      "formula": "Count of Reviewed Items Whose Primary Division Has Clear Aye or No Pro-Abundance Direction",
+      "calculation": "32 clearly directional votes out of 48 reviewed 2026 items (used for per-MP pro-abundance alignment scores)",
+      "inputs": [
+        {
+          "label": "Clearly scored directional items",
+          "value": "32",
+          "dataset": "bills_spotlight.json"
+        },
+        {
+          "label": "Total reviewed items",
+          "value": "48",
+          "dataset": "bills_spotlight.json"
+        }
+      ],
+      "scope_note": "Scores Aye on pro-abundance votes and No on anti-abundance votes so disallowances and loopholes never invert MP alignment.",
+      "source": "Parliament of Australia APH Bills Register & Hansard",
+      "source_url": "https://www.aph.gov.au/Parliamentary_Business/Bills_Legislation",
+      "as_of": "2026-05-27 to 2026-11-26",
+      "pipeline_script": "pipeline/build_bills_spotlight.py"
+    },
+    "parliament.keyword_failure_rate_pct": {
+      "label": "Share of 2026 bills and motions misclassified or partially missed by keyword matching",
+      "value": 70.8,
+      "display": "70.8%",
+      "formula": "(Failed or Partially Missed Items / Total Reviewed Items) x 100",
+      "calculation": "(34 / 48) x 100 = 70.8% (only 14 of 48 cleanly accurate)",
+      "inputs": [
+        {
+          "label": "False positives",
+          "value": "8",
+          "dataset": "parliament_semantic_review.json"
+        },
+        {
+          "label": "False negatives",
+          "value": "3",
+          "dataset": "parliament_semantic_review.json"
+        },
+        {
+          "label": "Polarity inversions",
+          "value": "6",
+          "dataset": "parliament_semantic_review.json"
+        },
+        {
+          "label": "Partial misses",
+          "value": "17",
+          "dataset": "parliament_semantic_review.json"
+        }
+      ],
+      "scope_note": "Demonstrates why every voted bill and policy motion is read directly from official APH summaries and Hansard speeches instead of relying on heading keywords.",
+      "source": "openabundance.au Semantic Parliamentary Audit",
+      "source_url": "https://www.aph.gov.au/Parliamentary_Business/Bills_Legislation",
       "as_of": "2026-05-27 to 2026-11-26",
       "pipeline_script": "pipeline/build_parliament_dossier.py"
     },
@@ -4465,14 +4689,14 @@
     },
     "parliament.datasets_tracked": {
       "label": "Primary public datasets tracked on openabundance.au",
-      "value": 31,
-      "display": "31",
+      "value": 32,
+      "display": "32",
       "formula": "Count of Processed Official Government JSON Datasets Served and Health-Checked",
-      "calculation": "31 primary datasets registered (including live stats_registry.json) across 62 interactive electorate map layers",
+      "calculation": "32 primary datasets registered (including live stats_registry.json) across 62 interactive electorate map layers",
       "inputs": [
         {
           "label": "Tracked datasets",
-          "value": "31",
+          "value": "32",
           "dataset": "stats_registry.json"
         },
         {

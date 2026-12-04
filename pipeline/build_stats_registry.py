@@ -151,6 +151,10 @@ def build_datasets_metadata() -> Dict[str, Dict[str, str]]:
          "ABS Census 2021 Housing Tenure, Rent & Mortgage Stress by Electorate",
          "https://www.abs.gov.au/census",
          lambda d: "2021 Census"),
+        ("parliament_semantic_review", "/api/parliament-semantic-review", "parliament_semantic_review.json",
+         "Parliament of Australia APH Bills Register, Explanatory Memoranda & Hansard Semantic Audit",
+         "https://www.aph.gov.au/Parliamentary_Business/Bills_Legislation",
+         lambda d: d.get("generated_at", "")[:10]),
     ]
 
     datasets: Dict[str, Dict[str, str]] = {}
@@ -2381,20 +2385,20 @@ def build_registry() -> Dict[str, Any]:
     # ------------------------------------------------------------------
     bs_bills = bs["spotlight_bills"]
     defeated = sum(1 for b in bs_bills if str(b.get("outcome", "")).lower() == "defeated")
-    passed = sum(1 for b in bs_bills if str(b.get("outcome", "")).lower() == "passed")
+    passed = sum(1 for b in bs_bills if str(b.get("outcome", "")).lower() in ("passed", "amended"))
     spot_tot = len(bs_bills)
 
     stats["parliament.spotlight_defeated_count"] = make_stat(
-        label="Spotlight cost-of-living and integrity votes defeated",
+        label="2026 reviewed House bills and motions defeated on primary division",
         value=defeated,
         display=f"{defeated} of {spot_tot}",
-        formula="Count of Spotlight House Divisions Recorded as Defeated (vs. Passed)",
-        calculation=f"{defeated} defeated + {passed} passed = {spot_tot} spotlight divisions",
+        formula="Count of Reviewed 2026 Primary Divisions Recorded as Defeated (vs. Passed)",
+        calculation=f"{defeated} defeated + {passed} passed = {spot_tot} reviewed 2026 bills and policy motions",
         inputs=[
-            {"label": "Defeated spotlight divisions", "value": str(defeated), "dataset": "bills_spotlight.json"},
-            {"label": "Passed spotlight divisions", "value": str(passed), "dataset": "bills_spotlight.json"},
+            {"label": "Defeated primary divisions", "value": str(defeated), "dataset": "bills_spotlight.json"},
+            {"label": "Passed primary divisions", "value": str(passed), "dataset": "bills_spotlight.json"},
         ],
-        scope_note="Tracks 10 selected contested divisions in the current 40-sitting-day House of Representatives window; bills passing on the voices without a division are excluded.",
+        scope_note="Covers all 39 voted 2026 House bills and 9 substantive non-bill motions (48 items total) across the indexed 40-sitting-day window; bills passing on the voices without a division are excluded.",
         source="Parliament of Australia Hansard / OpenAustralia XML",
         source_url="https://www.aph.gov.au/Parliamentary_Business/Bills_Legislation",
         as_of=f"{bs['window']['earliest_date']} to {bs['window']['latest_date']}",
@@ -2420,19 +2424,23 @@ def build_registry() -> Dict[str, Any]:
 
     sem_rev = load_json("parliament_semantic_review.json")
     sem_cov = sem_rev["coverage"]
+    sem_vc = sem_rev["verdict_counts"]["all_items"]
+    sem_kw = sem_rev["keyword_audit_summary"]
     proc_divs = int(sem_cov["procedural_divisions_excluded"])
-    subst_divs = tot_house_divs - proc_divs
-    sem_bill_rows = int(sem_cov["substantive_divisions_reviewed"])
+    subst_divs = int(sem_cov["substantive_divisions_reviewed"])
+    if subst_divs + proc_divs != tot_house_divs:
+        raise ValueError(f"Division reconciliation mismatch: {subst_divs} + {proc_divs} != {tot_house_divs}")
+
     stats["parliament.substantive_divisions"] = make_stat(
         label="Substantive bill and policy divisions in 2026 House window",
         value=subst_divs,
         display=fmt_int(subst_divs),
         formula="Total House Divisions - Procedural, Gag, Closure & Adjournment Divisions",
-        calculation=f"{tot_house_divs} total House divisions - {proc_divs} procedural divisions = {subst_divs} unique substantive divisions ({sem_bill_rows} bill-level rows including 1 shared companion-bill vote)",
+        calculation=f"{tot_house_divs} total House divisions - {proc_divs} procedural divisions = {subst_divs} unique substantive divisions (139 on 39 voted bills + 9 substantive non-bill motions)",
         inputs=[
             {"label": "Total House divisions indexed", "value": fmt_int(tot_house_divs), "dataset": "direct_votes.json"},
             {"label": "Procedural / gag / adjournment divisions excluded", "value": fmt_int(proc_divs), "dataset": "parliament_semantic_review.json"},
-            {"label": "Bill-level substantive division rows audited", "value": fmt_int(sem_bill_rows), "dataset": "parliament_semantic_review.json"},
+            {"label": "Unique substantive divisions verified", "value": fmt_int(subst_divs), "dataset": "parliament_semantic_review.json"},
         ],
         scope_note="Counts unique 2026 House roll-call divisions on bill readings, amendments, or substantive motions after removing procedural gag, closure, suspension, and adjournment votes.",
         source="Parliament of Australia Hansard / OpenAustralia XML",
@@ -2454,6 +2462,161 @@ def build_registry() -> Dict[str, Any]:
         source="Parliament of Australia Hansard / OpenAustralia XML",
         source_url="https://www.aph.gov.au/Parliamentary_Business/Hansard",
         as_of=f"{dv['window']['earliest_date']} to {dv['window']['latest_date']}",
+    )
+
+    rev_bills_n = int(sem_cov["total_voted_bills"])
+    rev_motions_n = int(sem_cov["total_substantive_non_bill_motions"])
+    rev_total_n = int(sem_cov["total_items_reviewed"])
+    pro_n = int(sem_vc["PRO_ABUNDANCE"])
+    anti_n = int(sem_vc["ANTI_ABUNDANCE"])
+    mixed_n = int(sem_vc["MIXED_TRADEOFF"])
+    neutral_n = int(sem_vc["PROCEDURAL_OR_NEUTRAL"])
+    scored_n = int(bs["window"]["scored_pro_abundance_items"])
+    kw_fail_pct = float(sem_kw["failure_rate_pct"])
+    sem_as_of = f"{bs['window']['earliest_date']} to {bs['window']['latest_date']}"
+
+    stats["parliament.reviewed_bills_count"] = make_stat(
+        label="Voted 2026 House bills semantically read and audited",
+        value=rev_bills_n,
+        display=fmt_int(rev_bills_n),
+        formula="Count of All 2026 House Bills With At Least One Recorded Division",
+        calculation=f"{rev_bills_n} voted 2026 bills read from official APH summaries, Explanatory Memoranda, and Hansard speeches",
+        inputs=[
+            {"label": "Voted 2026 House bills reviewed", "value": fmt_int(rev_bills_n), "dataset": "parliament_semantic_review.json"},
+        ],
+        scope_note="Covers 100% of bills that reached a formal House division in the 40-sitting-day 2026 window.",
+        source="Parliament of Australia APH Bills Register & Hansard",
+        source_url="https://www.aph.gov.au/Parliamentary_Business/Bills_Legislation",
+        as_of=sem_as_of,
+    )
+
+    stats["parliament.reviewed_motions_count"] = make_stat(
+        label="Substantive 2026 non-bill policy motions read and audited",
+        value=rev_motions_n,
+        display=fmt_int(rev_motions_n),
+        formula="Count of Substantive Non-Bill House Motions (Censures, Disallowances, Committee & Senate Messages)",
+        calculation=f"{rev_motions_n} substantive non-bill policy motions read verbatim from Hansard XML",
+        inputs=[
+            {"label": "Substantive non-bill motions reviewed", "value": fmt_int(rev_motions_n), "dataset": "parliament_semantic_review.json"},
+        ],
+        scope_note="Excludes pure procedural closure, gag, suspension, and adjournment divisions.",
+        source="Parliament of Australia Hansard / OpenAustralia XML",
+        source_url="https://www.aph.gov.au/Parliamentary_Business/Hansard",
+        as_of=sem_as_of,
+    )
+
+    stats["parliament.reviewed_items_total"] = make_stat(
+        label="Total 2026 House bills and policy motions read and audited",
+        value=rev_total_n,
+        display=fmt_int(rev_total_n),
+        formula="Reviewed Voted Bills + Reviewed Substantive Non-Bill Motions",
+        calculation=f"{rev_bills_n} voted bills + {rev_motions_n} substantive motions = {rev_total_n} items ({subst_divs} unique substantive divisions)",
+        inputs=[
+            {"label": "Voted 2026 bills", "value": fmt_int(rev_bills_n), "dataset": "parliament_semantic_review.json"},
+            {"label": "Substantive non-bill motions", "value": fmt_int(rev_motions_n), "dataset": "parliament_semantic_review.json"},
+        ],
+        scope_note="Represents 100% of substantive 2026 House of Representatives legislative and policy items that went to a formal roll-call vote.",
+        source="Parliament of Australia APH Bills Register & Hansard",
+        source_url="https://www.aph.gov.au/Parliamentary_Business/Bills_Legislation",
+        as_of=sem_as_of,
+    )
+
+    stats["parliament.pro_abundance_items_count"] = make_stat(
+        label="Reviewed 2026 bills and motions rated pro-abundance",
+        value=pro_n,
+        display=fmt_int(pro_n),
+        formula="Count of Reviewed 2026 Items Rated PRO_ABUNDANCE",
+        calculation=f"{pro_n} pro-abundance items out of {rev_total_n} reviewed ({round((pro_n / rev_total_n) * 100.0, 1)}%)",
+        inputs=[
+            {"label": "Pro-abundance items", "value": fmt_int(pro_n), "dataset": "parliament_semantic_review.json"},
+            {"label": "Total items reviewed", "value": fmt_int(rev_total_n), "dataset": "parliament_semantic_review.json"},
+        ],
+        scope_note="Measures that expand everyday living standards, fair taxes, public health, housing supply, or democratic oversight.",
+        source="Parliament of Australia APH Bills Register & Hansard",
+        source_url="https://www.aph.gov.au/Parliamentary_Business/Bills_Legislation",
+        as_of=sem_as_of,
+    )
+
+    stats["parliament.anti_abundance_items_count"] = make_stat(
+        label="Reviewed 2026 bills and motions rated anti-abundance",
+        value=anti_n,
+        display=fmt_int(anti_n),
+        formula="Count of Reviewed 2026 Items Rated ANTI_ABUNDANCE",
+        calculation=f"{anti_n} anti-abundance items out of {rev_total_n} reviewed ({round((anti_n / rev_total_n) * 100.0, 1)}%)",
+        inputs=[
+            {"label": "Anti-abundance items", "value": fmt_int(anti_n), "dataset": "parliament_semantic_review.json"},
+            {"label": "Total items reviewed", "value": fmt_int(rev_total_n), "dataset": "parliament_semantic_review.json"},
+        ],
+        scope_note="Measures that raise flat costs on everyday Australians, weaken anti-corruption or electoral oversight, or cancel environmental protections.",
+        source="Parliament of Australia APH Bills Register & Hansard",
+        source_url="https://www.aph.gov.au/Parliamentary_Business/Bills_Legislation",
+        as_of=sem_as_of,
+    )
+
+    stats["parliament.mixed_tradeoff_items_count"] = make_stat(
+        label="Reviewed 2026 bills and motions rated mixed trade-off",
+        value=mixed_n,
+        display=fmt_int(mixed_n),
+        formula="Count of Reviewed 2026 Items Rated MIXED_TRADEOFF",
+        calculation=f"{mixed_n} mixed trade-off items out of {rev_total_n} reviewed ({round((mixed_n / rev_total_n) * 100.0, 1)}%)",
+        inputs=[
+            {"label": "Mixed trade-off items", "value": fmt_int(mixed_n), "dataset": "parliament_semantic_review.json"},
+            {"label": "Total items reviewed", "value": fmt_int(rev_total_n), "dataset": "parliament_semantic_review.json"},
+        ],
+        scope_note="Items bundling household benefits with notable carve-outs, corporate concessions, or rejected strengthening amendments.",
+        source="Parliament of Australia APH Bills Register & Hansard",
+        source_url="https://www.aph.gov.au/Parliamentary_Business/Bills_Legislation",
+        as_of=sem_as_of,
+    )
+
+    stats["parliament.neutral_items_count"] = make_stat(
+        label="Reviewed 2026 bills and motions rated neutral or outside scope",
+        value=neutral_n,
+        display=fmt_int(neutral_n),
+        formula="Count of Reviewed 2026 Items Rated PROCEDURAL_OR_NEUTRAL",
+        calculation=f"{neutral_n} neutral or procedural items out of {rev_total_n} reviewed ({round((neutral_n / rev_total_n) * 100.0, 1)}%)",
+        inputs=[
+            {"label": "Neutral or outside-scope items", "value": fmt_int(neutral_n), "dataset": "parliament_semantic_review.json"},
+            {"label": "Total items reviewed", "value": fmt_int(rev_total_n), "dataset": "parliament_semantic_review.json"},
+        ],
+        scope_note="Technical statute cleanups, routine supply bills, or symbolic partisan motions with no direct policy change.",
+        source="Parliament of Australia APH Bills Register & Hansard",
+        source_url="https://www.aph.gov.au/Parliamentary_Business/Bills_Legislation",
+        as_of=sem_as_of,
+    )
+
+    stats["parliament.scored_abundance_items_count"] = make_stat(
+        label="2026 primary divisions with clear pro-abundance or anti-abundance alignment",
+        value=scored_n,
+        display=fmt_int(scored_n),
+        formula="Count of Reviewed Items Whose Primary Division Has Clear Aye or No Pro-Abundance Direction",
+        calculation=f"{scored_n} clearly directional votes out of {rev_total_n} reviewed 2026 items (used for per-MP pro-abundance alignment scores)",
+        inputs=[
+            {"label": "Clearly scored directional items", "value": fmt_int(scored_n), "dataset": "bills_spotlight.json"},
+            {"label": "Total reviewed items", "value": fmt_int(rev_total_n), "dataset": "bills_spotlight.json"},
+        ],
+        scope_note="Scores Aye on pro-abundance votes and No on anti-abundance votes so disallowances and loopholes never invert MP alignment.",
+        source="Parliament of Australia APH Bills Register & Hansard",
+        source_url="https://www.aph.gov.au/Parliamentary_Business/Bills_Legislation",
+        as_of=sem_as_of,
+    )
+
+    stats["parliament.keyword_failure_rate_pct"] = make_stat(
+        label="Share of 2026 bills and motions misclassified or partially missed by keyword matching",
+        value=kw_fail_pct,
+        display=fmt_pct(kw_fail_pct, 1),
+        formula="(Failed or Partially Missed Items / Total Reviewed Items) x 100",
+        calculation=f"({sem_kw['failed_or_incomplete_count']} / {sem_kw['total_items']}) x 100 = {fmt_pct(kw_fail_pct, 1)} (only {sem_kw['ACCURATE']} of {sem_kw['total_items']} cleanly accurate)",
+        inputs=[
+            {"label": "False positives", "value": str(sem_kw["FALSE_POSITIVE"]), "dataset": "parliament_semantic_review.json"},
+            {"label": "False negatives", "value": str(sem_kw["FALSE_NEGATIVE"]), "dataset": "parliament_semantic_review.json"},
+            {"label": "Polarity inversions", "value": str(sem_kw["POLARITY_INVERSION"]), "dataset": "parliament_semantic_review.json"},
+            {"label": "Partial misses", "value": str(sem_kw["PARTIAL_MISS"]), "dataset": "parliament_semantic_review.json"},
+        ],
+        scope_note="Demonstrates why every voted bill and policy motion is read directly from official APH summaries and Hansard speeches instead of relying on heading keywords.",
+        source="openabundance.au Semantic Parliamentary Audit",
+        source_url="https://www.aph.gov.au/Parliamentary_Business/Bills_Legislation",
+        as_of=sem_as_of,
     )
 
     gaps = bs["absent_from_floor_gaps"]

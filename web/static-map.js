@@ -1885,11 +1885,21 @@
       domain = computeDomain(valuesByKey, spec);
     }
 
+    function lookupSpotlightVote(rec, id) {
+      if (!rec || !id) return null;
+      if (rec.votes && rec.votes[id]) return rec.votes[id];
+      if (Array.isArray(rec.bills)) {
+        const hit = rec.bills.find((b) => b && b.id === id);
+        if (hit && hit.vote) return hit.vote;
+      }
+      return null;
+    }
+
     function fillForDivision(k) {
       if (billObj) {
         const rec = dataMap.bills_spotlight?.by_division_key?.[k];
         if (rec?.is_speaker) return SPOTLIGHT_VOTE_META.speaker.color;
-        const vote = rec?.votes?.[billObj.id];
+        const vote = lookupSpotlightVote(rec, billObj.id);
         return SPOTLIGHT_VOTE_META[vote]?.color || "#cbd5e1";
       }
       return colorForScaleValue(valuesByKey[k], spec.scale, domain, spec.logScale);
@@ -2043,7 +2053,7 @@
         const rec = dataMap.bills_spotlight?.by_division_key?.[divKey];
         if (rec?.is_speaker) valText = "Speaker of the House";
         else {
-          const code = rec?.votes?.[billObj.id];
+          const code = lookupSpotlightVote(rec, billObj.id);
           valText = SPOTLIGHT_VOTE_META[code]?.label || "No record";
         }
       } else {

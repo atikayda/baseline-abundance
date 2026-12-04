@@ -2100,7 +2100,7 @@ const MAP_LAYERS = [
   {
     id: "spotlight_bills_aye_pct",
     group: "Mobility, Health & Parliament",
-    name: "Parliamentary Votes: Recorded Aye %",
+    name: "Parliamentary Votes: Pro-Abundance %",
     shortName: "Parliamentary Votes",
     scale: "abundance",
     fixedDomain: { min: 0, mid: 50, max: 100 },
@@ -2108,12 +2108,14 @@ const MAP_LAYERS = [
     sourceLabel: "Official 2026 Parliament Vote Records (APH / OpenAustralia, CC BY-NC-ND 3.0 AU)",
     sourceUrl: "https://data.openaustralia.org/scrapedxml/representatives_debates/",
     description:
-      "How every House MP voted across 10 key 2026 bills and amendments touching everyday living costs, health, energy, and integrity. Pick a bill below to map all 150 seats by Aye, No, Sat out*, Absent, or Speaker.",
-    getUnit: () => (getActiveSpotlightBill() ? "5-category roll-call vote" : "% Aye across 10 bills"),
+      "How every House MP voted across 32 scored pro/anti-abundance 2026 bills and policy motions (out of 48 reviewed). Voting No on an Anti-Abundance bill counts positively. Pick any of the 48 bills or motions below to map all 150 seats.",
+    getUnit: () => (getActiveSpotlightBill() ? "5-category roll-call vote" : "% pro-abundance (32 scored votes)"),
     getValue(key) {
       const mp = state.billsSpotlight?.by_division_key?.[key];
-      if (!mp || mp.is_speaker || mp.aye_pct === null || mp.aye_pct === undefined) return null;
-      return Number(mp.aye_pct);
+      if (!mp || mp.is_speaker) return null;
+      const pct = mp.pro_abundance_pct !== undefined && mp.pro_abundance_pct !== null ? mp.pro_abundance_pct : mp.aye_pct;
+      if (pct === null || pct === undefined) return null;
+      return Number(pct);
     },
     formatValue(val) {
       if (val === null || val === undefined) return "—";
@@ -2210,6 +2212,87 @@ function getSpotlightBillById(rawId) {
 function getActiveSpotlightBill() {
   if (state.activeLayerId !== "spotlight_bills_aye_pct" || !state.activeSpotlightBillId) return null;
   return getSpotlightBillById(state.activeSpotlightBillId);
+}
+
+function getSpotlightBillTitle(b) {
+  return String(b?.short_title || b?.title || b?.bill_title || "2026 Bill");
+}
+
+function formatSpotlightOutcome(b) {
+  const raw = String(b?.outcome || b?.outcome_label || "").trim().toLowerCase();
+  if (raw === "passed") return "Passed";
+  if (raw === "amended") return "Amended";
+  return "Voted down";
+}
+
+function getSpotlightStanceMeta(b) {
+  const v = String(b?.verdict || "").toUpperCase();
+  const label = b?.stance_label || (
+    v === "PRO_ABUNDANCE"
+      ? "Pro-abundance"
+      : v === "ANTI_ABUNDANCE"
+        ? "Anti-abundance"
+        : v === "MIXED_TRADEOFF"
+          ? "Mixed trade-off"
+          : "Neutral / Outside scope"
+  );
+  if (v === "PRO_ABUNDANCE") {
+    return {
+      label,
+      cardBg: "#f3faf5",
+      cardBorder: "#bbf7d0",
+      leftBorder: "#15803d",
+      pillBg: "#dcfce7",
+      pillColor: "#166534",
+      pillBorder: "#86efac",
+    };
+  }
+  if (v === "ANTI_ABUNDANCE") {
+    return {
+      label,
+      cardBg: "#fdf4f4",
+      cardBorder: "#fecaca",
+      leftBorder: "#b91c1c",
+      pillBg: "#fee2e2",
+      pillColor: "#991b1b",
+      pillBorder: "#fca5a5",
+    };
+  }
+  if (v === "MIXED_TRADEOFF") {
+    return {
+      label,
+      cardBg: "#fefaf0",
+      cardBorder: "#fde68a",
+      leftBorder: "#b45309",
+      pillBg: "#fef3c7",
+      pillColor: "#92400e",
+      pillBorder: "#fcd34d",
+    };
+  }
+  return {
+    label,
+    cardBg: "#f8fafc",
+    cardBorder: "#e2e8f0",
+    leftBorder: "#64748b",
+    pillBg: "#f1f5f9",
+    pillColor: "#334155",
+    pillBorder: "#cbd5e1",
+  };
+}
+
+function getSpotlightVoteForDivision(bill, divKey) {
+  if (!bill || !divKey) return null;
+  if (bill.votes_by_division_key && bill.votes_by_division_key[divKey]) {
+    return bill.votes_by_division_key[divKey];
+  }
+  const mp = state.billsSpotlight?.by_division_key?.[divKey];
+  if (!mp) return null;
+  if (mp.votes && mp.votes[bill.id]) return mp.votes[bill.id];
+  if (Array.isArray(mp.bills)) {
+    const found = mp.bills.find((x) => x.id === bill.id);
+    if (found && found.vote) return found.vote;
+  }
+  return null;
 }
 
 function resolveCategoryId(raw) {
@@ -2453,8 +2536,14 @@ function resolveParliamentVoteUrl(primary, secondary) {
   const p = primary || {};
   const s = secondary || {};
   const candidate =
+    p.citations?.aph_bill_url ||
+    s.citations?.aph_bill_url ||
     p.aph_bill_url ||
     s.aph_bill_url ||
+    p.citations?.hansard_url ||
+    s.citations?.hansard_url ||
+    p.citations?.url ||
+    s.citations?.url ||
     p.hansard_url ||
     s.hansard_url ||
     p.openaustralia_url ||
@@ -3131,7 +3220,7 @@ function renderLayerInfoCard() {
     const bs = state.billsSpotlight;
     const gaps = bs?.absent_from_floor_gaps || {};
     if (!getActiveSpotlightBill()) {
-      extraNote = gaps.note || `Across all **199** recorded House divisions in 2026, **0** bills carried housing, supermarket pricing, or insurance affordability in their title (despite housing appearing in **14.5%** of **10,965** House speeches).`;
+      extraNote = gaps.note || `Across all **199** recorded House divisions in 2026, **0** divisions covered supermarket pricing, direct rent caps, or general home, car, or life insurance.`;
     }
     methodNote = bs?.methodology_note || "";
   }
@@ -3139,42 +3228,58 @@ function renderLayerInfoCard() {
   let spotlightSelectorHtml = "";
   if (layer.id === "spotlight_bills_aye_pct" && Array.isArray(state.billsSpotlight?.spotlight_bills) && state.billsSpotlight.spotlight_bills.length) {
     const bills = state.billsSpotlight.spotlight_bills;
+    const scoredTotal = Number(state.billsSpotlight?.window?.scored_pro_abundance_items || 32);
     const activeBill = getActiveSpotlightBill();
     const optsHtml = [
-      `<option value="" ${!activeBill ? "selected" : ""}>All ${bills.length} Spotlighted Bills (Overall Aye %)</option>`,
+      `<option value="" ${!activeBill ? "selected" : ""}>All ${scoredTotal} Scored Votes (Pro-Abundance % across ${bills.length} reviewed)</option>`,
       ...bills.map((b) => {
         const sel = activeBill && activeBill.id === b.id ? "selected" : "";
-        return `<option value="${escapeHtml(b.id)}" ${sel}>${escapeHtml(b.bill_title)} (${escapeHtml(b.date)} · ${escapeHtml(b.outcome)})</option>`;
+        const sm = getSpotlightStanceMeta(b);
+        return `<option value="${escapeHtml(b.id)}" ${sel}>[${escapeHtml(sm.label)}] ${escapeHtml(getSpotlightBillTitle(b))} (${escapeHtml(b.date)} · ${escapeHtml(formatSpotlightOutcome(b))})</option>`;
       }),
     ].join("");
 
     let billBoxHtml = "";
     if (activeBill) {
       const t = activeBill.totals || {};
-      const outCls = activeBill.outcome === "Passed" ? "vote-pill-aye" : "vote-pill-no";
+      const sm = getSpotlightStanceMeta(activeBill);
+      const outcomeLabel = formatSpotlightOutcome(activeBill);
+      const polarityLine = activeBill.pro_abundance_vote === "aye"
+        ? `<div style="margin-top:5px;font-size:11.5px;color:#166534"><strong>Pro-abundance vote:</strong> Aye</div>`
+        : activeBill.pro_abundance_vote === "no"
+          ? `<div style="margin-top:5px;font-size:11.5px;color:#166534"><strong>Pro-abundance vote:</strong> No (voting against protected everyday Australians)</div>`
+          : "";
+      const summaryText = activeBill.plain_summary || activeBill.question_plain || "";
       billBoxHtml = `
-        <div class="spotlight-bill-box">
-          <div class="spotlight-bill-box-head">
-            <span class="tag">${escapeHtml(activeBill.stage || "Division")} · ${escapeHtml(activeBill.date || "")}</span>
-            <span class="${outCls}">${escapeHtml(activeBill.outcome || "")}</span>
+        <div class="spotlight-bill-box" style="background:${sm.cardBg};border:1px solid ${sm.cardBorder};border-left:4px solid ${sm.leftBorder};border-radius:6px;padding:9px 10px">
+          <div class="spotlight-bill-box-head" style="display:flex;flex-wrap:wrap;gap:5px;align-items:center;justify-content:space-between;margin-bottom:6px">
+            <span style="display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;background:${sm.pillBg};color:${sm.pillColor};border:1px solid ${sm.pillBorder}">${escapeHtml(sm.label)}</span>
+            <span style="display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;background:#ffffff;color:#334155;border:1px solid #cbd5e1">${escapeHtml(outcomeLabel)} · ${escapeHtml(activeBill.date || "")}</span>
           </div>
-          <div><strong>What Aye supported:</strong> ${escapeHtml(activeBill.question_plain || "")}</div>
-          ${activeBill.mover_note ? `<div class="muted" style="margin-top:4px">${escapeHtml(activeBill.mover_note)}</div>` : ""}
-          <div class="spotlight-bill-counts">
+          <div style="font-size:12px;line-height:1.45">${escapeHtml(summaryText)}</div>
+          ${polarityLine}
+          <div class="spotlight-bill-counts" style="margin-top:6px">
             <span style="color:#15803d"><strong>${fmtNum(t.aye, 0)} Aye</strong></span>
             <span>·</span>
-            <span style="color:#b91c1c"><strong>${fmtNum(t.did_not_vote_aye, 0)} Did not vote Aye</strong> (${fmtNum(t.no, 0)} No, ${fmtNum(t.sat_out, 0)} Sat out*, ${fmtNum(t.absent, 0)} Absent)</span>
+            <span style="color:#b91c1c"><strong>${fmtNum(t.no, 0)} No</strong></span>
+            <span>·</span>
+            <span style="color:#b45309"><strong>${fmtNum(t.sat_out, 0)} Sat out*</strong></span>
+            <span>·</span>
+            <span style="color:#57534e">${fmtNum(t.absent, 0)} Absent</span>
             <span>·</span>
             <span style="color:#475569">${fmtNum(t.speaker, 0)} Speaker</span>
           </div>
-          <div style="margin-top:5px"><a href="${escapeHtml(resolveParliamentVoteUrl(activeBill))}" target="_blank" rel="noopener">Bill &amp; Hansard (APH) ↗</a></div>
+          <div style="margin-top:6px;display:flex;flex-wrap:wrap;gap:10px;font-size:11.5px">
+            <a href="${escapeHtml(resolveParliamentVoteUrl(activeBill))}" target="_blank" rel="noopener">Bill &amp; Hansard (APH) ↗</a>
+            <a href="/topics/parliament#bill-${encodeURIComponent(activeBill.id)}">Full review &amp; arguments →</a>
+          </div>
         </div>
       `;
     }
     spotlightSelectorHtml = `
       <div class="spotlight-selector-wrap">
-        <label class="spotlight-selector-label" for="spotlight-bill-select">Inspect Individual 2026 Bill on Map</label>
-        <select id="spotlight-bill-select" class="spotlight-bill-select" aria-label="Choose an individual 2026 spotlighted bill to map">${optsHtml}</select>
+        <label class="spotlight-selector-label" for="spotlight-bill-select">Inspect Any of the ${bills.length} Reviewed 2026 Bills &amp; Motions</label>
+        <select id="spotlight-bill-select" class="spotlight-bill-select" aria-label="Choose an individual 2026 reviewed bill or motion to map">${optsHtml}</select>
         ${billBoxHtml}
       </div>
     `;
@@ -3487,7 +3592,8 @@ function updateLegendAndStats() {
 
   if (activeBill) {
     const t = activeBill.totals || {};
-    if (titleEl) titleEl.textContent = `${activeBill.bill_title} (${activeBill.outcome})`;
+    const sm = getSpotlightStanceMeta(activeBill);
+    if (titleEl) titleEl.textContent = `[${sm.label}] ${getSpotlightBillTitle(activeBill)} (${formatSpotlightOutcome(activeBill)})`;
     barEl?.classList.add("hidden");
     ticksEl?.classList.add("hidden");
     nodataEl?.classList.add("hidden");
@@ -3507,8 +3613,8 @@ function updateLegendAndStats() {
           <div class="stat-lbl">Aye</div>
         </div>
         <div class="stat-box">
-          <div class="stat-val" style="color:#b91c1c">${fmtNum(t.did_not_vote_aye ?? 0, 0)}</div>
-          <div class="stat-lbl">Not Aye</div>
+          <div class="stat-val" style="color:#b91c1c">${fmtNum(t.no ?? 0, 0)}</div>
+          <div class="stat-lbl">No</div>
         </div>
         <div class="stat-box">
           <div class="stat-val" style="color:#d97706">${fmtNum(t.sat_out ?? 0, 0)}</div>
@@ -4153,7 +4259,7 @@ function styleFeature(feature) {
   const isSelected = key === state.selectedKey;
   const activeBill = layer.id === "spotlight_bills_aye_pct" ? getActiveSpotlightBill() : null;
   if (activeBill) {
-    const voteCode = activeBill.votes_by_division_key?.[key];
+    const voteCode = getSpotlightVoteForDivision(activeBill, key);
     const meta = SPOTLIGHT_VOTE_META[voteCode];
     const fillColor = meta ? meta.color : "#cbd5e1";
     const border = borderStyleForDivision(fillColor, isSelected);
@@ -4707,11 +4813,12 @@ function showHoverCard(div) {
   } else if (layer.id === "spotlight_bills_aye_pct") {
     const activeBill = getActiveSpotlightBill();
     if (activeBill) {
-      const code = activeBill.votes_by_division_key?.[div.key];
+      const code = getSpotlightVoteForDivision(activeBill, div.key);
       const meta = SPOTLIGHT_VOTE_META[code];
+      const sm = getSpotlightStanceMeta(activeBill);
       if (meta) {
-        metricText = `<span class="${meta.pillClass}">${escapeHtml(meta.pill)}</span> · ${escapeHtml(activeBill.bill_title)}`;
-        extraHoverHtml = `<div class="hover-pillars">${escapeHtml(activeBill.date || "")} · ${escapeHtml(activeBill.outcome || "")} (${activeBill.totals?.aye ?? 0} Aye / ${activeBill.totals?.did_not_vote_aye ?? 0} Did not vote Aye)</div>`;
+        metricText = `<span class="${meta.pillClass}">${escapeHtml(meta.pill)}</span> · ${escapeHtml(getSpotlightBillTitle(activeBill))}`;
+        extraHoverHtml = `<div class="hover-pillars">${escapeHtml(sm.label)} · ${escapeHtml(activeBill.date || "")} · ${escapeHtml(formatSpotlightOutcome(activeBill))} (${activeBill.totals?.aye ?? 0} Aye / ${activeBill.totals?.no ?? 0} No)</div>`;
       } else {
         metricText = `<span class="muted">No vote record matched for this division</span>`;
       }
@@ -4720,8 +4827,11 @@ function showHoverCard(div) {
       if (mp?.is_speaker) {
         metricText = `<span class="vote-pill-speaker">SPEAKER</span> · Presides in Chair (Section 40)`;
       } else if (mp) {
-        metricText = `<span style="color:#15803d">${fmtNum(mp.aye_count, 0)} / ${fmtNum(mp.spotlight_total, 0)} Aye (${fmtNum(mp.aye_pct, 0)}%)</span> · ${fmtNum(mp.did_not_vote_aye_count, 0)} Did not vote Aye`;
-        extraHoverHtml = `<div class="hover-pillars">${fmtNum(mp.no_count, 0)} No · ${fmtNum(mp.sat_out_count, 0)} Sat out* · ${fmtNum(mp.absent_count, 0)} Absent</div>`;
+        const proCnt = mp.pro_abundance_count ?? mp.aye_count;
+        const proTot = mp.pro_abundance_scored_total ?? mp.spotlight_total;
+        const proPct = mp.pro_abundance_pct ?? mp.aye_pct;
+        metricText = `<span style="color:#15803d">${fmtNum(proCnt, 0)} / ${fmtNum(proTot, 0)} pro-abundance (${fmtNum(proPct, 1)}%)</span>`;
+        extraHoverHtml = `<div class="hover-pillars">All ${fmtNum(mp.spotlight_total, 0)} reviewed: ${fmtNum(mp.aye_count, 0)} Aye · ${fmtNum(mp.no_count, 0)} No · ${fmtNum(mp.sat_out_count, 0)} Sat out* · ${fmtNum(mp.absent_count, 0)} Absent</div>`;
       } else {
         metricText = `<span class="muted">No 2026 spotlight record matched</span>`;
       }
@@ -4802,7 +4912,7 @@ function updateMobileChrome() {
   const activeSpotlightBill = layer.id === "spotlight_bills_aye_pct" ? getActiveSpotlightBill() : null;
   if (fabName) {
     if (state.navLevel === "root") fabName.textContent = "Abundance";
-    else if (activeSpotlightBill) fabName.textContent = activeSpotlightBill.bill_title;
+    else if (activeSpotlightBill) fabName.textContent = getSpotlightBillTitle(activeSpotlightBill);
     else fabName.textContent = layer.shortName;
   }
 
@@ -5104,10 +5214,14 @@ function buildMarkdownCitations(div) {
     lines.push("### Direct 2026 House Roll-Call Votes (OpenAustralia / APH ParlParse XML)");
     const bsMp = state.billsSpotlight?.by_division_key?.[div.key];
     if (bsMp) {
+      const totRev = bsMp.spotlight_total || 48;
+      const scoredTot = bsMp.pro_abundance_scored_total || 32;
+      const proCnt = bsMp.pro_abundance_count ?? bsMp.aye_count;
+      const proPct = bsMp.pro_abundance_pct ?? bsMp.aye_pct;
       if (bsMp.is_speaker) {
-        lines.push(`- **Parliamentary Votes (${bsMp.spotlight_total || 10} verbatim-verified bills):** Speaker of the House (presides in Chair under Section 40; does not vote in ordinary divisions)`);
+        lines.push(`- **Parliamentary Votes (${totRev} reviewed 2026 bills & motions):** Speaker of the House (presides in Chair under Section 40; does not vote in ordinary divisions)`);
       } else {
-        lines.push(`- **Parliamentary Votes (${bsMp.spotlight_total || 10} verbatim-verified bills):** Voted Aye on ${bsMp.aye_count}/${bsMp.spotlight_total || 10} (${fmtNum(bsMp.aye_pct, 1)}%) | Did not vote Aye on ${bsMp.did_not_vote_aye_count}/${bsMp.spotlight_total || 10} (${bsMp.no_count} No, ${bsMp.sat_out_count} Sat out*, ${bsMp.absent_count} Absent)`);
+        lines.push(`- **Parliamentary Votes (${totRev} reviewed 2026 bills & motions):** ${proCnt}/${scoredTot} pro-abundance votes (${fmtNum(proPct, 1)}%) | Across all ${totRev} items: ${bsMp.aye_count} Aye, ${bsMp.no_count} No, ${bsMp.sat_out_count} Sat out*, ${bsMp.absent_count} Absent`);
       }
     }
     const sameDay = v.same_day_non_votes ?? 0;
@@ -6709,52 +6823,67 @@ function renderDirectVotesTab(div, activeTopic = "all") {
     </div>
   `;
 
-  // Build "2026 Bills Spotlight Scorecard" card from bills_spotlight.json
+  // Build "2026 Bills & Motions Scorecard" card from bills_spotlight.json
   let spotlightCardHtml = "";
   const bs = state.billsSpotlight;
   const bsMp = bs?.by_division_key?.[div.key];
   if (bs && bs.available !== false && bsMp && Array.isArray(bsMp.bills) && bsMp.bills.length) {
     const billLookup = new Map((bs.spotlight_bills || []).map((b) => [b.id, b]));
     const totSpot = Number(bsMp.spotlight_total || bsMp.bills.length);
+    const scoredTot = Number(bsMp.pro_abundance_scored_total || bs.window?.scored_pro_abundance_items || 32);
+    const proCnt = bsMp.pro_abundance_count ?? bsMp.aye_count;
+    const proPct = bsMp.pro_abundance_pct ?? bsMp.aye_pct;
     const headerTag = bsMp.is_speaker
       ? "Speaker in Chair"
-      : `${fmtNum(bsMp.aye_count, 0)} / ${fmtNum(totSpot, 0)} Aye (${fmtNum(bsMp.aye_pct, 0)}%)`;
+      : `${fmtNum(proCnt, 0)} / ${fmtNum(scoredTot, 0)} Pro-abundance (${fmtNum(proPct, 1)}%)`;
 
     const summaryHtml = bsMp.is_speaker
       ? `<div class="notice" style="margin-bottom:8px">
-           <strong>Speaker of the House (Section 40):</strong> Presides in the Chair across all ${fmtNum(totSpot, 0)} spotlighted divisions and votes only to break a tie.
+           <strong>Speaker of the House (Section 40):</strong> Presides in the Chair across all ${fmtNum(totSpot, 0)} reviewed divisions and votes only to break a tie.
          </div>`
       : `<div class="spotlight-summary-grid">
            <div class="spotlight-summary-box">
-             <div class="spotlight-summary-num" style="color:#15803d">${fmtNum(bsMp.aye_count, 0)} of ${fmtNum(totSpot, 0)}</div>
-             <div class="spotlight-summary-lbl">Voted Aye</div>
-             <div class="spotlight-summary-sub">${fmtNum(bsMp.aye_pct, 1)}% recorded support</div>
+             <div class="spotlight-summary-num" style="color:#15803d">${fmtNum(proCnt, 0)} of ${fmtNum(scoredTot, 0)}</div>
+             <div class="spotlight-summary-lbl">Pro-abundance votes</div>
+             <div class="spotlight-summary-sub">${fmtNum(proPct, 1)}% aligned across scored 2026 votes</div>
            </div>
            <div class="spotlight-summary-box">
-             <div class="spotlight-summary-num" style="color:#b91c1c">${fmtNum(bsMp.did_not_vote_aye_count, 0)} of ${fmtNum(totSpot, 0)}</div>
-             <div class="spotlight-summary-lbl">Did not vote Aye</div>
-             <div class="spotlight-summary-sub">${fmtNum(bsMp.no_count, 0)} No · ${fmtNum(bsMp.sat_out_count, 0)} Sat out* · ${fmtNum(bsMp.absent_count, 0)} Absent</div>
+             <div class="spotlight-summary-num" style="color:#334155">${fmtNum(totSpot, 0)} reviewed</div>
+             <div class="spotlight-summary-lbl">All 2026 bills &amp; motions</div>
+             <div class="spotlight-summary-sub">${fmtNum(bsMp.aye_count, 0)} Aye · ${fmtNum(bsMp.no_count, 0)} No · ${fmtNum(bsMp.sat_out_count, 0)} Sat out* · ${fmtNum(bsMp.absent_count, 0)} Absent</div>
            </div>
          </div>
          <p class="spotlight-rule-note">
-           On these key cost-of-living and integrity bills, only a recorded <strong>Aye</strong> moves the bill forward. Routine debate-rule and gag motions are excluded.
+           Scored across <strong>${fmtNum(scoredTot, 0)}</strong> clear pro- or anti-abundance votes out of all <strong>${fmtNum(totSpot, 0)}</strong> reviewed 2026 bills and motions. Voting <strong>No</strong> on an Anti-Abundance bill counts positively.
          </p>`;
 
     const billRowsHtml = bsMp.bills
       .map((item) => {
         const meta = SPOTLIGHT_VOTE_META[item.vote] || SPOTLIGHT_VOTE_META.absent;
         const full = billLookup.get(item.id) || {};
-        const qPlain = full.question_plain || "";
-        const billUrl = resolveParliamentVoteUrl(item, full);
+        const sm = getSpotlightStanceMeta(full);
+        const titleTxt = getSpotlightBillTitle(full.id ? full : item);
+        const summaryTxt = full.plain_summary || full.question_plain || "";
+        const billUrl = resolveParliamentVoteUrl(full, item);
+        const outcomeTxt = formatSpotlightOutcome(full.id ? full : item);
+        const alignedBadge = item.aligned === true
+          ? `<span style="font-size:10.5px;font-weight:700;color:#166534">· Pro-abundance side</span>`
+          : item.aligned === false
+            ? `<span style="font-size:10.5px;font-weight:700;color:#991b1b">· Against pro-abundance</span>`
+            : "";
         return `
-          <div class="spotlight-bill-row">
+          <div class="spotlight-bill-row" style="background:${sm.cardBg};border:1px solid ${sm.cardBorder};border-left:4px solid ${sm.leftBorder};border-radius:6px;padding:8px 10px">
+            <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:5px;margin-bottom:5px">
+              <span style="display:inline-block;padding:1px 7px;border-radius:999px;font-size:10.5px;font-weight:700;background:${sm.pillBg};color:${sm.pillColor};border:1px solid ${sm.pillBorder}">${escapeHtml(sm.label)}</span>
+              <span style="display:inline-block;padding:1px 7px;border-radius:999px;font-size:10.5px;font-weight:700;background:#ffffff;color:#334155;border:1px solid #cbd5e1">${escapeHtml(outcomeTxt)}</span>
+            </div>
             <div class="spotlight-bill-row-top">
-              <div class="spotlight-bill-title">${escapeHtml(item.bill_title || full.bill_title || "2026 Bill")}</div>
+              <div class="spotlight-bill-title">${escapeHtml(titleTxt)}</div>
               <span class="${meta.pillClass}">${escapeHtml(meta.pill)}</span>
             </div>
-            ${qPlain ? `<p class="spotlight-bill-q">${escapeHtml(qPlain)}</p>` : ""}
+            ${summaryTxt ? `<p class="spotlight-bill-q">${escapeHtml(summaryTxt)}</p>` : ""}
             <div class="spotlight-bill-actions">
-              <span class="spotlight-bill-meta">${escapeHtml(item.date || "")} · ${escapeHtml(item.outcome || full.outcome || "")}</span>
+              <span class="spotlight-bill-meta">${escapeHtml(full.date || item.date || "")} ${alignedBadge}</span>
               <span class="spotlight-bill-links">
                 <button type="button" class="spotlight-map-btn" data-map-spotlight-bill="${escapeHtml(item.id)}">Map this bill</button>
                 <a href="${escapeHtml(billUrl)}" target="_blank" rel="noopener">Bill &amp; Hansard (APH) ↗</a>
@@ -6768,7 +6897,7 @@ function renderDirectVotesTab(div, activeTopic = "all") {
     spotlightCardHtml = `
       <div class="physical-section-card spotlight-scorecard" id="card-bills-spotlight">
         <div class="physical-section-head">
-          <span class="physical-section-title">Parliamentary Votes</span>
+          <span class="physical-section-title">Parliamentary Votes (48 Reviewed)</span>
           <span class="tag tag-cat">${escapeHtml(headerTag)}</span>
         </div>
         ${summaryHtml}
