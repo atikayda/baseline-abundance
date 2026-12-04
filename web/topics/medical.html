@@ -67,9 +67,9 @@
           <span class="section-tag">Executive Summary</span>
         </div>
         <div class="section-body">
-          <h2>Avoidable deaths run <span data-stat="medical.seifa_pad_q1_vs_q5_ratio">1.79&times;</span> higher in lower-income seats</h2>
+          <h2>Avoidable deaths run <span data-stat="medical.avoidable_deaths_ratio">5.4&times;</span> higher in remote Lingiari than Bradfield</h2>
           <p>
-            Australia employs <span class="num" data-src="medicare_health:national_summary.gp_headcount_total" data-fmt="num0" data-label="Employed specialist GPs (NHWDS)">34,185</span> specialist GPs (<span class="num" data-src="medicare_health:national_summary.gp_fte_per_100k" data-fmt="num1" data-label="Clinical GP FTE per 100k residents">102.5</span> Clinical FTE per <span class="num" data-literal="true">100k</span> residents) alongside <span class="num" data-src="health_env_integrity:national_summary.public_hospitals_mapped" data-fmt="num0" data-label="Mapped public hospitals (AIHW MyHospitals)">691</span> public hospitals mapped on this site (<span class="num" data-src="health_env_integrity:national_summary.hospitals_with_ed_metrics" data-fmt="num0" data-label="Public hospitals with ED wait metrics">302</span> with emergency department wait records and <span class="num" data-src="health_env_integrity:national_summary.hospitals_with_elective_metrics" data-fmt="num0" data-label="Public hospitals with elective surgery metrics">278</span> with elective surgery records). Outcomes split sharply by where people live: nearly half (<span class="num" data-src="medicare_health:national_summary.pad_pct_of_premature" data-fmt="pct1" data-label="Avoidable share of deaths under age 75">48.6%</span>) of deaths under age <span class="num" data-literal="true">75</span> are classified by the AIHW as potentially avoidable, occurring <span class="num" data-stat="medical.seifa_pad_q1_vs_q5_ratio">1.79&times;</span> more often in the <span class="num" data-literal="true">30</span> most disadvantaged electorates than in the <span class="num" data-literal="true">30</span> most advantaged.
+            Australia employs <span class="num" data-src="medicare_health:national_summary.gp_headcount_total" data-fmt="num0" data-label="Employed specialist GPs (NHWDS)">34,185</span> specialist GPs (<span class="num" data-src="medicare_health:national_summary.gp_fte_per_100k" data-fmt="num1" data-label="Clinical GP FTE per 100k residents">102.5</span> Clinical FTE per <span class="num" data-literal="true">100k</span> residents) alongside <span class="num" data-src="health_env_integrity:national_summary.public_hospitals_mapped" data-fmt="num0" data-label="Mapped public hospitals (AIHW MyHospitals)">691</span> public hospitals mapped on this site (<span class="num" data-src="health_env_integrity:national_summary.hospitals_with_ed_metrics" data-fmt="num0" data-label="Public hospitals with ED wait metrics">302</span> with emergency department wait records and <span class="num" data-src="health_env_integrity:national_summary.hospitals_with_elective_metrics" data-fmt="num0" data-label="Public hospitals with elective surgery metrics">278</span> with elective surgery records). Outcomes split sharply by where people live: nearly half (<span class="num" data-src="medicare_health:national_summary.pad_pct_of_premature" data-fmt="pct1" data-label="Avoidable share of deaths under age 75">48.6%</span>) of deaths under age <span class="num" data-literal="true">75</span> are classified by the AIHW as potentially avoidable, occurring <span class="num" data-stat="medical.avoidable_deaths_ratio">5.4&times;</span> more often in remote Lingiari (<span class="num" data-src="medicare_health:by_division_key.lingiari.pad_asr_per_100k" data-fmt="num1" data-label="Lingiari avoidable deaths per 100k">247.8</span> per <span class="num" data-literal="true">100k</span>) than affluent Bradfield (<span class="num" data-src="medicare_health:by_division_key.bradfield.pad_asr_per_100k" data-fmt="num1" data-label="Bradfield avoidable deaths per 100k">45.7</span> per <span class="num" data-literal="true">100k</span>), and <span class="num" data-stat="medical.seifa_pad_q1_vs_q5_ratio">1.79&times;</span> more often across the <span class="num" data-literal="true">30</span> most disadvantaged electorates than the <span class="num" data-literal="true">30</span> most advantaged.
           </p>
           <p>
             Out-of-pocket costs rise fastest beyond bulk-billed GP clinics. Medicare covers <span class="num" data-stat="medical.gp_medicare_coverage_pct">84.3%</span> of GP fees (<span class="num" data-stat="medical.gp_avg_oop_national">$10.83</span> average patient gap) but only <span class="num" data-src="medicare_health:national_summary.specialist_medicare_coverage_pct" data-fmt="pct1" data-label="Medicare fee coverage for non-GP specialists">55.9%</span> of specialist fees (<span class="num" data-src="medicare_health:national_summary.specialist_avg_oop_aud" data-fmt="aud2" data-label="Average non-GP specialist out-of-pocket gap">$80.29</span> average gap). For privately insured hospital procedures, APRA records <span class="num" data-src="insurance:private_health_insurance.by_state.AUS.total_patient_oop_4q_aud_m" data-scale="1000000" data-fmt="aud_bn2" data-label="Private in-hospital medical gaps (4 quarters)">$1.74B</span> in patient in-hospital medical gaps over four quarters.
@@ -77,9 +77,9 @@
 
           <div class="topic-kpi-grid" role="list" aria-label="Key medical and health indicators">
             <div class="chapter-stat" role="listitem">
-              <span class="chapter-stat-label">Avoidable death ratio</span>
-              <strong class="chapter-stat-val is-warn" data-stat="medical.seifa_pad_q1_vs_q5_ratio">1.79&times;</strong>
-              <span class="chapter-stat-sub">Q1 (<span class="num" data-stat="medical.seifa_q1_pad_asr">130.0</span>) vs. Q5 (<span class="num" data-stat="medical.seifa_q5_pad_asr">72.7</span>) per <span class="num" data-literal="true">100k</span> (&lt;<span class="num" data-literal="true">75</span>)</span>
+              <span class="chapter-stat-label">Lingiari vs. Bradfield deaths</span>
+              <strong class="chapter-stat-val is-warn" data-stat="medical.avoidable_deaths_ratio">5.4&times;</strong>
+              <span class="chapter-stat-sub"><span class="num" data-src="medicare_health:by_division_key.lingiari.pad_asr_per_100k" data-fmt="num1" data-label="Lingiari avoidable deaths per 100k">247.8</span> vs. <span class="num" data-src="medicare_health:by_division_key.bradfield.pad_asr_per_100k" data-fmt="num1" data-label="Bradfield avoidable deaths per 100k">45.7</span>/100k; SEIFA Q1/Q5 <span class="num" data-stat="medical.seifa_pad_q1_vs_q5_ratio">1.79&times;</span></span>
             </div>
             <div class="chapter-stat" role="listitem">
               <span class="chapter-stat-label">Clinical GP supply</span>
@@ -346,11 +346,11 @@
             </a>
             <a class="topic-pager-link is-center" href="/#topics-directory">
               <span class="pager-dir">Overview</span>
-              <span class="pager-name">All 10 Topic Reports</span>
+              <span class="pager-name">All Topic Reports</span>
             </a>
-            <a class="topic-pager-link is-next" href="/topics/education">
+            <a class="topic-pager-link is-next" href="/topics/pay-gaps">
               <span class="pager-dir">Next topic &rarr;</span>
-              <span class="pager-name">03. Education &amp; Childcare</span>
+              <span class="pager-name">03. Pay &amp; Income Gaps</span>
             </a>
           </nav>
         </div>

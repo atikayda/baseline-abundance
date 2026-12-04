@@ -6,7 +6,7 @@
   <title>Pay &amp; Income Gaps | openabundance.au</title>
   <meta
     name="description"
-    content="Official Australian data on pay and income gaps across gender, First Nations communities, migrant visa streams, education, casual work, capital vs. wage income, and all 150 electorates."
+    content="Official Australian data on pay and income gaps ordered by magnitude: First Nations communities, humanitarian and recent migrants, capital vs. wage income, education and casual work, gender pay gaps, and all 150 electorates."
   />
   <link
     rel="icon"
@@ -239,16 +239,16 @@
           <span class="crumb-sep" aria-hidden="true">&rsaquo;</span>
           <span aria-current="page">Pay &amp; Income Gaps</span>
         </nav>
-        <p class="kicker">Topic Report 11 &middot; WGEA, ATO &amp; ABS &middot; All 150 seats</p>
+        <p class="kicker">Topic Report 03 &middot; WGEA, ATO &amp; ABS &middot; All 150 seats</p>
         <h1>Pay &amp; Income Gaps</h1>
         <p class="topic-standfirst">
-          How pay and total income split across gender, First Nations communities, migrant visa streams, qualifications, casual work, and investment income across Australia&rsquo;s 150 electorates.
+          How pay and total income split across First Nations communities, humanitarian and recent migrant arrivals, class, casual work, and investment income, alongside employer and occupational gender pay gaps across Australia&rsquo;s 150 electorates.
         </p>
         <div class="topic-part-nav">
           <a href="#summary">Part 1: Executive Summary</a>
           <a href="#analysis">Part 2: Charts &amp; Local Comparisons</a>
           <a href="#lookup">Search <span data-src="pay_gaps:pillar_1_gender.wgea.total_employers" data-fmt="num0" data-label="WGEA reporting employers">8,617</span> Employers &amp; <span data-src="pay_gaps:pillar_1_gender.ato_occupations.total_occupations" data-fmt="num0" data-label="ATO 6-digit ANZSCO occupations reported">1,179</span> Jobs</a>
-          <a class="is-primary" href="/map?layer=gender_income_gap_pct">Explore Pay Gaps on Live Map &rarr;</a>
+          <a class="is-primary" href="/map?layer=seifa_irsad_score">Explore Income Gaps on Live Map &rarr;</a>
         </div>
       </div>
     </header>
@@ -261,47 +261,47 @@
           <span class="section-tag">Executive Summary</span>
         </div>
         <div class="section-body">
-          <h2>Pay gaps run along gender, postcode, background, and whether income comes from work or assets</h2>
+          <h2>Australia&rsquo;s steepest income gaps run along First Nations geography, migrant entry pathways, and whether income comes from work or assets</h2>
           <p>
-            Across <span class="num" data-src="pay_gaps:pillar_1_gender.wgea.total_employers" data-fmt="num0" data-label="WGEA reporting employers (2024-25)">8,617</span> Australian employers reporting to the Workplace Gender Equality Agency (WGEA <span class="num" data-literal="true">2024</span>&ndash;<span class="num" data-literal="true">25</span>), the median employer median total-remuneration gender pay gap sits at <span class="num" data-stat="pay_gaps.wgea_median_gpg_pct">7.9%</span> (a <span class="num" data-src="pay_gaps:pillar_1_gender.wgea.yoy_median_change_pp" data-fmt="spp1" data-label="WGEA year-on-year median GPG change">-0.8 pp</span> shift from <span class="num" data-src="pay_gaps:pillar_1_gender.wgea.prev_year_median_employer_gpg_pct" data-fmt="pct1" data-label="WGEA 2023-24 median employer GPG">8.7%</span> a year earlier). On full-time adult ordinary-time earnings (ABS AWE <span class="num" data-literal="true">2026-S1</span>), women earn <span class="num" data-src="pay_gaps:pillar_1_gender.abs_awe.full_time_adult_ordinary_time.female_weekly_aud" data-fmt="aud2" data-suffix="/wk" data-label="ABS AWE full-time female ordinary-time weekly earnings">$1,934.50/wk</span> compared with <span class="num" data-src="pay_gaps:pillar_1_gender.abs_awe.full_time_adult_ordinary_time.male_weekly_aud" data-fmt="aud2" data-suffix="/wk" data-label="ABS AWE full-time male ordinary-time weekly earnings">$2,181.00/wk</span> for men, a <span class="num" data-stat="pay_gaps.abs_awe_ft_gender_gap_pct">11.3%</span> (<span class="num" data-stat="pay_gaps.abs_awe_ft_gender_gap_weekly">$246.50/wk</span>) gap.
+            The widest gaps in official Australian records sit by background and remoteness. In the <span class="num" data-literal="true">2021</span> ABS Census, First Nations personal median income sits at <span class="num" data-src="pay_gaps:pillar_2_ethnicity_background.first_nations.national.indigenous_personal_weekly_aud" data-fmt="aud0" data-suffix="/wk" data-label="First Nations median personal weekly income (Census 2021)">$540/wk</span> against <span class="num" data-src="pay_gaps:pillar_2_ethnicity_background.first_nations.national.non_indigenous_personal_weekly_aud" data-fmt="aud0" data-suffix="/wk" data-label="Non-Indigenous median personal weekly income (Census 2021)">$814/wk</span> for non-Indigenous Australians (<span class="num" data-stat="pay_gaps.first_nations_personal_gap_pct">33.7%</span> lower, widening to <span class="num" data-src="pay_gaps:pillar_2_ethnicity_background.first_nations.by_ireg[name=Jabiru - Tiwi].personal_gap_pct" data-fmt="pct1" data-label="First Nations personal income gap in Jabiru - Tiwi, NT">80.8%</span> in remote Jabiru - Tiwi), alongside home ownership of <span class="num" data-src="pay_gaps:pillar_2_ethnicity_background.first_nations.national.indigenous_home_ownership_pct" data-fmt="pct1" data-label="First Nations home ownership rate">42.3%</span> vs. <span class="num" data-src="pay_gaps:pillar_2_ethnicity_background.first_nations.national.non_indigenous_home_ownership_pct" data-fmt="pct1" data-label="Non-Indigenous home ownership rate">67.9%</span> and Year <span class="num" data-literal="true">12</span> completion of <span class="num" data-src="pay_gaps:pillar_2_ethnicity_background.first_nations.national.indigenous_year12_pct" data-fmt="pct1" data-label="First Nations Year 12 completion rate">36.8%</span> vs. <span class="num" data-src="pay_gaps:pillar_2_ethnicity_background.first_nations.national.non_indigenous_year12_pct" data-fmt="pct1" data-label="Non-Indigenous Year 12 completion rate">64.1%</span>. Among migrants (ABS FY <span class="num" data-literal="true">2023</span>&ndash;<span class="num" data-literal="true">24</span>), Permanent Humanitarian arrivals earn a median <span class="num" data-src="pay_gaps:pillar_2_ethnicity_background.migrants.by_visa_stream[visa_group=Permanent Humanitarian].median_total_income_2023_24" data-fmt="aud0" data-label="Permanent Humanitarian migrant median total income">$46,515</span> (<span class="num" data-stat="pay_gaps.migrant_skilled_vs_humanitarian_gap_pct">43.4%</span> below Permanent Skilled earners at <span class="num" data-src="pay_gaps:pillar_2_ethnicity_background.migrants.by_visa_stream[visa_group=Permanent Skilled].median_total_income_2023_24" data-fmt="aud0" data-label="Permanent Skilled migrant median total income">$82,214</span>, starting at <span class="num" data-src="pay_gaps:pillar_2_ethnicity_background.migrants.by_years_since_arrival[visa_group=Permanent Humanitarian].under_5_years_median_aud" data-fmt="aud0" data-label="Permanent Humanitarian median income under 5 years">$25,278</span> in their first five years), while Permanent Family arrivals report <span class="num" data-src="pay_gaps:pillar_2_ethnicity_background.migrants.by_visa_stream[visa_group=Permanent Family].median_total_income_2023_24" data-fmt="aud0" data-label="Permanent Family migrant median total income">$57,119</span>.
           </p>
           <p>
-            Income gaps also widen sharply by background and asset ownership. In the <span class="num" data-literal="true">2021</span> ABS Census, First Nations personal median income sits at <span class="num" data-src="pay_gaps:pillar_2_ethnicity_background.first_nations.national.indigenous_personal_weekly_aud" data-fmt="aud0" data-suffix="/wk" data-label="First Nations median personal weekly income (Census 2021)">$540/wk</span> against <span class="num" data-src="pay_gaps:pillar_2_ethnicity_background.first_nations.national.non_indigenous_personal_weekly_aud" data-fmt="aud0" data-suffix="/wk" data-label="Non-Indigenous median personal weekly income (Census 2021)">$814/wk</span> for non-Indigenous Australians (<span class="num" data-stat="pay_gaps.first_nations_personal_gap_pct">33.7%</span> lower, widening to <span class="num" data-src="pay_gaps:pillar_2_ethnicity_background.first_nations.by_ireg[name=Jabiru - Tiwi].personal_gap_pct" data-fmt="pct1" data-label="First Nations personal income gap in Jabiru - Tiwi, NT">80.8%</span> in remote Jabiru - Tiwi). Among migrants (ABS FY <span class="num" data-literal="true">2023</span>&ndash;<span class="num" data-literal="true">24</span>), Permanent Skilled earners report a <span class="num" data-src="pay_gaps:pillar_2_ethnicity_background.migrants.by_visa_stream[visa_group=Permanent Skilled].median_total_income_2023_24" data-fmt="aud0" data-label="Permanent Skilled migrant median total income">$82,214</span> median compared with <span class="num" data-src="pay_gaps:pillar_2_ethnicity_background.migrants.by_visa_stream[visa_group=Permanent Family].median_total_income_2023_24" data-fmt="aud0" data-label="Permanent Family migrant median total income">$57,119</span> for Permanent Family and <span class="num" data-src="pay_gaps:pillar_2_ethnicity_background.migrants.by_visa_stream[visa_group=Permanent Humanitarian].median_total_income_2023_24" data-fmt="aud0" data-label="Permanent Humanitarian migrant median total income">$46,515</span> for Permanent Humanitarian arrivals. At the top of the tax scale (ATO FY <span class="num" data-literal="true">2023</span>&ndash;<span class="num" data-literal="true">24</span>), <span class="num" data-literal="true">$1M+</span> earners draw <span class="num" data-stat="pay_gaps.millionaire_capital_share_pct">41.8%</span> of income from capital against <span class="num" data-src="pay_gaps:pillar_3_class_capital_area.capital_vs_labour_by_bracket.by_bracket[2].capital_share_pct" data-fmt="pct1" data-label="Capital income share for $45,001-$120,000 earners">4.0%</span> for <span class="num" data-literal="true">$45k</span>&ndash;<span class="num" data-literal="true">$120k</span> workers.
+            Asset ownership and contract type open the next-largest divides. At the top of the tax scale (ATO FY <span class="num" data-literal="true">2023</span>&ndash;<span class="num" data-literal="true">24</span>), <span class="num" data-literal="true">$1M+</span> earners draw <span class="num" data-stat="pay_gaps.millionaire_capital_share_pct">41.8%</span> of income from capital against <span class="num" data-src="pay_gaps:pillar_3_class_capital_area.capital_vs_labour_by_bracket.by_bracket[2].capital_share_pct" data-fmt="pct1" data-label="Capital income share for $45,001-$120,000 earners">4.0%</span> for <span class="num" data-literal="true">$45k</span>&ndash;<span class="num" data-literal="true">$120k</span> workers, investment income share swings <span class="num" data-stat="pay_gaps.kooyong_vs_chifley_capital_ratio">37.8&times;</span> between Kooyong and Chifley, and casual staff earn <span class="num" data-stat="pay_gaps.casual_vs_permanent_hourly_gap_pct">28.7%</span> less per hour than permanent staff. On gender, across <span class="num" data-src="pay_gaps:pillar_1_gender.wgea.total_employers" data-fmt="num0" data-label="WGEA reporting employers (2024-25)">8,617</span> Australian employers reporting to the Workplace Gender Equality Agency (WGEA <span class="num" data-literal="true">2024</span>&ndash;<span class="num" data-literal="true">25</span>), the median employer total-remuneration gap sits at <span class="num" data-stat="pay_gaps.wgea_median_gpg_pct">7.9%</span> (<span class="num" data-src="pay_gaps:pillar_1_gender.wgea.yoy_median_change_pp" data-fmt="spp1" data-label="WGEA year-on-year median GPG change">-0.8 pp</span> from <span class="num" data-src="pay_gaps:pillar_1_gender.wgea.prev_year_median_employer_gpg_pct" data-fmt="pct1" data-label="WGEA 2023-24 median employer GPG">8.7%</span> a year earlier), while ABS full-time adult ordinary-time earnings (<span class="num" data-literal="true">2026-S1</span>) show women earning <span class="num" data-src="pay_gaps:pillar_1_gender.abs_awe.full_time_adult_ordinary_time.female_weekly_aud" data-fmt="aud2" data-suffix="/wk" data-label="ABS AWE full-time female ordinary-time weekly earnings">$1,934.50/wk</span> vs. <span class="num" data-src="pay_gaps:pillar_1_gender.abs_awe.full_time_adult_ordinary_time.male_weekly_aud" data-fmt="aud2" data-suffix="/wk" data-label="ABS AWE full-time male ordinary-time weekly earnings">$2,181.00/wk</span> for men (<span class="num" data-stat="pay_gaps.abs_awe_ft_gender_gap_pct">11.3%</span> or <span class="num" data-stat="pay_gaps.abs_awe_ft_gender_gap_weekly">$246.50/wk</span>).
           </p>
 
           <div class="topic-kpi-grid" role="list" aria-label="Key Australian pay and income gap indicators">
             <div class="chapter-stat" role="listitem">
-              <span class="chapter-stat-label">Employer gender pay gap</span>
-              <strong class="chapter-stat-val is-warn" data-stat="pay_gaps.wgea_median_gpg_pct">7.9%</strong>
-              <span class="chapter-stat-sub">WGEA median (<span class="num" data-src="pay_gaps:pillar_1_gender.wgea.total_employers" data-fmt="num0" data-label="WGEA reporting employers">8,617</span> firms); ABS AWE <span class="num" data-stat="pay_gaps.abs_awe_ft_gender_gap_pct">11.3%</span> (<span class="num" data-stat="pay_gaps.abs_awe_ft_gender_gap_weekly">$246.50/wk</span>)</span>
-            </div>
-            <div class="chapter-stat" role="listitem">
-              <span class="chapter-stat-label">First Nations weekly gap</span>
+              <span class="chapter-stat-label">First Nations weekly income gap</span>
               <strong class="chapter-stat-val is-warn" data-stat="pay_gaps.first_nations_personal_gap_pct">33.7%</strong>
-              <span class="chapter-stat-sub"><span class="num" data-src="pay_gaps:pillar_2_ethnicity_background.first_nations.national.indigenous_personal_weekly_aud" data-fmt="aud0" data-suffix="/wk" data-label="First Nations median personal weekly income">$540/wk</span> vs. <span class="num" data-src="pay_gaps:pillar_2_ethnicity_background.first_nations.national.non_indigenous_personal_weekly_aud" data-fmt="aud0" data-suffix="/wk" data-label="Non-Indigenous median personal weekly income">$814/wk</span> (<span class="num" data-stat="pay_gaps.first_nations_remote_vs_act_ratio">4.3&times;</span> ACT vs. Jabiru - Tiwi)</span>
+              <span class="chapter-stat-sub"><span class="num" data-src="pay_gaps:pillar_2_ethnicity_background.first_nations.national.indigenous_personal_weekly_aud" data-fmt="aud0" data-suffix="/wk" data-label="First Nations median personal weekly income">$540/wk</span> vs. <span class="num" data-src="pay_gaps:pillar_2_ethnicity_background.first_nations.national.non_indigenous_personal_weekly_aud" data-fmt="aud0" data-suffix="/wk" data-label="Non-Indigenous median personal weekly income">$814/wk</span>; <span class="num" data-src="pay_gaps:pillar_2_ethnicity_background.first_nations.by_ireg[name=Jabiru - Tiwi].personal_gap_pct" data-fmt="pct1" data-label="First Nations personal income gap in Jabiru - Tiwi, NT">80.8%</span> remote (<span class="num" data-stat="pay_gaps.first_nations_remote_vs_act_ratio">4.3&times;</span> spread)</span>
             </div>
             <div class="chapter-stat" role="listitem">
-              <span class="chapter-stat-label">Migrant visa-stream gap</span>
-              <strong class="chapter-stat-val is-ochre" data-stat="pay_gaps.migrant_skilled_vs_humanitarian_gap_pct">43.4%</strong>
-              <span class="chapter-stat-sub">Skilled <span class="num" data-src="pay_gaps:pillar_2_ethnicity_background.migrants.by_visa_stream[visa_group=Permanent Skilled].median_total_income_2023_24" data-fmt="aud0" data-label="Permanent Skilled migrant median income">$82,214</span> vs. Family <span class="num" data-src="pay_gaps:pillar_2_ethnicity_background.migrants.by_visa_stream[visa_group=Permanent Family].median_total_income_2023_24" data-fmt="aud0" data-label="Permanent Family migrant median income">$57,119</span> vs. Humanitarian <span class="num" data-src="pay_gaps:pillar_2_ethnicity_background.migrants.by_visa_stream[visa_group=Permanent Humanitarian].median_total_income_2023_24" data-fmt="aud0" data-label="Permanent Humanitarian migrant median income">$46,515</span></span>
+              <span class="chapter-stat-label">Humanitarian vs. skilled migrant gap</span>
+              <strong class="chapter-stat-val is-warn" data-stat="pay_gaps.migrant_skilled_vs_humanitarian_gap_pct">43.4%</strong>
+              <span class="chapter-stat-sub">Humanitarian <span class="num" data-src="pay_gaps:pillar_2_ethnicity_background.migrants.by_visa_stream[visa_group=Permanent Humanitarian].median_total_income_2023_24" data-fmt="aud0" data-label="Permanent Humanitarian migrant median income">$46,515</span> vs. Skilled <span class="num" data-src="pay_gaps:pillar_2_ethnicity_background.migrants.by_visa_stream[visa_group=Permanent Skilled].median_total_income_2023_24" data-fmt="aud0" data-label="Permanent Skilled migrant median income">$82,214</span> (<span class="num" data-src="pay_gaps:pillar_2_ethnicity_background.migrants.by_years_since_arrival[visa_group=Permanent Humanitarian].under_5_years_median_aud" data-fmt="aud0" data-label="Humanitarian median income under 5 years">$25,278</span> under <span class="num" data-literal="true">5</span> yrs)</span>
             </div>
             <div class="chapter-stat" role="listitem">
-              <span class="chapter-stat-label">Capital share (<span data-literal="true">$1M+</span> bracket)</span>
-              <strong class="chapter-stat-val is-accent" data-stat="pay_gaps.millionaire_capital_share_pct">41.8%</strong>
+              <span class="chapter-stat-label">Capital income above <span data-literal="true">$1M</span></span>
+              <strong class="chapter-stat-val is-ochre" data-stat="pay_gaps.millionaire_capital_share_pct">41.8%</strong>
               <span class="chapter-stat-sub">vs. <span class="num" data-src="pay_gaps:pillar_3_class_capital_area.capital_vs_labour_by_bracket.by_bracket[2].capital_share_pct" data-fmt="pct1" data-label="Capital share at $45k-$120k">4.0%</span> at <span class="num" data-literal="true">$45k</span>&ndash;<span class="num" data-literal="true">$120k</span>; Kooyong vs. Chifley <span class="num" data-stat="pay_gaps.kooyong_vs_chifley_capital_ratio">37.8&times;</span></span>
+            </div>
+            <div class="chapter-stat" role="listitem">
+              <span class="chapter-stat-label">Employer gender pay gap</span>
+              <strong class="chapter-stat-val is-accent" data-stat="pay_gaps.wgea_median_gpg_pct">7.9%</strong>
+              <span class="chapter-stat-sub">WGEA median (<span class="num" data-src="pay_gaps:pillar_1_gender.wgea.total_employers" data-fmt="num0" data-label="WGEA reporting employers">8,617</span> firms); ABS AWE <span class="num" data-stat="pay_gaps.abs_awe_ft_gender_gap_pct">11.3%</span> (<span class="num" data-stat="pay_gaps.abs_awe_ft_gender_gap_weekly">$246.50/wk</span>)</span>
             </div>
           </div>
 
           <div class="topic-map-slot">
             <div
               class="static-map-card"
-              data-layer="gender_income_gap_pct"
+              data-layer="seifa_irsad_score"
               data-vs-layer="capital_income_share_pct"
               data-cat="income"
-              data-title-a="Gender income gap (%)"
+              data-title-a="SEIFA advantage score"
               data-title-b="Capital income share (%)"
-              data-title="Gender income gap vs. capital income share across Australia"
-              data-caption="Slide the divider to compare electorate gender income gaps against investment income shares, or click to explore"
+              data-title="Socio-economic advantage vs. capital income share across Australia"
+              data-caption="Slide the divider to compare SEIFA socio-economic advantage against investment income shares across all 150 electorates, or click to explore"
             ></div>
           </div>
         </div>
@@ -317,16 +317,435 @@
         </div>
         <div class="section-body">
           <nav class="pg-pillar-jump" aria-label="Jump to pay gap pillar">
-            <a href="#gender">A. Gender pay gaps</a>
-            <a href="#background">B. First Nations &amp; migrants</a>
-            <a href="#class-capital">C. Class, education &amp; capital</a>
+            <a href="#background">A. First Nations &amp; migrants</a>
+            <a href="#class-capital">B. Class, capital &amp; casualisation</a>
+            <a href="#gender">C. Gender pay gaps</a>
             <a href="#lookup">D. Search employers &amp; jobs</a>
             <a href="#how-it-works">Background &amp; methods</a>
           </nav>
 
-          <!-- PILLAR A: GENDER -->
+          <!-- PILLAR A: FIRST NATIONS, HUMANITARIAN & MIGRANT GAPS -->
+          <div class="pg-section-head" id="background">
+            <span class="pg-pillar-tag">Section A &middot; First Nations, Humanitarian &amp; Migrant Gaps</span>
+            <h2>Remote First Nations earnings fall <span data-src="pay_gaps:pillar_2_ethnicity_background.first_nations.by_ireg[name=Jabiru - Tiwi].personal_gap_pct" data-fmt="pct1" data-label="First Nations personal income gap in Jabiru - Tiwi, NT">80.8%</span> below local non-Indigenous medians</h2>
+          </div>
+          <p>
+            National ABS Census <span class="num" data-literal="true">2021</span> Indigenous Profile data records persistent gaps across income, jobs, schooling, and housing. First Nations median personal income sits at <span class="num" data-src="pay_gaps:pillar_2_ethnicity_background.first_nations.national.indigenous_personal_weekly_aud" data-fmt="aud0" data-suffix="/wk" data-label="First Nations median personal weekly income">$540/wk</span> vs. <span class="num" data-src="pay_gaps:pillar_2_ethnicity_background.first_nations.national.non_indigenous_personal_weekly_aud" data-fmt="aud0" data-suffix="/wk" data-label="Non-Indigenous median personal weekly income">$814/wk</span> for non-Indigenous Australians (<span class="num" data-stat="pay_gaps.first_nations_personal_gap_pct">33.7%</span> lower), while home ownership sits at <span class="num" data-src="pay_gaps:pillar_2_ethnicity_background.first_nations.national.indigenous_home_ownership_pct" data-fmt="pct1" data-label="First Nations home ownership rate">42.3%</span> vs. <span class="num" data-src="pay_gaps:pillar_2_ethnicity_background.first_nations.national.non_indigenous_home_ownership_pct" data-fmt="pct1" data-label="Non-Indigenous home ownership rate">67.9%</span> and Year <span class="num" data-literal="true">12</span> completion sits at <span class="num" data-src="pay_gaps:pillar_2_ethnicity_background.first_nations.national.indigenous_year12_pct" data-fmt="pct1" data-label="First Nations Year 12 completion rate">36.8%</span> vs. <span class="num" data-src="pay_gaps:pillar_2_ethnicity_background.first_nations.national.non_indigenous_year12_pct" data-fmt="pct1" data-label="Non-Indigenous Year 12 completion rate">64.1%</span>. The steepest gap is geographic: across <span class="num" data-src="pay_gaps:pillar_2_ethnicity_background.first_nations.ireg_count" data-fmt="num0" data-label="Indigenous Regions (IREGs) reported in ABS Census 2021">37</span> Indigenous Regions (IREGs), First Nations personal medians drop from <span class="num" data-src="pay_gaps:pillar_2_ethnicity_background.first_nations.by_ireg[name=ACT].indigenous_personal_weekly_aud" data-fmt="aud0" data-suffix="/wk" data-label="ACT First Nations median personal weekly income">$1,004/wk</span> in the ACT down to <span class="num" data-src="pay_gaps:pillar_2_ethnicity_background.first_nations.by_ireg[name=Jabiru - Tiwi].indigenous_personal_weekly_aud" data-fmt="aud0" data-suffix="/wk" data-label="Jabiru - Tiwi First Nations median personal weekly income">$232/wk</span> in Jabiru - Tiwi, NT.
+          </p>
+
+          <figure class="compact-figure" id="figure-first-nations">
+            <figcaption>
+              <p class="compact-figure-title">Figure 1. First Nations vs. non-Indigenous outcomes and the urban-to-remote IREG income ladder</p>
+              <p class="compact-figure-sub">ABS Census 2021 Indigenous Profile across Australia and 37 Indigenous Regions (IREGs).</p>
+            </figcaption>
+
+            <div class="mini-compare-grid">
+              <div class="mini-panel">
+                <div class="mini-panel-head">
+                  <h3 class="mini-panel-title">National benchmark gaps</h3>
+                  <span class="mini-panel-tag">ABS Census 2021</span>
+                </div>
+                <div class="divergence-list">
+                  <div class="divergence-item">
+                    <div class="divergence-head">
+                      <span>Personal median income</span>
+                      <span class="divergence-gap"><span data-stat="pay_gaps.first_nations_personal_gap_pct">33.7%</span> (<span data-src="pay_gaps:pillar_2_ethnicity_background.first_nations.national.personal_gap_weekly_aud" data-fmt="aud0" data-suffix="/wk" data-label="First Nations weekly personal income gap">$274/wk</span>)</span>
+                    </div>
+                    <div class="divergence-pair">
+                      <div class="div-side is-up"><span>First Nations</span><strong class="num" data-src="pay_gaps:pillar_2_ethnicity_background.first_nations.national.indigenous_personal_weekly_aud" data-fmt="aud0" data-suffix=" / wk" data-label="First Nations median personal weekly income">$540 / wk</strong></div>
+                      <div class="div-side"><span>Non-Indigenous</span><strong class="num" data-src="pay_gaps:pillar_2_ethnicity_background.first_nations.national.non_indigenous_personal_weekly_aud" data-fmt="aud0" data-suffix=" / wk" data-label="Non-Indigenous median personal weekly income">$814 / wk</strong></div>
+                    </div>
+                  </div>
+                  <div class="divergence-item">
+                    <div class="divergence-head">
+                      <span>Household median income</span>
+                      <span class="divergence-gap"><span data-src="pay_gaps:pillar_2_ethnicity_background.first_nations.national.household_gap_pct" data-fmt="pct1" data-prefix="-" data-label="First Nations household weekly income gap">-14.2%</span></span>
+                    </div>
+                    <div class="divergence-pair">
+                      <div class="div-side is-up"><span>First Nations</span><strong class="num" data-src="pay_gaps:pillar_2_ethnicity_background.first_nations.national.indigenous_household_weekly_aud" data-fmt="aud0" data-suffix=" / wk" data-label="First Nations median household weekly income">$1,507 / wk</strong></div>
+                      <div class="div-side"><span>Non-Indigenous</span><strong class="num" data-src="pay_gaps:pillar_2_ethnicity_background.first_nations.national.non_indigenous_household_weekly_aud" data-fmt="aud0" data-suffix=" / wk" data-label="Non-Indigenous median household weekly income">$1,757 / wk</strong></div>
+                    </div>
+                  </div>
+                  <div class="divergence-item">
+                    <div class="divergence-head">
+                      <span>Employment &amp; unemployment</span>
+                      <span class="divergence-gap">Employment vs. jobless rate</span>
+                    </div>
+                    <div class="divergence-pair">
+                      <div class="div-side is-up"><span>First Nations</span><strong class="num"><span data-src="pay_gaps:pillar_2_ethnicity_background.first_nations.national.indigenous_employment_pct" data-fmt="pct1" data-label="First Nations employment-to-population rate">47.5%</span> emp &middot; <span data-src="pay_gaps:pillar_2_ethnicity_background.first_nations.national.indigenous_unemployment_pct" data-fmt="pct1" data-label="First Nations unemployment rate">12.3%</span> unemp</strong></div>
+                      <div class="div-side"><span>Non-Indigenous</span><strong class="num"><span data-src="pay_gaps:pillar_2_ethnicity_background.first_nations.national.non_indigenous_employment_pct" data-fmt="pct1" data-label="Non-Indigenous employment-to-population rate">61.2%</span> emp &middot; <span data-src="pay_gaps:pillar_2_ethnicity_background.first_nations.national.non_indigenous_unemployment_pct" data-fmt="pct1" data-label="Non-Indigenous unemployment rate">4.9%</span> unemp</strong></div>
+                    </div>
+                  </div>
+                  <div class="divergence-item">
+                    <div class="divergence-head">
+                      <span>Home ownership &amp; Year 12</span>
+                      <span class="divergence-gap">Census 2021 shares</span>
+                    </div>
+                    <div class="divergence-pair">
+                      <div class="div-side is-up"><span>First Nations</span><strong class="num"><span data-src="pay_gaps:pillar_2_ethnicity_background.first_nations.national.indigenous_home_ownership_pct" data-fmt="pct1" data-label="First Nations home ownership rate">42.3%</span> own &middot; <span data-src="pay_gaps:pillar_2_ethnicity_background.first_nations.national.indigenous_year12_pct" data-fmt="pct1" data-label="First Nations Year 12 completion">36.8%</span> Yr 12</strong></div>
+                      <div class="div-side"><span>Non-Indigenous</span><strong class="num"><span data-src="pay_gaps:pillar_2_ethnicity_background.first_nations.national.non_indigenous_home_ownership_pct" data-fmt="pct1" data-label="Non-Indigenous home ownership rate">67.9%</span> own &middot; <span data-src="pay_gaps:pillar_2_ethnicity_background.first_nations.national.non_indigenous_year12_pct" data-fmt="pct1" data-label="Non-Indigenous Year 12 completion">64.1%</span> Yr 12</strong></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="mini-panel">
+                <div class="mini-panel-head">
+                  <h3 class="mini-panel-title">Urban-to-remote IREG personal median</h3>
+                  <span class="mini-panel-tag">First Nations $/wk</span>
+                </div>
+                <div class="mini-bars">
+                  <div class="mini-bar-row wide-label">
+                    <span class="mini-bar-label">ACT <small><span data-src="pay_gaps:pillar_2_ethnicity_background.first_nations.by_ireg[name=ACT].personal_gap_pct" data-fmt="pct1" data-label="ACT First Nations personal income gap">16.8%</span> local gap</small></span>
+                    <div class="mini-bar-track"><div class="mini-bar-fill fill-good" style="width: 100%"></div></div>
+                    <span class="mini-bar-val is-good num" data-src="pay_gaps:pillar_2_ethnicity_background.first_nations.by_ireg[name=ACT].indigenous_personal_weekly_aud" data-fmt="aud0" data-label="ACT First Nations personal weekly median">$1,004</span>
+                  </div>
+                  <div class="mini-bar-row wide-label">
+                    <span class="mini-bar-label">Melbourne, VIC <small><span data-src="pay_gaps:pillar_2_ethnicity_background.first_nations.by_ireg[name=Melbourne].personal_gap_pct" data-fmt="pct1" data-label="Melbourne First Nations personal income gap">17.8%</span> gap</small></span>
+                    <div class="mini-bar-track"><div class="mini-bar-fill fill-good" style="width: 68.8%"></div></div>
+                    <span class="mini-bar-val num" data-src="pay_gaps:pillar_2_ethnicity_background.first_nations.by_ireg[name=Melbourne].indigenous_personal_weekly_aud" data-fmt="aud0" data-label="Melbourne First Nations personal weekly median">$691</span>
+                  </div>
+                  <div class="mini-bar-row wide-label">
+                    <span class="mini-bar-label">Sydney - Wollongong <small><span data-src="pay_gaps:pillar_2_ethnicity_background.first_nations.by_ireg[name=Sydney - Wollongong].personal_gap_pct" data-fmt="pct1" data-label="Sydney - Wollongong First Nations personal income gap">24.0%</span> gap</small></span>
+                    <div class="mini-bar-track"><div class="mini-bar-fill" style="width: 67.3%"></div></div>
+                    <span class="mini-bar-val num" data-src="pay_gaps:pillar_2_ethnicity_background.first_nations.by_ireg[name=Sydney - Wollongong].indigenous_personal_weekly_aud" data-fmt="aud0" data-label="Sydney - Wollongong First Nations personal weekly median">$676</span>
+                  </div>
+                  <div class="mini-bar-row wide-label">
+                    <span class="mini-bar-label">Brisbane, QLD <small><span data-src="pay_gaps:pillar_2_ethnicity_background.first_nations.by_ireg[name=Brisbane].personal_gap_pct" data-fmt="pct1" data-label="Brisbane First Nations personal income gap">22.8%</span> gap</small></span>
+                    <div class="mini-bar-track"><div class="mini-bar-fill" style="width: 63.2%"></div></div>
+                    <span class="mini-bar-val num" data-src="pay_gaps:pillar_2_ethnicity_background.first_nations.by_ireg[name=Brisbane].indigenous_personal_weekly_aud" data-fmt="aud0" data-label="Brisbane First Nations personal weekly median">$635</span>
+                  </div>
+                  <div class="mini-bar-row wide-label">
+                    <span class="mini-bar-label">West Kimberley, WA <small><span data-src="pay_gaps:pillar_2_ethnicity_background.first_nations.by_ireg[name=West Kimberley].personal_gap_pct" data-fmt="pct1" data-label="West Kimberley First Nations personal income gap">76.0%</span> gap</small></span>
+                    <div class="mini-bar-track"><div class="mini-bar-fill fill-ochre" style="width: 32.3%"></div></div>
+                    <span class="mini-bar-val num" data-src="pay_gaps:pillar_2_ethnicity_background.first_nations.by_ireg[name=West Kimberley].indigenous_personal_weekly_aud" data-fmt="aud0" data-label="West Kimberley First Nations personal weekly median">$324</span>
+                  </div>
+                  <div class="mini-bar-row wide-label">
+                    <span class="mini-bar-label">Katherine, NT <small><span data-src="pay_gaps:pillar_2_ethnicity_background.first_nations.by_ireg[name=Katherine].personal_gap_pct" data-fmt="pct1" data-label="Katherine First Nations personal income gap">76.8%</span> gap</small></span>
+                    <div class="mini-bar-track"><div class="mini-bar-fill fill-warn" style="width: 28.0%"></div></div>
+                    <span class="mini-bar-val is-warn num" data-src="pay_gaps:pillar_2_ethnicity_background.first_nations.by_ireg[name=Katherine].indigenous_personal_weekly_aud" data-fmt="aud0" data-label="Katherine First Nations personal weekly median">$281</span>
+                  </div>
+                  <div class="mini-bar-row wide-label">
+                    <span class="mini-bar-label">Nhulunbuy, NT <small><span data-src="pay_gaps:pillar_2_ethnicity_background.first_nations.by_ireg[name=Nhulunbuy].personal_gap_pct" data-fmt="pct1" data-label="Nhulunbuy First Nations personal income gap">82.4%</span> gap</small></span>
+                    <div class="mini-bar-track"><div class="mini-bar-fill fill-warn" style="width: 27.3%"></div></div>
+                    <span class="mini-bar-val is-warn num" data-src="pay_gaps:pillar_2_ethnicity_background.first_nations.by_ireg[name=Nhulunbuy].indigenous_personal_weekly_aud" data-fmt="aud0" data-label="Nhulunbuy First Nations personal weekly median">$274</span>
+                  </div>
+                  <div class="mini-bar-row wide-label">
+                    <span class="mini-bar-label">Jabiru - Tiwi, NT <small><span data-src="pay_gaps:pillar_2_ethnicity_background.first_nations.by_ireg[name=Jabiru - Tiwi].personal_gap_pct" data-fmt="pct1" data-label="Jabiru - Tiwi First Nations personal income gap">80.8%</span> gap</small></span>
+                    <div class="mini-bar-track"><div class="mini-bar-fill fill-warn" style="width: 23.1%"></div></div>
+                    <span class="mini-bar-val is-warn num" data-src="pay_gaps:pillar_2_ethnicity_background.first_nations.by_ireg[name=Jabiru - Tiwi].indigenous_personal_weekly_aud" data-fmt="aud0" data-label="Jabiru - Tiwi First Nations personal weekly median">$232</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </figure>
+
+          <h3>Migrant earnings by visa stream and years since arrival</h3>
+          <p>
+            Linked ABS Personal Income of Migrants records (FY <span class="num" data-literal="true">2023</span>&ndash;<span class="num" data-literal="true">24</span>, Tables <span class="num" data-literal="true">11</span> and <span class="num" data-literal="true">12</span>) show sharp differences by entry pathway and time in Australia. Permanent Skilled migrants earn a median <span class="num" data-src="pay_gaps:pillar_2_ethnicity_background.migrants.by_visa_stream[visa_group=Permanent Skilled].median_total_income_2023_24" data-fmt="aud0" data-label="Permanent Skilled migrant median income">$82,214</span> (<span class="num" data-src="pay_gaps:pillar_2_ethnicity_background.migrants.by_applicant_status[visa_group=Permanent Skilled].primary_median_aud" data-fmt="aud0" data-label="Permanent Skilled primary applicant median income">$96,285</span> for primary applicants vs. <span class="num" data-src="pay_gaps:pillar_2_ethnicity_background.migrants.by_applicant_status[visa_group=Permanent Skilled].secondary_median_aud" data-fmt="aud0" data-label="Permanent Skilled secondary applicant median income">$60,204</span> for secondary partners, a <span class="num" data-src="pay_gaps:pillar_2_ethnicity_background.migrants.by_applicant_status[visa_group=Permanent Skilled].secondary_gap_pct" data-fmt="pct1" data-label="Permanent Skilled primary vs. secondary income gap">37.5%</span> gap). Permanent Family migrants earn <span class="num" data-src="pay_gaps:pillar_2_ethnicity_background.migrants.by_visa_stream[visa_group=Permanent Family].median_total_income_2023_24" data-fmt="aud0" data-label="Permanent Family migrant median income">$57,119</span>, rising from <span class="num" data-src="pay_gaps:pillar_2_ethnicity_background.migrants.by_years_since_arrival[visa_group=Permanent Family].under_5_years_median_aud" data-fmt="aud0" data-label="Permanent Family median income under 5 years since arrival">$48,553</span> in their first five years to <span class="num" data-src="pay_gaps:pillar_2_ethnicity_background.migrants.by_years_since_arrival[visa_group=Permanent Family].over_10_years_median_aud" data-fmt="aud0" data-label="Permanent Family median income over 10 years since arrival">$60,659</span> after ten years. Permanent Humanitarian arrivals start at <span class="num" data-src="pay_gaps:pillar_2_ethnicity_background.migrants.by_years_since_arrival[visa_group=Permanent Humanitarian].under_5_years_median_aud" data-fmt="aud0" data-label="Permanent Humanitarian median income under 5 years">$25,278</span> in their first five years and double to <span class="num" data-src="pay_gaps:pillar_2_ethnicity_background.migrants.by_years_since_arrival[visa_group=Permanent Humanitarian].over_10_years_median_aud" data-fmt="aud0" data-label="Permanent Humanitarian median income over 10 years">$50,836</span> after ten years (<span class="num" data-src="pay_gaps:pillar_2_ethnicity_background.migrants.by_visa_stream[visa_group=Permanent Humanitarian].median_total_income_2023_24" data-fmt="aud0" data-label="Permanent Humanitarian overall median income">$46,515</span> overall). Across electorates, overseas-born resident shares span <span class="num" data-src="pay_gaps:by_division_key.parramatta.overseas_born_pct" data-fmt="pct1" data-label="Parramatta (NSW) overseas-born resident share">59.3%</span> in Parramatta and <span class="num" data-src="pay_gaps:by_division_key.fowler.overseas_born_pct" data-fmt="pct1" data-label="Fowler (NSW) overseas-born resident share">58.4%</span> in Fowler down to <span class="num" data-src="pay_gaps:by_division_key.parkes.overseas_born_pct" data-fmt="pct1" data-label="Parkes (NSW) overseas-born resident share">7.5%</span> in Parkes, while residents reporting low English proficiency peak at <span class="num" data-src="pay_gaps:by_division_key.fowler.low_english_pct" data-fmt="pct1" data-label="Fowler (NSW) low English proficiency share">22.5%</span> in Fowler and <span class="num" data-src="pay_gaps:by_division_key.blaxland.low_english_pct" data-fmt="pct1" data-label="Blaxland (NSW) low English proficiency share">18.2%</span> in Blaxland vs. <span class="num" data-src="pay_gaps:by_division_key.lyne.low_english_pct" data-fmt="pct1" data-label="Lyne (NSW) low English proficiency share">0.3%</span> in Lyne, Lyons, and Wide Bay.
+          </p>
+
+          <figure class="compact-figure" id="figure-migrants">
+            <figcaption>
+              <p class="compact-figure-title">Figure 2. Migrant median total income by visa stream and humanitarian convergence over time (FY 2023&ndash;24)</p>
+              <p class="compact-figure-sub">ABS Personal Income of Migrants, Tables 11 and 12 (2023&ndash;24 financial year).</p>
+            </figcaption>
+
+            <div class="mini-compare-grid">
+              <div class="mini-panel">
+                <div class="mini-panel-head">
+                  <h3 class="mini-panel-title">Median income by visa stream</h3>
+                  <span class="mini-panel-tag">FY 2023&ndash;24</span>
+                </div>
+                <div class="mini-bars">
+                  <div class="mini-bar-row wide-label">
+                    <span class="mini-bar-label">Permanent Skilled <small><span data-src="pay_gaps:pillar_2_ethnicity_background.migrants.by_visa_stream[visa_group=Permanent Skilled].earners_2023_24" data-scale="0.000001" data-fmt="num2" data-suffix="M" data-label="Permanent Skilled migrant earners">1.74M</span> earners</small></span>
+                    <div class="mini-bar-track"><div class="mini-bar-fill fill-good" style="width: 100%"></div></div>
+                    <span class="mini-bar-val is-good num" data-src="pay_gaps:pillar_2_ethnicity_background.migrants.by_visa_stream[visa_group=Permanent Skilled].median_total_income_2023_24" data-fmt="aud0" data-label="Permanent Skilled migrant median income">$82,214</span>
+                  </div>
+                  <div class="mini-bar-row wide-label">
+                    <span class="mini-bar-label">Temporary Skilled <small>119k earners</small></span>
+                    <div class="mini-bar-track"><div class="mini-bar-fill fill-good" style="width: 92.1%"></div></div>
+                    <span class="mini-bar-val num" data-src="pay_gaps:pillar_2_ethnicity_background.migrants.by_visa_stream[visa_group=Temporary Skilled].median_total_income_2023_24" data-fmt="aud0" data-label="Temporary Skilled migrant median income">$75,688</span>
+                  </div>
+                  <div class="mini-bar-row wide-label">
+                    <span class="mini-bar-label">NZ Citizen (444) <small>587k earners</small></span>
+                    <div class="mini-bar-track"><div class="mini-bar-fill" style="width: 81.4%"></div></div>
+                    <span class="mini-bar-val num" data-src="pay_gaps:pillar_2_ethnicity_background.migrants.by_visa_stream[visa_group=NZ Citizen (subclass 444)].median_total_income_2023_24" data-fmt="aud0" data-label="NZ Citizen (subclass 444) median income">$66,937</span>
+                  </div>
+                  <div class="mini-bar-row wide-label">
+                    <span class="mini-bar-label">Permanent Family <small>856k earners</small></span>
+                    <div class="mini-bar-track"><div class="mini-bar-fill fill-ochre" style="width: 69.5%"></div></div>
+                    <span class="mini-bar-val num" data-src="pay_gaps:pillar_2_ethnicity_background.migrants.by_visa_stream[visa_group=Permanent Family].median_total_income_2023_24" data-fmt="aud0" data-label="Permanent Family migrant median income">$57,119</span>
+                  </div>
+                  <div class="mini-bar-row wide-label">
+                    <span class="mini-bar-label">Temp. Graduate <small>166k earners</small></span>
+                    <div class="mini-bar-track"><div class="mini-bar-fill fill-ochre" style="width: 68.7%"></div></div>
+                    <span class="mini-bar-val num" data-src="pay_gaps:pillar_2_ethnicity_background.migrants.by_visa_stream[visa_group=Temporary Graduate].median_total_income_2023_24" data-fmt="aud0" data-label="Temporary Graduate migrant median income">$56,507</span>
+                  </div>
+                  <div class="mini-bar-row wide-label">
+                    <span class="mini-bar-label">Perm. Humanitarian <small>189k earners</small></span>
+                    <div class="mini-bar-track"><div class="mini-bar-fill fill-warn" style="width: 56.6%"></div></div>
+                    <span class="mini-bar-val is-warn num" data-src="pay_gaps:pillar_2_ethnicity_background.migrants.by_visa_stream[visa_group=Permanent Humanitarian].median_total_income_2023_24" data-fmt="aud0" data-label="Permanent Humanitarian migrant median income">$46,515</span>
+                  </div>
+                  <div class="mini-bar-row wide-label">
+                    <span class="mini-bar-label">Temp. Student <small>404k earners</small></span>
+                    <div class="mini-bar-track"><div class="mini-bar-fill fill-muted" style="width: 30.0%"></div></div>
+                    <span class="mini-bar-val num" data-src="pay_gaps:pillar_2_ethnicity_background.migrants.by_visa_stream[visa_group=Temporary Student].median_total_income_2023_24" data-fmt="aud0" data-label="Temporary Student migrant median income">$24,625</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="mini-panel">
+                <div class="mini-panel-head">
+                  <h3 class="mini-panel-title">Years since arrival &amp; applicant split</h3>
+                  <span class="mini-panel-tag">ABS Table 12</span>
+                </div>
+                <div class="mini-bars">
+                  <div class="mini-bar-row wide-label">
+                    <span class="mini-bar-label">Humanitarian &lt;5 yrs <small><span data-src="pay_gaps:pillar_2_ethnicity_background.migrants.by_years_since_arrival[visa_group=Permanent Humanitarian].under_5_years_earners" data-scale="0.001" data-fmt="num1" data-suffix="k" data-label="Humanitarian earners under 5 years since arrival">12.4k</span></small></span>
+                    <div class="mini-bar-track"><div class="mini-bar-fill fill-warn" style="width: 26.3%"></div></div>
+                    <span class="mini-bar-val is-warn num" data-src="pay_gaps:pillar_2_ethnicity_background.migrants.by_years_since_arrival[visa_group=Permanent Humanitarian].under_5_years_median_aud" data-fmt="aud0" data-label="Humanitarian median income under 5 years since arrival">$25,278</span>
+                  </div>
+                  <div class="mini-bar-row wide-label">
+                    <span class="mini-bar-label">Humanitarian 5&ndash;10 yrs <small><span data-src="pay_gaps:pillar_2_ethnicity_background.migrants.by_years_since_arrival[visa_group=Permanent Humanitarian].years_5_to_10_earners" data-scale="0.001" data-fmt="num1" data-suffix="k" data-label="Humanitarian earners 5-10 years since arrival">35.8k</span></small></span>
+                    <div class="mini-bar-track"><div class="mini-bar-fill fill-ochre" style="width: 38.4%"></div></div>
+                    <span class="mini-bar-val num" data-src="pay_gaps:pillar_2_ethnicity_background.migrants.by_years_since_arrival[visa_group=Permanent Humanitarian].years_5_to_10_median_aud" data-fmt="aud0" data-label="Humanitarian median income 5-10 years since arrival">$36,949</span>
+                  </div>
+                  <div class="mini-bar-row wide-label">
+                    <span class="mini-bar-label">Humanitarian &gt;10 yrs <small><span data-src="pay_gaps:pillar_2_ethnicity_background.migrants.by_years_since_arrival[visa_group=Permanent Humanitarian].over_10_years_earners" data-scale="0.001" data-fmt="num1" data-suffix="k" data-label="Humanitarian earners over 10 years since arrival">130.8k</span></small></span>
+                    <div class="mini-bar-track"><div class="mini-bar-fill" style="width: 52.8%"></div></div>
+                    <span class="mini-bar-val num" data-src="pay_gaps:pillar_2_ethnicity_background.migrants.by_years_since_arrival[visa_group=Permanent Humanitarian].over_10_years_median_aud" data-fmt="aud0" data-label="Humanitarian median income over 10 years since arrival">$50,836</span>
+                  </div>
+                  <div class="mini-bar-row wide-label">
+                    <span class="mini-bar-label">Skilled: Secondary <small><span data-src="pay_gaps:pillar_2_ethnicity_background.migrants.by_applicant_status[visa_group=Permanent Skilled].secondary_earners" data-scale="0.001" data-fmt="num0" data-suffix="k" data-label="Permanent Skilled secondary applicants">602k</span> partners</small></span>
+                    <div class="mini-bar-track"><div class="mini-bar-fill fill-ochre" style="width: 62.5%"></div></div>
+                    <span class="mini-bar-val num" data-src="pay_gaps:pillar_2_ethnicity_background.migrants.by_applicant_status[visa_group=Permanent Skilled].secondary_median_aud" data-fmt="aud0" data-label="Permanent Skilled secondary applicant median income">$60,204</span>
+                  </div>
+                  <div class="mini-bar-row wide-label">
+                    <span class="mini-bar-label">Skilled: Primary <small><span data-src="pay_gaps:pillar_2_ethnicity_background.migrants.by_applicant_status[visa_group=Permanent Skilled].primary_earners" data-scale="0.000001" data-fmt="num2" data-suffix="M" data-label="Permanent Skilled primary applicants">1.13M</span> applicants</small></span>
+                    <div class="mini-bar-track"><div class="mini-bar-fill fill-good" style="width: 100%"></div></div>
+                    <span class="mini-bar-val is-good num" data-src="pay_gaps:pillar_2_ethnicity_background.migrants.by_applicant_status[visa_group=Permanent Skilled].primary_median_aud" data-fmt="aud0" data-label="Permanent Skilled primary applicant median income">$96,285</span>
+                  </div>
+                </div>
+                <p class="mini-panel-note">
+                  <strong>Primary vs. secondary split:</strong> Secondary partners on Temporary Skilled visas earn <span class="num" data-src="pay_gaps:pillar_2_ethnicity_background.migrants.by_applicant_status[visa_group=Temporary Skilled].secondary_median_aud" data-fmt="aud0" data-label="Temporary Skilled secondary applicant median income">$42,458</span> vs. <span class="num" data-src="pay_gaps:pillar_2_ethnicity_background.migrants.by_applicant_status[visa_group=Temporary Skilled].primary_median_aud" data-fmt="aud0" data-label="Temporary Skilled primary applicant median income">$84,979</span> for primary applicants (<span class="num" data-src="pay_gaps:pillar_2_ethnicity_background.migrants.by_applicant_status[visa_group=Temporary Skilled].secondary_gap_pct" data-fmt="pct1" data-label="Temporary Skilled primary vs. secondary income gap">50.0%</span> gap).
+                </p>
+              </div>
+            </div>
+          </figure>
+
+          <!-- PILLAR B: CLASS, CAPITAL VS LABOUR, EDUCATION & CASUALISATION -->
+          <div class="pg-section-head" id="class-capital">
+            <span class="pg-pillar-tag">Section B &middot; Class, Capital vs. Labour, Education &amp; Casualisation</span>
+            <h2>Above <span data-literal="true">$1 million</span> a year, capital overtakes wages as the main source of income</h2>
+          </div>
+          <p>
+            National ABS Personal Income accounts (FY <span class="num" data-literal="true">2023</span>&ndash;<span class="num" data-literal="true">24</span>) record an income Gini coefficient of <span class="num" data-stat="pay_gaps.national_gini_2024">0.494</span>, with the top <span class="num" data-literal="true">10%</span> receiving <span class="num" data-stat="pay_gaps.national_top10_share_pct">33.7%</span> of total personal income, the top <span class="num" data-literal="true">1%</span> receiving <span class="num" data-src="pay_gaps:pillar_3_class_capital_area.income_inequality_2023_24.national.top1_income_share_pct" data-fmt="pct1" data-label="Top 1% share of Australian personal income">9.8%</span>, and a P80/P20 ratio of <span class="num" data-src="pay_gaps:pillar_3_class_capital_area.income_inequality_2023_24.national.p80_p20_ratio" data-fmt="num2" data-label="National P80/P20 personal income ratio">5.93</span>. Capital income (capital gains, dividends with franking credits, interest, and net rent) accounts for <span class="num" data-src="pay_gaps:pillar_3_class_capital_area.income_inequality_2023_24.national.capital_income_share_pct" data-fmt="pct2" data-label="National capital/investment share of personal income">10.47%</span> of personal income nationally, swinging <span class="num" data-stat="pay_gaps.kooyong_vs_chifley_capital_ratio" data-stat-nomath="true">37.8&times;</span> between electorates from <span class="num" data-src="pay_gaps:by_division_key.kooyong.capital_income_share_pct" data-fmt="pct1" data-label="Kooyong (VIC) capital income share">27.2%</span> in Kooyong (<span class="num" data-src="pay_gaps:by_division_key.kooyong.investment_income_per_earner_2024" data-fmt="aud0" data-label="Kooyong (VIC) investment income per earner">$34,941</span> per earner) down to <span class="num" data-src="pay_gaps:by_division_key.chifley.capital_income_share_pct" data-fmt="pct1" data-label="Chifley (NSW) capital income share">0.7%</span> in Chifley (<span class="num" data-src="pay_gaps:by_division_key.chifley.investment_income_per_earner_2024" data-fmt="aud0" data-label="Chifley (NSW) investment income per earner">$502</span> per earner).
+          </p>
+
+          <figure class="compact-figure" id="figure-capital-education">
+            <figcaption>
+              <p class="compact-figure-title">Figure 3. Capital vs. wage income by tax bracket (ATO FY 2023&ndash;24) and education pay ladder (ABS Aug 2025)</p>
+              <p class="compact-figure-sub">ATO Taxation Statistics Table 3A (<span data-src="pay_gaps:pillar_3_class_capital_area.capital_vs_labour_by_bracket.all_individuals_total.individuals" data-scale="0.000001" data-fmt="num2" data-suffix="M" data-label="ATO Table 3A total individual taxpayers">16.26M</span> individuals) paired with ABS Employee Earnings (Aug 2025, <span data-src="pay_gaps:pillar_3_class_capital_area.education_and_casualisation.education_ladder[qualification=All employees].employees_k" data-scale="0.001" data-fmt="num2" data-suffix="M" data-label="ABS Employee Earnings total employees">12.26M</span> employees).</p>
+            </figcaption>
+
+            <div class="mini-compare-grid">
+              <div class="mini-panel">
+                <div class="mini-panel-head">
+                  <h3 class="mini-panel-title">Capital income share by tax bracket</h3>
+                  <span class="mini-panel-tag">ATO Table 3A</span>
+                </div>
+                <div class="mini-bars">
+                  <div class="mini-bar-row wide-label">
+                    <span class="mini-bar-label"><span data-literal="true">$45k&ndash;$120k</span> <small><span data-src="pay_gaps:pillar_3_class_capital_area.capital_vs_labour_by_bracket.by_bracket[2].salary_share_pct" data-fmt="pct1" data-label="Wage share ($45k-$120k bracket)">85.1%</span> wages &middot; <span data-src="pay_gaps:pillar_3_class_capital_area.capital_vs_labour_by_bracket.by_bracket[2].individuals" data-scale="0.000001" data-fmt="num2" data-suffix="M" data-label="Individuals in $45k-$120k bracket">7.46M</span></small></span>
+                    <div class="mini-bar-track"><div class="mini-bar-fill fill-muted" style="width: 9.6%"></div></div>
+                    <span class="mini-bar-val num" data-src="pay_gaps:pillar_3_class_capital_area.capital_vs_labour_by_bracket.by_bracket[2].capital_share_pct" data-fmt="pct1" data-label="Capital share ($45k-$120k bracket)">4.0%</span>
+                  </div>
+                  <div class="mini-bar-row wide-label">
+                    <span class="mini-bar-label"><span data-literal="true">$120k&ndash;$180k</span> <small><span data-src="pay_gaps:pillar_3_class_capital_area.capital_vs_labour_by_bracket.by_bracket[3].salary_share_pct" data-fmt="pct1" data-label="Wage share ($120k-$180k bracket)">81.9%</span> wages &middot; <span data-src="pay_gaps:pillar_3_class_capital_area.capital_vs_labour_by_bracket.by_bracket[3].individuals" data-scale="0.000001" data-fmt="num2" data-suffix="M" data-label="Individuals in $120k-$180k bracket">1.75M</span></small></span>
+                    <div class="mini-bar-track"><div class="mini-bar-fill" style="width: 12.2%"></div></div>
+                    <span class="mini-bar-val num" data-src="pay_gaps:pillar_3_class_capital_area.capital_vs_labour_by_bracket.by_bracket[3].capital_share_pct" data-fmt="pct1" data-label="Capital share ($120k-$180k bracket)">5.1%</span>
+                  </div>
+                  <div class="mini-bar-row wide-label">
+                    <span class="mini-bar-label"><span data-literal="true">$180k&ndash;$250k</span> <small><span data-src="pay_gaps:pillar_3_class_capital_area.capital_vs_labour_by_bracket.by_bracket[4].salary_share_pct" data-fmt="pct1" data-label="Wage share ($180k-$250k bracket)">74.3%</span> wages &middot; <span data-src="pay_gaps:pillar_3_class_capital_area.capital_vs_labour_by_bracket.by_bracket[4].individuals" data-scale="0.001" data-fmt="num0" data-suffix="k" data-label="Individuals in $180k-$250k bracket">259k</span></small></span>
+                    <div class="mini-bar-track"><div class="mini-bar-fill" style="width: 17.9%"></div></div>
+                    <span class="mini-bar-val num" data-src="pay_gaps:pillar_3_class_capital_area.capital_vs_labour_by_bracket.by_bracket[4].capital_share_pct" data-fmt="pct1" data-label="Capital share ($180k-$250k bracket)">7.5%</span>
+                  </div>
+                  <div class="mini-bar-row wide-label">
+                    <span class="mini-bar-label"><span data-literal="true">$250k&ndash;$500k</span> <small><span data-src="pay_gaps:pillar_3_class_capital_area.capital_vs_labour_by_bracket.by_bracket[5].salary_share_pct" data-fmt="pct1" data-label="Wage share ($250k-$500k bracket)">62.4%</span> wages &middot; <span data-src="pay_gaps:pillar_3_class_capital_area.capital_vs_labour_by_bracket.by_bracket[5].individuals" data-scale="0.001" data-fmt="num0" data-suffix="k" data-label="Individuals in $250k-$500k bracket">317k</span></small></span>
+                    <div class="mini-bar-track"><div class="mini-bar-fill fill-ochre" style="width: 30.1%"></div></div>
+                    <span class="mini-bar-val num" data-src="pay_gaps:pillar_3_class_capital_area.capital_vs_labour_by_bracket.by_bracket[5].capital_share_pct" data-fmt="pct1" data-label="Capital share ($250k-$500k bracket)">12.6%</span>
+                  </div>
+                  <div class="mini-bar-row wide-label">
+                    <span class="mini-bar-label"><span data-literal="true">$500k&ndash;$1M</span> <small><span data-src="pay_gaps:pillar_3_class_capital_area.capital_vs_labour_by_bracket.by_bracket[6].salary_share_pct" data-fmt="pct1" data-label="Wage share ($500k-$1M bracket)">42.9%</span> wages &middot; <span data-src="pay_gaps:pillar_3_class_capital_area.capital_vs_labour_by_bracket.by_bracket[6].individuals" data-scale="0.001" data-fmt="num1" data-suffix="k" data-label="Individuals in $500k-$1M bracket">71.7k</span></small></span>
+                    <div class="mini-bar-track"><div class="mini-bar-fill fill-ochre" style="width: 45.7%"></div></div>
+                    <span class="mini-bar-val num" data-src="pay_gaps:pillar_3_class_capital_area.capital_vs_labour_by_bracket.by_bracket[6].capital_share_pct" data-fmt="pct1" data-label="Capital share ($500k-$1M bracket)">19.1%</span>
+                  </div>
+                  <div class="mini-bar-row wide-label">
+                    <span class="mini-bar-label"><span data-literal="true">$1,000,001+</span> <small><span data-src="pay_gaps:pillar_3_class_capital_area.capital_vs_labour_by_bracket.by_bracket[7].salary_share_pct" data-fmt="pct1" data-label="Wage share ($1M+ bracket)">18.0%</span> wages &middot; <span data-src="pay_gaps:pillar_3_class_capital_area.capital_vs_labour_by_bracket.by_bracket[7].individuals" data-scale="0.001" data-fmt="num1" data-suffix="k" data-label="Individuals in $1M+ bracket">26.3k</span></small></span>
+                    <div class="mini-bar-track"><div class="mini-bar-fill fill-warn" style="width: 100%"></div></div>
+                    <span class="mini-bar-val is-warn num" data-stat="pay_gaps.millionaire_capital_share_pct">41.8%</span>
+                  </div>
+                </div>
+                <p class="mini-panel-note">
+                  <strong>Multi-property landlords (ATO Table 27A):</strong> <span class="num" data-src="pay_gaps:pillar_3_class_capital_area.property_concentration.total_landlords" data-scale="0.000001" data-fmt="num2" data-suffix="M" data-label="Total individual Australian landlords (ATO Table 27A)">2.34M</span> landlords own <span class="num" data-src="pay_gaps:pillar_3_class_capital_area.property_concentration.total_property_interests" data-scale="0.000001" data-fmt="num2" data-suffix="M" data-label="Total rental property interests (ATO Table 27A)">3.40M</span> rental interests (<span class="num" data-src="pay_gaps:pillar_3_class_capital_area.property_concentration.negatively_geared_pct" data-fmt="pct1" data-label="Share of individual landlords negatively geared">54.2%</span> negatively geared). While <span class="num" data-src="pay_gaps:pillar_3_class_capital_area.property_concentration.by_property_tier[property_tier=1 interest].share_of_landlords_pct" data-fmt="pct1" data-label="Share of landlords holding 1 property interest">71.6%</span> own one rental, <span class="num" data-stat="pay_gaps.landlords_six_plus_properties">20,152</span> landlords (<span class="num" data-src="pay_gaps:pillar_3_class_capital_area.property_concentration.six_or_more_summary.share_of_landlords_pct" data-fmt="pct2" data-label="Share of landlords holding 6+ properties">0.86%</span>) hold <span class="num" data-literal="true">6+</span> properties (<span class="num" data-src="pay_gaps:pillar_3_class_capital_area.property_concentration.six_or_more_summary.properties" data-fmt="num0" data-label="Properties held by landlords with 6+ interests">152,824</span> homes), including <span class="num" data-src="pay_gaps:pillar_3_class_capital_area.property_concentration.by_property_tier[property_tier=10 or more interests].individuals" data-fmt="num0" data-label="Landlords holding 10 or more property interests">2,659</span> with <span class="num" data-literal="true">10+</span>.
+                </p>
+              </div>
+
+              <div class="mini-panel">
+                <div class="mini-panel-head">
+                  <h3 class="mini-panel-title">Median weekly pay by qualification</h3>
+                  <span class="mini-panel-tag">ABS Aug 2025</span>
+                </div>
+                <div class="mini-bars">
+                  <div class="mini-bar-row wide-label">
+                    <span class="mini-bar-label">Postgraduate <small><span data-src="pay_gaps:pillar_3_class_capital_area.education_and_casualisation.education_ladder[qualification=Postgraduate Degree].persons_hourly_aud" data-fmt="aud2" data-suffix="/hr" data-label="Postgraduate degree median hourly earnings">$62.50/hr</span> &middot; <span data-stat="pay_gaps.postgrad_vs_noqual_weekly_premium_pct">+100.0%</span></small></span>
+                    <div class="mini-bar-track"><div class="mini-bar-fill fill-good" style="width: 100%"></div></div>
+                    <span class="mini-bar-val is-good num" data-src="pay_gaps:pillar_3_class_capital_area.education_and_casualisation.education_ladder[qualification=Postgraduate Degree].persons_weekly_aud" data-fmt="aud0" data-label="Postgraduate degree median weekly earnings">$2,000</span>
+                  </div>
+                  <div class="mini-bar-row wide-label">
+                    <span class="mini-bar-label">Grad Dip / Cert <small><span data-src="pay_gaps:pillar_3_class_capital_area.education_and_casualisation.education_ladder[qualification=Graduate Diploma or Certificate].persons_hourly_aud" data-fmt="aud2" data-suffix="/hr" data-label="Graduate Diploma or Certificate median hourly earnings">$60.81/hr</span></small></span>
+                    <div class="mini-bar-track"><div class="mini-bar-fill fill-good" style="width: 95.0%"></div></div>
+                    <span class="mini-bar-val num" data-src="pay_gaps:pillar_3_class_capital_area.education_and_casualisation.education_ladder[qualification=Graduate Diploma or Certificate].persons_weekly_aud" data-fmt="aud0" data-label="Graduate Diploma or Certificate median weekly earnings">$1,900</span>
+                  </div>
+                  <div class="mini-bar-row wide-label">
+                    <span class="mini-bar-label">Bachelor Degree <small><span data-src="pay_gaps:pillar_3_class_capital_area.education_and_casualisation.education_ladder[qualification=Bachelor Degree].persons_hourly_aud" data-fmt="aud2" data-suffix="/hr" data-label="Bachelor degree median hourly earnings">$53.19/hr</span></small></span>
+                    <div class="mini-bar-track"><div class="mini-bar-fill" style="width: 85.0%"></div></div>
+                    <span class="mini-bar-val num" data-src="pay_gaps:pillar_3_class_capital_area.education_and_casualisation.education_ladder[qualification=Bachelor Degree].persons_weekly_aud" data-fmt="aud0" data-label="Bachelor degree median weekly earnings">$1,700</span>
+                  </div>
+                  <div class="mini-bar-row wide-label">
+                    <span class="mini-bar-label">Adv. Dip / Diploma <small><span data-src="pay_gaps:pillar_3_class_capital_area.education_and_casualisation.education_ladder[qualification=Advanced Diploma or Diploma].persons_hourly_aud" data-fmt="aud2" data-suffix="/hr" data-label="Advanced Diploma or Diploma median hourly earnings">$43.42/hr</span></small></span>
+                    <div class="mini-bar-track"><div class="mini-bar-fill" style="width: 73.1%"></div></div>
+                    <span class="mini-bar-val num" data-src="pay_gaps:pillar_3_class_capital_area.education_and_casualisation.education_ladder[qualification=Advanced Diploma or Diploma].persons_weekly_aud" data-fmt="aud0" data-label="Advanced Diploma or Diploma median weekly earnings">$1,462</span>
+                  </div>
+                  <div class="mini-bar-row wide-label">
+                    <span class="mini-bar-label">Cert III or IV <small><span data-src="pay_gaps:pillar_3_class_capital_area.education_and_casualisation.education_ladder[qualification=Certificate III or IV].persons_hourly_aud" data-fmt="aud2" data-suffix="/hr" data-label="Certificate III or IV median hourly earnings">$40.00/hr</span></small></span>
+                    <div class="mini-bar-track"><div class="mini-bar-fill fill-ochre" style="width: 70.0%"></div></div>
+                    <span class="mini-bar-val num" data-src="pay_gaps:pillar_3_class_capital_area.education_and_casualisation.education_ladder[qualification=Certificate III or IV].persons_weekly_aud" data-fmt="aud0" data-label="Certificate III or IV median weekly earnings">$1,400</span>
+                  </div>
+                  <div class="mini-bar-row wide-label">
+                    <span class="mini-bar-label">No non-school qual <small><span data-src="pay_gaps:pillar_3_class_capital_area.education_and_casualisation.education_ladder[qualification=Without non-school qualification].persons_hourly_aud" data-fmt="aud2" data-suffix="/hr" data-label="Employees without non-school qualification median hourly earnings">$34.08/hr</span></small></span>
+                    <div class="mini-bar-track"><div class="mini-bar-fill fill-warn" style="width: 50.0%"></div></div>
+                    <span class="mini-bar-val is-warn num" data-src="pay_gaps:pillar_3_class_capital_area.education_and_casualisation.education_ladder[qualification=Without non-school qualification].persons_weekly_aud" data-fmt="aud0" data-label="Employees without non-school qualification median weekly earnings">$1,000</span>
+                  </div>
+                </div>
+                <p class="mini-panel-note">
+                  <strong>Casual vs. permanent pay:</strong> Employees without paid leave (<span class="num" data-src="pay_gaps:pillar_3_class_capital_area.education_and_casualisation.casual_share_of_employees_pct" data-fmt="pct1" data-label="Share of employees without paid leave entitlements">20.3%</span> of workers) earn a median <span class="num" data-src="pay_gaps:pillar_3_class_capital_area.education_and_casualisation.employment_type[3].all_hourly_aud" data-fmt="aud2" data-suffix="/hr" data-label="Casual employees median hourly earnings">$33.33/hr</span> (<span class="num" data-src="pay_gaps:pillar_3_class_capital_area.education_and_casualisation.employment_type[3].all_weekly_aud" data-fmt="aud0" data-suffix="/wk" data-label="Casual employees median weekly earnings">$687/wk</span>) against <span class="num" data-src="pay_gaps:pillar_3_class_capital_area.education_and_casualisation.employment_type[0].all_hourly_aud" data-fmt="aud2" data-suffix="/hr" data-label="Permanent employees median hourly earnings">$46.76/hr</span> (<span class="num" data-src="pay_gaps:pillar_3_class_capital_area.education_and_casualisation.employment_type[0].all_weekly_aud" data-fmt="aud0" data-suffix="/wk" data-label="Permanent employees median weekly earnings">$1,600/wk</span>) for permanent staff, a <span class="num" data-stat="pay_gaps.casual_vs_permanent_hourly_gap_pct">28.7%</span> hourly gap.
+                </p>
+              </div>
+            </div>
+          </figure>
+
+          <h3>Highest-paid vs. lowest-paid occupations (ATO FY 2023&ndash;24)</h3>
+          <div class="topic-table-wrap">
+            <table class="topic-data-table" aria-label="Highest and lowest median taxable income occupations in ATO FY 2023-24">
+              <thead>
+                <tr>
+                  <th scope="col">Occupation (ATO Table 15A)</th>
+                  <th scope="col">Tier</th>
+                  <th scope="col" class="num-col">Median taxable</th>
+                  <th scope="col" class="num-col">Avg taxable</th>
+                  <th scope="col" class="num-col">Earners</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Medical specialist &middot; otorhinolaryngologist (ENT)</strong></td>
+                  <td>Top 5</td>
+                  <td class="num-col ledger-in"><span data-src="pay_gaps:pillar_3_class_capital_area.occupation_extremes.highest_paid_occupations[anzsco_code=253515].median_taxable_aud" data-fmt="aud0" data-label="ENT surgeon median taxable income">$539,017</span></td>
+                  <td class="num-col"><span data-src="pay_gaps:pillar_3_class_capital_area.occupation_extremes.highest_paid_occupations[anzsco_code=253515].avg_taxable_aud" data-fmt="aud0" data-label="ENT surgeon average taxable income">$631,559</span></td>
+                  <td class="num-col"><span data-src="pay_gaps:pillar_3_class_capital_area.occupation_extremes.highest_paid_occupations[anzsco_code=253515].individuals" data-fmt="num0" data-label="ENT surgeon taxpayers">133</span></td>
+                </tr>
+                <tr>
+                  <td><strong>Medical specialist &middot; neurosurgeon</strong></td>
+                  <td>Top 5</td>
+                  <td class="num-col ledger-in"><span data-src="pay_gaps:pillar_3_class_capital_area.occupation_extremes.highest_paid_occupations[anzsco_code=253513].median_taxable_aud" data-fmt="aud0" data-label="Neurosurgeon median taxable income">$537,049</span></td>
+                  <td class="num-col"><span data-src="pay_gaps:pillar_3_class_capital_area.occupation_extremes.highest_paid_occupations[anzsco_code=253513].avg_taxable_aud" data-fmt="aud0" data-label="Neurosurgeon average taxable income">$678,611</span></td>
+                  <td class="num-col"><span data-src="pay_gaps:pillar_3_class_capital_area.occupation_extremes.highest_paid_occupations[anzsco_code=253513].individuals" data-fmt="num0" data-label="Neurosurgeon taxpayers">176</span></td>
+                </tr>
+                <tr>
+                  <td><strong>Medical specialist &middot; urologist</strong></td>
+                  <td>Top 5</td>
+                  <td class="num-col ledger-in"><span data-src="pay_gaps:pillar_3_class_capital_area.occupation_extremes.highest_paid_occupations[anzsco_code=253518].median_taxable_aud" data-fmt="aud0" data-label="Urologist median taxable income">$526,800</span></td>
+                  <td class="num-col"><span data-src="pay_gaps:pillar_3_class_capital_area.occupation_extremes.highest_paid_occupations[anzsco_code=253518].avg_taxable_aud" data-fmt="aud0" data-label="Urologist average taxable income">$586,462</span></td>
+                  <td class="num-col"><span data-src="pay_gaps:pillar_3_class_capital_area.occupation_extremes.highest_paid_occupations[anzsco_code=253518].individuals" data-fmt="num0" data-label="Urologist taxpayers">340</span></td>
+                </tr>
+                <tr>
+                  <td><strong>Medical specialist &middot; plastic &amp; reconstructive surgeon</strong></td>
+                  <td>Top 5</td>
+                  <td class="num-col ledger-in"><span data-src="pay_gaps:pillar_3_class_capital_area.occupation_extremes.highest_paid_occupations[anzsco_code=253517].median_taxable_aud" data-fmt="aud0" data-label="Plastic surgeon median taxable income">$525,793</span></td>
+                  <td class="num-col"><span data-src="pay_gaps:pillar_3_class_capital_area.occupation_extremes.highest_paid_occupations[anzsco_code=253517].avg_taxable_aud" data-fmt="aud0" data-label="Plastic surgeon average taxable income">$660,492</span></td>
+                  <td class="num-col"><span data-src="pay_gaps:pillar_3_class_capital_area.occupation_extremes.highest_paid_occupations[anzsco_code=253517].individuals" data-fmt="num0" data-label="Plastic surgeon taxpayers">352</span></td>
+                </tr>
+                <tr>
+                  <td><strong>Medical specialist &middot; vascular surgeon</strong></td>
+                  <td>Top 5</td>
+                  <td class="num-col ledger-in"><span data-src="pay_gaps:pillar_3_class_capital_area.occupation_extremes.highest_paid_occupations[anzsco_code=253521].median_taxable_aud" data-fmt="aud0" data-label="Vascular surgeon median taxable income">$504,690</span></td>
+                  <td class="num-col"><span data-src="pay_gaps:pillar_3_class_capital_area.occupation_extremes.highest_paid_occupations[anzsco_code=253521].avg_taxable_aud" data-fmt="aud0" data-label="Vascular surgeon average taxable income">$574,392</span></td>
+                  <td class="num-col"><span data-src="pay_gaps:pillar_3_class_capital_area.occupation_extremes.highest_paid_occupations[anzsco_code=253521].individuals" data-fmt="num0" data-label="Vascular surgeon taxpayers">146</span></td>
+                </tr>
+                <tr>
+                  <td><strong>Cook &middot; fast food or short order</strong></td>
+                  <td>Bottom 5</td>
+                  <td class="num-col ledger-out"><span data-src="pay_gaps:pillar_3_class_capital_area.occupation_extremes.lowest_paid_occupations[anzsco_code=851111].median_taxable_aud" data-fmt="aud0" data-label="Fast-food cook median taxable income">$18,747</span></td>
+                  <td class="num-col"><span data-src="pay_gaps:pillar_3_class_capital_area.occupation_extremes.lowest_paid_occupations[anzsco_code=851111].avg_taxable_aud" data-fmt="aud0" data-label="Fast-food cook average taxable income">$23,267</span></td>
+                  <td class="num-col"><span data-src="pay_gaps:pillar_3_class_capital_area.occupation_extremes.lowest_paid_occupations[anzsco_code=851111].individuals" data-fmt="num0" data-label="Fast-food cook taxpayers">93,208</span></td>
+                </tr>
+                <tr>
+                  <td><strong>Referee</strong></td>
+                  <td>Bottom 5</td>
+                  <td class="num-col ledger-out"><span data-src="pay_gaps:pillar_3_class_capital_area.occupation_extremes.lowest_paid_occupations[anzsco_code=452322].median_taxable_aud" data-fmt="aud0" data-label="Referee median taxable income">$20,774</span></td>
+                  <td class="num-col"><span data-src="pay_gaps:pillar_3_class_capital_area.occupation_extremes.lowest_paid_occupations[anzsco_code=452322].avg_taxable_aud" data-fmt="aud0" data-label="Referee average taxable income">$45,535</span></td>
+                  <td class="num-col"><span data-src="pay_gaps:pillar_3_class_capital_area.occupation_extremes.lowest_paid_occupations[anzsco_code=452322].individuals" data-fmt="num0" data-label="Referee taxpayers">922</span></td>
+                </tr>
+                <tr>
+                  <td><strong>Actors, dancers or other entertainer</strong></td>
+                  <td>Bottom 5</td>
+                  <td class="num-col ledger-out"><span data-src="pay_gaps:pillar_3_class_capital_area.occupation_extremes.lowest_paid_occupations[anzsco_code=211199].median_taxable_aud" data-fmt="aud0" data-label="Entertainer median taxable income">$21,808</span></td>
+                  <td class="num-col"><span data-src="pay_gaps:pillar_3_class_capital_area.occupation_extremes.lowest_paid_occupations[anzsco_code=211199].avg_taxable_aud" data-fmt="aud0" data-label="Entertainer average taxable income">$36,357</span></td>
+                  <td class="num-col"><span data-src="pay_gaps:pillar_3_class_capital_area.occupation_extremes.lowest_paid_occupations[anzsco_code=211199].individuals" data-fmt="num0" data-label="Entertainer taxpayers">929</span></td>
+                </tr>
+                <tr>
+                  <td><strong>Fruit picker</strong></td>
+                  <td>Bottom 5</td>
+                  <td class="num-col ledger-out"><span data-src="pay_gaps:pillar_3_class_capital_area.occupation_extremes.lowest_paid_occupations[anzsco_code=842213].median_taxable_aud" data-fmt="aud0" data-label="Fruit picker median taxable income">$21,866</span></td>
+                  <td class="num-col"><span data-src="pay_gaps:pillar_3_class_capital_area.occupation_extremes.lowest_paid_occupations[anzsco_code=842213].avg_taxable_aud" data-fmt="aud0" data-label="Fruit picker average taxable income">$24,783</span></td>
+                  <td class="num-col"><span data-src="pay_gaps:pillar_3_class_capital_area.occupation_extremes.lowest_paid_occupations[anzsco_code=842213].individuals" data-fmt="num0" data-label="Fruit picker taxpayers">9,078</span></td>
+                </tr>
+                <tr>
+                  <td><strong>Leaflet deliverer</strong></td>
+                  <td>Bottom 5</td>
+                  <td class="num-col ledger-out"><span data-src="pay_gaps:pillar_3_class_capital_area.occupation_extremes.lowest_paid_occupations[anzsco_code=899915].median_taxable_aud" data-fmt="aud0" data-label="Leaflet deliverer median taxable income">$22,694</span></td>
+                  <td class="num-col"><span data-src="pay_gaps:pillar_3_class_capital_area.occupation_extremes.lowest_paid_occupations[anzsco_code=899915].avg_taxable_aud" data-fmt="aud0" data-label="Leaflet deliverer average taxable income">$26,278</span></td>
+                  <td class="num-col"><span data-src="pay_gaps:pillar_3_class_capital_area.occupation_extremes.lowest_paid_occupations[anzsco_code=899915].individuals" data-fmt="num0" data-label="Leaflet deliverer taxpayers">573</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>Wentworth, NSW (SEIFA <span data-src="pay_gaps:by_division_key.wentworth.seifa_irsad_score" data-fmt="num1" data-label="Wentworth (NSW) SEIFA IRSAD score">1,164.4</span>) vs. Spence, SA (<span data-src="pay_gaps:by_division_key.spence.seifa_irsad_score" data-fmt="num1" data-label="Spence (SA) SEIFA IRSAD score">861.2</span>)</h3>
+          <p>
+            Socio-economic advantage and income concentration sit at opposite ends of Australia&rsquo;s cities. In Sydney&rsquo;s Wentworth (<span class="num" data-literal="true">14</span> SA2s), SEIFA IRSAD averages <span class="num" data-src="pay_gaps:by_division_key.wentworth.seifa_irsad_score" data-fmt="num1" data-label="Wentworth (NSW) SEIFA IRSAD score">1,164.4</span> (Decile <span class="num" data-src="pay_gaps:by_division_key.wentworth.seifa_irsad_decile" data-fmt="num0" data-label="Wentworth (NSW) SEIFA decile">10</span>), mean total income (<span class="num" data-src="pay_gaps:by_division_key.wentworth.mean_total_income_2024" data-fmt="aud0" data-label="Wentworth (NSW) mean total income">$155,903</span>) sits nearly double the local median (<span class="num" data-src="pay_gaps:by_division_key.wentworth.median_total_income_2024" data-fmt="aud0" data-label="Wentworth (NSW) median total income">$81,116</span>), the Gini coefficient hits Australia&rsquo;s highest at <span class="num" data-src="pay_gaps:by_division_key.wentworth.income_gini_2024" data-fmt="raw" data-label="Wentworth (NSW) personal income Gini">0.624</span>, and capital makes up <span class="num" data-src="pay_gaps:by_division_key.wentworth.capital_income_share_pct" data-fmt="pct1" data-label="Wentworth (NSW) capital income share">25.8%</span> of local income (<span class="num" data-src="pay_gaps:by_division_key.wentworth.investment_income_per_earner_2024" data-fmt="aud0" data-label="Wentworth (NSW) investment income per earner">$40,289</span> per earner). In northern Adelaide&rsquo;s Spence (<span class="num" data-literal="true">15</span> SA2s), SEIFA IRSAD averages <span class="num" data-src="pay_gaps:by_division_key.spence.seifa_irsad_score" data-fmt="num1" data-label="Spence (SA) SEIFA IRSAD score">861.2</span> (Decile <span class="num" data-src="pay_gaps:by_division_key.spence.seifa_irsad_decile" data-fmt="num0" data-label="Spence (SA) SEIFA decile">1</span>), median income sits at <span class="num" data-src="pay_gaps:by_division_key.spence.median_total_income_2024" data-fmt="aud0" data-label="Spence (SA) median total income">$57,404</span>, Gini is Australia&rsquo;s lowest at <span class="num" data-src="pay_gaps:by_division_key.spence.income_gini_2024" data-fmt="raw" data-label="Spence (SA) personal income Gini">0.394</span>, and capital accounts for <span class="num" data-src="pay_gaps:by_division_key.spence.capital_income_share_pct" data-fmt="pct1" data-label="Spence (SA) capital income share">4.1%</span> (<span class="num" data-src="pay_gaps:by_division_key.spence.investment_income_per_earner_2024" data-fmt="aud0" data-label="Spence (SA) investment income per earner">$2,508</span> per earner).
+          </p>
+
+          <div class="topic-map-slot">
+            <div
+              class="static-map-card"
+              data-layer="seifa_irsad_score"
+              data-division="wentworth"
+              data-vs-division="spence"
+              data-subdivision="true"
+              data-title-a="Wentworth, NSW"
+              data-title-b="Spence, SA"
+              data-title="Wentworth (14 SA2s) vs. Spence (15 SA2s) SEIFA advantage"
+              data-caption="ABS SEIFA IRSAD score: 1,164.4 (Decile 10) in Wentworth vs. 861.2 (Decile 1) in Spence"
+            ></div>
+          </div>
+
+          <!-- PILLAR C: GENDER PAY GAPS -->
           <div class="pg-section-head" id="gender">
-            <span class="pg-pillar-tag">Section A &middot; Gender</span>
+            <span class="pg-pillar-tag">Section C &middot; Gender Pay Gaps</span>
             <h2>Women make up <span data-src="pay_gaps:pillar_1_gender.wgea.quartile_glass_ceiling.lower.avg_pct_women" data-fmt="pct1" data-label="Women's share of WGEA lower pay quartile">54.1%</span> of the lowest pay quartile and <span data-stat="pay_gaps.wgea_upper_quartile_women_pct">39.4%</span> of the top</h2>
           </div>
           <p>
@@ -335,7 +754,7 @@
 
           <figure class="compact-figure" id="figure-wgea-gender">
             <figcaption>
-              <p class="compact-figure-title">Figure 1. WGEA four-quartile pay ladder and industry median gender pay gaps (2024&ndash;25)</p>
+              <p class="compact-figure-title">Figure 4. WGEA four-quartile pay ladder and industry median gender pay gaps (2024&ndash;25)</p>
               <p class="compact-figure-sub">Workplace Gender Equality Agency dataset covering <span data-src="pay_gaps:pillar_1_gender.wgea.total_employers" data-fmt="num0" data-label="WGEA reporting employers">8,617</span> Australian employers (<span data-src="pay_gaps:pillar_1_gender.wgea.by_sector.Private.employers" data-fmt="num0" data-label="Private-sector WGEA employers">8,491</span> private, <span data-src="pay_gaps:pillar_1_gender.wgea.by_sector.Public.employers" data-fmt="num0" data-label="Commonwealth public-sector WGEA employers">126</span> Commonwealth public).</p>
             </figcaption>
 
@@ -579,425 +998,6 @@
             ></div>
           </div>
 
-          <!-- PILLAR B: FIRST NATIONS, MIGRANTS & LANGUAGE -->
-          <div class="pg-section-head" id="background">
-            <span class="pg-pillar-tag">Section B &middot; First Nations, Migrants &amp; Language</span>
-            <h2>Remote First Nations earnings fall <span data-src="pay_gaps:pillar_2_ethnicity_background.first_nations.by_ireg[name=Jabiru - Tiwi].personal_gap_pct" data-fmt="pct1" data-label="First Nations personal income gap in Jabiru - Tiwi, NT">80.8%</span> below local non-Indigenous medians</h2>
-          </div>
-          <p>
-            National ABS Census <span class="num" data-literal="true">2021</span> Indigenous Profile data records persistent gaps across income, jobs, schooling, and housing. First Nations median personal income sits at <span class="num" data-src="pay_gaps:pillar_2_ethnicity_background.first_nations.national.indigenous_personal_weekly_aud" data-fmt="aud0" data-suffix="/wk" data-label="First Nations median personal weekly income">$540/wk</span> vs. <span class="num" data-src="pay_gaps:pillar_2_ethnicity_background.first_nations.national.non_indigenous_personal_weekly_aud" data-fmt="aud0" data-suffix="/wk" data-label="Non-Indigenous median personal weekly income">$814/wk</span> for non-Indigenous Australians (<span class="num" data-stat="pay_gaps.first_nations_personal_gap_pct">33.7%</span> lower), while home ownership sits at <span class="num" data-src="pay_gaps:pillar_2_ethnicity_background.first_nations.national.indigenous_home_ownership_pct" data-fmt="pct1" data-label="First Nations home ownership rate">42.3%</span> vs. <span class="num" data-src="pay_gaps:pillar_2_ethnicity_background.first_nations.national.non_indigenous_home_ownership_pct" data-fmt="pct1" data-label="Non-Indigenous home ownership rate">67.9%</span> and Year <span class="num" data-literal="true">12</span> completion sits at <span class="num" data-src="pay_gaps:pillar_2_ethnicity_background.first_nations.national.indigenous_year12_pct" data-fmt="pct1" data-label="First Nations Year 12 completion rate">36.8%</span> vs. <span class="num" data-src="pay_gaps:pillar_2_ethnicity_background.first_nations.national.non_indigenous_year12_pct" data-fmt="pct1" data-label="Non-Indigenous Year 12 completion rate">64.1%</span>. The steepest gap is geographic: across <span class="num" data-src="pay_gaps:pillar_2_ethnicity_background.first_nations.ireg_count" data-fmt="num0" data-label="Indigenous Regions (IREGs) reported in ABS Census 2021">37</span> Indigenous Regions (IREGs), First Nations personal medians drop from <span class="num" data-src="pay_gaps:pillar_2_ethnicity_background.first_nations.by_ireg[name=ACT].indigenous_personal_weekly_aud" data-fmt="aud0" data-suffix="/wk" data-label="ACT First Nations median personal weekly income">$1,004/wk</span> in the ACT down to <span class="num" data-src="pay_gaps:pillar_2_ethnicity_background.first_nations.by_ireg[name=Jabiru - Tiwi].indigenous_personal_weekly_aud" data-fmt="aud0" data-suffix="/wk" data-label="Jabiru - Tiwi First Nations median personal weekly income">$232/wk</span> in Jabiru - Tiwi, NT.
-          </p>
-
-          <figure class="compact-figure" id="figure-first-nations">
-            <figcaption>
-              <p class="compact-figure-title">Figure 2. First Nations vs. non-Indigenous outcomes and the urban-to-remote IREG income ladder</p>
-              <p class="compact-figure-sub">ABS Census 2021 Indigenous Profile across Australia and 37 Indigenous Regions (IREGs).</p>
-            </figcaption>
-
-            <div class="mini-compare-grid">
-              <div class="mini-panel">
-                <div class="mini-panel-head">
-                  <h3 class="mini-panel-title">National benchmark gaps</h3>
-                  <span class="mini-panel-tag">ABS Census 2021</span>
-                </div>
-                <div class="divergence-list">
-                  <div class="divergence-item">
-                    <div class="divergence-head">
-                      <span>Personal median income</span>
-                      <span class="divergence-gap"><span data-stat="pay_gaps.first_nations_personal_gap_pct">33.7%</span> (<span data-src="pay_gaps:pillar_2_ethnicity_background.first_nations.national.personal_gap_weekly_aud" data-fmt="aud0" data-suffix="/wk" data-label="First Nations weekly personal income gap">$274/wk</span>)</span>
-                    </div>
-                    <div class="divergence-pair">
-                      <div class="div-side is-up"><span>First Nations</span><strong class="num" data-src="pay_gaps:pillar_2_ethnicity_background.first_nations.national.indigenous_personal_weekly_aud" data-fmt="aud0" data-suffix=" / wk" data-label="First Nations median personal weekly income">$540 / wk</strong></div>
-                      <div class="div-side"><span>Non-Indigenous</span><strong class="num" data-src="pay_gaps:pillar_2_ethnicity_background.first_nations.national.non_indigenous_personal_weekly_aud" data-fmt="aud0" data-suffix=" / wk" data-label="Non-Indigenous median personal weekly income">$814 / wk</strong></div>
-                    </div>
-                  </div>
-                  <div class="divergence-item">
-                    <div class="divergence-head">
-                      <span>Household median income</span>
-                      <span class="divergence-gap"><span data-src="pay_gaps:pillar_2_ethnicity_background.first_nations.national.household_gap_pct" data-fmt="pct1" data-prefix="-" data-label="First Nations household weekly income gap">-14.2%</span></span>
-                    </div>
-                    <div class="divergence-pair">
-                      <div class="div-side is-up"><span>First Nations</span><strong class="num" data-src="pay_gaps:pillar_2_ethnicity_background.first_nations.national.indigenous_household_weekly_aud" data-fmt="aud0" data-suffix=" / wk" data-label="First Nations median household weekly income">$1,507 / wk</strong></div>
-                      <div class="div-side"><span>Non-Indigenous</span><strong class="num" data-src="pay_gaps:pillar_2_ethnicity_background.first_nations.national.non_indigenous_household_weekly_aud" data-fmt="aud0" data-suffix=" / wk" data-label="Non-Indigenous median household weekly income">$1,757 / wk</strong></div>
-                    </div>
-                  </div>
-                  <div class="divergence-item">
-                    <div class="divergence-head">
-                      <span>Employment &amp; unemployment</span>
-                      <span class="divergence-gap">Employment vs. jobless rate</span>
-                    </div>
-                    <div class="divergence-pair">
-                      <div class="div-side is-up"><span>First Nations</span><strong class="num"><span data-src="pay_gaps:pillar_2_ethnicity_background.first_nations.national.indigenous_employment_pct" data-fmt="pct1" data-label="First Nations employment-to-population rate">47.5%</span> emp &middot; <span data-src="pay_gaps:pillar_2_ethnicity_background.first_nations.national.indigenous_unemployment_pct" data-fmt="pct1" data-label="First Nations unemployment rate">12.3%</span> unemp</strong></div>
-                      <div class="div-side"><span>Non-Indigenous</span><strong class="num"><span data-src="pay_gaps:pillar_2_ethnicity_background.first_nations.national.non_indigenous_employment_pct" data-fmt="pct1" data-label="Non-Indigenous employment-to-population rate">61.2%</span> emp &middot; <span data-src="pay_gaps:pillar_2_ethnicity_background.first_nations.national.non_indigenous_unemployment_pct" data-fmt="pct1" data-label="Non-Indigenous unemployment rate">4.9%</span> unemp</strong></div>
-                    </div>
-                  </div>
-                  <div class="divergence-item">
-                    <div class="divergence-head">
-                      <span>Home ownership &amp; Year 12</span>
-                      <span class="divergence-gap">Census 2021 shares</span>
-                    </div>
-                    <div class="divergence-pair">
-                      <div class="div-side is-up"><span>First Nations</span><strong class="num"><span data-src="pay_gaps:pillar_2_ethnicity_background.first_nations.national.indigenous_home_ownership_pct" data-fmt="pct1" data-label="First Nations home ownership rate">42.3%</span> own &middot; <span data-src="pay_gaps:pillar_2_ethnicity_background.first_nations.national.indigenous_year12_pct" data-fmt="pct1" data-label="First Nations Year 12 completion">36.8%</span> Yr 12</strong></div>
-                      <div class="div-side"><span>Non-Indigenous</span><strong class="num"><span data-src="pay_gaps:pillar_2_ethnicity_background.first_nations.national.non_indigenous_home_ownership_pct" data-fmt="pct1" data-label="Non-Indigenous home ownership rate">67.9%</span> own &middot; <span data-src="pay_gaps:pillar_2_ethnicity_background.first_nations.national.non_indigenous_year12_pct" data-fmt="pct1" data-label="Non-Indigenous Year 12 completion">64.1%</span> Yr 12</strong></div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <div class="mini-panel">
-                <div class="mini-panel-head">
-                  <h3 class="mini-panel-title">Urban-to-remote IREG personal median</h3>
-                  <span class="mini-panel-tag">First Nations $/wk</span>
-                </div>
-                <div class="mini-bars">
-                  <div class="mini-bar-row wide-label">
-                    <span class="mini-bar-label">ACT <small><span data-src="pay_gaps:pillar_2_ethnicity_background.first_nations.by_ireg[name=ACT].personal_gap_pct" data-fmt="pct1" data-label="ACT First Nations personal income gap">16.8%</span> local gap</small></span>
-                    <div class="mini-bar-track"><div class="mini-bar-fill fill-good" style="width: 100%"></div></div>
-                    <span class="mini-bar-val is-good num" data-src="pay_gaps:pillar_2_ethnicity_background.first_nations.by_ireg[name=ACT].indigenous_personal_weekly_aud" data-fmt="aud0" data-label="ACT First Nations personal weekly median">$1,004</span>
-                  </div>
-                  <div class="mini-bar-row wide-label">
-                    <span class="mini-bar-label">Melbourne, VIC <small><span data-src="pay_gaps:pillar_2_ethnicity_background.first_nations.by_ireg[name=Melbourne].personal_gap_pct" data-fmt="pct1" data-label="Melbourne First Nations personal income gap">17.8%</span> gap</small></span>
-                    <div class="mini-bar-track"><div class="mini-bar-fill fill-good" style="width: 68.8%"></div></div>
-                    <span class="mini-bar-val num" data-src="pay_gaps:pillar_2_ethnicity_background.first_nations.by_ireg[name=Melbourne].indigenous_personal_weekly_aud" data-fmt="aud0" data-label="Melbourne First Nations personal weekly median">$691</span>
-                  </div>
-                  <div class="mini-bar-row wide-label">
-                    <span class="mini-bar-label">Sydney - Wollongong <small><span data-src="pay_gaps:pillar_2_ethnicity_background.first_nations.by_ireg[name=Sydney - Wollongong].personal_gap_pct" data-fmt="pct1" data-label="Sydney - Wollongong First Nations personal income gap">24.0%</span> gap</small></span>
-                    <div class="mini-bar-track"><div class="mini-bar-fill" style="width: 67.3%"></div></div>
-                    <span class="mini-bar-val num" data-src="pay_gaps:pillar_2_ethnicity_background.first_nations.by_ireg[name=Sydney - Wollongong].indigenous_personal_weekly_aud" data-fmt="aud0" data-label="Sydney - Wollongong First Nations personal weekly median">$676</span>
-                  </div>
-                  <div class="mini-bar-row wide-label">
-                    <span class="mini-bar-label">Brisbane, QLD <small><span data-src="pay_gaps:pillar_2_ethnicity_background.first_nations.by_ireg[name=Brisbane].personal_gap_pct" data-fmt="pct1" data-label="Brisbane First Nations personal income gap">22.8%</span> gap</small></span>
-                    <div class="mini-bar-track"><div class="mini-bar-fill" style="width: 63.2%"></div></div>
-                    <span class="mini-bar-val num" data-src="pay_gaps:pillar_2_ethnicity_background.first_nations.by_ireg[name=Brisbane].indigenous_personal_weekly_aud" data-fmt="aud0" data-label="Brisbane First Nations personal weekly median">$635</span>
-                  </div>
-                  <div class="mini-bar-row wide-label">
-                    <span class="mini-bar-label">West Kimberley, WA <small><span data-src="pay_gaps:pillar_2_ethnicity_background.first_nations.by_ireg[name=West Kimberley].personal_gap_pct" data-fmt="pct1" data-label="West Kimberley First Nations personal income gap">76.0%</span> gap</small></span>
-                    <div class="mini-bar-track"><div class="mini-bar-fill fill-ochre" style="width: 32.3%"></div></div>
-                    <span class="mini-bar-val num" data-src="pay_gaps:pillar_2_ethnicity_background.first_nations.by_ireg[name=West Kimberley].indigenous_personal_weekly_aud" data-fmt="aud0" data-label="West Kimberley First Nations personal weekly median">$324</span>
-                  </div>
-                  <div class="mini-bar-row wide-label">
-                    <span class="mini-bar-label">Katherine, NT <small><span data-src="pay_gaps:pillar_2_ethnicity_background.first_nations.by_ireg[name=Katherine].personal_gap_pct" data-fmt="pct1" data-label="Katherine First Nations personal income gap">76.8%</span> gap</small></span>
-                    <div class="mini-bar-track"><div class="mini-bar-fill fill-warn" style="width: 28.0%"></div></div>
-                    <span class="mini-bar-val is-warn num" data-src="pay_gaps:pillar_2_ethnicity_background.first_nations.by_ireg[name=Katherine].indigenous_personal_weekly_aud" data-fmt="aud0" data-label="Katherine First Nations personal weekly median">$281</span>
-                  </div>
-                  <div class="mini-bar-row wide-label">
-                    <span class="mini-bar-label">Nhulunbuy, NT <small><span data-src="pay_gaps:pillar_2_ethnicity_background.first_nations.by_ireg[name=Nhulunbuy].personal_gap_pct" data-fmt="pct1" data-label="Nhulunbuy First Nations personal income gap">82.4%</span> gap</small></span>
-                    <div class="mini-bar-track"><div class="mini-bar-fill fill-warn" style="width: 27.3%"></div></div>
-                    <span class="mini-bar-val is-warn num" data-src="pay_gaps:pillar_2_ethnicity_background.first_nations.by_ireg[name=Nhulunbuy].indigenous_personal_weekly_aud" data-fmt="aud0" data-label="Nhulunbuy First Nations personal weekly median">$274</span>
-                  </div>
-                  <div class="mini-bar-row wide-label">
-                    <span class="mini-bar-label">Jabiru - Tiwi, NT <small><span data-src="pay_gaps:pillar_2_ethnicity_background.first_nations.by_ireg[name=Jabiru - Tiwi].personal_gap_pct" data-fmt="pct1" data-label="Jabiru - Tiwi First Nations personal income gap">80.8%</span> gap</small></span>
-                    <div class="mini-bar-track"><div class="mini-bar-fill fill-warn" style="width: 23.1%"></div></div>
-                    <span class="mini-bar-val is-warn num" data-src="pay_gaps:pillar_2_ethnicity_background.first_nations.by_ireg[name=Jabiru - Tiwi].indigenous_personal_weekly_aud" data-fmt="aud0" data-label="Jabiru - Tiwi First Nations personal weekly median">$232</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </figure>
-
-          <h3>Migrant earnings by visa stream and years since arrival</h3>
-          <p>
-            Linked ABS Personal Income of Migrants records (FY <span class="num" data-literal="true">2023</span>&ndash;<span class="num" data-literal="true">24</span>, Tables <span class="num" data-literal="true">11</span> and <span class="num" data-literal="true">12</span>) show sharp differences by entry pathway and time in Australia. Permanent Skilled migrants earn a median <span class="num" data-src="pay_gaps:pillar_2_ethnicity_background.migrants.by_visa_stream[visa_group=Permanent Skilled].median_total_income_2023_24" data-fmt="aud0" data-label="Permanent Skilled migrant median income">$82,214</span> (<span class="num" data-src="pay_gaps:pillar_2_ethnicity_background.migrants.by_applicant_status[visa_group=Permanent Skilled].primary_median_aud" data-fmt="aud0" data-label="Permanent Skilled primary applicant median income">$96,285</span> for primary applicants vs. <span class="num" data-src="pay_gaps:pillar_2_ethnicity_background.migrants.by_applicant_status[visa_group=Permanent Skilled].secondary_median_aud" data-fmt="aud0" data-label="Permanent Skilled secondary applicant median income">$60,204</span> for secondary partners, a <span class="num" data-src="pay_gaps:pillar_2_ethnicity_background.migrants.by_applicant_status[visa_group=Permanent Skilled].secondary_gap_pct" data-fmt="pct1" data-label="Permanent Skilled primary vs. secondary income gap">37.5%</span> gap). Permanent Family migrants earn <span class="num" data-src="pay_gaps:pillar_2_ethnicity_background.migrants.by_visa_stream[visa_group=Permanent Family].median_total_income_2023_24" data-fmt="aud0" data-label="Permanent Family migrant median income">$57,119</span>, rising from <span class="num" data-src="pay_gaps:pillar_2_ethnicity_background.migrants.by_years_since_arrival[visa_group=Permanent Family].under_5_years_median_aud" data-fmt="aud0" data-label="Permanent Family median income under 5 years since arrival">$48,553</span> in their first five years to <span class="num" data-src="pay_gaps:pillar_2_ethnicity_background.migrants.by_years_since_arrival[visa_group=Permanent Family].over_10_years_median_aud" data-fmt="aud0" data-label="Permanent Family median income over 10 years since arrival">$60,659</span> after ten years. Permanent Humanitarian arrivals start at <span class="num" data-src="pay_gaps:pillar_2_ethnicity_background.migrants.by_years_since_arrival[visa_group=Permanent Humanitarian].under_5_years_median_aud" data-fmt="aud0" data-label="Permanent Humanitarian median income under 5 years">$25,278</span> in their first five years and double to <span class="num" data-src="pay_gaps:pillar_2_ethnicity_background.migrants.by_years_since_arrival[visa_group=Permanent Humanitarian].over_10_years_median_aud" data-fmt="aud0" data-label="Permanent Humanitarian median income over 10 years">$50,836</span> after ten years (<span class="num" data-src="pay_gaps:pillar_2_ethnicity_background.migrants.by_visa_stream[visa_group=Permanent Humanitarian].median_total_income_2023_24" data-fmt="aud0" data-label="Permanent Humanitarian overall median income">$46,515</span> overall). Across electorates, overseas-born resident shares span <span class="num" data-src="pay_gaps:by_division_key.parramatta.overseas_born_pct" data-fmt="pct1" data-label="Parramatta (NSW) overseas-born resident share">59.3%</span> in Parramatta and <span class="num" data-src="pay_gaps:by_division_key.fowler.overseas_born_pct" data-fmt="pct1" data-label="Fowler (NSW) overseas-born resident share">58.4%</span> in Fowler down to <span class="num" data-src="pay_gaps:by_division_key.parkes.overseas_born_pct" data-fmt="pct1" data-label="Parkes (NSW) overseas-born resident share">7.5%</span> in Parkes, while residents reporting low English proficiency peak at <span class="num" data-src="pay_gaps:by_division_key.fowler.low_english_pct" data-fmt="pct1" data-label="Fowler (NSW) low English proficiency share">22.5%</span> in Fowler and <span class="num" data-src="pay_gaps:by_division_key.blaxland.low_english_pct" data-fmt="pct1" data-label="Blaxland (NSW) low English proficiency share">18.2%</span> in Blaxland vs. <span class="num" data-src="pay_gaps:by_division_key.lyne.low_english_pct" data-fmt="pct1" data-label="Lyne (NSW) low English proficiency share">0.3%</span> in Lyne, Lyons, and Wide Bay.
-          </p>
-
-          <figure class="compact-figure" id="figure-migrants">
-            <figcaption>
-              <p class="compact-figure-title">Figure 3. Migrant median total income by visa stream and humanitarian convergence over time (FY 2023&ndash;24)</p>
-              <p class="compact-figure-sub">ABS Personal Income of Migrants, Tables 11 and 12 (2023&ndash;24 financial year).</p>
-            </figcaption>
-
-            <div class="mini-compare-grid">
-              <div class="mini-panel">
-                <div class="mini-panel-head">
-                  <h3 class="mini-panel-title">Median income by visa stream</h3>
-                  <span class="mini-panel-tag">FY 2023&ndash;24</span>
-                </div>
-                <div class="mini-bars">
-                  <div class="mini-bar-row wide-label">
-                    <span class="mini-bar-label">Permanent Skilled <small><span data-src="pay_gaps:pillar_2_ethnicity_background.migrants.by_visa_stream[visa_group=Permanent Skilled].earners_2023_24" data-scale="0.000001" data-fmt="num2" data-suffix="M" data-label="Permanent Skilled migrant earners">1.74M</span> earners</small></span>
-                    <div class="mini-bar-track"><div class="mini-bar-fill fill-good" style="width: 100%"></div></div>
-                    <span class="mini-bar-val is-good num" data-src="pay_gaps:pillar_2_ethnicity_background.migrants.by_visa_stream[visa_group=Permanent Skilled].median_total_income_2023_24" data-fmt="aud0" data-label="Permanent Skilled migrant median income">$82,214</span>
-                  </div>
-                  <div class="mini-bar-row wide-label">
-                    <span class="mini-bar-label">Temporary Skilled <small>119k earners</small></span>
-                    <div class="mini-bar-track"><div class="mini-bar-fill fill-good" style="width: 92.1%"></div></div>
-                    <span class="mini-bar-val num" data-src="pay_gaps:pillar_2_ethnicity_background.migrants.by_visa_stream[visa_group=Temporary Skilled].median_total_income_2023_24" data-fmt="aud0" data-label="Temporary Skilled migrant median income">$75,688</span>
-                  </div>
-                  <div class="mini-bar-row wide-label">
-                    <span class="mini-bar-label">NZ Citizen (444) <small>587k earners</small></span>
-                    <div class="mini-bar-track"><div class="mini-bar-fill" style="width: 81.4%"></div></div>
-                    <span class="mini-bar-val num" data-src="pay_gaps:pillar_2_ethnicity_background.migrants.by_visa_stream[visa_group=NZ Citizen (subclass 444)].median_total_income_2023_24" data-fmt="aud0" data-label="NZ Citizen (subclass 444) median income">$66,937</span>
-                  </div>
-                  <div class="mini-bar-row wide-label">
-                    <span class="mini-bar-label">Permanent Family <small>856k earners</small></span>
-                    <div class="mini-bar-track"><div class="mini-bar-fill fill-ochre" style="width: 69.5%"></div></div>
-                    <span class="mini-bar-val num" data-src="pay_gaps:pillar_2_ethnicity_background.migrants.by_visa_stream[visa_group=Permanent Family].median_total_income_2023_24" data-fmt="aud0" data-label="Permanent Family migrant median income">$57,119</span>
-                  </div>
-                  <div class="mini-bar-row wide-label">
-                    <span class="mini-bar-label">Temp. Graduate <small>166k earners</small></span>
-                    <div class="mini-bar-track"><div class="mini-bar-fill fill-ochre" style="width: 68.7%"></div></div>
-                    <span class="mini-bar-val num" data-src="pay_gaps:pillar_2_ethnicity_background.migrants.by_visa_stream[visa_group=Temporary Graduate].median_total_income_2023_24" data-fmt="aud0" data-label="Temporary Graduate migrant median income">$56,507</span>
-                  </div>
-                  <div class="mini-bar-row wide-label">
-                    <span class="mini-bar-label">Perm. Humanitarian <small>189k earners</small></span>
-                    <div class="mini-bar-track"><div class="mini-bar-fill fill-warn" style="width: 56.6%"></div></div>
-                    <span class="mini-bar-val is-warn num" data-src="pay_gaps:pillar_2_ethnicity_background.migrants.by_visa_stream[visa_group=Permanent Humanitarian].median_total_income_2023_24" data-fmt="aud0" data-label="Permanent Humanitarian migrant median income">$46,515</span>
-                  </div>
-                  <div class="mini-bar-row wide-label">
-                    <span class="mini-bar-label">Temp. Student <small>404k earners</small></span>
-                    <div class="mini-bar-track"><div class="mini-bar-fill fill-muted" style="width: 30.0%"></div></div>
-                    <span class="mini-bar-val num" data-src="pay_gaps:pillar_2_ethnicity_background.migrants.by_visa_stream[visa_group=Temporary Student].median_total_income_2023_24" data-fmt="aud0" data-label="Temporary Student migrant median income">$24,625</span>
-                  </div>
-                </div>
-              </div>
-
-              <div class="mini-panel">
-                <div class="mini-panel-head">
-                  <h3 class="mini-panel-title">Years since arrival &amp; applicant split</h3>
-                  <span class="mini-panel-tag">ABS Table 12</span>
-                </div>
-                <div class="mini-bars">
-                  <div class="mini-bar-row wide-label">
-                    <span class="mini-bar-label">Humanitarian &lt;5 yrs <small><span data-src="pay_gaps:pillar_2_ethnicity_background.migrants.by_years_since_arrival[visa_group=Permanent Humanitarian].under_5_years_earners" data-scale="0.001" data-fmt="num1" data-suffix="k" data-label="Humanitarian earners under 5 years since arrival">12.4k</span></small></span>
-                    <div class="mini-bar-track"><div class="mini-bar-fill fill-warn" style="width: 26.3%"></div></div>
-                    <span class="mini-bar-val is-warn num" data-src="pay_gaps:pillar_2_ethnicity_background.migrants.by_years_since_arrival[visa_group=Permanent Humanitarian].under_5_years_median_aud" data-fmt="aud0" data-label="Humanitarian median income under 5 years since arrival">$25,278</span>
-                  </div>
-                  <div class="mini-bar-row wide-label">
-                    <span class="mini-bar-label">Humanitarian 5&ndash;10 yrs <small><span data-src="pay_gaps:pillar_2_ethnicity_background.migrants.by_years_since_arrival[visa_group=Permanent Humanitarian].years_5_to_10_earners" data-scale="0.001" data-fmt="num1" data-suffix="k" data-label="Humanitarian earners 5-10 years since arrival">35.8k</span></small></span>
-                    <div class="mini-bar-track"><div class="mini-bar-fill fill-ochre" style="width: 38.4%"></div></div>
-                    <span class="mini-bar-val num" data-src="pay_gaps:pillar_2_ethnicity_background.migrants.by_years_since_arrival[visa_group=Permanent Humanitarian].years_5_to_10_median_aud" data-fmt="aud0" data-label="Humanitarian median income 5-10 years since arrival">$36,949</span>
-                  </div>
-                  <div class="mini-bar-row wide-label">
-                    <span class="mini-bar-label">Humanitarian &gt;10 yrs <small><span data-src="pay_gaps:pillar_2_ethnicity_background.migrants.by_years_since_arrival[visa_group=Permanent Humanitarian].over_10_years_earners" data-scale="0.001" data-fmt="num1" data-suffix="k" data-label="Humanitarian earners over 10 years since arrival">130.8k</span></small></span>
-                    <div class="mini-bar-track"><div class="mini-bar-fill" style="width: 52.8%"></div></div>
-                    <span class="mini-bar-val num" data-src="pay_gaps:pillar_2_ethnicity_background.migrants.by_years_since_arrival[visa_group=Permanent Humanitarian].over_10_years_median_aud" data-fmt="aud0" data-label="Humanitarian median income over 10 years since arrival">$50,836</span>
-                  </div>
-                  <div class="mini-bar-row wide-label">
-                    <span class="mini-bar-label">Skilled: Secondary <small><span data-src="pay_gaps:pillar_2_ethnicity_background.migrants.by_applicant_status[visa_group=Permanent Skilled].secondary_earners" data-scale="0.001" data-fmt="num0" data-suffix="k" data-label="Permanent Skilled secondary applicants">602k</span> partners</small></span>
-                    <div class="mini-bar-track"><div class="mini-bar-fill fill-ochre" style="width: 62.5%"></div></div>
-                    <span class="mini-bar-val num" data-src="pay_gaps:pillar_2_ethnicity_background.migrants.by_applicant_status[visa_group=Permanent Skilled].secondary_median_aud" data-fmt="aud0" data-label="Permanent Skilled secondary applicant median income">$60,204</span>
-                  </div>
-                  <div class="mini-bar-row wide-label">
-                    <span class="mini-bar-label">Skilled: Primary <small><span data-src="pay_gaps:pillar_2_ethnicity_background.migrants.by_applicant_status[visa_group=Permanent Skilled].primary_earners" data-scale="0.000001" data-fmt="num2" data-suffix="M" data-label="Permanent Skilled primary applicants">1.13M</span> applicants</small></span>
-                    <div class="mini-bar-track"><div class="mini-bar-fill fill-good" style="width: 100%"></div></div>
-                    <span class="mini-bar-val is-good num" data-src="pay_gaps:pillar_2_ethnicity_background.migrants.by_applicant_status[visa_group=Permanent Skilled].primary_median_aud" data-fmt="aud0" data-label="Permanent Skilled primary applicant median income">$96,285</span>
-                  </div>
-                </div>
-                <p class="mini-panel-note">
-                  <strong>Primary vs. secondary split:</strong> Secondary partners on Temporary Skilled visas earn <span class="num" data-src="pay_gaps:pillar_2_ethnicity_background.migrants.by_applicant_status[visa_group=Temporary Skilled].secondary_median_aud" data-fmt="aud0" data-label="Temporary Skilled secondary applicant median income">$42,458</span> vs. <span class="num" data-src="pay_gaps:pillar_2_ethnicity_background.migrants.by_applicant_status[visa_group=Temporary Skilled].primary_median_aud" data-fmt="aud0" data-label="Temporary Skilled primary applicant median income">$84,979</span> for primary applicants (<span class="num" data-src="pay_gaps:pillar_2_ethnicity_background.migrants.by_applicant_status[visa_group=Temporary Skilled].secondary_gap_pct" data-fmt="pct1" data-label="Temporary Skilled primary vs. secondary income gap">50.0%</span> gap).
-                </p>
-              </div>
-            </div>
-          </figure>
-
-          <!-- PILLAR C: CLASS, EDUCATION, CAPITAL VS LABOUR & AREA -->
-          <div class="pg-section-head" id="class-capital">
-            <span class="pg-pillar-tag">Section C &middot; Class, Education, Capital &amp; Area</span>
-            <h2>Above <span data-literal="true">$1 million</span> a year, capital overtakes wages as the main source of income</h2>
-          </div>
-          <p>
-            National ABS Personal Income accounts (FY <span class="num" data-literal="true">2023</span>&ndash;<span class="num" data-literal="true">24</span>) record an income Gini coefficient of <span class="num" data-stat="pay_gaps.national_gini_2024">0.494</span>, with the top <span class="num" data-literal="true">10%</span> receiving <span class="num" data-stat="pay_gaps.national_top10_share_pct">33.7%</span> of total personal income, the top <span class="num" data-literal="true">1%</span> receiving <span class="num" data-src="pay_gaps:pillar_3_class_capital_area.income_inequality_2023_24.national.top1_income_share_pct" data-fmt="pct1" data-label="Top 1% share of Australian personal income">9.8%</span>, and a P80/P20 ratio of <span class="num" data-src="pay_gaps:pillar_3_class_capital_area.income_inequality_2023_24.national.p80_p20_ratio" data-fmt="num2" data-label="National P80/P20 personal income ratio">5.93</span>. Capital income (capital gains, dividends with franking credits, interest, and net rent) accounts for <span class="num" data-src="pay_gaps:pillar_3_class_capital_area.income_inequality_2023_24.national.capital_income_share_pct" data-fmt="pct2" data-label="National capital/investment share of personal income">10.47%</span> of personal income nationally, swinging <span class="num" data-stat="pay_gaps.kooyong_vs_chifley_capital_ratio" data-stat-nomath="true">37.8&times;</span> between electorates from <span class="num" data-src="pay_gaps:by_division_key.kooyong.capital_income_share_pct" data-fmt="pct1" data-label="Kooyong (VIC) capital income share">27.2%</span> in Kooyong (<span class="num" data-src="pay_gaps:by_division_key.kooyong.investment_income_per_earner_2024" data-fmt="aud0" data-label="Kooyong (VIC) investment income per earner">$34,941</span> per earner) down to <span class="num" data-src="pay_gaps:by_division_key.chifley.capital_income_share_pct" data-fmt="pct1" data-label="Chifley (NSW) capital income share">0.7%</span> in Chifley (<span class="num" data-src="pay_gaps:by_division_key.chifley.investment_income_per_earner_2024" data-fmt="aud0" data-label="Chifley (NSW) investment income per earner">$502</span> per earner).
-          </p>
-
-          <figure class="compact-figure" id="figure-capital-education">
-            <figcaption>
-              <p class="compact-figure-title">Figure 4. Capital vs. wage income by tax bracket (ATO FY 2023&ndash;24) and education pay ladder (ABS Aug 2025)</p>
-              <p class="compact-figure-sub">ATO Taxation Statistics Table 3A (<span data-src="pay_gaps:pillar_3_class_capital_area.capital_vs_labour_by_bracket.all_individuals_total.individuals" data-scale="0.000001" data-fmt="num2" data-suffix="M" data-label="ATO Table 3A total individual taxpayers">16.26M</span> individuals) paired with ABS Employee Earnings (Aug 2025, <span data-src="pay_gaps:pillar_3_class_capital_area.education_and_casualisation.education_ladder[qualification=All employees].employees_k" data-scale="0.001" data-fmt="num2" data-suffix="M" data-label="ABS Employee Earnings total employees">12.26M</span> employees).</p>
-            </figcaption>
-
-            <div class="mini-compare-grid">
-              <div class="mini-panel">
-                <div class="mini-panel-head">
-                  <h3 class="mini-panel-title">Capital income share by tax bracket</h3>
-                  <span class="mini-panel-tag">ATO Table 3A</span>
-                </div>
-                <div class="mini-bars">
-                  <div class="mini-bar-row wide-label">
-                    <span class="mini-bar-label"><span data-literal="true">$45k&ndash;$120k</span> <small><span data-src="pay_gaps:pillar_3_class_capital_area.capital_vs_labour_by_bracket.by_bracket[2].salary_share_pct" data-fmt="pct1" data-label="Wage share ($45k-$120k bracket)">85.1%</span> wages &middot; <span data-src="pay_gaps:pillar_3_class_capital_area.capital_vs_labour_by_bracket.by_bracket[2].individuals" data-scale="0.000001" data-fmt="num2" data-suffix="M" data-label="Individuals in $45k-$120k bracket">7.46M</span></small></span>
-                    <div class="mini-bar-track"><div class="mini-bar-fill fill-muted" style="width: 9.6%"></div></div>
-                    <span class="mini-bar-val num" data-src="pay_gaps:pillar_3_class_capital_area.capital_vs_labour_by_bracket.by_bracket[2].capital_share_pct" data-fmt="pct1" data-label="Capital share ($45k-$120k bracket)">4.0%</span>
-                  </div>
-                  <div class="mini-bar-row wide-label">
-                    <span class="mini-bar-label"><span data-literal="true">$120k&ndash;$180k</span> <small><span data-src="pay_gaps:pillar_3_class_capital_area.capital_vs_labour_by_bracket.by_bracket[3].salary_share_pct" data-fmt="pct1" data-label="Wage share ($120k-$180k bracket)">81.9%</span> wages &middot; <span data-src="pay_gaps:pillar_3_class_capital_area.capital_vs_labour_by_bracket.by_bracket[3].individuals" data-scale="0.000001" data-fmt="num2" data-suffix="M" data-label="Individuals in $120k-$180k bracket">1.75M</span></small></span>
-                    <div class="mini-bar-track"><div class="mini-bar-fill" style="width: 12.2%"></div></div>
-                    <span class="mini-bar-val num" data-src="pay_gaps:pillar_3_class_capital_area.capital_vs_labour_by_bracket.by_bracket[3].capital_share_pct" data-fmt="pct1" data-label="Capital share ($120k-$180k bracket)">5.1%</span>
-                  </div>
-                  <div class="mini-bar-row wide-label">
-                    <span class="mini-bar-label"><span data-literal="true">$180k&ndash;$250k</span> <small><span data-src="pay_gaps:pillar_3_class_capital_area.capital_vs_labour_by_bracket.by_bracket[4].salary_share_pct" data-fmt="pct1" data-label="Wage share ($180k-$250k bracket)">74.3%</span> wages &middot; <span data-src="pay_gaps:pillar_3_class_capital_area.capital_vs_labour_by_bracket.by_bracket[4].individuals" data-scale="0.001" data-fmt="num0" data-suffix="k" data-label="Individuals in $180k-$250k bracket">259k</span></small></span>
-                    <div class="mini-bar-track"><div class="mini-bar-fill" style="width: 17.9%"></div></div>
-                    <span class="mini-bar-val num" data-src="pay_gaps:pillar_3_class_capital_area.capital_vs_labour_by_bracket.by_bracket[4].capital_share_pct" data-fmt="pct1" data-label="Capital share ($180k-$250k bracket)">7.5%</span>
-                  </div>
-                  <div class="mini-bar-row wide-label">
-                    <span class="mini-bar-label"><span data-literal="true">$250k&ndash;$500k</span> <small><span data-src="pay_gaps:pillar_3_class_capital_area.capital_vs_labour_by_bracket.by_bracket[5].salary_share_pct" data-fmt="pct1" data-label="Wage share ($250k-$500k bracket)">62.4%</span> wages &middot; <span data-src="pay_gaps:pillar_3_class_capital_area.capital_vs_labour_by_bracket.by_bracket[5].individuals" data-scale="0.001" data-fmt="num0" data-suffix="k" data-label="Individuals in $250k-$500k bracket">317k</span></small></span>
-                    <div class="mini-bar-track"><div class="mini-bar-fill fill-ochre" style="width: 30.1%"></div></div>
-                    <span class="mini-bar-val num" data-src="pay_gaps:pillar_3_class_capital_area.capital_vs_labour_by_bracket.by_bracket[5].capital_share_pct" data-fmt="pct1" data-label="Capital share ($250k-$500k bracket)">12.6%</span>
-                  </div>
-                  <div class="mini-bar-row wide-label">
-                    <span class="mini-bar-label"><span data-literal="true">$500k&ndash;$1M</span> <small><span data-src="pay_gaps:pillar_3_class_capital_area.capital_vs_labour_by_bracket.by_bracket[6].salary_share_pct" data-fmt="pct1" data-label="Wage share ($500k-$1M bracket)">42.9%</span> wages &middot; <span data-src="pay_gaps:pillar_3_class_capital_area.capital_vs_labour_by_bracket.by_bracket[6].individuals" data-scale="0.001" data-fmt="num1" data-suffix="k" data-label="Individuals in $500k-$1M bracket">71.7k</span></small></span>
-                    <div class="mini-bar-track"><div class="mini-bar-fill fill-ochre" style="width: 45.7%"></div></div>
-                    <span class="mini-bar-val num" data-src="pay_gaps:pillar_3_class_capital_area.capital_vs_labour_by_bracket.by_bracket[6].capital_share_pct" data-fmt="pct1" data-label="Capital share ($500k-$1M bracket)">19.1%</span>
-                  </div>
-                  <div class="mini-bar-row wide-label">
-                    <span class="mini-bar-label"><span data-literal="true">$1,000,001+</span> <small><span data-src="pay_gaps:pillar_3_class_capital_area.capital_vs_labour_by_bracket.by_bracket[7].salary_share_pct" data-fmt="pct1" data-label="Wage share ($1M+ bracket)">18.0%</span> wages &middot; <span data-src="pay_gaps:pillar_3_class_capital_area.capital_vs_labour_by_bracket.by_bracket[7].individuals" data-scale="0.001" data-fmt="num1" data-suffix="k" data-label="Individuals in $1M+ bracket">26.3k</span></small></span>
-                    <div class="mini-bar-track"><div class="mini-bar-fill fill-warn" style="width: 100%"></div></div>
-                    <span class="mini-bar-val is-warn num" data-stat="pay_gaps.millionaire_capital_share_pct">41.8%</span>
-                  </div>
-                </div>
-                <p class="mini-panel-note">
-                  <strong>Multi-property landlords (ATO Table 27A):</strong> <span class="num" data-src="pay_gaps:pillar_3_class_capital_area.property_concentration.total_landlords" data-scale="0.000001" data-fmt="num2" data-suffix="M" data-label="Total individual Australian landlords (ATO Table 27A)">2.34M</span> landlords own <span class="num" data-src="pay_gaps:pillar_3_class_capital_area.property_concentration.total_property_interests" data-scale="0.000001" data-fmt="num2" data-suffix="M" data-label="Total rental property interests (ATO Table 27A)">3.40M</span> rental interests (<span class="num" data-src="pay_gaps:pillar_3_class_capital_area.property_concentration.negatively_geared_pct" data-fmt="pct1" data-label="Share of individual landlords negatively geared">54.2%</span> negatively geared). While <span class="num" data-src="pay_gaps:pillar_3_class_capital_area.property_concentration.by_property_tier[property_tier=1 interest].share_of_landlords_pct" data-fmt="pct1" data-label="Share of landlords holding 1 property interest">71.6%</span> own one rental, <span class="num" data-stat="pay_gaps.landlords_six_plus_properties">20,152</span> landlords (<span class="num" data-src="pay_gaps:pillar_3_class_capital_area.property_concentration.six_or_more_summary.share_of_landlords_pct" data-fmt="pct2" data-label="Share of landlords holding 6+ properties">0.86%</span>) hold <span class="num" data-literal="true">6+</span> properties (<span class="num" data-src="pay_gaps:pillar_3_class_capital_area.property_concentration.six_or_more_summary.properties" data-fmt="num0" data-label="Properties held by landlords with 6+ interests">152,824</span> homes), including <span class="num" data-src="pay_gaps:pillar_3_class_capital_area.property_concentration.by_property_tier[property_tier=10 or more interests].individuals" data-fmt="num0" data-label="Landlords holding 10 or more property interests">2,659</span> with <span class="num" data-literal="true">10+</span>.
-                </p>
-              </div>
-
-              <div class="mini-panel">
-                <div class="mini-panel-head">
-                  <h3 class="mini-panel-title">Median weekly pay by qualification</h3>
-                  <span class="mini-panel-tag">ABS Aug 2025</span>
-                </div>
-                <div class="mini-bars">
-                  <div class="mini-bar-row wide-label">
-                    <span class="mini-bar-label">Postgraduate <small><span data-src="pay_gaps:pillar_3_class_capital_area.education_and_casualisation.education_ladder[qualification=Postgraduate Degree].persons_hourly_aud" data-fmt="aud2" data-suffix="/hr" data-label="Postgraduate degree median hourly earnings">$62.50/hr</span> &middot; <span data-stat="pay_gaps.postgrad_vs_noqual_weekly_premium_pct">+100.0%</span></small></span>
-                    <div class="mini-bar-track"><div class="mini-bar-fill fill-good" style="width: 100%"></div></div>
-                    <span class="mini-bar-val is-good num" data-src="pay_gaps:pillar_3_class_capital_area.education_and_casualisation.education_ladder[qualification=Postgraduate Degree].persons_weekly_aud" data-fmt="aud0" data-label="Postgraduate degree median weekly earnings">$2,000</span>
-                  </div>
-                  <div class="mini-bar-row wide-label">
-                    <span class="mini-bar-label">Grad Dip / Cert <small><span data-src="pay_gaps:pillar_3_class_capital_area.education_and_casualisation.education_ladder[qualification=Graduate Diploma or Certificate].persons_hourly_aud" data-fmt="aud2" data-suffix="/hr" data-label="Graduate Diploma or Certificate median hourly earnings">$60.81/hr</span></small></span>
-                    <div class="mini-bar-track"><div class="mini-bar-fill fill-good" style="width: 95.0%"></div></div>
-                    <span class="mini-bar-val num" data-src="pay_gaps:pillar_3_class_capital_area.education_and_casualisation.education_ladder[qualification=Graduate Diploma or Certificate].persons_weekly_aud" data-fmt="aud0" data-label="Graduate Diploma or Certificate median weekly earnings">$1,900</span>
-                  </div>
-                  <div class="mini-bar-row wide-label">
-                    <span class="mini-bar-label">Bachelor Degree <small><span data-src="pay_gaps:pillar_3_class_capital_area.education_and_casualisation.education_ladder[qualification=Bachelor Degree].persons_hourly_aud" data-fmt="aud2" data-suffix="/hr" data-label="Bachelor degree median hourly earnings">$53.19/hr</span></small></span>
-                    <div class="mini-bar-track"><div class="mini-bar-fill" style="width: 85.0%"></div></div>
-                    <span class="mini-bar-val num" data-src="pay_gaps:pillar_3_class_capital_area.education_and_casualisation.education_ladder[qualification=Bachelor Degree].persons_weekly_aud" data-fmt="aud0" data-label="Bachelor degree median weekly earnings">$1,700</span>
-                  </div>
-                  <div class="mini-bar-row wide-label">
-                    <span class="mini-bar-label">Adv. Dip / Diploma <small><span data-src="pay_gaps:pillar_3_class_capital_area.education_and_casualisation.education_ladder[qualification=Advanced Diploma or Diploma].persons_hourly_aud" data-fmt="aud2" data-suffix="/hr" data-label="Advanced Diploma or Diploma median hourly earnings">$43.42/hr</span></small></span>
-                    <div class="mini-bar-track"><div class="mini-bar-fill" style="width: 73.1%"></div></div>
-                    <span class="mini-bar-val num" data-src="pay_gaps:pillar_3_class_capital_area.education_and_casualisation.education_ladder[qualification=Advanced Diploma or Diploma].persons_weekly_aud" data-fmt="aud0" data-label="Advanced Diploma or Diploma median weekly earnings">$1,462</span>
-                  </div>
-                  <div class="mini-bar-row wide-label">
-                    <span class="mini-bar-label">Cert III or IV <small><span data-src="pay_gaps:pillar_3_class_capital_area.education_and_casualisation.education_ladder[qualification=Certificate III or IV].persons_hourly_aud" data-fmt="aud2" data-suffix="/hr" data-label="Certificate III or IV median hourly earnings">$40.00/hr</span></small></span>
-                    <div class="mini-bar-track"><div class="mini-bar-fill fill-ochre" style="width: 70.0%"></div></div>
-                    <span class="mini-bar-val num" data-src="pay_gaps:pillar_3_class_capital_area.education_and_casualisation.education_ladder[qualification=Certificate III or IV].persons_weekly_aud" data-fmt="aud0" data-label="Certificate III or IV median weekly earnings">$1,400</span>
-                  </div>
-                  <div class="mini-bar-row wide-label">
-                    <span class="mini-bar-label">No non-school qual <small><span data-src="pay_gaps:pillar_3_class_capital_area.education_and_casualisation.education_ladder[qualification=Without non-school qualification].persons_hourly_aud" data-fmt="aud2" data-suffix="/hr" data-label="Employees without non-school qualification median hourly earnings">$34.08/hr</span></small></span>
-                    <div class="mini-bar-track"><div class="mini-bar-fill fill-warn" style="width: 50.0%"></div></div>
-                    <span class="mini-bar-val is-warn num" data-src="pay_gaps:pillar_3_class_capital_area.education_and_casualisation.education_ladder[qualification=Without non-school qualification].persons_weekly_aud" data-fmt="aud0" data-label="Employees without non-school qualification median weekly earnings">$1,000</span>
-                  </div>
-                </div>
-                <p class="mini-panel-note">
-                  <strong>Casual vs. permanent pay:</strong> Employees without paid leave (<span class="num" data-src="pay_gaps:pillar_3_class_capital_area.education_and_casualisation.casual_share_of_employees_pct" data-fmt="pct1" data-label="Share of employees without paid leave entitlements">20.3%</span> of workers) earn a median <span class="num" data-src="pay_gaps:pillar_3_class_capital_area.education_and_casualisation.employment_type[3].all_hourly_aud" data-fmt="aud2" data-suffix="/hr" data-label="Casual employees median hourly earnings">$33.33/hr</span> (<span class="num" data-src="pay_gaps:pillar_3_class_capital_area.education_and_casualisation.employment_type[3].all_weekly_aud" data-fmt="aud0" data-suffix="/wk" data-label="Casual employees median weekly earnings">$687/wk</span>) against <span class="num" data-src="pay_gaps:pillar_3_class_capital_area.education_and_casualisation.employment_type[0].all_hourly_aud" data-fmt="aud2" data-suffix="/hr" data-label="Permanent employees median hourly earnings">$46.76/hr</span> (<span class="num" data-src="pay_gaps:pillar_3_class_capital_area.education_and_casualisation.employment_type[0].all_weekly_aud" data-fmt="aud0" data-suffix="/wk" data-label="Permanent employees median weekly earnings">$1,600/wk</span>) for permanent staff, a <span class="num" data-stat="pay_gaps.casual_vs_permanent_hourly_gap_pct">28.7%</span> hourly gap.
-                </p>
-              </div>
-            </div>
-          </figure>
-
-          <h3>Highest-paid vs. lowest-paid occupations (ATO FY 2023&ndash;24)</h3>
-          <div class="topic-table-wrap">
-            <table class="topic-data-table" aria-label="Highest and lowest median taxable income occupations in ATO FY 2023-24">
-              <thead>
-                <tr>
-                  <th scope="col">Occupation (ATO Table 15A)</th>
-                  <th scope="col">Tier</th>
-                  <th scope="col" class="num-col">Median taxable</th>
-                  <th scope="col" class="num-col">Avg taxable</th>
-                  <th scope="col" class="num-col">Earners</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td><strong>Medical specialist &middot; otorhinolaryngologist (ENT)</strong></td>
-                  <td>Top 5</td>
-                  <td class="num-col ledger-in"><span data-src="pay_gaps:pillar_3_class_capital_area.occupation_extremes.highest_paid_occupations[anzsco_code=253515].median_taxable_aud" data-fmt="aud0" data-label="ENT surgeon median taxable income">$539,017</span></td>
-                  <td class="num-col"><span data-src="pay_gaps:pillar_3_class_capital_area.occupation_extremes.highest_paid_occupations[anzsco_code=253515].avg_taxable_aud" data-fmt="aud0" data-label="ENT surgeon average taxable income">$631,559</span></td>
-                  <td class="num-col"><span data-src="pay_gaps:pillar_3_class_capital_area.occupation_extremes.highest_paid_occupations[anzsco_code=253515].individuals" data-fmt="num0" data-label="ENT surgeon taxpayers">133</span></td>
-                </tr>
-                <tr>
-                  <td><strong>Medical specialist &middot; neurosurgeon</strong></td>
-                  <td>Top 5</td>
-                  <td class="num-col ledger-in"><span data-src="pay_gaps:pillar_3_class_capital_area.occupation_extremes.highest_paid_occupations[anzsco_code=253513].median_taxable_aud" data-fmt="aud0" data-label="Neurosurgeon median taxable income">$537,049</span></td>
-                  <td class="num-col"><span data-src="pay_gaps:pillar_3_class_capital_area.occupation_extremes.highest_paid_occupations[anzsco_code=253513].avg_taxable_aud" data-fmt="aud0" data-label="Neurosurgeon average taxable income">$678,611</span></td>
-                  <td class="num-col"><span data-src="pay_gaps:pillar_3_class_capital_area.occupation_extremes.highest_paid_occupations[anzsco_code=253513].individuals" data-fmt="num0" data-label="Neurosurgeon taxpayers">176</span></td>
-                </tr>
-                <tr>
-                  <td><strong>Medical specialist &middot; urologist</strong></td>
-                  <td>Top 5</td>
-                  <td class="num-col ledger-in"><span data-src="pay_gaps:pillar_3_class_capital_area.occupation_extremes.highest_paid_occupations[anzsco_code=253518].median_taxable_aud" data-fmt="aud0" data-label="Urologist median taxable income">$526,800</span></td>
-                  <td class="num-col"><span data-src="pay_gaps:pillar_3_class_capital_area.occupation_extremes.highest_paid_occupations[anzsco_code=253518].avg_taxable_aud" data-fmt="aud0" data-label="Urologist average taxable income">$586,462</span></td>
-                  <td class="num-col"><span data-src="pay_gaps:pillar_3_class_capital_area.occupation_extremes.highest_paid_occupations[anzsco_code=253518].individuals" data-fmt="num0" data-label="Urologist taxpayers">340</span></td>
-                </tr>
-                <tr>
-                  <td><strong>Medical specialist &middot; plastic &amp; reconstructive surgeon</strong></td>
-                  <td>Top 5</td>
-                  <td class="num-col ledger-in"><span data-src="pay_gaps:pillar_3_class_capital_area.occupation_extremes.highest_paid_occupations[anzsco_code=253517].median_taxable_aud" data-fmt="aud0" data-label="Plastic surgeon median taxable income">$525,793</span></td>
-                  <td class="num-col"><span data-src="pay_gaps:pillar_3_class_capital_area.occupation_extremes.highest_paid_occupations[anzsco_code=253517].avg_taxable_aud" data-fmt="aud0" data-label="Plastic surgeon average taxable income">$660,492</span></td>
-                  <td class="num-col"><span data-src="pay_gaps:pillar_3_class_capital_area.occupation_extremes.highest_paid_occupations[anzsco_code=253517].individuals" data-fmt="num0" data-label="Plastic surgeon taxpayers">352</span></td>
-                </tr>
-                <tr>
-                  <td><strong>Medical specialist &middot; vascular surgeon</strong></td>
-                  <td>Top 5</td>
-                  <td class="num-col ledger-in"><span data-src="pay_gaps:pillar_3_class_capital_area.occupation_extremes.highest_paid_occupations[anzsco_code=253521].median_taxable_aud" data-fmt="aud0" data-label="Vascular surgeon median taxable income">$504,690</span></td>
-                  <td class="num-col"><span data-src="pay_gaps:pillar_3_class_capital_area.occupation_extremes.highest_paid_occupations[anzsco_code=253521].avg_taxable_aud" data-fmt="aud0" data-label="Vascular surgeon average taxable income">$574,392</span></td>
-                  <td class="num-col"><span data-src="pay_gaps:pillar_3_class_capital_area.occupation_extremes.highest_paid_occupations[anzsco_code=253521].individuals" data-fmt="num0" data-label="Vascular surgeon taxpayers">146</span></td>
-                </tr>
-                <tr>
-                  <td><strong>Cook &middot; fast food or short order</strong></td>
-                  <td>Bottom 5</td>
-                  <td class="num-col ledger-out"><span data-src="pay_gaps:pillar_3_class_capital_area.occupation_extremes.lowest_paid_occupations[anzsco_code=851111].median_taxable_aud" data-fmt="aud0" data-label="Fast-food cook median taxable income">$18,747</span></td>
-                  <td class="num-col"><span data-src="pay_gaps:pillar_3_class_capital_area.occupation_extremes.lowest_paid_occupations[anzsco_code=851111].avg_taxable_aud" data-fmt="aud0" data-label="Fast-food cook average taxable income">$23,267</span></td>
-                  <td class="num-col"><span data-src="pay_gaps:pillar_3_class_capital_area.occupation_extremes.lowest_paid_occupations[anzsco_code=851111].individuals" data-fmt="num0" data-label="Fast-food cook taxpayers">93,208</span></td>
-                </tr>
-                <tr>
-                  <td><strong>Referee</strong></td>
-                  <td>Bottom 5</td>
-                  <td class="num-col ledger-out"><span data-src="pay_gaps:pillar_3_class_capital_area.occupation_extremes.lowest_paid_occupations[anzsco_code=452322].median_taxable_aud" data-fmt="aud0" data-label="Referee median taxable income">$20,774</span></td>
-                  <td class="num-col"><span data-src="pay_gaps:pillar_3_class_capital_area.occupation_extremes.lowest_paid_occupations[anzsco_code=452322].avg_taxable_aud" data-fmt="aud0" data-label="Referee average taxable income">$45,535</span></td>
-                  <td class="num-col"><span data-src="pay_gaps:pillar_3_class_capital_area.occupation_extremes.lowest_paid_occupations[anzsco_code=452322].individuals" data-fmt="num0" data-label="Referee taxpayers">922</span></td>
-                </tr>
-                <tr>
-                  <td><strong>Actors, dancers or other entertainer</strong></td>
-                  <td>Bottom 5</td>
-                  <td class="num-col ledger-out"><span data-src="pay_gaps:pillar_3_class_capital_area.occupation_extremes.lowest_paid_occupations[anzsco_code=211199].median_taxable_aud" data-fmt="aud0" data-label="Entertainer median taxable income">$21,808</span></td>
-                  <td class="num-col"><span data-src="pay_gaps:pillar_3_class_capital_area.occupation_extremes.lowest_paid_occupations[anzsco_code=211199].avg_taxable_aud" data-fmt="aud0" data-label="Entertainer average taxable income">$36,357</span></td>
-                  <td class="num-col"><span data-src="pay_gaps:pillar_3_class_capital_area.occupation_extremes.lowest_paid_occupations[anzsco_code=211199].individuals" data-fmt="num0" data-label="Entertainer taxpayers">929</span></td>
-                </tr>
-                <tr>
-                  <td><strong>Fruit picker</strong></td>
-                  <td>Bottom 5</td>
-                  <td class="num-col ledger-out"><span data-src="pay_gaps:pillar_3_class_capital_area.occupation_extremes.lowest_paid_occupations[anzsco_code=842213].median_taxable_aud" data-fmt="aud0" data-label="Fruit picker median taxable income">$21,866</span></td>
-                  <td class="num-col"><span data-src="pay_gaps:pillar_3_class_capital_area.occupation_extremes.lowest_paid_occupations[anzsco_code=842213].avg_taxable_aud" data-fmt="aud0" data-label="Fruit picker average taxable income">$24,783</span></td>
-                  <td class="num-col"><span data-src="pay_gaps:pillar_3_class_capital_area.occupation_extremes.lowest_paid_occupations[anzsco_code=842213].individuals" data-fmt="num0" data-label="Fruit picker taxpayers">9,078</span></td>
-                </tr>
-                <tr>
-                  <td><strong>Leaflet deliverer</strong></td>
-                  <td>Bottom 5</td>
-                  <td class="num-col ledger-out"><span data-src="pay_gaps:pillar_3_class_capital_area.occupation_extremes.lowest_paid_occupations[anzsco_code=899915].median_taxable_aud" data-fmt="aud0" data-label="Leaflet deliverer median taxable income">$22,694</span></td>
-                  <td class="num-col"><span data-src="pay_gaps:pillar_3_class_capital_area.occupation_extremes.lowest_paid_occupations[anzsco_code=899915].avg_taxable_aud" data-fmt="aud0" data-label="Leaflet deliverer average taxable income">$26,278</span></td>
-                  <td class="num-col"><span data-src="pay_gaps:pillar_3_class_capital_area.occupation_extremes.lowest_paid_occupations[anzsco_code=899915].individuals" data-fmt="num0" data-label="Leaflet deliverer taxpayers">573</span></td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-
-          <h3>Wentworth, NSW (SEIFA <span data-src="pay_gaps:by_division_key.wentworth.seifa_irsad_score" data-fmt="num1" data-label="Wentworth (NSW) SEIFA IRSAD score">1,164.4</span>) vs. Spence, SA (<span data-src="pay_gaps:by_division_key.spence.seifa_irsad_score" data-fmt="num1" data-label="Spence (SA) SEIFA IRSAD score">861.2</span>)</h3>
-          <p>
-            Socio-economic advantage and income concentration sit at opposite ends of Australia&rsquo;s cities. In Sydney&rsquo;s Wentworth (<span class="num" data-literal="true">14</span> SA2s), SEIFA IRSAD averages <span class="num" data-src="pay_gaps:by_division_key.wentworth.seifa_irsad_score" data-fmt="num1" data-label="Wentworth (NSW) SEIFA IRSAD score">1,164.4</span> (Decile <span class="num" data-src="pay_gaps:by_division_key.wentworth.seifa_irsad_decile" data-fmt="num0" data-label="Wentworth (NSW) SEIFA decile">10</span>), mean total income (<span class="num" data-src="pay_gaps:by_division_key.wentworth.mean_total_income_2024" data-fmt="aud0" data-label="Wentworth (NSW) mean total income">$155,903</span>) sits nearly double the local median (<span class="num" data-src="pay_gaps:by_division_key.wentworth.median_total_income_2024" data-fmt="aud0" data-label="Wentworth (NSW) median total income">$81,116</span>), the Gini coefficient hits Australia&rsquo;s highest at <span class="num" data-src="pay_gaps:by_division_key.wentworth.income_gini_2024" data-fmt="raw" data-label="Wentworth (NSW) personal income Gini">0.624</span>, and capital makes up <span class="num" data-src="pay_gaps:by_division_key.wentworth.capital_income_share_pct" data-fmt="pct1" data-label="Wentworth (NSW) capital income share">25.8%</span> of local income (<span class="num" data-src="pay_gaps:by_division_key.wentworth.investment_income_per_earner_2024" data-fmt="aud0" data-label="Wentworth (NSW) investment income per earner">$40,289</span> per earner). In northern Adelaide&rsquo;s Spence (<span class="num" data-literal="true">15</span> SA2s), SEIFA IRSAD averages <span class="num" data-src="pay_gaps:by_division_key.spence.seifa_irsad_score" data-fmt="num1" data-label="Spence (SA) SEIFA IRSAD score">861.2</span> (Decile <span class="num" data-src="pay_gaps:by_division_key.spence.seifa_irsad_decile" data-fmt="num0" data-label="Spence (SA) SEIFA decile">1</span>), median income sits at <span class="num" data-src="pay_gaps:by_division_key.spence.median_total_income_2024" data-fmt="aud0" data-label="Spence (SA) median total income">$57,404</span>, Gini is Australia&rsquo;s lowest at <span class="num" data-src="pay_gaps:by_division_key.spence.income_gini_2024" data-fmt="raw" data-label="Spence (SA) personal income Gini">0.394</span>, and capital accounts for <span class="num" data-src="pay_gaps:by_division_key.spence.capital_income_share_pct" data-fmt="pct1" data-label="Spence (SA) capital income share">4.1%</span> (<span class="num" data-src="pay_gaps:by_division_key.spence.investment_income_per_earner_2024" data-fmt="aud0" data-label="Spence (SA) investment income per earner">$2,508</span> per earner).
-          </p>
-
-          <div class="topic-map-slot">
-            <div
-              class="static-map-card"
-              data-layer="seifa_irsad_score"
-              data-division="wentworth"
-              data-vs-division="spence"
-              data-subdivision="true"
-              data-title-a="Wentworth, NSW"
-              data-title-b="Spence, SA"
-              data-title="Wentworth (14 SA2s) vs. Spence (15 SA2s) SEIFA advantage"
-              data-caption="ABS SEIFA IRSAD score: 1,164.4 (Decile 10) in Wentworth vs. 861.2 (Decile 1) in Spence"
-            ></div>
-          </div>
-
           <!-- PILLAR D: INTERACTIVE DIRECTORY SEARCH -->
           <div class="pg-section-head" id="lookup">
             <span class="pg-pillar-tag">Section D &middot; Searchable Primary Registers</span>
@@ -1116,20 +1116,10 @@
           </div>
 
           <!-- Background & Methodology -->
-          <aside class="explainer-box" id="how-it-works" aria-label="How WGEA pay gaps, migrant convergence, and capital income concentration work">
+          <aside class="explainer-box" id="how-it-works" aria-label="How First Nations and migrant gaps, capital income concentration, and WGEA pay gaps are measured">
             <p class="explainer-kicker">Background</p>
             <h3>How these pay and income gaps are measured</h3>
             <div class="explainer-grid pg-explainer-three">
-              <div class="explainer-card">
-                <h4>Employer median pay gap vs. equal pay for the same job</h4>
-                <p>
-                  Paying a man and a woman differently for identical work has been unlawful in Australia since <span class="num" data-literal="true">1969</span>. WGEA&rsquo;s <span class="num" data-stat="pay_gaps.wgea_median_gpg_pct">7.9%</span> figure measures something broader: the difference between the median total remuneration of all men and all women inside an organisation, including bonuses, overtime, and superannuation.
-                </p>
-                <p>
-                  Because women hold only <span class="num" data-stat="pay_gaps.wgea_upper_quartile_women_pct">39.4%</span> of upper-quartile roles across reporting employers while holding <span class="num" data-src="pay_gaps:pillar_1_gender.wgea.quartile_glass_ceiling.lower.avg_pct_women" data-fmt="pct1" data-label="Women's share of WGEA lower pay quartile">54.1%</span> of lower-quartile roles, an organisation can pay identical award or band rates for the same role and still post a wide employer pay gap.
-                </p>
-              </div>
-
               <div class="explainer-card">
                 <h4>Why First Nations and humanitarian migrant earnings diverge</h4>
                 <p>
@@ -1149,29 +1139,39 @@
                   These latest ATO FY <span class="num" data-literal="true">2023</span>&ndash;<span class="num" data-literal="true">24</span> returns reflect pre-reform settings: the <span class="num" data-literal="true">50%</span> Capital Gains Tax discount on assets held over <span class="num" data-literal="true">12</span> months, dividend franking credits, and unrestricted negative gearing (<span class="num" data-src="pay_gaps:pillar_3_class_capital_area.property_concentration.negatively_geared_pct" data-fmt="pct1" data-label="Share of individual landlords negatively geared">54.2%</span> of landlords). Under the legislated <span class="num" data-literal="true">2026</span> reforms (<a href="/topics/parliament#bill-tax_reform_no1_negative_gearing_workers">Tax Reform No. 1 Act 2026</a>), negative gearing on new purchases after <span class="num" data-literal="true">12</span> May <span class="num" data-literal="true">2026</span> is restricted to new residential builds, and from <span class="num" data-literal="true">1</span> July <span class="num" data-literal="true">2027</span> newly accrued gains replace the flat <span class="num" data-literal="true">50%</span> CGT discount with inflation-adjusted cost base indexation and a <span class="num" data-literal="true">30%</span> minimum tax rate on certain net real capital gains (with pre-commencement holdings and gains grandfathered).
                 </p>
               </div>
+
+              <div class="explainer-card">
+                <h4>Employer median pay gap vs. equal pay for the same job</h4>
+                <p>
+                  Paying a man and a woman differently for identical work has been unlawful in Australia since <span class="num" data-literal="true">1969</span>. WGEA&rsquo;s <span class="num" data-stat="pay_gaps.wgea_median_gpg_pct">7.9%</span> figure measures something broader: the difference between the median total remuneration of all men and all women inside an organisation, including bonuses, overtime, and superannuation.
+                </p>
+                <p>
+                  Because women hold only <span class="num" data-stat="pay_gaps.wgea_upper_quartile_women_pct">39.4%</span> of upper-quartile roles across reporting employers while holding <span class="num" data-src="pay_gaps:pillar_1_gender.wgea.quartile_glass_ceiling.lower.avg_pct_women" data-fmt="pct1" data-label="Women's share of WGEA lower pay quartile">54.1%</span> of lower-quartile roles, an organisation can pay identical award or band rates for the same role and still post a wide employer pay gap.
+                </p>
+              </div>
             </div>
           </aside>
 
           <div class="chapter-links">
-            <a href="/map?layer=gender_income_gap_pct">Gender income gap map &rarr;</a>
-            <a href="/map?layer=income_gini_2024">Income inequality (Gini) map &rarr;</a>
-            <a href="/map?layer=capital_income_share_pct">Capital vs. wage share map &rarr;</a>
             <a href="/map?layer=seifa_irsad_score">SEIFA advantage map &rarr;</a>
+            <a href="/map?layer=capital_income_share_pct">Capital vs. wage share map &rarr;</a>
+            <a href="/map?layer=income_gini_2024">Income inequality (Gini) map &rarr;</a>
+            <a href="/map?layer=gender_income_gap_pct">Gender income gap map &rarr;</a>
             <a href="/topics/employment">Read Employment &amp; Safety Net report &rarr;</a>
           </div>
 
           <nav class="topic-pager" aria-label="Topic report navigation">
-            <a class="topic-pager-link" href="/topics/employment">
-              <span class="pager-dir">&larr; Related topic</span>
-              <span class="pager-name">04. Employment &amp; Safety Net</span>
+            <a class="topic-pager-link" href="/topics/medical">
+              <span class="pager-dir">&larr; Previous topic</span>
+              <span class="pager-name">02. Medical &amp; Health</span>
             </a>
             <a class="topic-pager-link is-center" href="/#topics-directory">
               <span class="pager-dir">Overview</span>
               <span class="pager-name">All Topic Reports</span>
             </a>
-            <a class="topic-pager-link is-next" href="/topics/housing">
+            <a class="topic-pager-link is-next" href="/topics/employment">
               <span class="pager-dir">Next topic &rarr;</span>
-              <span class="pager-name">01. Housing &amp; Planning</span>
+              <span class="pager-name">04. Employment &amp; Safety Net</span>
             </a>
           </nav>
         </div>
