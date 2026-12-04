@@ -93,7 +93,7 @@
             </div>
             <div class="chapter-stat" role="listitem">
               <span class="chapter-stat-label">Next sitting block</span>
-              <strong class="chapter-stat-val is-accent">2 to 5 Feb 2027</strong>
+              <strong class="chapter-stat-val is-accent" id="kpi-next-sitting">2 to 5 Feb 2027</strong>
               <span class="chapter-stat-sub"><span class="num" data-stat="parliament.active_aph_bills">121</span> active bills &middot; <span class="num" data-stat="parliament.open_senate_inquiries">29</span> open Senate inquiries</span>
             </div>
           </div>
@@ -103,8 +103,8 @@
               class="static-map-card"
               data-layer="spotlight_bills_aye_pct"
               data-cat="parliament"
-              data-title="Pro-abundance vote record across 32 scored bills &amp; motions"
-              data-caption="Click to inspect how all 150 MPs voted across all 48 recent bills and policy motions"
+              data-title="Pro-abundance vote record across recent scored bills &amp; motions"
+              data-caption="Click to inspect how every MP voted across recent bills and policy motions"
             ></div>
             <div
               class="static-map-card"
@@ -223,7 +223,7 @@
               <div class="explainer-card">
                 <h4>Whip pairs, the Speaker, and Senate inquiries</h4>
                 <p>
-                  Private <strong>whip pairs</strong> are never published in Hansard, so full-day non-voters appear plainly as <strong>Absent</strong>. Under Section <span class="num" data-literal="true">40</span>, the Speaker only breaks ties (<span class="num" data-src="direct_votes:by_division_key.oxley.votes_recorded" data-fmt="num0" data-label="Speaker tie-break votes recorded in 2026">0</span> in <span class="num" data-literal="true">2026</span>). Before final votes, any Australian can send a short submission to a <strong>Senate inquiry</strong>.
+                  Private <strong>whip pairs</strong> are never published in Hansard, so full-day non-voters appear plainly as <strong>Absent</strong>. Under Section <span class="num" data-literal="true">40</span>, the Speaker only breaks ties (<span class="num" data-src="direct_votes:by_division_key.oxley.votes_recorded" data-fmt="num0" data-label="Speaker tie-break votes recorded">0</span> in the current rolling window). Before final votes, any Australian can send a short submission to a <strong>Senate inquiry</strong>.
                 </p>
               </div>
             </div>
@@ -474,6 +474,10 @@
           var sittings = (data.upcoming_sittings || []).filter(function (s, idx, arr) {
             return idx === 0 || s.start_date !== arr[idx - 1].end_date;
           }).slice(0, 4);
+          if (sittings.length) {
+            var kpiNext = document.getElementById("kpi-next-sitting");
+            if (kpiNext) kpiNext.textContent = fmtRange(sittings[0].start_date, sittings[0].end_date);
+          }
           if (strip && sittings.length) {
             strip.textContent = "";
             sittings.forEach(function (s, idx) {
@@ -520,7 +524,7 @@
             });
           }
           var iCount = document.getElementById("upcoming-inquiries-count");
-          if (iCount && data.inquiries_total) iCount.textContent = data.inquiries_total + " open in APH RSS";
+          if (iCount && data.inquiries_total) iCount.textContent = data.inquiries_total + " open";
           var iList = document.getElementById("upcoming-inquiries-list");
           var inqs = (data.featured_inquiries || []).slice(0, 6);
           if (iList && inqs.length) {
