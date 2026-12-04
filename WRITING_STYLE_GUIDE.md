@@ -10,9 +10,38 @@ The project's core editorial framing was requested explicitly by the site owner 
 - **Hold elected leaders accountable via real KPIs:** treat official public records as plain, observable performance indicators.
 - **Test long-term capability and custodianship:** judge how capable leaders are of running the country not just this week, month, year, or election cycle, but as custodians of Australia's natural resources, public finances, national debt, ecology, broad prosperity, and independence from corporate pressure.
 
+## Perspective: Pro-Abundance & People-First
+
+Every headline, summary, explainer box, and "Why it is contested" note must be written from a **pro-abundance, ordinary-person perspective**:
+
+- **Centre people with the least leverage.** Write from the lived reality of ordinary Australians, especially those most exposed to bottlenecks and cost shocks: renters, low-wage and casual workers, JobSeeker and pension recipients, remote First Nations communities, humanitarian and recent migrant arrivals, outer-suburb car-dependent commuters, and families priced out of GPs, childcare, or insurance.
+- **Never adopt lobbyist, corporate, or political-PR framing as the baseline voice.** If a paragraph sounds like it is advocating for property developers, landlords, insurers, supermarkets, energy retailers, mining corporations, private clinics, or politicians (for example, framing housing rules around developers' holding interest, tax concessions around investor comfort, medical gap fees around clinic overheads, or corporate subsidies from a margin-defence angle), rewrite it from the public-interest and household perspective.
+- **Keep both sides of real bottlenecks honest.** When planning rules, approval waits, or regulations are discussed, acknowledge why good protections exist (flood safety, tree canopy, build quality, infrastructure) alongside restrictive zoning AND private delivery stalls (staged releases, unbuilt approvals, thin public housing supply).
+- **Stay strictly factual and non-ideological.** Zero ideology labels (`socialism`, `communism`, `capitalism`, `left-wing`, `right-wing`) and zero preaching: let primary official records speak plainly from the everyday reality of ordinary households.
+
+## Write for Everyday Readers: Fewer Words, No Degree Needed
+
+Not every reader has a university degree or works in policy. Keep copy simple, concrete, and short: **use fewer words when fewer words will do**.
+
+- **Target Year 9/10 plain English and `< 18` words per sentence.** Split dense multi-clause sentences into two short ones. Cut throat-clearing and redundant modifiers.
+- **Translate policy and academic jargon on sight.** If an official agency term is needed for accuracy, put the plain-English meaning first and the technical name in parentheses (once).
+
+| Policy / academic jargon | Plain everyday Australian English |
+| --- | --- |
+| `age-standardised avoidable mortality` | `preventable deaths under 75 (adjusted for age)` |
+| `pre-lodgement validation loops` | `extra council paperwork before the approval clock starts` |
+| `statutory assessment clock` | `official council deadline` |
+| `quarantined` (negative gearing losses) | `blocked from offsetting wage tax` |
+| `cost base indexation` | `adjusting the purchase price for inflation` |
+| `underutilisation` | `people unemployed or wanting more hours` |
+| `enrolment-weighted mean ICSEA` | `average school family-background score (ICSEA)` |
+| `SEIFA IRSAD` | `area advantage score (SEIFA)` |
+| `income Gini coefficient` | `income inequality score (Gini)` |
+| `recurrent funding` | `ongoing school funding` |
+
 ## 1. Voice and Tone
 
-- **Numbers first, plain sentences.** Put the verified figure, place, and source up front. Keep most sentences under 22 words and vary sentence length naturally.
+- **Numbers first, short plain sentences.** Put the verified figure, place, and source up front. Aim for under 18 words per sentence and vary sentence length naturally.
 - **No corporate-poster slogans in headings.** Avoid motivational or PR-poster phrasing like *"Judge leadership on the facts"* or *"Empowering informed citizens"*. State plainly what the reader can check or do (e.g. *"Check how Australia is actually being run"*).
 - **Impartial facts, zero preaching.** State what the official record shows and explain how the system works. Never tell readers how to feel, what to vote for, or which side is right.
 - **Australian English.** Use `-ise` / `-yse` (`normalised`, `standardised`, `subsidised`, `analysed`, `prioritised`, `organisations`), `labour`, `centre`, `programme` (or `program` for software/statutory titles), `public transport`, and `fuel` or `petrol`.
@@ -49,7 +78,8 @@ Avoid phrases and sentence templates that read like generated copy. All hard-ban
 Before committing any change under `web/`:
 
 1. Run `python3 scripts/check_writing_style.py` and confirm `PASS (0 violations)`.
-2. Install the git hook once (`cp scripts/pre-commit .git/hooks/pre-commit && chmod +x .git/hooks/pre-commit`) so `python3 scripts/check_writing_style.py --staged` runs automatically on every commit.
-3. Verify every number against `data/processed/*.json` with zero fabricated or stale figures.
-4. Read new headings and intro paragraphs aloud; cut any filler transition or meta-narration.
-5. Confirm Australian spelling, zero em-dashes, and zero political-variety or engineering-jargon terms.
+2. Run `python3 scripts/check_sourced_numbers.py` and confirm `PASS (100% sourced, bare_text=0, broken=0)`.
+3. Install the git hook once (`cp scripts/pre-commit .git/hooks/pre-commit && chmod +x .git/hooks/pre-commit`) so both linters run automatically on every commit.
+4. **Perspective & plain-English check:** read every new paragraph, explainer card, and "Why it is contested" note. Confirm it centres ordinary households and people with the least leverage (never corporate, developer, landlord, insurer, mining, or political-PR framing), uses short everyday sentences (`< 18` words where possible), and explains any policy jargon in plain English.
+5. Read new headings and intro paragraphs aloud; cut any filler transition or meta-narration.
+6. Confirm Australian spelling, zero em-dashes, and zero political-variety or engineering-jargon terms.
