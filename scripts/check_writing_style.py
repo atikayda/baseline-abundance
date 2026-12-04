@@ -116,6 +116,13 @@ RULES: List[Tuple[str, re.Pattern[str]]] = [
         ),
     ),
     ("double-negative", DOUBLE_NEGATIVE_RE),
+    (
+        "judgement-term",
+        re.compile(
+            r"\b(?:good|bad)\s+(?:bill|law|policy|result|outcome)\b|\bhurts everyday\b|\b(?:dishonest|gouging|ripping off|shameful|immoral)\b",
+            re.IGNORECASE,
+        ),
+    ),
 ]
 
 
