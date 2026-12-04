@@ -767,6 +767,136 @@
     return d;
   }
 
+  let cachedStateBorderGeoRef = null;
+  let cachedStateBorderLines = null;
+
+  function extractStateBorderLines(geojson) {
+    if (geojson && cachedStateBorderGeoRef === geojson && cachedStateBorderLines) {
+      return cachedStateBorderLines;
+    }
+    const edgeStates = new Map();
+    const edgeCoords = new Map();
+
+    const visitRings = (geom, cb) => {
+      if (!geom) return;
+      if (geom.type === "Polygon") {
+        for (const ring of geom.coordinates) cb(ring);
+      } else if (geom.type === "MultiPolygon") {
+        for (const poly of geom.coordinates) {
+          for (const ring of poly) cb(ring);
+        }
+      }
+    };
+
+    for (const feature of geojson?.features || []) {
+      const st = feature.properties?.state || "";
+      if (!st) continue;
+      visitRings(feature.geometry, (ring) => {
+        for (let i = 0; i < ring.length - 1; i++) {
+          const ax = Math.round(ring[i][0] * 10000);
+          const ay = Math.round(ring[i][1] * 10000);
+          const bx = Math.round(ring[i + 1][0] * 10000);
+          const by = Math.round(ring[i + 1][1] * 10000);
+          if (ax === bx && ay === by) continue;
+          const aKey = `${ax},${ay}`;
+          const bKey = `${bx},${by}`;
+          const key = aKey < bKey ? `${aKey}|${bKey}` : `${bKey}|${aKey}`;
+          let set = edgeStates.get(key);
+          if (!set) {
+            set = new Set();
+            edgeStates.set(key, set);
+            edgeCoords.set(key, aKey < bKey ? [ring[i], ring[i + 1]] : [ring[i + 1], ring[i]]);
+          }
+          set.add(st);
+        }
+      });
+    }
+
+    const adj = new Map();
+    const segs = [];
+    for (const [key, set] of edgeStates.entries()) {
+      if (set.size < 2) continue;
+      const [pA, pB] = edgeCoords.get(key);
+      const [kA, kB] = key.split("|");
+      const idx = segs.length;
+      segs.push({ kA, kB, pA, pB, used: false });
+      if (!adj.has(kA)) adj.set(kA, []);
+      if (!adj.has(kB)) adj.set(kB, []);
+      adj.get(kA).push(idx);
+      adj.get(kB).push(idx);
+    }
+
+    const lines = [];
+    for (let i = 0; i < segs.length; i++) {
+      if (segs[i].used) continue;
+      segs[i].used = true;
+      const chain = [segs[i].pA, segs[i].pB];
+      let headKey = segs[i].kA;
+      let tailKey = segs[i].kB;
+
+      while (true) {
+        const nextList = adj.get(tailKey) || [];
+        let found = -1;
+        for (const ni of nextList) {
+          if (!segs[ni].used) {
+            found = ni;
+            break;
+          }
+        }
+        if (found === -1) break;
+        segs[found].used = true;
+        if (segs[found].kA === tailKey) {
+          chain.push(segs[found].pB);
+          tailKey = segs[found].kB;
+        } else {
+          chain.push(segs[found].pA);
+          tailKey = segs[found].kA;
+        }
+      }
+
+      while (true) {
+        const prevList = adj.get(headKey) || [];
+        let found = -1;
+        for (const pi of prevList) {
+          if (!segs[pi].used) {
+            found = pi;
+            break;
+          }
+        }
+        if (found === -1) break;
+        segs[found].used = true;
+        if (segs[found].kB === headKey) {
+          chain.unshift(segs[found].pA);
+          headKey = segs[found].kA;
+        } else {
+          chain.unshift(segs[found].pB);
+          headKey = segs[found].kB;
+        }
+      }
+
+      lines.push(chain);
+    }
+
+    cachedStateBorderGeoRef = geojson;
+    cachedStateBorderLines = lines;
+    return lines;
+  }
+
+  function buildStateBorderSvgPath(geojson, proj) {
+    const lines = extractStateBorderLines(geojson);
+    if (!lines.length) return "";
+    let d = "";
+    for (const chain of lines) {
+      if (!chain || chain.length < 2) continue;
+      for (let i = 0; i < chain.length; i++) {
+        const [sx, sy] = proj(chain[i][0], chain[i][1]);
+        d += (i === 0 ? "M" : "L") + sx.toFixed(1) + "," + sy.toFixed(1);
+      }
+    }
+    if (!d) return "";
+    return `<path class="sm-state-borders" d="${d}" fill="none" stroke="#ffffff" stroke-opacity="0.92" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke" />`;
+  }
+
   function computeDomain(valuesObj, spec) {
     if (spec.fixedDomain) {
       const vals = Object.values(valuesObj).filter((v) => v !== null && v !== undefined && Number.isFinite(v));
@@ -1436,12 +1566,13 @@
           if (!dStr) continue;
           const fillA = colorForScaleValue(resA.valuesByKey[k], specA.scale, resA.domain, specA.logScale);
           const fillB = colorForScaleValue(resB.valuesByKey[k], specB.scale, resB.domain, specB.logScale);
-          pathsA.push(`<path d="${dStr}" fill="${fillA}" fill-rule="evenodd" stroke="${fillA}" stroke-width="0.35" stroke-linejoin="round" vector-effect="non-scaling-stroke" />`);
-          pathsB.push(`<path d="${dStr}" fill="${fillB}" fill-rule="evenodd" stroke="${fillB}" stroke-width="0.35" stroke-linejoin="round" vector-effect="non-scaling-stroke" />`);
+          pathsA.push(`<path d="${dStr}" fill="${fillA}" fill-rule="evenodd" stroke="#ffffff" stroke-opacity="0.33" stroke-width="0.5" stroke-linejoin="round" vector-effect="non-scaling-stroke" />`);
+          pathsB.push(`<path d="${dStr}" fill="${fillB}" fill-rule="evenodd" stroke="#ffffff" stroke-opacity="0.33" stroke-width="0.5" stroke-linejoin="round" vector-effect="non-scaling-stroke" />`);
         }
       }
-      sideAMarkup = `${pathsA.join("")}${targetPathA}`;
-      sideBMarkup = `${pathsB.join("")}${targetPathB}`;
+      const stateBorderPath = !featA ? buildStateBorderSvgPath(geojson, proj) : "";
+      sideAMarkup = `${pathsA.join("")}${targetPathA}${stateBorderPath}`;
+      sideBMarkup = `${pathsB.join("")}${targetPathB}${stateBorderPath}`;
     }
 
     function computeSlash(t) {
@@ -1829,9 +1960,10 @@
         const dStr = ringsToPath(polys, proj);
         if (!dStr) continue;
         const fill = fillForDivision(k);
-        bgPaths.push(`<path d="${dStr}" fill="${fill}" fill-rule="evenodd" stroke="${fill}" stroke-width="0.35" stroke-linejoin="round" vector-effect="non-scaling-stroke" />`);
+        bgPaths.push(`<path d="${dStr}" fill="${fill}" fill-rule="evenodd" stroke="#ffffff" stroke-opacity="0.33" stroke-width="0.5" stroke-linejoin="round" vector-effect="non-scaling-stroke" />`);
       }
     }
+    const stateBorderPath = !targetFeat ? buildStateBorderSvgPath(geojson, proj) : "";
 
     // Optional clipped IDW heat-map gradient + sub-division anchor dots inside zoomed division
     let defsMarkup = "";
@@ -1952,7 +2084,7 @@
             <svg class="static-map-svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" style="aspect-ratio: ${W} / ${H};" role="img" aria-label="${escapeHtml(title)}" preserveAspectRatio="xMidYMid meet">
               ${defsMarkup}
               <rect x="0" y="0" width="${W}" height="${H}" fill="#f5f3ec" />
-              <g class="static-map-panzoom">${bgPaths.join("")}</g>
+              <g class="static-map-panzoom">${bgPaths.join("")}${stateBorderPath}</g>
               ${targetPathMarkup}
               ${subDotsMarkup}
             </svg>

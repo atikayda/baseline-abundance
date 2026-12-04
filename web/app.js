@@ -4137,13 +4137,14 @@ function borderStyleForDivision(fillColor, isSelected) {
     return { color: "#181a1b", weight: 2.4, opacity: 1 };
   }
   const z = state.map ? state.map.getZoom() : 4;
+  const isSvg = state.basemap === "svg";
   if (z <= 5) {
-    return { color: fillColor, weight: 0.4, opacity: 0.9 };
+    return { color: isSvg ? "#ffffff" : "#475569", weight: 0.5, opacity: 0.33 };
   }
-  if (state.basemap === "svg") {
-    return { color: "#ffffff", weight: z >= 8 ? 1.1 : 0.7, opacity: 0.85 };
+  if (z <= 7) {
+    return { color: isSvg ? "#ffffff" : "#475569", weight: 0.75, opacity: 0.78 };
   }
-  return { color: "#475569", weight: z >= 8 ? 1.0 : 0.75, opacity: 0.85 };
+  return { color: isSvg ? "#ffffff" : "#475569", weight: isSvg ? 1.1 : 1.0, opacity: 0.88 };
 }
 
 function styleFeature(feature) {

@@ -488,10 +488,10 @@
 }
 
 /* Whole-Australia map pan & zoom controls (never rendered on divisional maps) */
-.static-map-panzoom.show-borders path {
+.static-map-panzoom.show-borders path:not(.sm-state-borders) {
   stroke: #ffffff;
-  stroke-opacity: 0.85;
-  stroke-width: 0.7;
+  stroke-opacity: 0.82;
+  stroke-width: 0.8;
 }
 
 .static-map-header-link,
