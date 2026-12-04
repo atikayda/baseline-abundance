@@ -235,22 +235,68 @@ def _clean_text(text: str) -> str:
     return s
 
 
+ENERGY_WATER_EXCLUSIONS_RE = re.compile(
+    r"\b(?:online\s+environment|construction\s+forestry\s+manufacturing\s+and\s+energy\s+union|cfmeu)\b",
+    re.I,
+)
+
+STEM_WORD_PATTERNS: Dict[str, str] = {
+    "universit": r"\buniversit\w*\b",
+    "health": r"\bhealth(?:care)?\b",
+    "tax": r"\btax(?:es|ation)?\b",
+    "lobby": r"\blobb(?:y|ying|yists?)\b",
+    "school": r"\bschools?\b",
+    "hospital": r"\bhospitals?\b",
+    "student": r"\bstudents?\b",
+    "medicine": r"\bmedicines?\b",
+    "wage": r"\bwages?\b",
+    "wages": r"\bwages?\b",
+    "rent": r"\brents?\b",
+    "renter": r"\brenters?\b",
+    "mortgage": r"\bmortgages?\b",
+    "pension": r"\bpensions?\b|\bpensioners?\b",
+    "carer": r"\bcarers?\b",
+    "supermarket": r"\bsupermarkets?\b",
+    "grocery": r"\bgrocer(?:y|ies)\b",
+    "whistleblower": r"\bwhistleblowers?\b",
+    "forest": r"\bforests?\b",
+    "river": r"\brivers?\b",
+    "renewable": r"\brenewables?\b",
+    "battery": r"\bbatter(?:y|ies)\b",
+    "safeguard": r"\bsafeguard\s+mechanism\b",
+}
+
+
+def _compile_keyword_pattern(kw: str) -> re.Pattern[str]:
+    term = kw.strip().lower().replace("\u2019", "'")
+    if term in STEM_WORD_PATTERNS:
+        return re.compile(STEM_WORD_PATTERNS[term], re.I)
+    return re.compile(r"\b" + re.escape(term) + r"\b", re.I)
+
+
+COMPILED_DOMAIN_RULES: Dict[str, List[re.Pattern[str]]] = OrderedDict(
+    (domain, [_compile_keyword_pattern(kw) for kw in keywords])
+    for domain, keywords in DOMAIN_RULES.items()
+    if domain in DOMAIN_ORDER and domain != "domain_order"
+)
+
+
 def classify_domain(title: str, extra: str = "") -> str:
     """Classify a bill or inquiry into one of the everyday-abundance domains.
 
-    Matches against title first to prevent committee names (such as 'Environment and Communications')
-    from misclassifying unrelated bills.
+    Matches against title first with word-boundary regexes (preventing substring false positives
+    such as 'wagering' -> 'wage') and excludes known false-positive phrases ('online environment',
+    'Construction Forestry Manufacturing and Energy Union' / 'CFMEU') from energy_water.
     """
-    low_title = f" {(title or '').lower()} "
-    for domain, keywords in DOMAIN_RULES.items():
-        for kw in keywords:
-            if kw in low_title:
-                return domain
-    if extra:
-        low_extra = f" {extra.lower()} "
-        for domain, keywords in DOMAIN_RULES.items():
-            for kw in keywords:
-                if kw in low_extra:
+    for raw_text in (title or "", extra or ""):
+        if not raw_text:
+            continue
+        norm_text = raw_text.replace("\u2019", "'")
+        sanitized_energy = ENERGY_WATER_EXCLUSIONS_RE.sub(" ", norm_text)
+        for domain, patterns in COMPILED_DOMAIN_RULES.items():
+            haystack = sanitized_energy if domain == "energy_water" else norm_text
+            for pat in patterns:
+                if pat.search(haystack):
                     return domain
     return "other"
 

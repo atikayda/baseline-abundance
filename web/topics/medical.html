@@ -309,24 +309,93 @@
             <h3>Medicare rebates and hospital gaps explained</h3>
             <div class="explainer-grid">
               <div class="explainer-card">
-                <h4>How do Medicare bulk-billing and out-of-pocket gap fees work?</h4>
+                <h4>Where a GP or specialist bill goes</h4>
+                <div class="viz-card">
+                  <p class="viz-caption">Medicare Fixed Rebate vs. Out-of-Pocket Gap</p>
+                  <div class="viz-dollar-list">
+                    <div class="viz-dollar-row">
+                      <div class="viz-dollar-head">
+                        <span class="viz-dollar-label">GP visit (national avg)</span>
+                        <span class="viz-dollar-meta"><span class="num" data-stat="medical.gp_medicare_coverage_pct">84.3%</span> Medicare &middot; <span class="num" data-stat="medical.gp_avg_oop_national">$10.83</span> gap (<span class="num" data-stat="medical.gp_avg_oop_canberra">$29.85</span> Canberra)</span>
+                      </div>
+                      <div class="viz-dollar-bar" aria-hidden="true">
+                        <span class="viz-seg-good" style="width: 84.3%">Medicare rebate</span>
+                        <span class="viz-seg-kept" style="width: 15.7%">Gap</span>
+                      </div>
+                    </div>
+                    <div class="viz-dollar-row">
+                      <div class="viz-dollar-head">
+                        <span class="viz-dollar-label">Non-GP specialist visit</span>
+                        <span class="viz-dollar-meta"><span class="num" data-src="medicare_health:national_summary.specialist_medicare_coverage_pct" data-fmt="pct1" data-label="Medicare specialist fee coverage">55.9%</span> Medicare &middot; <span class="num" data-src="medicare_health:national_summary.specialist_avg_oop_aud" data-fmt="aud2" data-label="Average non-GP specialist out-of-pocket gap">$80.29</span> avg gap</span>
+                      </div>
+                      <div class="viz-dollar-bar" aria-hidden="true">
+                        <span class="viz-seg-good" style="width: 55.9%">Medicare rebate</span>
+                        <span class="viz-seg-kept is-crimson" style="width: 44.1%">Patient gap</span>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="viz-legend">
+                    <span class="viz-legend-item"><span class="viz-swatch is-teal"></span>Fixed MBS rebate</span>
+                    <span class="viz-legend-item"><span class="viz-swatch is-ochre"></span>GP gap</span>
+                    <span class="viz-legend-item"><span class="viz-swatch is-crimson"></span>Specialist gap</span>
+                  </div>
+                </div>
                 <p>
-                  Every GP or specialist consultation has a fixed government fee listed on the <strong>Medicare Benefits Schedule (MBS)</strong>. When a clinic <strong>bulk bills</strong>, it accepts that MBS rebate as full payment and the patient pays <span class="num" data-literal="true">$0</span>.
-                </p>
-                <p>
-                  Because private clinics and specialists can charge above Medicare with no fee cap, slow Medicare rebate increases have pushed costs onto patients at the front desk (the <strong>out-of-pocket gap</strong>). For specialists, Medicare covers only <span class="num" data-src="medicare_health:national_summary.specialist_medicare_coverage_pct" data-fmt="pct1" data-label="Medicare specialist fee coverage">55.9%</span> of fees on average (<span class="num" data-src="medicare_health:national_summary.specialist_avg_oop_aud" data-fmt="aud2" data-label="Average non-GP specialist out-of-pocket gap">$80.29</span> gap per visit), leaving people on tighter budgets to delay or skip care.
+                  A <strong>bulk-billed</strong> visit accepts Medicare&rsquo;s fixed fee as full payment (<span class="num" data-literal="true">$0</span> to you). Because doctors face no fee cap, slow rebate growth shifts larger upfront gaps onto patients.
                 </p>
               </div>
 
               <div class="explainer-card">
-                <h4>Why do privately insured hospital patients still pay <span data-src="insurance:private_health_insurance.by_state.AUS.total_patient_oop_4q_aud_m" data-scale="1000000" data-fmt="aud_bn2" data-label="Private in-hospital medical gaps (4 quarters)">$1.74B</span> in medical gaps?</h4>
+                <h4>The private hospital bill trap (<span data-src="insurance:private_health_insurance.by_state.AUS.total_patient_oop_4q_aud_m" data-scale="1000000" data-fmt="aud_bn2" data-label="Private in-hospital medical gaps (4 quarters)">$1.74B</span>/yr in gaps)</h4>
+                <div class="viz-card">
+                  <p class="viz-caption">How an Insured Hospital Medical Bill Splits</p>
+                  <div class="viz-flow">
+                    <div class="viz-flow-source is-slate">
+                      <span class="viz-flow-label">Surgeon &amp; anaesthetist bill</span>
+                      <span class="viz-badge is-slate">MBS fee + doctor markup</span>
+                    </div>
+                    <div class="viz-flow-branches">
+                      <div class="viz-flow-branch">
+                        <div class="viz-flow-row">
+                          <span class="viz-flow-label">Medicare pays fixed share</span>
+                          <span class="viz-flow-amount is-teal" data-literal="true">75% of MBS</span>
+                        </div>
+                        <div class="viz-flow-track"><div class="viz-flow-fill is-teal" style="width: 75%"></div></div>
+                      </div>
+                      <div class="viz-flow-branch">
+                        <div class="viz-flow-row">
+                          <span class="viz-flow-label">Your health fund pays fixed share</span>
+                          <span class="viz-flow-amount" data-literal="true">25% of MBS</span>
+                        </div>
+                        <div class="viz-flow-track"><div class="viz-flow-fill is-slate" style="width: 25%"></div></div>
+                      </div>
+                      <div class="viz-flow-branch">
+                        <div class="viz-flow-row">
+                          <span class="viz-flow-label">Extra specialist fee (optional No-Gap)</span>
+                          <span class="viz-flow-amount is-ochre"><span class="num" data-stat="medical.act_hospital_no_gap_pct">66.7%</span> ACT No-Gap</span>
+                        </div>
+                        <div class="viz-flow-track"><div class="viz-flow-fill is-ochre" style="width: 66.7%"></div></div>
+                        <p class="viz-flow-sub">When a doctor opts out in the ACT, billed gaps average <span class="num" data-src="insurance:private_health_insurance.by_state.ACT.avg_oop_when_gap_charged_aud" data-fmt="aud2" data-label="ACT average private hospital gap when billed">$327.68</span>.</p>
+                      </div>
+                    </div>
+                    <div class="viz-flow-net is-crimson">
+                      <span class="viz-flow-label">Insured patients paid out of pocket (4q)</span>
+                      <span class="viz-flow-amount is-crimson" data-src="insurance:private_health_insurance.by_state.AUS.total_patient_oop_4q_aud_m" data-scale="1000000" data-fmt="aud_bn2" data-label="Private in-hospital medical gaps (4 quarters)">$1.74B</span>
+                    </div>
+                  </div>
+                </div>
                 <p>
-                  During a private hospital stay, Medicare pays <span class="num" data-literal="true">75%</span> of the set government fee and your health fund pays the other <span class="num" data-literal="true">25%</span>. Any extra amount a surgeon or anaesthetist charges is only covered if they opt into your fund&rsquo;s <strong>No-Gap</strong> or <strong>Known-Gap</strong> deal for that operation.
-                </p>
-                <p>
-                  Because doctors can opt out case by case and patients have no public list of individual specialist fees before booking, insured patients still paid <span class="num" data-src="insurance:private_health_insurance.by_state.AUS.total_patient_oop_4q_aud_m" data-scale="1000000" data-fmt="aud_bn2" data-label="Private in-hospital medical gaps (4 quarters)">$1.74B</span> in hospital gaps over four quarters. In the ACT, billed gaps average <span class="num" data-src="insurance:private_health_insurance.by_state.ACT.avg_oop_when_gap_charged_aud" data-fmt="aud2" data-label="ACT average private hospital gap when billed">$327.68</span> and No-Gap cover drops to <span class="num" data-stat="medical.act_hospital_no_gap_pct">66.7%</span>.
+                  Even with private hospital cover, doctors can opt out of No-Gap deals case by case and patients have no public fee list before booking.
                 </p>
               </div>
+            </div>
+
+            <div class="section-funnel">
+              <div class="section-funnel-text">
+                <span class="section-funnel-kicker">Where to go next</span>
+                <p class="section-funnel-copy">Check your health insurer&rsquo;s claims payout ratio and No-Gap rate before renewing.</p>
+              </div>
+              <a class="section-funnel-link" href="/save#insurance">Check private health funds &rarr;</a>
             </div>
           </aside>
 

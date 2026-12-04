@@ -267,7 +267,7 @@
 
           <h3>Adelaide (<span data-src="insurance:cpi_insurance.by_state.SA.insurance_5y_pct" data-fmt="spct1" data-label="Adelaide 5-yr Insurance CPI">+71.0%</span>) vs. Darwin&rsquo;s Solomon (<span data-src="insurance:cpi_insurance.by_state.NT.insurance_5y_pct" data-fmt="spct1" data-label="Darwin 5-yr Insurance CPI">+30.0%</span>)</h3>
           <p>
-            Over five years, insurance climbed <span class="num" data-src="insurance:cpi_insurance.by_state.SA.insurance_5y_pct" data-fmt="spct1" data-label="Adelaide 5-yr Insurance CPI">+71.0%</span> in Adelaide, nearly four times South Australia&rsquo;s <span class="num" data-src="insurance:cpi_insurance.by_state.SA.wpi_5y_pct" data-fmt="spct1" data-label="South Australia 5-yr Wage Price Index">+19.5%</span> wage growth. That is more than double Darwin&rsquo;s Solomon (<span class="num" data-src="insurance:cpi_insurance.by_state.NT.insurance_5y_pct" data-fmt="spct1" data-label="Darwin 5-yr Insurance CPI">+30.0%</span>, ahead of Sydney at <span class="num" data-src="insurance:cpi_insurance.by_state.NSW.insurance_5y_pct" data-fmt="spct1" data-label="Sydney 5-yr Insurance CPI">+35.6%</span>). Yet Australia has no public postcode register for home or car quotes to check loyalty penalties or flood surcharges. In <span class="num" data-literal="true">2026</span>, <span class="num" data-src="bills_spotlight:absent_from_floor_gaps.insurance_affordability_divisions" data-fmt="num0" data-label="Insurance affordability House divisions">0</span> of <span class="num" data-stat="parliament.house_divisions_total">199</span> House votes tackled insurance costs.
+            Over five years, insurance climbed <span class="num" data-src="insurance:cpi_insurance.by_state.SA.insurance_5y_pct" data-fmt="spct1" data-label="Adelaide 5-yr Insurance CPI">+71.0%</span> in Adelaide, nearly four times South Australia&rsquo;s <span class="num" data-src="insurance:cpi_insurance.by_state.SA.wpi_5y_pct" data-fmt="spct1" data-label="South Australia 5-yr Wage Price Index">+19.5%</span> wage growth. That is more than double Darwin&rsquo;s Solomon (<span class="num" data-src="insurance:cpi_insurance.by_state.NT.insurance_5y_pct" data-fmt="spct1" data-label="Darwin 5-yr Insurance CPI">+30.0%</span>, ahead of Sydney at <span class="num" data-src="insurance:cpi_insurance.by_state.NSW.insurance_5y_pct" data-fmt="spct1" data-label="Sydney 5-yr Insurance CPI">+35.6%</span>). Yet Australia has no public postcode register for home or car quotes to check loyalty penalties or flood surcharges. In <span class="num" data-literal="true">2026</span>, <span class="num" data-src="bills_spotlight:absent_from_floor_gaps.insurance_affordability_divisions" data-fmt="num0" data-label="General home, car, and life insurance House divisions">0</span> of <span class="num" data-stat="parliament.house_divisions_total">199</span> House votes tackled general home, car, or life insurance costs (Parliament only voted on Private Health Insurance rebates).
           </p>
 
           <div class="topic-map-slot">
@@ -287,23 +287,90 @@
             <p class="explainer-kicker">Background</p>
             <h3>Payout ratios, LMI, community rating, and Group Super explained</h3>
             <div class="explainer-grid">
+              <div class="explainer-card viz-span-full">
+                <h4>Where every <span data-literal="true">$1</span> of insurance goes</h4>
+                <div class="viz-card">
+                  <div class="viz-legend" aria-label="Colour key">
+                    <span class="viz-legend-item"><span class="viz-swatch is-teal"></span>Claims paid back</span>
+                    <span class="viz-legend-item"><span class="viz-swatch is-ochre"></span>Kept for fees, commissions &amp; profit</span>
+                    <span class="viz-legend-item"><span class="viz-swatch is-crimson"></span>Extreme margin (LMI)</span>
+                  </div>
+                  <div class="viz-dollar-list" role="list" aria-label="Cents paid back per dollar of premium across six insurance types">
+                    <div class="viz-dollar-row" role="listitem">
+                      <div class="viz-dollar-head">
+                        <span class="viz-dollar-label">CTP motor</span>
+                        <span class="viz-dollar-meta"><span data-stat="insurance.ctp_payout_cents">93.8c</span> back per <span data-literal="true">$1</span></span>
+                      </div>
+                      <div class="viz-dollar-bar">
+                        <span class="viz-seg-good" style="width: 93.8%">Claims</span>
+                        <span class="viz-seg-kept is-muted" style="width: 6.2%"></span>
+                      </div>
+                    </div>
+                    <div class="viz-dollar-row" role="listitem">
+                      <div class="viz-dollar-head">
+                        <span class="viz-dollar-label">Health hospital</span>
+                        <span class="viz-dollar-meta"><span data-stat="insurance.health_hospital_payout_cents">85.8c</span> back per <span data-literal="true">$1</span></span>
+                      </div>
+                      <div class="viz-dollar-bar">
+                        <span class="viz-seg-good" style="width: 85.8%">Claims</span>
+                        <span class="viz-seg-kept is-muted" style="width: 14.2%">Fees</span>
+                      </div>
+                    </div>
+                    <div class="viz-dollar-row" role="listitem">
+                      <div class="viz-dollar-head">
+                        <span class="viz-dollar-label">Home &amp; contents</span>
+                        <span class="viz-dollar-meta"><span data-stat="insurance.home_contents_payout_cents">67.2c</span> back per <span data-literal="true">$1</span></span>
+                      </div>
+                      <div class="viz-dollar-bar">
+                        <span class="viz-seg-good" style="width: 67.2%">Claims</span>
+                        <span class="viz-seg-kept" style="width: 32.8%">Kept</span>
+                      </div>
+                    </div>
+                    <div class="viz-dollar-row" role="listitem">
+                      <div class="viz-dollar-head">
+                        <span class="viz-dollar-label">Direct death cover</span>
+                        <span class="viz-dollar-meta"><span data-src="insurance:life_insurance.claims_paid_ratios_jun2026_pct[Individual Non-Advised].Death" data-fmt="num1" data-suffix="c" data-label="Direct non-advised death payout ratio">41.7c</span> back per <span data-literal="true">$1</span></span>
+                      </div>
+                      <div class="viz-dollar-bar">
+                        <span class="viz-seg-good" style="width: 41.7%">Claims</span>
+                        <span class="viz-seg-kept" style="width: 58.3%">Fees &amp; commissions</span>
+                      </div>
+                    </div>
+                    <div class="viz-dollar-row" role="listitem">
+                      <div class="viz-dollar-head">
+                        <span class="viz-dollar-label">Funeral cover</span>
+                        <span class="viz-dollar-meta"><span data-src="insurance:national_summary.life_funeral_claims_paid_ratio_pct" data-fmt="num1" data-suffix="c" data-label="Funeral cover claims paid ratio">37.6c</span> back per <span data-literal="true">$1</span></span>
+                      </div>
+                      <div class="viz-dollar-bar">
+                        <span class="viz-seg-good" style="width: 37.6%">Claims</span>
+                        <span class="viz-seg-kept" style="width: 62.4%">Fees &amp; commissions</span>
+                      </div>
+                    </div>
+                    <div class="viz-dollar-row" role="listitem">
+                      <div class="viz-dollar-head">
+                        <span class="viz-dollar-label">Lenders Mortgage (LMI)</span>
+                        <span class="viz-dollar-meta"><span data-stat="insurance.lmi_payout_cents">12.3c</span> back per <span data-literal="true">$1</span> &middot; <span data-src="insurance:general_insurance.by_class.lenders_mortgage.underwriting_margin_pct" data-fmt="pct1" data-label="LMI underwriting margin">60.1%</span> margin</span>
+                      </div>
+                      <div class="viz-dollar-bar">
+                        <span class="viz-seg-good" style="width: 12.3%"></span>
+                        <span class="viz-seg-kept is-crimson" style="width: 87.7%">Kept by insurer</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
               <div class="explainer-card">
-                <h4>What is a payout ratio, and why does LMI return only <span data-src="insurance:general_insurance.by_class.lenders_mortgage.claims_payout_ratio_pct" data-fmt="num1" data-label="LMI claims payout ratio">12.3</span> cents?</h4>
+                <h4>Why does LMI return only <span data-src="insurance:general_insurance.by_class.lenders_mortgage.claims_payout_ratio_pct" data-fmt="num1" data-label="LMI claims payout ratio">12.3</span> cents?</h4>
                 <p>
-                  A <strong>claims payout ratio</strong> shows how many cents of every <span class="num" data-literal="true">$1</span> in premiums come back in claims. The rest goes to admin, commissions, and insurer profit.
-                </p>
-                <p>
-                  <strong>Lenders Mortgage Insurance (LMI)</strong> is a one-off fee charged to buyers without a <span class="num" data-literal="true">20%</span> deposit (averaging <span class="num" data-src="insurance:general_insurance.by_class.lenders_mortgage.avg_gwp_per_risk_aud" data-fmt="aud0" data-label="LMI average premium per policy">$10,341</span>). It protects only the <strong>bank</strong>, not the borrower who pays it. Because mortgage defaults are rare, LMI pays out just <span class="num" data-stat="insurance.lmi_payout_cents">12.3c</span> per dollar while keeping a <span class="num" data-src="insurance:general_insurance.by_class.lenders_mortgage.underwriting_margin_pct" data-fmt="pct1" data-label="LMI underwriting margin">60.1%</span> profit margin.
+                  <strong>Lenders Mortgage Insurance (LMI)</strong> charges buyers without a <span class="num" data-literal="true">20%</span> deposit <span class="num" data-src="insurance:general_insurance.by_class.lenders_mortgage.avg_gwp_per_risk_aud" data-fmt="aud0" data-label="LMI average premium per policy">$10,341</span> on average to protect only the <strong>bank</strong>. Because defaults are rare, insurers return <span class="num" data-stat="insurance.lmi_payout_cents">12.3c</span> per <span class="num" data-literal="true">$1</span> and keep a <span class="num" data-src="insurance:general_insurance.by_class.lenders_mortgage.underwriting_margin_pct" data-fmt="pct1" data-label="LMI underwriting margin">60.1%</span> profit margin.
                 </p>
               </div>
 
               <div class="explainer-card">
-                <h4>Shared rates vs. address pricing, and why Group Super beats TV ads</h4>
+                <h4>Shared rates vs. address pricing, and Group Super</h4>
                 <p>
-                  <strong>Private health insurance</strong> uses shared state rates (<strong>community rating</strong>): funds must charge everyone in a state the same base price for a tier regardless of age or health. Not-for-profit funds pay back <span class="num" data-src="insurance_providers:headline_summary.phi_nfp_weighted_payout_pct" data-fmt="pct1" data-label="Not-for-profit health fund payout ratio">85.9%</span> vs. <span class="num" data-src="insurance_providers:headline_summary.phi_for_profit_weighted_payout_pct" data-fmt="pct1" data-label="For-profit health fund payout ratio">83.6%</span> for for-profit funds. <strong>Home insurance</strong> instead prices each address privately. Floods and cyclones pushed payouts to <span class="num" data-src="insurance:general_insurance.by_class.home_and_contents.by_state.NT.claims_payout_ratio_pct" data-fmt="pct1" data-label="NT Home &amp; Contents claims payout ratio">132.5%</span> in the NT and <span class="num" data-src="insurance:general_insurance.by_class.home_and_contents.by_state.QLD.claims_payout_ratio_pct" data-fmt="pct1" data-label="QLD Home &amp; Contents claims payout ratio">133.2%</span> in Queensland, pricing many families out of cover while NSW paid out just <span class="num" data-src="insurance:general_insurance.by_class.home_and_contents.by_state.NSW.claims_payout_ratio_pct" data-fmt="pct1" data-label="NSW Home &amp; Contents claims payout ratio">42.1%</span>.
-                </p>
-                <p>
-                  In <strong>life insurance</strong>, default <strong>Group Super</strong> pools workers wholesale with low sales costs, approving <span class="num" data-src="insurance_providers:headline_summary.life_group_super_tpd_admitted_pct" data-fmt="pct1" data-label="Group Super TPD claims admitted">88.5%</span> of disability (TPD) claims. Direct TV-advertised life and funeral cover carries heavy marketing costs and stricter fine print, approving only <span class="num" data-src="insurance_providers:headline_summary.life_non_advised_tpd_admitted_pct" data-fmt="pct1" data-label="Direct Retail TPD claims admitted">71.1%</span> of disability claims and returning just <span class="num" data-src="insurance:life_insurance.claims_paid_ratios_jun2026_pct[Individual Non-Advised].Accident" data-fmt="pct0" data-label="Direct non-advised accident payout ratio">18%</span> to <span class="num" data-src="insurance:life_insurance.claims_paid_ratios_jun2026_pct[Individual Non-Advised].Death" data-fmt="pct0" data-label="Direct non-advised death payout ratio">42%</span> of premiums.
+                  <strong>Health cover</strong> uses shared state rates: not-for-profit funds pay back <span class="num" data-src="insurance_providers:headline_summary.phi_nfp_weighted_payout_pct" data-fmt="pct1" data-label="Not-for-profit health fund payout ratio">85.9%</span> vs. <span class="num" data-src="insurance_providers:headline_summary.phi_for_profit_weighted_payout_pct" data-fmt="pct1" data-label="For-profit health fund payout ratio">83.6%</span> for-profit. <strong>Home cover</strong> prices each street privately, pushing payouts to <span class="num" data-src="insurance:general_insurance.by_class.home_and_contents.by_state.NT.claims_payout_ratio_pct" data-fmt="pct1" data-label="NT Home &amp; Contents claims payout ratio">132.5%</span> (NT) and <span class="num" data-src="insurance:general_insurance.by_class.home_and_contents.by_state.QLD.claims_payout_ratio_pct" data-fmt="pct1" data-label="QLD Home &amp; Contents claims payout ratio">133.2%</span> (QLD) vs. <span class="num" data-src="insurance:general_insurance.by_class.home_and_contents.by_state.NSW.claims_payout_ratio_pct" data-fmt="pct1" data-label="NSW Home &amp; Contents claims payout ratio">42.1%</span> (NSW). Default <strong>Group Super</strong> approves <span class="num" data-src="insurance_providers:headline_summary.life_group_super_tpd_admitted_pct" data-fmt="pct1" data-label="Group Super TPD claims admitted">88.5%</span> of disability claims vs. <span class="num" data-src="insurance_providers:headline_summary.life_non_advised_tpd_admitted_pct" data-fmt="pct1" data-label="Direct Retail TPD claims admitted">71.1%</span> for direct TV cover (<span class="num" data-src="insurance:life_insurance.claims_paid_ratios_jun2026_pct[Individual Non-Advised].Accident" data-fmt="pct0" data-label="Direct non-advised accident payout ratio">18%</span> to <span class="num" data-src="insurance:life_insurance.claims_paid_ratios_jun2026_pct[Individual Non-Advised].Death" data-fmt="pct0" data-label="Direct non-advised death payout ratio">42%</span> payouts).
                 </p>
               </div>
             </div>

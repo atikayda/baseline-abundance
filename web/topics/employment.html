@@ -301,17 +301,47 @@
 
           <aside class="explainer-box" id="how-it-works" aria-label="How headline unemployment and JobSeeker counts differ">
             <p class="explainer-kicker">Background</p>
-            <h3>Why headline unemployment and JobSeeker counts differ</h3>
+            <h3>Why official unemployment misses millions</h3>
             <div class="explainer-grid single-col">
-              <div class="explainer-card">
-                <h4>The 1-hour survey rule vs. payment records</h4>
+              <div class="explainer-card viz-span-full">
+                <h4>The <span data-literal="true">1</span>-hour survey rule vs. real household need</h4>
+                <div class="viz-card">
+                  <p class="viz-caption">Four Layers of Work &amp; Income Strain Across Australia</p>
+                  <div class="viz-funnel">
+                    <div class="viz-funnel-row">
+                      <span class="viz-funnel-label">SALM official rate<span class="viz-funnel-sub">Excludes anyone with <span data-literal="true">1</span> paid hr/wk</span></span>
+                      <div class="viz-funnel-track"><div class="viz-funnel-bar is-slate" style="width: 38.8%"></div></div>
+                      <span class="viz-funnel-val" data-stat="employment.salm_unemployment_pct">4.30%</span>
+                    </div>
+                    <div class="viz-funnel-row">
+                      <span class="viz-funnel-label">DSS JobSeeker share<span class="viz-funnel-sub"><span class="num" data-src="income_and_labour:national_summary.dss_jobseeker_total" data-fmt="num0" data-label="DSS JobSeeker recipients">925,790</span> people (<span class="num" data-stat="employment.jobseeker_to_unemployed_ratio">1.40&times;</span> official)</span></span>
+                      <div class="viz-funnel-track"><div class="viz-funnel-bar is-ochre" style="width: 54.5%"></div></div>
+                      <span class="viz-funnel-val is-ochre" data-stat="employment.jobseeker_share_pct">6.03%</span>
+                    </div>
+                    <div class="viz-funnel-row">
+                      <span class="viz-funnel-label">Want work or more hours<span class="viz-funnel-sub">ABS labour underutilisation</span></span>
+                      <div class="viz-funnel-track"><div class="viz-funnel-bar is-crimson" style="width: 100%"></div></div>
+                      <span class="viz-funnel-val is-crimson" data-src="headline_vs_reality:national_macro.labour_underutilisation.underutilisation_rate_pct" data-fmt="pct2" data-label="ABS labour underutilisation rate">11.07%</span>
+                    </div>
+                    <div class="viz-funnel-row">
+                      <span class="viz-funnel-label">Concession cards<span class="viz-funnel-sub">Low-income &amp; pensioner safety net</span></span>
+                      <div class="viz-funnel-track"><div class="viz-funnel-bar is-teal" style="width: 100%"></div></div>
+                      <span class="viz-funnel-val is-teal" data-stat="employment.concession_cards_m">6.22M</span>
+                    </div>
+                  </div>
+                </div>
                 <p>
-                  Both ABS and local job surveys use the same rule: someone working <strong>even one paid hour in survey week</strong> counts as &ldquo;employed&rdquo;, even if one short casual shift will not pay the rent. Anyone who stops applying due to caring duties, illness, or no local jobs also drops out of official unemployment.
-                </p>
-                <p>
-                  <strong>DSS JobSeeker counts (<span class="num" data-src="income_and_labour:national_summary.dss_jobseeker_total" data-fmt="num0" data-label="DSS JobSeeker recipients">925,790</span> people, <span class="num" data-stat="employment.jobseeker_share_pct">6.03%</span> of the workforce)</strong> include casual workers earning small amounts below the payment cut-off, older jobseekers, and people with partial work capacity. Looking at official unemployment beside JobSeeker and <strong>ABS underutilisation (<span class="num" data-src="headline_vs_reality:national_macro.labour_underutilisation.underutilisation_rate_pct" data-fmt="pct2" data-label="ABS labour underutilisation rate">11.07%</span>, unemployed plus workers wanting more hours)</strong> shows how many Australians actually lack enough paid work to live on.
+                  Official surveys count <strong>one paid hour in survey week</strong> as &ldquo;employed&rdquo; and drop anyone who pauses applications due to caring, illness, or no local jobs. Reading JobSeeker, underutilisation, and concession-card totals side by side shows how many households genuinely lack enough paid work to live on.
                 </p>
               </div>
+            </div>
+
+            <div class="section-funnel">
+              <div class="section-funnel-text">
+                <span class="section-funnel-kicker">Where to go next</span>
+                <p class="section-funnel-copy">Compare JobSeeker rates and concession-card coverage across your electorate, or check which federal and state rebates you qualify for.</p>
+              </div>
+              <a class="section-funnel-link" href="/save#rebates">Check eligible rebates &rarr;</a>
             </div>
           </aside>
 

@@ -25,6 +25,33 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 WEB_DIR = REPO_ROOT / "web"
 
 IGNORED_TAGS = {"script", "style", "noscript"}
+INLINE_TAGS = {
+    "a",
+    "abbr",
+    "b",
+    "bdi",
+    "bdo",
+    "cite",
+    "code",
+    "data",
+    "dfn",
+    "em",
+    "i",
+    "kbd",
+    "mark",
+    "q",
+    "s",
+    "samp",
+    "small",
+    "span",
+    "strong",
+    "sub",
+    "sup",
+    "time",
+    "u",
+    "var",
+    "wbr",
+}
 CHECKED_ATTRS = {
     "data-title",
     "data-title-a",
@@ -34,6 +61,11 @@ CHECKED_ATTRS = {
     "aria-label",
     "title",
 }
+
+DOUBLE_NEGATIVE_RE = re.compile(
+    r"\b(?:fell|dropped|down|declined?|cut|shortfall(?:\s+of)?|shrank|fall)\s+(?:by\s+)?[-\u2212][\d$]",
+    re.IGNORECASE,
+)
 
 # (rule_id, compiled_regex)
 RULES: List[Tuple[str, re.Pattern[str]]] = [
@@ -77,6 +109,7 @@ RULES: List[Tuple[str, re.Pattern[str]]] = [
             re.IGNORECASE,
         ),
     ),
+    ("double-negative", DOUBLE_NEGATIVE_RE),
 ]
 
 
@@ -96,14 +129,28 @@ class StyleHTMLParser(HTMLParser):
         super().__init__(convert_charrefs=True)
         self._ignore_depth = 0
         self.segments: List[Tuple[int, str, str]] = []  # (line_no, source_kind, text)
+        self.blocks: List[Tuple[int, str]] = []  # (start_line_no, joined_inline_text)
+        self._block_parts: List[str] = []
+        self._block_line: int = 1
+
+    def _flush_block(self) -> None:
+        if not self._block_parts:
+            return
+        joined = "".join(self._block_parts)
+        if joined.strip():
+            self.blocks.append((self._block_line, joined))
+        self._block_parts = []
 
     def handle_starttag(self, tag: str, attrs: List[Tuple[str, str | None]]) -> None:
         t = tag.lower()
         if t in IGNORED_TAGS:
+            self._flush_block()
             self._ignore_depth += 1
             return
         if self._ignore_depth > 0:
             return
+        if t not in INLINE_TAGS:
+            self._flush_block()
         line_no, _ = self.getpos()
         for attr_name, attr_val in attrs:
             if not attr_val:
@@ -112,17 +159,30 @@ class StyleHTMLParser(HTMLParser):
                 self.segments.append((line_no, f"attr:{attr_name}", attr_val))
 
     def handle_endtag(self, tag: str) -> None:
-        if tag.lower() in IGNORED_TAGS and self._ignore_depth > 0:
+        t = tag.lower()
+        if t in IGNORED_TAGS and self._ignore_depth > 0:
             self._ignore_depth -= 1
+            return
+        if self._ignore_depth == 0 and t not in INLINE_TAGS:
+            self._flush_block()
 
     def handle_data(self, data: str) -> None:
-        if self._ignore_depth > 0 or not data or not data.strip():
+        if self._ignore_depth > 0 or not data:
             return
         start_line, _ = self.getpos()
+        if not self._block_parts and data.strip():
+            self._block_line = start_line
+        self._block_parts.append(data)
+        if not data.strip():
+            return
         lines = data.splitlines()
         for offset, line_text in enumerate(lines):
             if line_text.strip():
                 self.segments.append((start_line + offset, "text", line_text))
+
+    def close(self) -> None:
+        super().close()
+        self._flush_block()
 
 
 def check_file(path: Path) -> List[Tuple[int, str, str, str, str]]:
@@ -133,6 +193,7 @@ def check_file(path: Path) -> List[Tuple[int, str, str, str, str]]:
     parser.close()
 
     violations: List[Tuple[int, str, str, str, str]] = []
+    seen_double_neg: set[Tuple[int, str]] = set()
     for line_no, source_kind, text in parser.segments:
         for rule_id, pattern in RULES:
             for match in pattern.finditer(text):
@@ -141,8 +202,21 @@ def check_file(path: Path) -> List[Tuple[int, str, str, str, str]]:
                     matched_display = "U+2014 (em-dash)"
                 else:
                     matched_display = matched
+                if rule_id == "double-negative" and source_kind == "text":
+                    seen_double_neg.add((line_no, re.sub(r"\s+", " ", matched).lower()))
                 snippet = _make_snippet(text, match.start(), match.end())
                 violations.append((line_no, rule_id, source_kind, matched_display, snippet))
+
+    # Also catch double negatives spanning inline tags (e.g. `fell <span data-src="...">-1.0%</span>`)
+    for block_start_line, block_text in parser.blocks:
+        for match in DOUBLE_NEGATIVE_RE.finditer(block_text):
+            line_no = block_start_line + block_text[: match.start()].count("\n")
+            norm = re.sub(r"\s+", " ", match.group(0)).lower()
+            if (line_no, norm) in seen_double_neg:
+                continue
+            seen_double_neg.add((line_no, norm))
+            snippet = _make_snippet(block_text, match.start(), match.end())
+            violations.append((line_no, "double-negative", "text", re.sub(r"\s+", " ", match.group(0)), snippet))
     return violations
 
 

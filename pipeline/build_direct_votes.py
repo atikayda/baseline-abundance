@@ -176,12 +176,58 @@ TOPIC_RULES: Dict[str, List[str]] = OrderedDict(
 )
 
 
+ENERGY_CLIMATE_EXCLUSIONS_RE = re.compile(
+    r"\b(?:online\s+environment|construction\s+forestry\s+manufacturing\s+and\s+energy\s+union|cfmeu)\b",
+    re.I,
+)
+
+STEM_TOPIC_PATTERNS: Dict[str, str] = {
+    "universit": r"\buniversit\w*\b",
+    "health": r"\bhealth(?:care)?\b",
+    "tax": r"\btax(?:es|ation)?\b",
+    "lobby": r"\blobb(?:y|ying|yists?)\b",
+    "school": r"\bschools?\b",
+    "hospital": r"\bhospitals?\b",
+    "student": r"\bstudents?\b",
+    "medicine": r"\bmedicines?\b",
+    "wage": r"\bwages?\b",
+    "rent": r"\brents?\b",
+    "renter": r"\brenters?\b",
+    "mortgage": r"\bmortgages?\b",
+    "forest": r"\bforests?\b",
+    "renewable": r"\brenewables?\b",
+    "battery": r"\bbatter(?:y|ies)\b",
+    "whistleblower": r"\bwhistleblowers?\b",
+    "tariff": r"\btariffs?\b",
+}
+
+
+def _compile_topic_keyword(kw: str) -> re.Pattern[str]:
+    term = kw.strip().lower().replace("\u2019", "'")
+    if term in STEM_TOPIC_PATTERNS:
+        return re.compile(STEM_TOPIC_PATTERNS[term], re.I)
+    return re.compile(r"\b" + re.escape(term) + r"\b", re.I)
+
+
+COMPILED_TOPIC_RULES: Dict[str, List[re.Pattern[str]]] = OrderedDict(
+    (topic, [_compile_topic_keyword(kw) for kw in keywords])
+    for topic, keywords in TOPIC_RULES.items()
+)
+
+
 def classify_heading(heading: str) -> str:
-    """Classify an official parliamentary division heading using TOPIC_RULES."""
-    low = f" {(heading or '').lower()} "
-    for topic, keywords in TOPIC_RULES.items():
-        for kw in keywords:
-            if kw in low:
+    """Classify an official parliamentary division heading using word-boundary TOPIC_RULES.
+
+    Uses word-boundary regexes (preventing substring collisions such as 'wagering' -> 'wage')
+    and strips excluded non-climate phrases ('online environment',
+    'Construction Forestry Manufacturing and Energy Union' / 'CFMEU') before checking energy_climate.
+    """
+    text = (heading or "").replace("\u2019", "'")
+    sanitized_energy = ENERGY_CLIMATE_EXCLUSIONS_RE.sub(" ", text)
+    for topic, patterns in COMPILED_TOPIC_RULES.items():
+        haystack = sanitized_energy if topic == "energy_climate" else text
+        for pat in patterns:
+            if pat.search(haystack):
                 return topic
     return "other"
 

@@ -1118,37 +1118,107 @@
           <!-- Background & Methodology -->
           <aside class="explainer-box" id="how-it-works" aria-label="How First Nations and migrant gaps, capital income concentration, and WGEA pay gaps are measured">
             <p class="explainer-kicker">Background</p>
-            <h3>How these pay and income gaps are measured</h3>
-            <div class="explainer-grid pg-explainer-three">
+            <h3>How these pay and income gaps work</h3>
+            <div class="explainer-grid">
               <div class="explainer-card">
-                <h4>Why First Nations and humanitarian migrant earnings diverge</h4>
+                <h4>Wages vs. asset income by tax bracket</h4>
+                <div class="viz-card">
+                  <p class="viz-caption">Income Mix by Tax Bracket (ATO FY <span data-literal="true">2023&ndash;24</span>)</p>
+                  <div class="viz-dollar-list">
+                    <div class="viz-dollar-row">
+                      <div class="viz-dollar-head">
+                        <span class="viz-dollar-label" data-literal="true">$45k&ndash;$120k earners</span>
+                        <span class="viz-dollar-meta"><span class="num" data-src="pay_gaps:pillar_3_class_capital_area.capital_vs_labour_by_bracket.by_bracket[2].salary_share_pct" data-fmt="pct1" data-label="Salary and wages share ($45k-$120k bracket)">85.1%</span> wages &middot; <span class="num" data-src="pay_gaps:pillar_3_class_capital_area.capital_vs_labour_by_bracket.by_bracket[2].capital_share_pct" data-fmt="pct1" data-label="Capital share ($45k-$120k bracket)">4.0%</span> capital</span>
+                      </div>
+                      <div class="viz-dollar-bar" aria-hidden="true">
+                        <span class="viz-seg-good" style="width: 85.1%">Wages</span>
+                        <span class="viz-seg-kept" style="width: 4.0%"></span>
+                        <span class="viz-seg-kept is-muted" style="width: 10.9%"></span>
+                      </div>
+                    </div>
+                    <div class="viz-dollar-row">
+                      <div class="viz-dollar-head">
+                        <span class="viz-dollar-label" data-literal="true">$1M+ earners</span>
+                        <span class="viz-dollar-meta"><span class="num" data-src="pay_gaps:pillar_3_class_capital_area.capital_vs_labour_by_bracket.by_bracket[7].salary_share_pct" data-fmt="pct1" data-label="Salary and wages share ($1M+ bracket)">18.0%</span> wages &middot; <span class="num" data-stat="pay_gaps.millionaire_capital_share_pct">41.8%</span> capital</span>
+                      </div>
+                      <div class="viz-dollar-bar" aria-hidden="true">
+                        <span class="viz-seg-good" style="width: 18.0%">Wages</span>
+                        <span class="viz-seg-kept is-crimson" style="width: 41.8%">Capital &amp; rent</span>
+                        <span class="viz-seg-kept is-muted" style="width: 40.2%">Trusts/other</span>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="viz-legend">
+                    <span class="viz-legend-item"><span class="viz-swatch is-teal"></span>Salary &amp; wages</span>
+                    <span class="viz-legend-item"><span class="viz-swatch is-crimson"></span>Capital gains, dividends, rent</span>
+                    <span class="viz-legend-item"><span class="viz-swatch is-slate"></span>Other / trusts</span>
+                  </div>
+                </div>
                 <p>
-                  Geography accounts for a large share of the First Nations income gap: in remote Northern Territory and Kimberley regions, formal full-time jobs are scarce, local non-Indigenous medians are lifted by fly-in mining and government postings, and housing overcrowding limits study and work.
-                </p>
-                <p>
-                  For Permanent Humanitarian arrivals, initial earnings (<span class="num" data-src="pay_gaps:pillar_2_ethnicity_background.migrants.by_years_since_arrival[visa_group=Permanent Humanitarian].under_5_years_median_aud" data-fmt="aud0" data-label="Humanitarian median income under 5 years">$25,278</span> under <span class="num" data-literal="true">5</span> years) reflect English acquisition, disrupted schooling, and slow recognition of overseas trade or university qualifications; median income doubles to <span class="num" data-src="pay_gaps:pillar_2_ethnicity_background.migrants.by_years_since_arrival[visa_group=Permanent Humanitarian].over_10_years_median_aud" data-fmt="aud0" data-label="Humanitarian median income over 10 years">$50,836</span> after ten years in Australia.
+                  Ordinary workers pay full tax rates on wages, while top incomes lean on assets backed by franking credits, the old <span class="num" data-literal="true">50%</span> CGT discount, and negative gearing (<span class="num" data-src="pay_gaps:pillar_3_class_capital_area.property_concentration.negatively_geared_pct" data-fmt="pct1" data-label="Share of individual landlords negatively geared">54.2%</span> of landlords). Under the <a href="/topics/parliament#bill-tax_reform_no1_negative_gearing_workers">Tax Reform No. <span data-literal="true">1</span> Act <span data-literal="true">2026</span></a>, negative gearing from <span class="num" data-literal="true">12</span> May <span class="num" data-literal="true">2026</span> covers new builds only, and from <span class="num" data-literal="true">1</span> July <span class="num" data-literal="true">2027</span> inflation indexing plus a <span class="num" data-literal="true">30%</span> minimum rate replaces the flat <span class="num" data-literal="true">50%</span> CGT discount on new real gains.
                 </p>
               </div>
 
               <div class="explainer-card">
-                <h4>Why capital income concentrates at the top</h4>
-                <p>
-                  Ordinary workers pay standard income tax rates on their wages. Pay supplies <span class="num" data-src="pay_gaps:pillar_3_class_capital_area.capital_vs_labour_by_bracket.by_bracket[2].salary_share_pct" data-fmt="pct1" data-label="Salary and wages share ($45k-$120k bracket)">85.1%</span> of income in the <span class="num" data-literal="true">$45k</span>&ndash;<span class="num" data-literal="true">$120k</span> bracket, yet only <span class="num" data-src="pay_gaps:pillar_3_class_capital_area.capital_vs_labour_by_bracket.by_bracket[7].salary_share_pct" data-fmt="pct1" data-label="Salary and wages share ($1M+ bracket)">18.0%</span> above <span class="num" data-literal="true">$1M</span>, where <span class="num" data-stat="pay_gaps.millionaire_capital_share_pct">41.8%</span> comes from capital gains, franked dividends, interest, and rent.
-                </p>
-                <p>
-                  These ATO FY <span class="num" data-literal="true">2023</span>&ndash;<span class="num" data-literal="true">24</span> figures reflect the old rules: the <span class="num" data-literal="true">50%</span> Capital Gains Tax discount after <span class="num" data-literal="true">12</span> months, franking credits, and unrestricted negative gearing (<span class="num" data-src="pay_gaps:pillar_3_class_capital_area.property_concentration.negatively_geared_pct" data-fmt="pct1" data-label="Share of individual landlords negatively geared">54.2%</span> of landlords). Under the <span class="num" data-literal="true">2026</span> law (<a href="/topics/parliament#bill-tax_reform_no1_negative_gearing_workers">Tax Reform No. 1 Act 2026</a>), negative gearing on homes bought after <span class="num" data-literal="true">12</span> May <span class="num" data-literal="true">2026</span> is limited to new builds. From <span class="num" data-literal="true">1</span> July <span class="num" data-literal="true">2027</span>, new gains replace the flat <span class="num" data-literal="true">50%</span> CGT discount by adjusting the purchase price for inflation, with a <span class="num" data-literal="true">30%</span> minimum tax rate on certain real gains (earlier gains keep the old rules).
-                </p>
-              </div>
+                <h4>Humanitarian 10-year climb &amp; WGEA gender ladder</h4>
+                <div class="viz-card">
+                  <p class="viz-caption">Humanitarian Migrant Climb vs. Skilled Visas</p>
+                  <div class="viz-funnel">
+                    <div class="viz-funnel-row">
+                      <span class="viz-funnel-label">Humanitarian (<span data-literal="true">&lt;5 yrs</span>)<span class="viz-funnel-sub">Language &amp; qualification lag</span></span>
+                      <div class="viz-funnel-track"><div class="viz-funnel-bar is-crimson" style="width: 30.7%"></div></div>
+                      <span class="viz-funnel-val is-crimson" data-src="pay_gaps:pillar_2_ethnicity_background.migrants.by_years_since_arrival[visa_group=Permanent Humanitarian].under_5_years_median_aud" data-fmt="aud0" data-label="Humanitarian median income under 5 years">$25,278</span>
+                    </div>
+                    <div class="viz-funnel-row">
+                      <span class="viz-funnel-label">Humanitarian (<span data-literal="true">&gt;10 yrs</span>)<span class="viz-funnel-sub">Earnings double over a decade</span></span>
+                      <div class="viz-funnel-track"><div class="viz-funnel-bar is-ochre" style="width: 61.8%"></div></div>
+                      <span class="viz-funnel-val is-ochre" data-src="pay_gaps:pillar_2_ethnicity_background.migrants.by_years_since_arrival[visa_group=Permanent Humanitarian].over_10_years_median_aud" data-fmt="aud0" data-label="Humanitarian median income over 10 years">$50,836</span>
+                    </div>
+                    <div class="viz-funnel-row">
+                      <span class="viz-funnel-label">Permanent Skilled<span class="viz-funnel-sub">Pre-recognised credentials</span></span>
+                      <div class="viz-funnel-track"><div class="viz-funnel-bar is-teal" style="width: 100%"></div></div>
+                      <span class="viz-funnel-val is-teal" data-src="pay_gaps:pillar_2_ethnicity_background.migrants.by_visa_stream[visa_group=Permanent Skilled].median_total_income_2023_24" data-fmt="aud0" data-label="Permanent Skilled migrant median income">$82,214</span>
+                    </div>
+                  </div>
+                </div>
 
-              <div class="explainer-card">
-                <h4>Employer median pay gap vs. equal pay for the same job</h4>
+                <div class="viz-card">
+                  <p class="viz-caption">WGEA Pay Quartiles (<span data-stat="pay_gaps.wgea_median_gpg_pct">7.9%</span> Median Employer Gap)</p>
+                  <div class="viz-dollar-list">
+                    <div class="viz-dollar-row">
+                      <div class="viz-dollar-head">
+                        <span class="viz-dollar-label">Lowest pay quartile</span>
+                        <span class="viz-dollar-meta"><span class="num" data-src="pay_gaps:pillar_1_gender.wgea.quartile_glass_ceiling.lower.avg_pct_women" data-fmt="pct1" data-label="Women's share of WGEA lower pay quartile">54.1%</span> women &middot; <span class="num" data-stat="pay_gaps.wgea_lower_quartile_rem_aud">$74,000</span> avg</span>
+                      </div>
+                      <div class="viz-dollar-bar" aria-hidden="true">
+                        <span class="viz-seg-kept" style="width: 54.1%">Women</span>
+                        <span class="viz-seg-kept is-slate" style="width: 45.9%">Men</span>
+                      </div>
+                    </div>
+                    <div class="viz-dollar-row">
+                      <div class="viz-dollar-head">
+                        <span class="viz-dollar-label">Top pay quartile</span>
+                        <span class="viz-dollar-meta"><span class="num" data-stat="pay_gaps.wgea_upper_quartile_women_pct">39.4%</span> women &middot; <span class="num" data-stat="pay_gaps.wgea_upper_quartile_rem_aud">$173,000</span> avg</span>
+                      </div>
+                      <div class="viz-dollar-bar" aria-hidden="true">
+                        <span class="viz-seg-good" style="width: 39.4%">Women</span>
+                        <span class="viz-seg-kept is-slate" style="width: 60.6%">Men</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
                 <p>
-                  Paying a man and a woman differently for identical work has been unlawful in Australia since <span class="num" data-literal="true">1969</span>. WGEA&rsquo;s <span class="num" data-stat="pay_gaps.wgea_median_gpg_pct">7.9%</span> figure measures something broader: the difference between the median total remuneration of all men and all women inside an organisation, including bonuses, overtime, and superannuation.
-                </p>
-                <p>
-                  Because women remain concentrated in lower-quartile pay bands (<span class="num" data-src="pay_gaps:pillar_1_gender.wgea.quartile_glass_ceiling.lower.avg_pct_women" data-fmt="pct1" data-label="Women's share of WGEA lower pay quartile">54.1%</span>) and under-represented in upper-quartile roles (<span class="num" data-stat="pay_gaps.wgea_upper_quartile_women_pct">39.4%</span>), women take home less across a career even where award or band rates match on paper, reflecting barriers to promotion, unpaid caring loads, and lower pay in female-dominated industries.
+                  Equal pay for the same job has been law since <span class="num" data-literal="true">1969</span>; WGEA&rsquo;s gap reflects fewer women reaching senior roles, while remote job scarcity and slow credential recognition hold back First Nations and newly arrived humanitarian workers.
                 </p>
               </div>
+            </div>
+
+            <div class="section-funnel">
+              <div class="section-funnel-text">
+                <span class="section-funnel-kicker">Where to go next</span>
+                <p class="section-funnel-copy">Compare capital-income share, Gini inequality, and gender pay gaps across all 150 electorates.</p>
+              </div>
+              <a class="section-funnel-link" href="/map?layer=capital_income_share_pct">Open inequality map &rarr;</a>
             </div>
           </aside>
 

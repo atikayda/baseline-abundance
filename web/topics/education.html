@@ -305,25 +305,81 @@
             <p class="explainer-kicker">Background</p>
             <h3>School funding, ICSEA, and HECS-HELP explained</h3>
             <div class="explainer-grid">
-              <div class="explainer-card">
-                <h4>Why is school funding split between Canberra and the states?</h4>
-                <p>
-                  Under Australia&rsquo;s national school funding benchmark (Gonski), states fund most of public schools (<span class="num" data-src="education:state_benchmarks.AUS.govt_per_student_state_aud" data-fmt="aud0" data-label="State/Territory recurrent funding per public school student (PC RoGS 2026)">$21,862</span> per student, plus <span class="num" data-src="education:state_benchmarks.AUS.govt_per_student_federal_aud" data-fmt="aud0" data-label="Federal recurrent funding per public school student (PC RoGS 2026)">$4,277</span> federal = <span class="num" data-stat="education.govt_funding_per_student">$26,140</span>). Canberra funds most of the taxpayer share for Catholic and independent schools (<span class="num" data-src="education:state_benchmarks.AUS.non_govt_per_student_federal_aud" data-fmt="aud0" data-label="Federal recurrent funding per non-government school student (PC RoGS 2026)">$12,055</span> federal, plus <span class="num" data-src="education:state_benchmarks.AUS.non_govt_per_student_state_aud" data-fmt="aud0" data-label="State/Territory recurrent funding per non-government school student (PC RoGS 2026)">$3,207</span> state = <span class="num" data-stat="education.nongovt_funding_per_student">$15,262</span> before private fees).
-                </p>
+              <div class="explainer-card viz-span-full">
+                <h4>Who funds which schools (per student)</h4>
+                <div class="viz-card">
+                  <p class="viz-caption">Federal vs. State Taxpayer Funding per Student (PC RoGS <span data-literal="true">2026</span>)</p>
+                  <div class="viz-dollar-list">
+                    <div class="viz-dollar-row">
+                      <div class="viz-dollar-head">
+                        <span class="viz-dollar-label">Public schools (<span class="num" data-stat="education.govt_funding_per_student">$26,140</span>)</span>
+                        <span class="viz-dollar-meta"><span class="num" data-src="education:state_benchmarks.AUS.govt_per_student_federal_aud" data-fmt="aud0" data-label="Federal recurrent funding per public school student (PC RoGS 2026)">$4,277</span> Fed + <span class="num" data-src="education:state_benchmarks.AUS.govt_per_student_state_aud" data-fmt="aud0" data-label="State/Territory recurrent funding per public school student (PC RoGS 2026)">$21,862</span> State (<span class="num" data-stat="education.govt_state_funding_share_pct">83.6%</span>)</span>
+                      </div>
+                      <div class="viz-dollar-bar" aria-hidden="true">
+                        <span class="viz-seg-kept" style="width: 16.4%">Federal</span>
+                        <span class="viz-seg-good" style="width: 83.6%">State &amp; Territory</span>
+                      </div>
+                    </div>
+                    <div class="viz-dollar-row">
+                      <div class="viz-dollar-head">
+                        <span class="viz-dollar-label">Catholic &amp; independent (<span class="num" data-stat="education.nongovt_funding_per_student">$15,262</span> taxpayer)</span>
+                        <span class="viz-dollar-meta"><span class="num" data-src="education:state_benchmarks.AUS.non_govt_per_student_federal_aud" data-fmt="aud0" data-label="Federal recurrent funding per non-government school student (PC RoGS 2026)">$12,055</span> Fed + <span class="num" data-src="education:state_benchmarks.AUS.non_govt_per_student_state_aud" data-fmt="aud0" data-label="State/Territory recurrent funding per non-government school student (PC RoGS 2026)">$3,207</span> State (before private fees)</span>
+                      </div>
+                      <div class="viz-dollar-bar" aria-hidden="true">
+                        <span class="viz-seg-kept is-crimson" style="width: 46.1%">Federal grant</span>
+                        <span class="viz-seg-good" style="width: 12.3%">State</span>
+                        <span class="viz-seg-kept is-muted" style="width: 41.6%">+ Private tuition fees</span>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="viz-legend">
+                    <span class="viz-legend-item"><span class="viz-swatch is-crimson"></span>Federal recurrent grant</span>
+                    <span class="viz-legend-item"><span class="viz-swatch is-teal"></span>State / Territory funding</span>
+                    <span class="viz-legend-item"><span class="viz-swatch is-slate"></span>Private fees &amp; donations (on top)</span>
+                  </div>
+                </div>
                 <p class="explainer-debate">
-                  <strong>Why it is contested:</strong> Public schools teach most lower-income, regional, remote, and higher-need kids, yet still sit short of full benchmark funding in most states. Fee-charging non-government schools combine nearly three times more federal funding per student (<span class="num" data-src="education:state_benchmarks.AUS.non_govt_per_student_federal_aud" data-fmt="aud0" data-label="Federal recurrent funding per non-government school student (PC RoGS 2026)">$12,055</span> vs. <span class="num" data-src="education:state_benchmarks.AUS.govt_per_student_federal_aud" data-fmt="aud0" data-label="Federal recurrent funding per public school student (PC RoGS 2026)">$4,277</span>) with parent fees and donations.
+                  <strong>Why it is contested:</strong> Public schools teach most regional, remote, and higher-need kids yet depend on tighter state budgets, while fee-charging non-government schools combine nearly three times more federal funding per student with private fees.
                 </p>
               </div>
 
-              <div class="explainer-card">
-                <h4>What does ICSEA actually measure, and how does HECS-HELP indexation work?</h4>
+              <div class="explainer-card viz-span-full">
+                <h4>The <span data-literal="true">1</span> June HECS-HELP indexation trap (and what ICSEA measures)</h4>
+                <div class="viz-card">
+                  <p class="viz-caption">How HECS-HELP Balances Grow Every Year</p>
+                  <ol class="viz-timeline">
+                    <li class="viz-step is-slate">
+                      <span class="viz-step-pill">Jul&ndash;May</span>
+                      <strong class="viz-step-title">Pay withheld every payslip</strong>
+                      <span class="viz-step-val">Held by ATO</span>
+                      <span class="viz-step-desc">Compulsory repayments come out of your wages all year, yet are not credited to your loan balance yet.</span>
+                    </li>
+                    <li class="viz-step is-crimson">
+                      <span class="viz-step-pill" data-literal="true">1 June</span>
+                      <strong class="viz-step-title">Indexation hits old balance</strong>
+                      <span class="viz-step-val">Lower of CPI or WPI</span>
+                      <span class="viz-step-desc">Every <span data-literal="true">1</span> June, indexation is added to the full unreduced balance before your year&rsquo;s withheld pay counts.</span>
+                    </li>
+                    <li class="viz-step is-ochre">
+                      <span class="viz-step-pill">Tax return</span>
+                      <strong class="viz-step-title">Repayments finally applied</strong>
+                      <span class="viz-step-val"><span class="num" data-stat="education.hecs_help_total_debt_bn">$66.89B</span> owed</span>
+                      <span class="viz-step-desc">Withheld pay only reduces the loan after you lodge your tax return, leaving <span class="num" data-src="income_and_labour:national_summary.help_debt_holders_total" data-scale="0.000001" data-fmt="num2" data-suffix="M" data-label="Australians holding outstanding HECS-HELP debt (ATO FY 2023-24)">2.35M</span> borrowers with bigger debts and lower mortgage capacity.</span>
+                    </li>
+                  </ol>
+                </div>
                 <p>
-                  <strong>ICSEA</strong> (centred at <span class="num" data-literal="true">1,000</span>) measures students&rsquo; family backgrounds (parents&rsquo; jobs and education, remoteness, and Indigenous student share), <strong>not</strong> exam results or teaching quality. A wide gap inside one electorate shows sorting by family income between local schools.
-                </p>
-                <p>
-                  <strong>HECS-HELP debts</strong> (<span class="num" data-stat="education.hecs_help_total_debt_bn">$66.89B</span> across <span class="num" data-src="income_and_labour:national_summary.help_debt_holders_total" data-scale="0.000001" data-fmt="num2" data-suffix="M" data-label="Australians holding outstanding HECS-HELP debt (ATO FY 2023-24)">2.35M</span> borrowers) do not charge bank interest, yet unpaid balances still grow every <span class="num" data-literal="true">1</span> June with inflation or wage growth (whichever is lower). That happens before the repayments already taken from a worker&rsquo;s pay all year are credited, leaving debts bigger and cutting home-loan borrowing power.
+                  <strong>ICSEA</strong> (centred at <span class="num" data-literal="true">1,000</span>) measures students&rsquo; family backgrounds (parents&rsquo; jobs, education, remoteness, and Indigenous share), <strong>not</strong> exam results or teaching quality.
                 </p>
               </div>
+            </div>
+
+            <div class="section-funnel">
+              <div class="section-funnel-text">
+                <span class="section-funnel-kicker">Where to go next</span>
+                <p class="section-funnel-copy">Inspect every local school&rsquo;s ICSEA score, public vs. private gap, and HECS-HELP share in your electorate.</p>
+              </div>
+              <a class="section-funnel-link" href="/map?cat=education">Open Education map &rarr;</a>
             </div>
           </aside>
 

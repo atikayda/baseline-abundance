@@ -72,14 +72,14 @@
             Across <span class="num" data-src="parliament_attention:window.sitting_days_indexed" data-fmt="num0" data-label="Indexed House sitting days">40</span> House sitting days (<span class="num" data-src="parliament_attention:window.total_speeches" data-fmt="num0" data-label="Indexed House speeches">10,965</span> speeches and <span class="num" data-stat="parliament.house_divisions_total">199</span> recorded votes), MPs talked often about living costs but rarely passed bills to fix them. We checked ten major <span class="num" data-literal="true">2026</span> bills and amendments word-for-word in Hansard (skipping routine time-limit votes). Parliament voted down <span class="num" data-stat="parliament.spotlight_defeated_count">7 of 10</span> cost-of-living, health, energy, safety-net, and truth-in-ads measures, while passing three government tax and trade bills.
           </p>
           <p>
-            Zero of <span class="num" data-stat="parliament.house_divisions_total">199</span> recorded votes had housing, supermarket pricing, or insurance costs in their title. Yet MPs mentioned housing in <span class="num" data-src="parliament_attention:domain_summary[id=housing_shelter].speech_pct" data-fmt="pct1" data-label="Housing share of House speeches">14.5%</span> of all House speeches (<span class="num" data-src="parliament_attention:domain_summary[id=housing_shelter].speech_count" data-fmt="num0" data-label="House speeches mentioning housing">1,590</span> speeches).
+            Zero of <span class="num" data-stat="parliament.house_divisions_total">199</span> recorded House votes tackled supermarket pricing, direct rent caps, or general home, car, or life insurance. Reading all voted <span class="num" data-literal="true">2026</span> bills confirmed Parliament did vote on housing tax settings (Tax Reform No. <span class="num" data-literal="true">1</span> and No. <span class="num" data-literal="true">3</span>) and Private Health Insurance rebates, while housing still made up <span class="num" data-src="parliament_attention:domain_summary[id=housing_shelter].speech_pct" data-fmt="pct1" data-label="Housing share of House speeches">14.5%</span> of all House speeches (<span class="num" data-src="parliament_attention:domain_summary[id=housing_shelter].speech_count" data-fmt="num0" data-label="House speeches mentioning housing">1,590</span> speeches).
           </p>
 
           <div class="topic-kpi-grid" role="list" aria-label="Key parliamentary record indicators">
             <div class="chapter-stat" role="listitem">
               <span class="chapter-stat-label">Zero dedicated floor votes</span>
               <strong class="chapter-stat-val is-warn" data-stat="parliament.floor_gap_bills">0 of 199</strong>
-              <span class="chapter-stat-sub">Housing, supermarkets &amp; insurance titled bills</span>
+              <span class="chapter-stat-sub">Supermarket pricing &amp; general insurance votes</span>
             </div>
             <div class="chapter-stat" role="listitem">
               <span class="chapter-stat-label">Cost-of-living &amp; integrity bills</span>
@@ -566,18 +566,18 @@
             <div class="floor-gaps-grid" role="list" aria-label="Three household pressure areas with no dedicated House divisions in 2026">
               <div class="floor-gap-tile" role="listitem">
                 <span class="floor-gap-num" data-stat="parliament.floor_gap_bills">0 of 199</span>
-                <span class="floor-gap-title">Housing-titled divisions</span>
-                <span class="floor-gap-note">Despite <span class="num" data-src="parliament_attention:domain_summary[id=housing_shelter].speech_count" data-fmt="num0" data-label="House speeches mentioning housing">1,590</span> speeches (<span class="num" data-src="parliament_attention:domain_summary[id=housing_shelter].speech_pct" data-fmt="pct1" data-label="Housing share of House speeches">14.5%</span> of all House speeches). Tax Reform No. <span class="num" data-literal="true">1</span> bundled negative gearing limits for future builds inside a wider tax package.</span>
+                <span class="floor-gap-title">Direct rent caps &amp; public housing</span>
+                <span class="floor-gap-note">Zero votes on rent caps or public-housing targets despite <span class="num" data-src="parliament_attention:domain_summary[id=housing_shelter].speech_count" data-fmt="num0" data-label="House speeches mentioning housing">1,590</span> speeches (<span class="num" data-src="parliament_attention:domain_summary[id=housing_shelter].speech_pct" data-fmt="pct1" data-label="Housing share of House speeches">14.5%</span>). Parliament did vote on housing tax rules in Tax Reform No. <span class="num" data-literal="true">1</span> and No. <span class="num" data-literal="true">3</span>.</span>
               </div>
               <div class="floor-gap-tile" role="listitem">
                 <span class="floor-gap-num" data-stat="parliament.floor_gap_bills">0 of 199</span>
                 <span class="floor-gap-title">Supermarket pricing divisions</span>
-                <span class="floor-gap-note">No bill brought mandatory grocery unit-pricing feeds or farm-gate pass-through rules to a recorded House vote.</span>
+                <span class="floor-gap-note">No bill brought open grocery price feeds or farm-to-shelf rules to a recorded House vote.</span>
               </div>
               <div class="floor-gap-tile" role="listitem">
                 <span class="floor-gap-num" data-stat="parliament.floor_gap_bills">0 of 199</span>
-                <span class="floor-gap-title">Insurance affordability divisions</span>
-                <span class="floor-gap-note">No bill addressed home, flood, or Lenders Mortgage Insurance pricing on the floor despite <span class="num" data-stat="insurance.cpi_5y_pct">+46.9%</span> five-year Insurance CPI.</span>
+                <span class="floor-gap-title">General insurance divisions</span>
+                <span class="floor-gap-note">Zero votes on home, flood, car, or life insurance despite <span class="num" data-stat="insurance.cpi_5y_pct">+46.9%</span> five-year Insurance CPI (Parliament only voted on Private Health Insurance rebates).</span>
               </div>
             </div>
             <p style="margin-bottom: 10px; font-size: 0.85rem; color: var(--muted);">
@@ -591,25 +591,45 @@
 
           <aside class="explainer-box" id="how-it-works" aria-label="How House of Representatives divisions, Sat Out counts, pairs, and Senate inquiries work">
             <p class="explainer-kicker">Background</p>
-            <h3>How House divisions, Sat out*, pairs, and Senate inquiries work</h3>
+            <h3>How a House vote actually works</h3>
             <div class="explainer-grid">
+              <div class="explainer-card viz-span-full">
+                <h4>From shouting on the floor to your MP&rsquo;s public record</h4>
+                <div class="viz-card">
+                  <div class="viz-timeline" role="list" aria-label="Three stages of a House of Representatives vote">
+                    <div class="viz-step is-slate" role="listitem">
+                      <span class="viz-step-pill is-slate">Step <span data-literal="true">1</span></span>
+                      <span class="viz-step-title">On the voices</span>
+                      <span class="viz-step-val">No names recorded</span>
+                      <span class="viz-step-desc">MPs shout Aye or No. Most bills pass this way with zero public roll call.</span>
+                    </div>
+                    <div class="viz-step" role="listitem">
+                      <span class="viz-step-pill">Step <span data-literal="true">2</span></span>
+                      <span class="viz-step-title">Formal division</span>
+                      <span class="viz-step-val"><span data-stat="parliament.house_divisions_total">199</span> votes in <span data-literal="true">2026</span></span>
+                      <span class="viz-step-desc"><span data-stat="parliament.substantive_divisions">147</span> substantive policy votes vs. <span data-stat="parliament.procedural_divisions">52</span> procedural or gag votes.</span>
+                    </div>
+                    <div class="viz-step is-ochre" role="listitem">
+                      <span class="viz-step-pill is-ochre">Step <span data-literal="true">3</span></span>
+                      <span class="viz-step-title">Five vote buckets</span>
+                      <span class="viz-step-val"><span data-literal="true">150</span> seats accounted for</span>
+                      <span class="viz-step-desc">Aye, No, Sat out* (voted same day, skipped this vote), Absent all day, or Speaker (s.<span data-literal="true">40</span>).</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
               <div class="explainer-card">
-                <h4>What are &ldquo;passed on the voices&rdquo;, formal divisions, and &ldquo;Sat out*&rdquo;?</h4>
+                <h4>What &ldquo;Sat out*&rdquo; means for voters</h4>
                 <p>
-                  Most bills pass <strong>&ldquo;on the voices&rdquo;</strong>: MPs call out &ldquo;Aye&rdquo; or &ldquo;No&rdquo; and no individual MP&rsquo;s name goes on the record. Voters only get an individual roll call when at least two MPs call a <strong>formal division</strong>.
-                </p>
-                <p>
-                  When a division is called, bells ring for four minutes before the doors lock. MPs inside must sit on the Aye or No side; there is no abstain button. When an MP votes on another bill that same day yet skips a vote on cheaper medicines, specialist fees, or truth in political ads, constituents get no Aye vote on the record. This site labels those MPs plainly as <strong>Sat out*</strong>.
+                  Bells ring for four minutes before chamber doors lock, and there is no abstain button. When an MP votes on another bill that exact day yet skips a vote on cheaper medicines, specialist fees, or truth in political ads, constituents get no Aye vote on the record.
                 </p>
               </div>
 
               <div class="explainer-card">
-                <h4>What about whip pairs, the Speaker, and Senate inquiries?</h4>
+                <h4>Whip pairs, the Speaker, and Senate inquiries</h4>
                 <p>
-                  Parties sometimes arrange private <strong>whip pairs</strong> (a Government MP and an Opposition MP both miss a vote). Pairs are never published in Hansard, so voters cannot verify them and full-day non-voters appear plainly as <strong>Absent</strong>. Under <strong>Section <span class="num" data-literal="true">40</span></strong> of the Constitution, the Speaker only votes to break a tie (<span class="num" data-src="direct_votes:by_division_key.oxley.votes_recorded" data-fmt="num0" data-label="Speaker tie-break votes recorded in 2026">0</span> ties in <span class="num" data-literal="true">2026</span>), so the Speaker is kept separate.
-                </p>
-                <p>
-                  Before final votes, major bills often go to <strong>Senate inquiries</strong>. Any Australian can send in a short written submission on the Parliament of Australia website.
+                  Private <strong>whip pairs</strong> are never published in Hansard, so full-day non-voters appear plainly as <strong>Absent</strong>. Under Section <span class="num" data-literal="true">40</span>, the Speaker only breaks ties (<span class="num" data-src="direct_votes:by_division_key.oxley.votes_recorded" data-fmt="num0" data-label="Speaker tie-break votes recorded in 2026">0</span> in <span class="num" data-literal="true">2026</span>). Before final votes, any Australian can send a short submission to a <strong>Senate inquiry</strong>.
                 </p>
               </div>
             </div>

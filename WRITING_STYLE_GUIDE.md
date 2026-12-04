@@ -72,6 +72,7 @@ Avoid phrases and sentence templates that read like generated copy. All hard-ban
 3. **Vary titles and captions across pages.** Do not recycle identical headline templates across all ten topic pages.
 4. **Keep units unbroken.** Keep compound units together (`c/L`, `kW/dw`, `/ 1k`, `/ 100k`) so headings never split mid-unit across lines.
 5. **Match every number to processed data.** Every figure in HTML copy must match the current `data/processed/*.json` output and its stated reporting period.
+6. **No double negatives with signed numbers.** Never pair a negative directional verb or noun with a minus sign (e.g. `fell -1.0%`, `dropped -29.8%`, `shortfall of -$12.02B`). Use unsigned magnitudes (`data-abs="true"`, e.g. `fell 1.0%`) with directional verbs, or neutral nouns (`net public road balance of -$12.02B`) with signed stats.
 
 ## 4. Pre-Commit Checklist
 

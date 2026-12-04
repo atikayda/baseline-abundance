@@ -220,25 +220,52 @@
 
           <aside class="explainer-box" id="how-it-works" aria-label="How the National Pollutant Inventory, EPBC Act, and water reporting work">
             <p class="explainer-kicker">Background</p>
-            <h3>NPI reporting, EPBC referrals, and water silos explained</h3>
+            <h3>What headline climate and pollution figures hide</h3>
             <div class="explainer-grid">
+              <div class="explainer-card viz-span-full">
+                <h4>Corporate emissions split and suburb-level industrial clustering</h4>
+                <div class="viz-card">
+                  <div class="viz-dollar-list">
+                    <div class="viz-dollar-row">
+                      <div class="viz-dollar-head">
+                        <span class="viz-dollar-label">Big corporate emissions (<span data-src="equity_survival:nger_emissions.summary.corporations_reported" data-fmt="num0" data-label="NGER reporting corporations">398</span> companies, NGER)</span>
+                        <span class="viz-dollar-meta"><span data-stat="water_env.nger_scope1_plus_2_mt">363.5 Mt</span> total (<span data-stat="water_env.nger_scope1_mt">294.6</span> Mt direct + <span data-stat="water_env.nger_scope2_mt">68.8</span> Mt power)</span>
+                      </div>
+                      <div class="viz-dollar-bar">
+                        <span class="viz-seg-kept is-crimson" style="width: 81.1%">Scope 1 direct</span>
+                        <span class="viz-seg-kept" style="width: 18.9%">Scope 2</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="viz-card">
+                  <div class="viz-funnel" role="list" aria-label="Industrial pollutant sites in Fraser versus Bradfield">
+                    <div class="viz-funnel-row" role="listitem">
+                      <span class="viz-funnel-label">Fraser, VIC <span class="viz-funnel-sub"><span data-src="divisions_dataset:divisions.fraser.area_sqkm" data-fmt="num1" data-label="Fraser land area (km&sup2;)">97.5</span> km&sup2; &middot; <span data-stat="water_env.fraser_npi_density">92.3</span> / <span data-literal="true">100</span> km&sup2;</span></span>
+                      <div class="viz-funnel-track"><div class="viz-funnel-bar is-crimson" style="width: 100%"></div></div>
+                      <span class="viz-funnel-val is-crimson"><span data-src="health_env_integrity:by_division_key.fraser.npi_facilities.facility_count" data-fmt="num0" data-label="Fraser NPI facilities">90</span> sites</span>
+                    </div>
+                    <div class="viz-funnel-row" role="listitem">
+                      <span class="viz-funnel-label">Bradfield, NSW <span class="viz-funnel-sub"><span data-src="divisions_dataset:divisions.bradfield.area_sqkm" data-fmt="num1" data-label="Bradfield land area (km&sup2;)">104.7</span> km&sup2; &middot; <span data-stat="water_env.bradfield_npi_density">0.96</span> / <span data-literal="true">100</span> km&sup2;</span></span>
+                      <div class="viz-funnel-track"><div class="viz-funnel-bar is-teal" style="width: 2%"></div></div>
+                      <span class="viz-funnel-val is-teal"><span data-src="health_env_integrity:by_division_key.bradfield.npi_facilities.facility_count" data-fmt="num0" data-label="Bradfield NPI facilities">1</span> site</span>
+                    </div>
+                  </div>
+                  <p class="viz-note">Two metro seats of nearly identical size, yet Fraser holds <span data-stat="water_env.fraser_vs_bradfield_npi_ratio">97&times;</span> the industrial site density.</p>
+                </div>
+              </div>
+
               <div class="explainer-card">
-                <h4>What triggers National Pollutant Inventory (NPI) reporting and an EPBC referral?</h4>
+                <h4>How NPI pollution tracking and EPBC nature checks work</h4>
                 <p>
-                  Under the <strong>National Pollutant Inventory (NPI)</strong>, factories, fuel depots, power stations, and quarries that cross legal limits across <span class="num" data-literal="true">93</span> toxic substances must publish their location and annual emissions. That shows residents where polluters cluster next to working-class suburbs. However, companies self-report annual totals instead of running live air monitors at the fence line.
-                </p>
-                <p>
-                  A federal nature check (<strong>EPBC referral</strong>) happens when a major project could harm protected wildlife, wetlands, or water. Both clean energy builds (<span class="num" data-src="health_env_integrity:national_summary.epbc_by_category['Renewable Energy / Grid']" data-fmt="num0" data-label="EPBC renewable energy &amp; grid referrals">370</span>) and coal, gas, or mineral mines (<span class="num" data-src="health_env_integrity:national_summary.epbc_by_category['Mining / Fossil Fuels']" data-fmt="num0" data-label="EPBC mining &amp; fossil-fuel referrals">186</span>) enter the same queue. Counts show projects under review, not whether polluters were blocked.
+                  Sites crossing legal limits across <span class="num" data-literal="true">93</span> toxic substances publish annual self-reported NPI totals (not live fence-line air monitors). Federal <strong>EPBC referrals</strong> cover both clean energy builds (<span class="num" data-src="health_env_integrity:national_summary.epbc_by_category['Renewable Energy / Grid']" data-fmt="num0" data-label="EPBC renewable energy &amp; grid referrals">370</span>) and mines (<span class="num" data-src="health_env_integrity:national_summary.epbc_by_category['Mining / Fossil Fuels']" data-fmt="num0" data-label="EPBC mining &amp; fossil-fuel referrals">186</span>) entering review, not final approvals.
                 </p>
               </div>
 
               <div class="explainer-card">
-                <h4>Why is Australian water data split across separate silos?</h4>
+                <h4>Why water data stays stuck in separate silos</h4>
                 <p>
-                  Water is split across river basins and local providers. The Bureau of Meteorology tracks dam levels and Murray-Darling flows by river basin, while dozens of state corporations and councils set household water bills, leak fixes, and drought rules separately.
-                </p>
-                <p>
-                  No national register links dam levels, corporate water holdings, and household bills by postcode. Residents and country towns get far less visibility over water fairness than over power or petrol.
+                  BOM reports dam levels by river basin while dozens of state corporations and councils set household water bills and drought rules separately. No national register links dam storage, corporate water holdings, and household bills by postcode.
                 </p>
               </div>
             </div>

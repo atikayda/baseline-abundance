@@ -244,10 +244,11 @@ def build_bills_spotlight() -> Dict[str, Any]:
         "supermarket_pricing_divisions": supermarket_div_count,
         "insurance_affordability_divisions": insurance_afford_div_count,
         "note": (
-            f"Across all {len(all_divisions)} recorded House divisions in this 40-sitting-day window, "
-            f"0 bills carried housing, supermarket pricing, or home/flood insurance affordability in their title "
-            f"(despite housing appearing in {housing_speech_pct}% of all {total_speeches_indexed:,} House speeches; "
-            f"Tax Reform No. 1 included negative gearing limits for future builds inside a broader tax package)."
+            f"Verified by reading all 39 voted 2026 bills and {len(all_divisions)} House divisions in this 40-sitting-day window: "
+            f"Parliament held floor votes on housing tax settings (Tax Reform No. 1 and No. 3) and Private Health Insurance rebates, "
+            f"but {supermarket_div_count} divisions on supermarket pricing, direct rent caps or public-housing targets, "
+            f"or general home, car, strata, or life insurance "
+            f"(despite housing appearing in {housing_speech_pct}% of all {total_speeches_indexed:,} House speeches)."
         ),
     }
 

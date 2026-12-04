@@ -237,16 +237,42 @@
 
           <aside class="explainer-box" id="how-it-works" aria-label="How Australia's midday-to-evening wholesale electricity swing works">
             <p class="explainer-kicker">Background</p>
-            <h3>Why midday power turns negative and evening bills spike</h3>
+            <h3>24-hour power price clock and the Solar Sharer Offer</h3>
             <div class="explainer-grid single-col">
-              <div class="explainer-card">
-                <h4>The daily duck curve and the Solar Sharer Offer</h4>
-                <p>
-                  Between roughly <span class="num" data-literal="true">10</span> am and <span class="num" data-literal="true">3</span> pm, <span class="num" data-src="physical_energy:national_totals.solar_installs_total" data-scale="0.000001" data-fmt="num2" data-label="Cumulative rooftop solar installations (millions)">4.59</span> million rooftop systems and big solar farms flood the grid with more power than Australia uses. Wholesale prices regularly fall below <span class="num" data-literal="true">$0/MWh</span>, averaging <span class="num" data-src="bill_savers:aemo_wholesale_24h.by_region.VIC1.midday_avg_mwh" data-fmt="aud2" data-suffix="/MWh" data-label="AEMO VIC1 midday wholesale avg">-$12.00/MWh</span> at midday in Victoria.
-                </p>
-                <p>
-                  At sunset, solar drops off right as families get home to cook, heat, and cool. Expensive gas and coal plants then set the price, pushing evening wholesale averages to <span class="num" data-src="bill_savers:aemo_wholesale_24h.by_region.NSW1.evening_peak_avg_mwh" data-fmt="aud0" data-prefix="+" data-label="AEMO NSW1 evening peak wholesale avg">+$123</span> and <span class="num" data-src="bill_savers:aemo_wholesale_24h.by_region.SA1.evening_peak_avg_mwh" data-fmt="aud0" data-prefix="+" data-suffix="/MWh" data-label="AEMO SA1 evening peak wholesale avg">+$149/MWh</span>. Homes with solar and batteries skip that peak, while renters pay full evening rates because default bills never pass on free midday power. The <strong><span class="num" data-literal="true">1</span> July <span class="num" data-literal="true">2026</span> Solar Sharer Offer</strong> makes big retailers offer <span class="num" data-literal="true">3</span> free midday hours (<span class="num" data-literal="true">$0/kWh</span>, up to <span class="num" data-literal="true">24</span> kWh/day), but keeping it opt-in and excluding embedded networks leaves most renters stuck on standard bills.
-                </p>
+              <div class="explainer-card viz-span-full">
+                <h4>Why midday power turns free while evening bills spike</h4>
+                <div class="viz-card">
+                  <div class="viz-clock-24h">
+                    <div class="viz-clock-strip" role="list" aria-label="Daily electricity price zones from morning to evening peak">
+                      <div class="viz-clock-zone is-morning" role="listitem">
+                        <span class="viz-clock-hours">Morning</span>
+                        <span class="viz-clock-rate">Standard rate</span>
+                        <span class="viz-clock-desc">Grid runs on mixed power before rooftop solar peaks.</span>
+                      </div>
+                      <div class="viz-clock-zone is-free" role="listitem">
+                        <span class="viz-clock-hours">Midday Solar Sharer (<span data-literal="true">11</span>am&ndash;<span data-literal="true">2</span>pm NSW/SE QLD &middot; <span data-literal="true">12</span>&ndash;<span data-literal="true">3</span>pm SA)</span>
+                        <span class="viz-clock-rate"><span data-literal="true">$0/kWh</span> (opt-in)</span>
+                        <span class="viz-clock-desc">Up to <span data-literal="true">24</span> kWh/day free. <span data-src="physical_energy:national_totals.solar_installs_total" data-scale="0.000001" data-fmt="num2" data-label="Cumulative rooftop solar installations (millions)">4.59</span>M solar roofs push wholesale negative (<span data-src="bill_savers:aemo_wholesale_24h.by_region.VIC1.midday_avg_mwh" data-fmt="aud2" data-suffix="/MWh" data-label="AEMO VIC1 midday wholesale avg">-$12.00/MWh</span> VIC).</span>
+                      </div>
+                      <div class="viz-clock-zone is-peak" role="listitem">
+                        <span class="viz-clock-hours">Evening peak</span>
+                        <span class="viz-clock-rate" data-literal="true">49c&ndash;64c/kWh</span>
+                        <span class="viz-clock-desc">Solar drops at sunset; gas and coal push wholesale to <span data-src="bill_savers:aemo_wholesale_24h.by_region.NSW1.evening_peak_avg_mwh" data-fmt="aud0" data-prefix="+" data-label="AEMO NSW1 evening peak wholesale avg">+$123</span>&ndash;<span data-src="bill_savers:aemo_wholesale_24h.by_region.SA1.evening_peak_avg_mwh" data-fmt="aud0" data-prefix="+" data-suffix="/MWh" data-label="AEMO SA1 evening peak wholesale avg">+$149/MWh</span>.</span>
+                      </div>
+                    </div>
+                    <div class="viz-clock-compare">
+                      <div class="viz-clock-persona">
+                        <span class="viz-clock-persona-title">Home-owner with solar (Wright: <span data-stat="energy.wright_solar_kw_per_dw">10.09 kW</span>/home)</span>
+                        <span>Runs appliances free from the roof, stores power in a battery, and avoids evening peak tariffs.</span>
+                      </div>
+                      <div class="viz-clock-persona is-crimson">
+                        <span class="viz-clock-persona-title">Renter without solar (Melbourne: <span data-stat="energy.melbourne_solar_kw_per_dw">0.42 kW</span>/home)</span>
+                        <span>Cannot add panels, often excluded by embedded networks, and pays full evening rates unless opting in.</span>
+                      </div>
+                    </div>
+                  </div>
+                  <p class="viz-note">The <span data-literal="true">1</span> July <span data-literal="true">2026</span> Solar Sharer rule gives <span data-literal="true">3</span> free midday hours (<span data-literal="true">$0/kWh</span>) only when customers actively opt in.</p>
+                </div>
               </div>
             </div>
           </aside>

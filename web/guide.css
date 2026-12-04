@@ -3872,3 +3872,1185 @@ a.topic-dir-cta:focus-visible,
     white-space: normal;
   }
 }
+
+/* ==================== VISUAL EXPLAINER INFOGRAPHIC PRIMITIVES ==================== */
+.explainer-card.viz-span-full {
+  grid-column: 1 / -1;
+}
+
+.viz-card {
+  background: var(--bg);
+  border: 1px solid #e2dfd6;
+  border-radius: 6px;
+  padding: 14px 16px;
+  margin: 12px 0;
+  min-width: 0;
+  max-width: 100%;
+  font-variant-numeric: tabular-nums;
+}
+
+.viz-card:last-child {
+  margin-bottom: 0;
+}
+
+.viz-caption {
+  margin: 0 0 10px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #475569;
+  line-height: 1.3;
+}
+
+.viz-note {
+  margin: 10px 0 0;
+  font-size: 0.76rem;
+  color: var(--muted);
+  line-height: 1.45;
+}
+
+.viz-badge {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  line-height: 1.2;
+  padding: 2px 7px;
+  border-radius: 999px;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  background: #f1f5f9;
+  color: #475569;
+  border: 1px solid #cbd5e1;
+}
+
+.viz-badge.is-teal {
+  background: #eef5f3;
+  color: #0f5c52;
+  border-color: #b7dcd5;
+}
+
+.viz-badge.is-ochre {
+  background: #fbf5ee;
+  color: #b45309;
+  border-color: #eccca6;
+}
+
+.viz-badge.is-crimson {
+  background: #fef2f2;
+  color: #b91c1c;
+  border-color: #f4c7c7;
+}
+
+.viz-badge.is-slate {
+  background: #f1f5f9;
+  color: #475569;
+  border-color: #cbd5e1;
+}
+
+.viz-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  margin-top: 8px;
+  font-size: 0.74rem;
+  color: var(--muted);
+  line-height: 1.3;
+}
+
+.viz-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.viz-swatch {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  flex-shrink: 0;
+  background: #475569;
+}
+
+.viz-swatch.is-teal {
+  background: #0f5c52;
+}
+
+.viz-swatch.is-ochre {
+  background: #b45309;
+}
+
+.viz-swatch.is-crimson {
+  background: #b91c1c;
+}
+
+.viz-swatch.is-slate {
+  background: #475569;
+}
+
+/* 1. Stepped Timeline (.viz-timeline) */
+.viz-timeline {
+  display: flex;
+  align-items: stretch;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+}
+
+.viz-step {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-top: 3px solid #0f5c52;
+  border-radius: 5px;
+  padding: 10px 11px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  overflow-wrap: break-word;
+}
+
+.viz-step.is-ochre {
+  border-top-color: #b45309;
+}
+
+.viz-step.is-crimson {
+  border-top-color: #b91c1c;
+}
+
+.viz-step.is-slate {
+  border-top-color: #475569;
+}
+
+.viz-step + .viz-step {
+  margin-left: 22px;
+}
+
+.viz-step:not(:last-child)::after {
+  content: "\2192";
+  position: absolute;
+  right: -19px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 16px;
+  text-align: center;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #475569;
+  pointer-events: none;
+}
+
+.viz-step-pill {
+  display: inline-block;
+  align-self: flex-start;
+  font-size: 0.69rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: #eef5f3;
+  color: #0f5c52;
+  border: 1px solid #c3e0db;
+  line-height: 1.25;
+}
+
+.viz-step.is-ochre .viz-step-pill,
+.viz-step-pill.is-ochre {
+  background: #fbf5ee;
+  color: #b45309;
+  border-color: #eccca6;
+}
+
+.viz-step.is-crimson .viz-step-pill,
+.viz-step-pill.is-crimson {
+  background: #fef2f2;
+  color: #b91c1c;
+  border-color: #f4c7c7;
+}
+
+.viz-step.is-slate .viz-step-pill,
+.viz-step-pill.is-slate {
+  background: #f1f5f9;
+  color: #475569;
+  border-color: #cbd5e1;
+}
+
+.viz-step-title {
+  font-size: 0.83rem;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.3;
+}
+
+.viz-step-val {
+  font-size: 0.96rem;
+  font-weight: 800;
+  color: var(--ink);
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+}
+
+.viz-step-desc {
+  font-size: 0.77rem;
+  color: var(--muted);
+  line-height: 1.42;
+}
+
+/* 2. Money-Flow & Split Diagram (.viz-flow) */
+.viz-flow {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.viz-flow-source,
+.viz-flow-net {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  padding: 9px 12px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 3px solid #475569;
+  border-radius: 5px;
+  min-width: 0;
+}
+
+.viz-flow-source.is-teal,
+.viz-flow-net.is-teal {
+  border-left-color: #0f5c52;
+}
+
+.viz-flow-source.is-ochre,
+.viz-flow-net.is-ochre {
+  border-left-color: #b45309;
+}
+
+.viz-flow-source.is-crimson,
+.viz-flow-net.is-crimson {
+  border-left-color: #b91c1c;
+}
+
+.viz-flow-label {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.3;
+}
+
+.viz-flow-amount {
+  font-size: 0.96rem;
+  font-weight: 800;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.viz-flow-amount.is-teal {
+  color: #0f5c52;
+}
+
+.viz-flow-amount.is-ochre {
+  color: #b45309;
+}
+
+.viz-flow-amount.is-crimson {
+  color: #b91c1c;
+}
+
+.viz-flow-sub {
+  flex-basis: 100%;
+  font-size: 0.75rem;
+  color: var(--muted);
+  line-height: 1.4;
+}
+
+.viz-flow-branches {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding-left: 16px;
+  margin-left: 10px;
+  border-left: 2px solid #cbd5e1;
+  min-width: 0;
+}
+
+.viz-flow-branch {
+  position: relative;
+  background: var(--surface);
+  border: 1px solid #e2dfd6;
+  border-radius: 5px;
+  padding: 8px 10px;
+  min-width: 0;
+}
+
+.viz-flow-branch::before {
+  content: "";
+  position: absolute;
+  left: -17px;
+  top: 16px;
+  width: 16px;
+  height: 2px;
+  background: #cbd5e1;
+}
+
+.viz-flow-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  margin-bottom: 5px;
+}
+
+.viz-flow-track {
+  width: 100%;
+  height: 8px;
+  background: #ece9e0;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.viz-flow-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: #0f5c52;
+  min-width: 3px;
+}
+
+.viz-flow-fill.is-teal {
+  background: #0f5c52;
+}
+
+.viz-flow-fill.is-ochre {
+  background: #b45309;
+}
+
+.viz-flow-fill.is-crimson {
+  background: #b91c1c;
+}
+
+.viz-flow-fill.is-slate {
+  background: #475569;
+}
+
+/* 3. Dollar Split Bars (.viz-dollar-list) */
+.viz-dollar-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+.viz-dollar-row {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.viz-dollar-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 3px 10px;
+  font-size: 0.81rem;
+  line-height: 1.3;
+}
+
+.viz-dollar-label {
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.viz-dollar-meta {
+  font-size: 0.77rem;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.viz-dollar-bar {
+  display: flex;
+  width: 100%;
+  height: 22px;
+  border-radius: 4px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: #ece9e0;
+}
+
+.viz-seg-good,
+.viz-seg-kept {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.71rem;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  padding: 0 5px;
+  min-width: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.viz-seg-good {
+  background: #0f5c52;
+  color: #ffffff;
+}
+
+.viz-seg-kept {
+  background: #b45309;
+  color: #ffffff;
+}
+
+.viz-seg-kept.is-crimson {
+  background: #b91c1c;
+}
+
+.viz-seg-kept.is-slate {
+  background: #475569;
+}
+
+.viz-seg-kept.is-muted {
+  background: #d6d3cb;
+  color: #181a1b;
+}
+
+/* 4. 24-Hour Electricity Clock Strip (.viz-clock-24h) */
+.viz-clock-24h {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+.viz-clock-strip {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.15fr) minmax(0, 1.1fr);
+  gap: 2px;
+  border-radius: 6px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: var(--border);
+}
+
+.viz-clock-zone {
+  padding: 9px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+  background: var(--surface);
+  border-top: 3px solid #475569;
+  overflow-wrap: break-word;
+}
+
+.viz-clock-zone.is-morning {
+  background: #f8fafc;
+  border-top-color: #475569;
+}
+
+.viz-clock-zone.is-free,
+.viz-clock-zone.is-teal {
+  background: #eef5f3;
+  border-top-color: #0f5c52;
+}
+
+.viz-clock-zone.is-peak,
+.viz-clock-zone.is-crimson {
+  background: #fef2f2;
+  border-top-color: #b91c1c;
+}
+
+.viz-clock-zone.is-ochre {
+  background: #fbf5ee;
+  border-top-color: #b45309;
+}
+
+.viz-clock-hours {
+  font-size: 0.69rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #475569;
+}
+
+.viz-clock-rate {
+  font-size: 0.94rem;
+  font-weight: 800;
+  color: var(--ink);
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+}
+
+.viz-clock-zone.is-free .viz-clock-rate,
+.viz-clock-zone.is-teal .viz-clock-rate {
+  color: #0f5c52;
+}
+
+.viz-clock-zone.is-peak .viz-clock-rate,
+.viz-clock-zone.is-crimson .viz-clock-rate {
+  color: #b91c1c;
+}
+
+.viz-clock-desc {
+  font-size: 0.74rem;
+  color: var(--muted);
+  line-height: 1.35;
+}
+
+.viz-clock-compare {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.viz-clock-persona {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 3px solid #0f5c52;
+  border-radius: 5px;
+  padding: 8px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+  font-size: 0.78rem;
+  line-height: 1.4;
+}
+
+.viz-clock-persona.is-ochre {
+  border-left-color: #b45309;
+}
+
+.viz-clock-persona.is-crimson {
+  border-left-color: #b91c1c;
+}
+
+.viz-clock-persona.is-slate {
+  border-left-color: #475569;
+}
+
+.viz-clock-persona-title {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+/* 5. Stepped Comparison Funnel (.viz-funnel) */
+.viz-funnel {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.viz-funnel-row {
+  display: grid;
+  grid-template-columns: minmax(0, 148px) minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 6px 10px;
+  min-width: 0;
+}
+
+.viz-funnel-label {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.28;
+  overflow-wrap: break-word;
+}
+
+.viz-funnel-sub {
+  display: block;
+  font-size: 0.71rem;
+  font-weight: 400;
+  color: var(--muted);
+  margin-top: 1px;
+}
+
+.viz-funnel-track {
+  width: 100%;
+  height: 18px;
+  background: #ece9e0;
+  border: 1px solid #e2dfd6;
+  border-radius: 4px;
+  overflow: hidden;
+  min-width: 0;
+}
+
+.viz-funnel-bar {
+  height: 100%;
+  border-radius: 3px;
+  background: #0f5c52;
+  min-width: 3px;
+}
+
+.viz-funnel-bar.is-teal {
+  background: #0f5c52;
+}
+
+.viz-funnel-bar.is-ochre {
+  background: #b45309;
+}
+
+.viz-funnel-bar.is-crimson {
+  background: #b91c1c;
+}
+
+.viz-funnel-bar.is-slate {
+  background: #475569;
+}
+
+.viz-funnel-val {
+  font-size: 0.84rem;
+  font-weight: 800;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  text-align: right;
+}
+
+.viz-funnel-val.is-teal {
+  color: #0f5c52;
+}
+
+.viz-funnel-val.is-ochre {
+  color: #b45309;
+}
+
+.viz-funnel-val.is-crimson {
+  color: #b91c1c;
+}
+
+@media (max-width: 640px) {
+  .viz-card {
+    padding: 12px 12px;
+  }
+
+  .viz-timeline {
+    flex-direction: column;
+    gap: 10px;
+    padding-left: 18px;
+    position: relative;
+  }
+
+  .viz-timeline::before {
+    content: "";
+    position: absolute;
+    left: 6px;
+    top: 12px;
+    bottom: 12px;
+    width: 2px;
+    background: #cbd5e1;
+  }
+
+  .viz-step + .viz-step {
+    margin-left: 0;
+  }
+
+  .viz-step:not(:last-child)::after {
+    display: none;
+  }
+
+  .viz-step::before {
+    content: "";
+    position: absolute;
+    left: -17px;
+    top: 14px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #0f5c52;
+    border: 2px solid var(--bg);
+  }
+
+  .viz-step.is-ochre::before {
+    background: #b45309;
+  }
+
+  .viz-step.is-crimson::before {
+    background: #b91c1c;
+  }
+
+  .viz-step.is-slate::before {
+    background: #475569;
+  }
+
+  .viz-clock-compare {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 520px) {
+  .viz-clock-strip {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .viz-clock-zone {
+    border-top: 0;
+    border-left: 3px solid #475569;
+  }
+
+  .viz-clock-zone.is-free,
+  .viz-clock-zone.is-teal {
+    border-left-color: #0f5c52;
+  }
+
+  .viz-clock-zone.is-peak,
+  .viz-clock-zone.is-crimson {
+    border-left-color: #b91c1c;
+  }
+
+  .viz-clock-zone.is-ochre {
+    border-left-color: #b45309;
+  }
+
+  .viz-funnel-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 4px 8px;
+  }
+
+  .viz-funnel-track {
+    grid-column: 1 / -1;
+    height: 14px;
+  }
+
+  .viz-flow-branches {
+    padding-left: 12px;
+    margin-left: 6px;
+  }
+
+  .viz-flow-branch::before {
+    left: -13px;
+    width: 12px;
+  }
+}
+
+/* ==================== GUIDED-UX HOMEPAGE FUNNEL PRIMITIVES ==================== */
+
+/* 1. Hero 3-Step Orientation Bar (.guide-stepper) */
+.guide-stepper {
+  list-style: none;
+  margin: 18px 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.guide-stepper > li {
+  display: flex;
+  min-width: 0;
+}
+
+.guide-step-card {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 12px 14px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--accent);
+  border-radius: 5px;
+  text-decoration: none;
+  color: var(--ink);
+  min-width: 0;
+  transition: border-color 0.14s ease, background-color 0.14s ease;
+}
+
+.guide-step-card:hover,
+.guide-step-card:focus-visible {
+  border-color: var(--accent);
+  background: var(--accent-tint);
+  color: var(--ink);
+  outline: none;
+}
+
+.guide-step-card.is-ochre {
+  border-top-color: var(--ochre);
+}
+
+.guide-step-num {
+  display: inline-block;
+  align-self: flex-start;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  line-height: 1.25;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--accent-tint);
+  color: var(--accent);
+  border: 1px solid #b7dcd5;
+  font-variant-numeric: tabular-nums;
+}
+
+.guide-step-card.is-ochre .guide-step-num {
+  background: var(--ochre-tint);
+  color: var(--ochre);
+  border-color: #eccca6;
+}
+
+.guide-step-title {
+  font-family: var(--font-serif);
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.3;
+}
+
+.guide-step-desc {
+  font-size: 0.81rem;
+  color: var(--muted);
+  line-height: 1.44;
+}
+
+.guide-step-arrow {
+  margin-top: auto;
+  padding-top: 4px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--accent);
+  line-height: 1.2;
+}
+
+/* 2. Inline Citation Onboarding Banner (.cite-hint) */
+.cite-hint {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px 8px;
+  margin: 12px 0 0;
+  padding: 8px 12px;
+  background: var(--surface);
+  border: 1px solid #e2dfd6;
+  border-left: 3px solid var(--accent);
+  border-radius: 4px;
+  font-size: 0.81rem;
+  line-height: 1.45;
+  color: var(--muted);
+  min-width: 0;
+}
+
+.cite-hint-sample {
+  text-decoration: underline dotted #0f5c52 1.5px;
+  text-underline-offset: 3px;
+  font-weight: 700;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+/* 3. Section-End "Where to go next" Funnel Bar (.section-funnel) */
+.section-funnel {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 18px;
+  margin-top: 22px;
+  padding: 13px 16px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+  border-radius: 5px;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.section-funnel-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.section-funnel-kicker {
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--accent);
+  line-height: 1.25;
+}
+
+.section-funnel-copy {
+  font-size: 0.86rem;
+  color: var(--ink);
+  line-height: 1.45;
+}
+
+.section-funnel-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+  padding: 8px 14px;
+  background: var(--accent-tint);
+  color: var(--accent);
+  border: 1px solid #b7dcd5;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+  line-height: 1.2;
+  transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+}
+
+.section-funnel-link:hover,
+.section-funnel-link:focus-visible {
+  background: var(--accent);
+  color: #ffffff;
+  border-color: var(--accent);
+  text-decoration: none;
+  outline: none;
+}
+
+/* 4. Directory Severity-Tier Sub-Heading (.topic-group-head) */
+.topic-group-head {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 5px 10px;
+  margin: 22px 0 12px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--border);
+  min-width: 0;
+}
+
+.topic-group-head:first-of-type {
+  margin-top: 12px;
+}
+
+.topic-group-tag {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  line-height: 1.25;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: var(--panel);
+  color: var(--ink);
+  border: 1px solid var(--border);
+  white-space: nowrap;
+}
+
+.topic-group-tag.is-teal {
+  background: var(--accent-tint);
+  color: var(--accent);
+  border-color: #b7dcd5;
+}
+
+.topic-group-tag.is-ochre {
+  background: var(--ochre-tint);
+  color: var(--ochre);
+  border-color: #eccca6;
+}
+
+.topic-group-desc {
+  font-size: 0.84rem;
+  color: var(--muted);
+  line-height: 1.4;
+}
+
+/* 5. Step 5 "Cut your own bills today" Closing Card (.save-funnel-card) */
+.save-funnel-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--accent);
+  border-radius: 6px;
+  padding: 18px 20px;
+  margin-top: 14px;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.save-funnel-card h3 {
+  margin: 0 0 6px;
+  font-family: var(--font-serif);
+  font-size: 1.12rem;
+  color: var(--ink);
+  line-height: 1.3;
+}
+
+.save-funnel-card p {
+  margin: 0 0 12px;
+  font-size: 0.88rem;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.save-chip-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 14px;
+  padding: 0;
+  list-style: none;
+}
+
+.save-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 7px 12px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--ink);
+  text-decoration: none;
+  line-height: 1.25;
+  transition: border-color 0.14s ease, background-color 0.14s ease, color 0.14s ease;
+}
+
+.save-chip:hover,
+.save-chip:focus-visible {
+  border-color: var(--accent);
+  background: var(--accent-tint);
+  color: var(--accent);
+  text-decoration: none;
+  outline: none;
+}
+
+.save-funnel-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 16px;
+  background: var(--accent);
+  color: #ffffff;
+  border: 1px solid var(--accent);
+  border-radius: 4px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-decoration: none;
+  line-height: 1.25;
+}
+
+.save-funnel-cta:hover,
+.save-funnel-cta:focus-visible {
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
+  color: #ffffff;
+  text-decoration: none;
+}
+
+/* 6. Collapsible Detail Accordions (.guide-accordion) */
+.guide-accordion {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  margin: 10px 0;
+  overflow: hidden;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.guide-accordion > summary {
+  list-style: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 15px;
+  font-family: var(--font-serif);
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.35;
+  user-select: none;
+}
+
+.guide-accordion > summary::-webkit-details-marker {
+  display: none;
+}
+
+.guide-accordion > summary::after {
+  content: "+";
+  font-family: var(--font-sans);
+  font-size: 1.1rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--accent);
+  flex-shrink: 0;
+}
+
+.guide-accordion[open] > summary {
+  background: var(--bg);
+  border-bottom: 1px solid var(--panel);
+}
+
+.guide-accordion[open] > summary::after {
+  content: "\2212";
+}
+
+.guide-accordion > summary:hover,
+.guide-accordion > summary:focus-visible {
+  background: var(--accent-tint);
+  outline: none;
+}
+
+.guide-accordion-body {
+  padding: 13px 15px;
+  font-size: 0.88rem;
+  line-height: 1.58;
+  color: var(--ink);
+  min-width: 0;
+}
+
+.guide-accordion-body > :first-child {
+  margin-top: 0;
+}
+
+.guide-accordion-body > :last-child {
+  margin-bottom: 0;
+}
+
+@media (max-width: 720px) {
+  .guide-stepper {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+
+  .guide-step-card {
+    padding: 11px 13px;
+  }
+
+  .section-funnel {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 12px 13px;
+  }
+
+  .section-funnel-link {
+    white-space: normal;
+  }
+
+  .save-funnel-card {
+    padding: 14px 14px;
+  }
+
+  .guide-accordion > summary {
+    padding: 11px 13px;
+    font-size: 0.93rem;
+  }
+
+  .guide-accordion-body {
+    padding: 11px 13px;
+  }
+}

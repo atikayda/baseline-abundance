@@ -50,6 +50,7 @@ DATASET_TO_PIPELINE = {
     "parliament_attention.json": "pipeline/build_attention_audit.py",
     "bill_savers.json": "pipeline/fetch_bill_savers.py",
     "physical_housing.json": "pipeline/ingest_physical_housing.py",
+    "parliament_semantic_review.json": "pipeline/build_parliament_dossier.py",
 }
 
 
@@ -2417,21 +2418,59 @@ def build_registry() -> Dict[str, Any]:
         as_of=f"{dv['window']['earliest_date']} to {dv['window']['latest_date']}",
     )
 
+    sem_rev = load_json("parliament_semantic_review.json")
+    sem_cov = sem_rev["coverage"]
+    proc_divs = int(sem_cov["procedural_divisions_excluded"])
+    subst_divs = tot_house_divs - proc_divs
+    sem_bill_rows = int(sem_cov["substantive_divisions_reviewed"])
+    stats["parliament.substantive_divisions"] = make_stat(
+        label="Substantive bill and policy divisions in 2026 House window",
+        value=subst_divs,
+        display=fmt_int(subst_divs),
+        formula="Total House Divisions - Procedural, Gag, Closure & Adjournment Divisions",
+        calculation=f"{tot_house_divs} total House divisions - {proc_divs} procedural divisions = {subst_divs} unique substantive divisions ({sem_bill_rows} bill-level rows including 1 shared companion-bill vote)",
+        inputs=[
+            {"label": "Total House divisions indexed", "value": fmt_int(tot_house_divs), "dataset": "direct_votes.json"},
+            {"label": "Procedural / gag / adjournment divisions excluded", "value": fmt_int(proc_divs), "dataset": "parliament_semantic_review.json"},
+            {"label": "Bill-level substantive division rows audited", "value": fmt_int(sem_bill_rows), "dataset": "parliament_semantic_review.json"},
+        ],
+        scope_note="Counts unique 2026 House roll-call divisions on bill readings, amendments, or substantive motions after removing procedural gag, closure, suspension, and adjournment votes.",
+        source="Parliament of Australia Hansard / OpenAustralia XML",
+        source_url="https://www.aph.gov.au/Parliamentary_Business/Hansard",
+        as_of=f"{dv['window']['earliest_date']} to {dv['window']['latest_date']}",
+    )
+
+    stats["parliament.procedural_divisions"] = make_stat(
+        label="Procedural, gag, closure, and adjournment divisions in 2026 House window",
+        value=proc_divs,
+        display=fmt_int(proc_divs),
+        formula="Count of Pure Procedural, Gag, Closure, Business-Rearrangement & Adjournment Divisions",
+        calculation=f"{proc_divs} procedural divisions out of {tot_house_divs} total House divisions ({round((proc_divs / tot_house_divs) * 100.0, 1)}%)",
+        inputs=[
+            {"label": "Procedural / gag / adjournment divisions", "value": fmt_int(proc_divs), "dataset": "parliament_semantic_review.json"},
+            {"label": "Total House divisions indexed", "value": fmt_int(tot_house_divs), "dataset": "direct_votes.json"},
+        ],
+        scope_note="Includes closure ('question be now put'), gag ('member be no longer heard'), standing-order suspensions, business rearrangements, and pure adjournment votes.",
+        source="Parliament of Australia Hansard / OpenAustralia XML",
+        source_url="https://www.aph.gov.au/Parliamentary_Business/Hansard",
+        as_of=f"{dv['window']['earliest_date']} to {dv['window']['latest_date']}",
+    )
+
     gaps = bs["absent_from_floor_gaps"]
-    gap_sum = int(gaps["housing_divisions"]) + int(gaps["supermarket_pricing_divisions"]) + int(gaps["insurance_affordability_divisions"])
+    gap_sum = int(gaps["supermarket_pricing_divisions"]) + int(gaps["insurance_affordability_divisions"])
     stats["parliament.floor_gap_bills"] = make_stat(
-        label="Dedicated housing, grocery, or insurance bills reaching a House division",
+        label="House divisions on supermarket pricing or general insurance",
         value=gap_sum,
         display=f"{gap_sum} of {tot_house_divs}",
-        formula="Housing-Titled Divisions + Supermarket Pricing Divisions + Home/Flood Insurance Divisions",
-        calculation=f"{gaps['housing_divisions']} housing + {gaps['supermarket_pricing_divisions']} supermarket + {gaps['insurance_affordability_divisions']} insurance = {gap_sum} of {tot_house_divs} divisions (despite housing in {gaps['housing_speech_pct']:.1f}% of {fmt_int(gaps['total_speeches_indexed'])} speeches)",
+        formula="Supermarket/Grocery Pricing Divisions + General Home/Car/Life Insurance Divisions",
+        calculation=f"{gap_sum} divisions on supermarket/grocery pricing or general home/car/life insurance out of {tot_house_divs} House divisions",
         inputs=[
-            {"label": "Housing-titled divisions", "value": str(gaps["housing_divisions"]), "dataset": "bills_spotlight.json"},
-            {"label": "Supermarket pricing divisions", "value": str(gaps["supermarket_pricing_divisions"]), "dataset": "bills_spotlight.json"},
-            {"label": "Insurance affordability divisions", "value": str(gaps["insurance_affordability_divisions"]), "dataset": "bills_spotlight.json"},
+            {"label": "Supermarket / grocery pricing divisions", "value": str(gaps["supermarket_pricing_divisions"]), "dataset": "bills_spotlight.json"},
+            {"label": "General home / car / life insurance divisions", "value": str(gaps["insurance_affordability_divisions"]), "dataset": "bills_spotlight.json"},
+            {"label": "Direct rent-cap / housing-titled divisions", "value": str(gaps["housing_divisions"]), "dataset": "bills_spotlight.json"},
             {"label": "Speeches mentioning housing", "value": fmt_pct(gaps["housing_speech_pct"], 1), "dataset": "bills_spotlight.json"},
         ],
-        scope_note="Counts bills explicitly titled for these topics reaching a formal division; omnibus tax bills containing housing measures are noted separately.",
+        scope_note="Verified by reading all 39 voted 2026 bills and 199 House divisions. Parliament did hold floor votes on housing tax settings (Tax Reform No. 1 and No. 3) and Private Health Insurance rebates, but zero divisions on supermarket pricing, direct rent caps, or general home, car, or life insurance.",
         source="Parliament of Australia Hansard / OpenAustralia XML",
         source_url="https://www.aph.gov.au/Parliamentary_Business/Bills_Legislation",
         as_of=f"{bs['window']['earliest_date']} to {bs['window']['latest_date']}",

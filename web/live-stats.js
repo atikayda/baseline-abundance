@@ -142,6 +142,7 @@
     if (rawVal === null || rawVal === undefined) return "";
     const getA = (k) => (typeof attrs?.getAttribute === "function" ? attrs.getAttribute(k) : attrs?.[k]) || "";
     const fmt = String(getA("data-fmt")).trim().toLowerCase();
+    const absFlag = String(getA("data-abs")).trim().toLowerCase() === "true";
     const scaleRaw = getA("data-scale");
     const prefix = getA("data-prefix");
     const suffix = getA("data-suffix");
@@ -150,6 +151,9 @@
     const scaleNum = scaleRaw !== "" ? parseFloat(scaleRaw) : NaN;
     if (Number.isFinite(scaleNum) && Number.isFinite(Number(val))) {
       val = Number(val) * scaleNum;
+    }
+    if (absFlag && Number.isFinite(Number(val)) && val !== "") {
+      val = Math.abs(Number(val));
     }
 
     let formatted;
