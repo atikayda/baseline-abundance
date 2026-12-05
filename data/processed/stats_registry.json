@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-04T07:31:11Z",
+  "generated_at": "2026-12-05T00:15:35Z",
   "stat_count": 182,
   "dataset_count": 24,
   "datasets": {
@@ -4463,14 +4463,14 @@
     },
     "parliament.pro_abundance_items_count": {
       "label": "Reviewed 2026 bills and motions rated pro-abundance",
-      "value": 22,
-      "display": "22",
+      "value": 21,
+      "display": "21",
       "formula": "Count of Reviewed 2026 Items Rated PRO_ABUNDANCE",
-      "calculation": "22 pro-abundance items out of 48 reviewed (45.8%)",
+      "calculation": "21 pro-abundance items out of 48 reviewed (43.8%)",
       "inputs": [
         {
           "label": "Pro-abundance items",
-          "value": "22",
+          "value": "21",
           "dataset": "parliament_semantic_review.json"
         },
         {
@@ -4487,14 +4487,14 @@
     },
     "parliament.anti_abundance_items_count": {
       "label": "Reviewed 2026 bills and motions rated anti-abundance",
-      "value": 5,
-      "display": "5",
+      "value": 6,
+      "display": "6",
       "formula": "Count of Reviewed 2026 Items Rated ANTI_ABUNDANCE",
-      "calculation": "5 anti-abundance items out of 48 reviewed (10.4%)",
+      "calculation": "6 anti-abundance items out of 48 reviewed (12.5%)",
       "inputs": [
         {
           "label": "Anti-abundance items",
-          "value": "5",
+          "value": "6",
           "dataset": "parliament_semantic_review.json"
         },
         {
@@ -4708,7 +4708,7 @@
       "scope_note": "Every dataset is compiled from official Australian federal, state, or statutory public registers without fabricated estimates.",
       "source": "openabundance.au Public Data Pipeline",
       "source_url": "https://openabundance.au/api/health",
-      "as_of": "2026-12-04",
+      "as_of": "2026-12-05",
       "pipeline_script": "pipeline/build_stats_registry.py"
     },
     "parliament.map_layers": {
@@ -4732,7 +4732,7 @@
       "scope_note": "Counts active choropleth layers registered in the main electorate map explorer.",
       "source": "openabundance.au Public Data Pipeline",
       "source_url": "https://openabundance.au/map",
-      "as_of": "2026-12-04",
+      "as_of": "2026-12-05",
       "pipeline_script": "pipeline/build_stats_registry.py"
     }
   }

@@ -362,7 +362,7 @@ def _trim_arguments(args_list: List[Dict[str, Any]], limit: int = 1) -> List[Dic
 
 LAW_STATUSES = {"Act", "Assent", "Passed Both Houses"}
 
-PRO_VOICES_SIDE_AMENDMENT_IDS = {"r7414", "r7522", "r7491", "r7406", "r7469", "r7544", "r7540"}
+PRO_VOICES_SIDE_AMENDMENT_IDS = {"r7414", "r7522", "r7491", "r7406", "r7469", "r7544"}
 
 FAILED_CROSSBENCH_AMENDMENT_IDS = {
     "child_support_debt_collection_amendment",
@@ -393,12 +393,21 @@ def _classify_bill_outcome(
     is_law = bill_status in LAW_STATUSES
     div_passed = raw_outcome in ("passed", "amended")
 
-    # 1. s1518: 85 Aye / 40 No vote deferred debate on a PRO_ABUNDANCE veterans health bill
+    # 1. s1518: 85 Aye / 40 No House motion to defer debate on Veterans Healthcare Without Caps Bill
     if item_id == "s1518":
         return (
-            "Debate stalled",
+            "Passed (debate stalled)",
             "bad",
             "85 MPs voted Aye to defer debate and stall this bill; 40 voted No to keep it moving.",
+            "no",
+        )
+
+    # 1b. r7540: 40 Aye / 97 No Opposition amendment to slash federal tobacco excise by 80%
+    if item_id == "r7540":
+        return (
+            "Amendment voted down",
+            "good",
+            "The main illicit tobacco enforcement bill became law on the voices; this recorded vote blocked an amendment to cut tobacco tax by 80%.",
             "no",
         )
 
@@ -418,13 +427,6 @@ def _classify_bill_outcome(
                 "Passed House",
                 "good",
                 "Bill passed the House on the voices; the recorded roll call below was on a side amendment.",
-                pro_vote,
-            )
-        if item_id == "r7540":
-            return (
-                "Became law",
-                "good",
-                "Bill became law; MPs voted down an amendment to cut tobacco tax by 80%.",
                 pro_vote,
             )
         if item_id == "r7544":
@@ -690,6 +692,33 @@ def build_bills_spotlight() -> Dict[str, Any]:
 
         verdict_val = str(item.get("verdict") or "PROCEDURAL_OR_NEUTRAL")
         domain_val = str(item.get("domain") or "other_outside_scope")
+        plain_summary_val = _clean_text(item.get("plain_summary") or "")
+
+        # Align card verdict/title/summary strictly to the specific vote shown so
+        # Pro-abundance cards always pair with Aye and Anti-abundance cards always pair with No.
+        if item_id == "truth_in_political_advertising":
+            verdict_val = "PRO_ABUNDANCE"
+            short_title = "Truth in Political Advertising Amendment"
+            plain_summary_val = (
+                "Crossbench amendment to add truth-in-political-advertising laws and block third-party "
+                "spending-cap loopholes in the Commonwealth Electoral Amendment Bill 2026. The main bill "
+                "widened exemptions and passed, while this amendment was voted down."
+            )
+        elif item_id == "r7540":
+            verdict_val = "ANTI_ABUNDANCE"
+            short_title = "80% Tobacco Excise Cut Amendment (Illicit Tobacco Bill)"
+            plain_summary_val = (
+                "Opposition amendment to slash federal tobacco excise by 80 per cent during debate on the "
+                "Illicit Tobacco Enforcement Bill. MPs voted this tax-cut amendment down 97 to 40, while "
+                "the main illicit tobacco enforcement bill became law on the voices."
+            )
+        elif item_id == "s1518":
+            verdict_val = "ANTI_ABUNDANCE"
+            short_title = "Motion to Defer Veterans Healthcare Without Caps Bill"
+            plain_summary_val = (
+                "House motion to defer debate on the private Senate bill removing cost and visit caps on "
+                "veterans' medical treatment. Voting Aye stalled the bill; voting No kept it moving."
+            )
 
         outcome_display, result_outcome, vote_context_note, pro_vote = _classify_bill_outcome(
             item_id=item_id,
@@ -735,7 +764,7 @@ def build_bills_spotlight() -> Dict[str, Any]:
             "outcome_display": outcome_display,
             "result_outcome": result_outcome,
             "vote_context_note": _clean_text(vote_context_note),
-            "plain_summary": _clean_text(item.get("plain_summary") or ""),
+            "plain_summary": plain_summary_val,
             "question_plain": _clean_text(question_plain),
             "reasoning": _clean_text(item.get("reasoning") or ""),
             "arguments_for": _trim_arguments(item.get("arguments_for") or [], limit=1),
@@ -831,6 +860,10 @@ def build_bills_spotlight() -> Dict[str, Any]:
             assert b["outcome_display"] != "Voted down", f"Law bill displays plain Voted down: {b['id']}"
         if b["id"] in ("s1518", "r7500"):
             assert b["outcome_display"] != "Passed", f"Stalled/deferred bill displays Passed: {b['id']}"
+        if b["verdict"] == "ANTI_ABUNDANCE":
+            assert b["pro_abundance_vote"] != "aye", f"ANTI_ABUNDANCE card cannot have pro_abundance_vote='aye': {b['id']}"
+        if b["verdict"] == "PRO_ABUNDANCE":
+            assert b["pro_abundance_vote"] != "no", f"PRO_ABUNDANCE card cannot have pro_abundance_vote='no': {b['id']}"
 
     payload: Dict[str, Any] = {
         "generated_at": utc_now_iso(),
